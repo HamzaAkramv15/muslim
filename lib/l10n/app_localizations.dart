@@ -758,6 +758,42 @@ abstract class AppLocalizations {
   /// **'Go to a surah'**
   String get fullQuranJump;
 
+  /// No description provided for @audioOnlyThisVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Play only this verse'**
+  String get audioOnlyThisVerse;
+
+  /// No description provided for @audioFromThisVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Play from this verse to the end of the surah'**
+  String get audioFromThisVerse;
+
+  /// No description provided for @audioPlaySurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the surah'**
+  String get audioPlaySurah;
+
+  /// No description provided for @audioFromStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen from the beginning'**
+  String get audioFromStart;
+
+  /// No description provided for @audioWholeSurahAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to all of {surah}?'**
+  String audioWholeSurahAsk(String surah);
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

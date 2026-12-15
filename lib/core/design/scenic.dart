@@ -357,8 +357,11 @@ class _NavPainter extends CustomPainter {
 /// Surah title plate: cream card, double gold line with notched inner corners
 /// and a faint rosette, after the owner's Quran mockup (docs/design).
 class SurahCartouche extends StatelessWidget {
-  const SurahCartouche({super.key, required this.child});
+  const SurahCartouche({super.key, required this.child, this.onTap});
   final Widget child;
+
+  /// Optional: tapping the plate (used to offer playing the whole surah).
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -379,14 +382,26 @@ class SurahCartouche extends StatelessWidget {
                 ),
               ],
       ),
-      child: CustomPaint(
-        painter: _CartouchePainter(c.accent),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            vertical: Space.xl,
-            horizontal: Space.xl,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: CustomPaint(
+            painter: _CartouchePainter(c.accent),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: Space.xl, horizontal: Space.xl),
+              child: Stack(children: [
+                SizedBox(width: double.infinity, child: child),
+                if (onTap != null)
+                  PositionedDirectional(
+                    top: 0,
+                    end: 0,
+                    child: Icon(Icons.play_circle_outline, size: 22, color: c.accent),
+                  ),
+              ]),
+            ),
           ),
-          child: SizedBox(width: double.infinity, child: child),
         ),
       ),
     );

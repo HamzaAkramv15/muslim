@@ -407,6 +407,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fullQuranJump => 'اذهب إلى سورة';
 
   @override
+  String get audioOnlyThisVerse => 'استمع إلى هذه الآية فقط';
+
+  @override
+  String get audioFromThisVerse => 'استمع من هذه الآية إلى نهاية السورة';
+
+  @override
+  String get audioPlaySurah => 'استمع إلى السورة';
+
+  @override
+  String get audioFromStart => 'استمع من البداية';
+
+  @override
+  String audioWholeSurahAsk(String surah) {
+    return 'هل تريد الاستماع إلى سورة $surah كاملة؟';
+  }
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
@@ -183,19 +185,37 @@ class _ReaderScreenState extends State<ReaderScreen> {
                   style: Theme.of(ctx).textTheme.titleLarge,
                 ),
               ),
-              HairlineRow(
-                title: playing ? l.stopAudio : l.playAyah,
-                leading: Icon(
-                  playing
-                      ? Icons.stop_circle_outlined
-                      : Icons.play_circle_outline,
-                  color: c.primary,
+              if (playing)
+                HairlineRow(
+                  title: l.stopAudio,
+                  leading: Icon(Icons.stop_circle_outlined, color: c.primary),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    _togglePlay(l, a);
+                  },
+                )
+              else ...[
+                // Ask what to play: just this verse, or from here to the end.
+                if (_player.canPlayOnlyThis(_reciter))
+                  HairlineRow(
+                    title: l.audioOnlyThisVerse,
+                    leading: Icon(Icons.play_circle_outline, color: c.primary),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      _togglePlay(l, a, onlyThis: true);
+                    },
+                  ),
+                HairlineRow(
+                  title: _player.canPlayOnlyThis(_reciter)
+                      ? l.audioFromThisVerse
+                      : l.audioPlaySurah,
+                  leading: Icon(Icons.playlist_play, color: c.primary),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    _togglePlay(l, a);
+                  },
                 ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  _togglePlay(l, a);
-                },
-              ),
+              ],
               HairlineRow(
                 title: marked ? l.bookmarkRemove : l.bookmarkAdd,
                 leading: Icon(
@@ -421,6 +441,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
       child: Column(
         children: [
           SurahCartouche(
+            onTap: () => _askPlaySurah(AppLocalizations.of(context), info),
             child: Column(
               children: [
                 Text(info.arabicName,
@@ -619,7 +640,36 @@ class _ReaderScreenState extends State<ReaderScreen> {
     if (mounted) await _togglePlay(l, a);
   }
 
-  Future<void> _togglePlay(AppLocalizations l, Ayah a) async {
+  /// Tapping the surah title: offer to listen to the whole surah from its start.
+  Future<void> _askPlaySurah(AppLocalizations l, SurahInfo info) async {
+    final yes = await showAppSheet<bool>(
+      context,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.page, Space.s, Space.page, Space.m),
+            child: Text(l.audioWholeSurahAsk(surahLabel(ctx, info)), style: Theme.of(ctx).textTheme.titleLarge),
+          ),
+          HairlineRow(
+            title: l.audioFromStart,
+            leading: Icon(Icons.play_circle_outline, color: ctx.colors.primary),
+            onTap: () => Navigator.of(ctx).pop(true),
+          ),
+          HairlineRow(
+            title: l.cancel,
+            leading: Icon(Icons.close, color: ctx.colors.quiet),
+            onTap: () => Navigator.of(ctx).pop(false),
+          ),
+        ]),
+      ),
+    );
+    if (yes != true || !mounted) return;
+    final first = _ayat.first;
+    if (_player.playing) await _player.stop();
+    await _togglePlay(l, first);
+  }
+
+  Future<void> _togglePlay(AppLocalizations l, Ayah a, {bool onlyThis = false}) async {
     if (!_player.supported) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l.audioUnsupported)));
@@ -633,14 +683,17 @@ class _ReaderScreenState extends State<ReaderScreen> {
       await _suggestReciters(l, a);
       return;
     }
-    await _remember(a.ayah);
-    await _player.playFrom(
+    // Start the sound first; saving the reading place can wait.
+    final started = _player.playFrom(
       reciter: _reciter,
       counts: widget.services.counts,
       surah: a.surah,
       ayah: a.ayah,
       downloader: widget.services.downloader,
+      onlyThis: onlyThis,
     );
+    unawaited(_remember(a.ayah));
+    await started;
   }
 }
 

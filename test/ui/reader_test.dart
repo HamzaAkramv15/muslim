@@ -14,6 +14,7 @@ class FakePlayer extends AyahPlayer {
   FakePlayer({this.isSupported = true});
   final bool isSupported;
   int? playedAyah;
+  bool? lastOnlyThis;
   @override
   bool get supported => isSupported;
   @override
@@ -32,6 +33,7 @@ class FakePlayer extends AyahPlayer {
     bool onlyThis = false,
   }) async {
     playedAyah = ayah;
+    lastOnlyThis = onlyThis;
     notifyListeners();
   }
 
@@ -198,7 +200,8 @@ void main() {
         host(ReaderScreen(services: s!, surah: 112, player: FakePlayer())),
       );
       await tester.pumpAndSettle();
-      expect(find.byIcon(Icons.play_circle_outline), findsNothing);
+      // Only the surah title carries a play hint (tap it to hear the whole surah).
+      expect(find.byIcon(Icons.play_circle_outline), findsOneWidget);
       expect(find.byIcon(Icons.bookmark_border), findsNothing);
       final rest = splitBasmala(
         s.quran.firstWhere((a) => a.surah == 112 && a.ayah == 1),
@@ -208,7 +211,8 @@ void main() {
         find.textContaining(rest.substring(0, 6), findRichText: true).first,
       );
       await tester.pumpAndSettle();
-      expect(find.text('Play this ayah'), findsOneWidget);
+      expect(find.text('Play only this verse'), findsOneWidget);
+      expect(find.text('Play from this verse to the end of the surah'), findsOneWidget);
       expect(find.text('Bookmark'), findsOneWidget);
       expect(find.text('Copy reference'), findsOneWidget);
     },
@@ -255,7 +259,7 @@ void main() {
         find.textContaining(rest.substring(0, 6), findRichText: true).first,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Play this ayah'));
+      await tester.tap(find.text('Play only this verse'));
       await tester.pump();
       expect(
         find.text('Audio playback is not supported on this platform yet.'),
@@ -303,4 +307,55 @@ void main() {
       expect(find.byType(SurahCartouche).evaluate().isEmpty, isTrue);
     });
   }
+
+  testWidgets('a verse can be played alone or from there to the end', (tester) async {
+    unmountOnTearDown(tester);
+    final s = await tester.runAsync(() async {
+      final x = await testServices();
+      await preloadTranslations(x);
+      return x;
+    });
+    final fake = FakePlayer();
+    await tester.pumpWidget(host(ReaderScreen(services: s!, surah: 112, player: fake)));
+    await tester.pumpAndSettle();
+    final rest = splitBasmala(s.quran.firstWhere((a) => a.surah == 112 && a.ayah == 1), s.basmala).rest;
+    await tester.tap(find.textContaining(rest.substring(0, 6), findRichText: true).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Play only this verse'));
+    await tester.pumpAndSettle();
+    expect(fake.playedAyah, 1);
+    expect(fake.lastOnlyThis, isTrue);
+    await fake.stop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining(rest.substring(0, 6), findRichText: true).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Play from this verse to the end of the surah'));
+    await tester.pumpAndSettle();
+    expect(fake.playedAyah, 1);
+    expect(fake.lastOnlyThis, isFalse);
+  });
+
+  testWidgets('tapping the surah title asks before playing the whole surah', (tester) async {
+    unmountOnTearDown(tester);
+    final s = await tester.runAsync(() async {
+      final x = await testServices();
+      await preloadTranslations(x);
+      return x;
+    });
+    final fake = FakePlayer();
+    await tester.pumpWidget(host(ReaderScreen(services: s!, surah: 112, player: fake)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.play_circle_outline));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Listen to all of'), findsOneWidget);
+    expect(fake.playedAyah, isNull, reason: 'nothing plays until the user says yes');
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(fake.playedAyah, isNull);
+    await tester.tap(find.byIcon(Icons.play_circle_outline));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Listen from the beginning'));
+    await tester.pumpAndSettle();
+    expect(fake.playedAyah, 1);
+  });
 }
