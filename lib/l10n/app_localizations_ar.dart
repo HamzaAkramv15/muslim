@@ -1,0 +1,640 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appTitle => 'مسلم';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navQuran => 'القرآن';
+
+  @override
+  String get navWorship => 'العبادة';
+
+  @override
+  String get navExplore => 'استكشاف';
+
+  @override
+  String get navProfile => 'الملف الشخصي';
+
+  @override
+  String get prayerFajr => 'الفجر';
+
+  @override
+  String get prayerSunrise => 'الشروق';
+
+  @override
+  String get prayerDhuhr => 'الظهر';
+
+  @override
+  String get prayerAsr => 'العصر';
+
+  @override
+  String get prayerMaghrib => 'المغرب';
+
+  @override
+  String get prayerIsha => 'العشاء';
+
+  @override
+  String get nextPrayer => 'الصلاة القادمة';
+
+  @override
+  String timeRemaining(int hours, int minutes) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'بعد $hoursString س $minutesString د';
+  }
+
+  @override
+  String get chooseLocation => 'اختر موقعك';
+
+  @override
+  String get chooseLocationHint =>
+      'تحتاج مواقيت الصلاة إلى مكان. لا نخمّن شيئاً.';
+
+  @override
+  String get chooseMethod => 'اختر طريقة الحساب';
+
+  @override
+  String get chooseMethodHint =>
+      'تختلف الطرق بحسب المنطقة. اختر ما تتبعه جماعتك.';
+
+  @override
+  String methodLabel(String name) {
+    return 'الطريقة: $name';
+  }
+
+  @override
+  String get estimatedTime => 'تقديري (خطوط العرض العليا)';
+
+  @override
+  String get unavailableTime => 'غير متاح في هذا المكان والتاريخ';
+
+  @override
+  String get continueReading => 'تابع القراءة';
+
+  @override
+  String get startReading => 'ابدأ قراءة القرآن';
+
+  @override
+  String get surahsTitle => 'السور';
+
+  @override
+  String ayatCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString آيات';
+  }
+
+  @override
+  String get meccan => 'مكية';
+
+  @override
+  String get medinan => 'مدنية';
+
+  @override
+  String translatorBy(String name, String translator) {
+    return 'الترجمة: $name ($translator)';
+  }
+
+  @override
+  String get bookmarkAdd => 'إضافة علامة';
+
+  @override
+  String get bookmarkRemove => 'إزالة العلامة';
+
+  @override
+  String get playAyah => 'تشغيل الآية';
+
+  @override
+  String get stopAudio => 'إيقاف';
+
+  @override
+  String get audioUnsupported => 'تشغيل الصوت غير مدعوم على هذه المنصة بعد.';
+
+  @override
+  String get audioSurahOnly =>
+      'لدى هذا القارئ ملفات سور كاملة فقط، لذلك لا تُميَّز الآيات.';
+
+  @override
+  String get worshipTitle => 'مواقيت الصلاة';
+
+  @override
+  String get qiblaTitle => 'القبلة';
+
+  @override
+  String qiblaBearing(String degrees) {
+    return 'القبلة $degrees° من الشمال الحقيقي';
+  }
+
+  @override
+  String qiblaDistance(String km) {
+    return '$km كم إلى الكعبة';
+  }
+
+  @override
+  String get qiblaNoCompass =>
+      'لا توجد بوصلة في هذا الجهاز. استعمل الزاوية أعلاه مع خريطة أو بوصلة.';
+
+  @override
+  String qiblaDeclinationNote(String degrees) {
+    return 'تم التصحيح للانحراف المغناطيسي ($degrees درجة) بنموذج تقريبي، وقد يبقى خطأ درجة أو أكثر. ابتعد عن المعادن والأجهزة.';
+  }
+
+  @override
+  String get qiblaMagneticWarning =>
+      'قراءات البوصلة مغناطيسية وقد تنحرف عدة درجات. ابتعد عن المعادن والأجهزة.';
+
+  @override
+  String get exploreTitle => 'استكشاف';
+
+  @override
+  String get exploreSoon =>
+      'الحديث والسنة والقصص والتعلّم ستأتي في مراحل لاحقة، ولن تظهر إلا بعد التحقق من مصادرها ومراجعتها.';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get languageLabel => 'اللغة';
+
+  @override
+  String get languageSystem => 'لغة الجهاز';
+
+  @override
+  String get locationLabel => 'الموقع';
+
+  @override
+  String get searchCity => 'ابحث عن مدينة';
+
+  @override
+  String get useMyLocation => 'استخدم موقعي الحالي';
+
+  @override
+  String get locationDenied =>
+      'لم يُمنح إذن الموقع. ابحث عن مدينة بدلاً من ذلك.';
+
+  @override
+  String get methodSetting => 'طريقة الحساب';
+
+  @override
+  String get asrSetting => 'حساب العصر';
+
+  @override
+  String get asrStandard => 'القياسي (الشافعي والمالكي والحنبلي)';
+
+  @override
+  String get asrHanafi => 'الحنفي';
+
+  @override
+  String get methodMwl => 'رابطة العالم الإسلامي';
+
+  @override
+  String get methodIsna => 'الجمعية الإسلامية لأمريكا الشمالية';
+
+  @override
+  String get methodEgyptian => 'الهيئة المصرية العامة للمساحة';
+
+  @override
+  String get methodKarachi => 'جامعة العلوم الإسلامية بكراتشي';
+
+  @override
+  String get methodMakkah => 'أم القرى، مكة المكرمة';
+
+  @override
+  String get ramadanIshaNote =>
+      'تضيف أم القرى 30 دقيقة إلى العشاء في رمضان. فعّل رمضان من الإعدادات.';
+
+  @override
+  String get translationsSetting => 'ترجمات القرآن';
+
+  @override
+  String get reciterSetting => 'القارئ';
+
+  @override
+  String get textSizeSetting => 'حجم الخط العربي';
+
+  @override
+  String get alertsSetting => 'تنبيهات الصلاة';
+
+  @override
+  String get alertStyleFiveTick => 'نغمة الخمس نقرات';
+
+  @override
+  String get alertStyleAzan => 'الأذان (لا يوجد تسجيل مرخّص بعد)';
+
+  @override
+  String get alertStyleStandard => 'إشعار عادي';
+
+  @override
+  String get alertStyleSilent => 'صامت';
+
+  @override
+  String get alertsReliability =>
+      'تعتمد التنبيهات على الهاتف: قد تؤخرها أو تلغيها قيود البطارية أو رفض إذن المنبّهات الدقيقة.';
+
+  @override
+  String get alertsUnsupported =>
+      'التنبيهات المجدولة غير مدعومة على هذه المنصة.';
+
+  @override
+  String alertsApplied(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'تمت جدولة $countString تنبيهاً';
+  }
+
+  @override
+  String get licencesTitle => 'المصادر والتراخيص';
+
+  @override
+  String get licencesIntro =>
+      'كل محتوى ديني في التطبيق له مصدر مسجّل. لم تتم مراجعة أي شيء بعد.';
+
+  @override
+  String get quranTextCredit =>
+      'نص القرآن: مشروع تنزيل (tanzil.net)، CC BY 3.0، دون تعديل.';
+
+  @override
+  String get translationsCredit =>
+      'الترجمات: مشروع تنزيل (tanzil.net)، للاستخدام غير التجاري.';
+
+  @override
+  String get audioCredit =>
+      'التلاوات: الشبكة الإسلامية (alquran.cloud). التسجيلات ملك لقرّائها وتُستعمل للأغراض الشخصية والتعليمية.';
+
+  @override
+  String get citiesCredit => 'المدن: GeoNames (geonames.org)، CC BY 4.0.';
+
+  @override
+  String get fontCredit => 'الخطوط: رخصة الخطوط المفتوحة SIL.';
+
+  @override
+  String get statusUnreviewed => 'لم تتم مراجعته';
+
+  @override
+  String get reportError => 'الإبلاغ عن خطأ';
+
+  @override
+  String get reportErrorHint =>
+      'وجدت خطأً في آية أو ترجمة أو وقت؟ أبلغ مالك المشروع بالعنصر وبما هو خاطئ.';
+
+  @override
+  String get dataError => 'فشل التحقق من سلامة بيانات القرآن ولم يتم تحميلها.';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get greetingPeace => 'السلام عليكم';
+
+  @override
+  String get todayLabel => 'اليوم';
+
+  @override
+  String get noResults => 'لا توجد نتائج';
+
+  @override
+  String get offlineNote => 'يعمل دون اتصال';
+
+  @override
+  String get downloadAudio => 'نزّل هذه السورة للاستماع دون اتصال';
+
+  @override
+  String get downloaded => 'تم التنزيل';
+
+  @override
+  String get downloadFailed => 'فشل التنزيل. لم يُحتفظ بأي ملف ناقص.';
+
+  @override
+  String timeRemainingMinutes(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'بعد $minutesString د';
+  }
+
+  @override
+  String get openSourceLicences => 'تراخيص البرمجيات المفتوحة';
+
+  @override
+  String translationLabel(String name) {
+    return 'الترجمة: $name';
+  }
+
+  @override
+  String get ramadanSetting => 'نحن في رمضان';
+
+  @override
+  String get ramadanSettingHint =>
+      'لا يكتشف التطبيق رمضان بعد. فعّل هذا الخيار لتطبيق تأخير العشاء في أم القرى (+30 دقيقة).';
+
+  @override
+  String get roundingNote =>
+      'تُعرض الأوقات بالدقيقة: تُقرَّب أوقات البدء إلى الأعلى والشروق إلى الأسفل، فلا يظهر وقت قبل أوانه.';
+
+  @override
+  String alertsPlannedUntil(int count, String date) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'تمت جدولة $countString تنبيهاً حتى $date. فتح التطبيق يجدول الأيام التالية.';
+  }
+
+  @override
+  String get alertsPermissionDenied =>
+      'الإشعارات متوقفة لهذا التطبيق، لذلك لم تُجدول أي تنبيهات. فعّلها من إعدادات الهاتف.';
+
+  @override
+  String get alertsNothing =>
+      'اختر أولاً الموقع والطريقة وصلاة واحدة على الأقل.';
+
+  @override
+  String get navLearn => 'تعلّم';
+
+  @override
+  String get navPrayer => 'الصلاة';
+
+  @override
+  String get navLibrary => 'مكتبتي';
+
+  @override
+  String get searchTitle => 'بحث';
+
+  @override
+  String get searchHint => 'ابحث في القرآن بالعربية أو الإنجليزية';
+
+  @override
+  String get searchSurahs => 'السور';
+
+  @override
+  String get searchVerses => 'الآيات';
+
+  @override
+  String get searchEmpty => 'اكتب اسم سورة أو كلمة أو رقم آية مثل 2:255.';
+
+  @override
+  String get tabSurahs => 'السور';
+
+  @override
+  String get tabJuz => 'الأجزاء';
+
+  @override
+  String juzLabel(int number) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'الجزء $numberString';
+  }
+
+  @override
+  String juzStarts(String surah, int ayah) {
+    final intl.NumberFormat ayahNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String ayahString = ayahNumberFormat.format(ayah);
+
+    return 'يبدأ عند $surah، الآية $ayahString';
+  }
+
+  @override
+  String get learnIntro =>
+      'ستظهر هنا مسارات التعلّم بعد التحقق من مصادرها ومراجعتها. لا يُعرض شيء قبل ذلك.';
+
+  @override
+  String get learnToday => 'متاح الآن';
+
+  @override
+  String get learnTodayQuran => 'اقرأ القرآن مع الترجمات';
+
+  @override
+  String get learnTodayPrayer => 'مواقيت الصلاة والقبلة';
+
+  @override
+  String get learnSoon => 'قريباً بعد المراجعة';
+
+  @override
+  String get learnSeerah => 'سيرة النبي';
+
+  @override
+  String get learnProphets => 'قصص الأنبياء';
+
+  @override
+  String get learnSahaba => 'الصحابة';
+
+  @override
+  String get learnHadith => 'الحديث';
+
+  @override
+  String get learnSunnah => 'السنة';
+
+  @override
+  String get learnDuas => 'الأدعية والأذكار';
+
+  @override
+  String get learnPending => 'بانتظار مراجعة المصادر';
+
+  @override
+  String get libraryTitle => 'مكتبتي';
+
+  @override
+  String get libraryBookmarks => 'العلامات';
+
+  @override
+  String get libraryEmptyTitle => 'لا شيء محفوظ بعد';
+
+  @override
+  String get libraryEmptyBody =>
+      'اضغط على آية أثناء القراءة لحفظها. تبقى علاماتك على هذا الجهاز.';
+
+  @override
+  String get libraryLastRead => 'حيث توقفت';
+
+  @override
+  String get dailyVerse => 'آية اليوم';
+
+  @override
+  String get dailyVerseNote => 'لم تتم مراجعة هذا الاختيار بعد.';
+
+  @override
+  String get exploreTitle2 => 'استكشف';
+
+  @override
+  String get readerSettings => 'القراءة';
+
+  @override
+  String get showTranslations => 'إظهار الترجمات';
+
+  @override
+  String get actionCopyRef => 'نسخ المرجع';
+
+  @override
+  String copiedRef(String ref) {
+    return 'تم نسخ $ref';
+  }
+
+  @override
+  String ayahLabel(int number) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'الآية $numberString';
+  }
+
+  @override
+  String get prayerAlertsRow => 'تنبيهات الصلاة';
+
+  @override
+  String get prayerAlertsRowHint => 'اختر النغمات والتذكيرات';
+
+  @override
+  String get readMore => 'تابع';
+
+  @override
+  String get changeLocation => 'تغيير';
+
+  @override
+  String nowPlaying(String reciter) {
+    return 'يُشغَّل $reciter';
+  }
+
+  @override
+  String get chooseAction => 'اختيار';
+
+  @override
+  String get storyStudyRow => 'سورة يوسف';
+
+  @override
+  String get storyStudyRowHint => 'دراسة تصميم مبنية على نص القرآن فقط';
+
+  @override
+  String get storyCoverDeck => 'من القرآن، السورة 12';
+
+  @override
+  String storyReading(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'نحو $minutesString د للقراءة';
+  }
+
+  @override
+  String storyPassages(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString مقاطع';
+  }
+
+  @override
+  String get storyPlaceholderNote =>
+      'دراسة تصميم. عناوين المقاطع مؤقتة ولا تُضاف أي معلومات تاريخية.';
+
+  @override
+  String storyPassageLabel(int number) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'المقطع $numberString';
+  }
+
+  @override
+  String storyVerses(int from, int to) {
+    final intl.NumberFormat fromNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String fromString = fromNumberFormat.format(from);
+    final intl.NumberFormat toNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String toString = toNumberFormat.format(to);
+
+    return 'الآيات $fromString إلى $toString';
+  }
+
+  @override
+  String get storySources => 'المصادر';
+
+  @override
+  String storySourcesBody(int surah, int from, int to, String translation) {
+    final intl.NumberFormat surahNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String surahString = surahNumberFormat.format(surah);
+    final intl.NumberFormat fromNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String fromString = fromNumberFormat.format(from);
+    final intl.NumberFormat toNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String toString = toNumberFormat.format(to);
+
+    return 'القرآن $surahString:$fromString إلى $toString. النص العربي: مشروع تنزيل. الترجمة: $translation. لم تُضف أي تفسيرات أو تفاصيل تاريخية.';
+  }
+
+  @override
+  String get storyWhere => 'موضع هذا المقطع في السورة';
+
+  @override
+  String get storyCh1 => 'أحسن القصص';
+
+  @override
+  String get storyCh2 => 'رؤيا يرويها لأبيه';
+
+  @override
+  String get storyCh3 => 'يوسف وإخوته';
+
+  @override
+  String get learnStories => 'القصص';
+
+  @override
+  String get studyAction => 'ادرس هذه الآية';
+
+  @override
+  String get studyTranslations => 'الترجمات جنباً إلى جنب';
+
+  @override
+  String studyPosition(int ayah, int total, String juz) {
+    final intl.NumberFormat ayahNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String ayahString = ayahNumberFormat.format(ayah);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'الآية $ayahString من $totalString، $juz';
+  }
+}

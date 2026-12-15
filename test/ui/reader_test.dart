@@ -1,0 +1,284 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:muslim/features/audio/reciters.dart';
+import 'package:muslim/features/quran/surah_info.dart';
+import 'package:muslim/features/settings/settings.dart';
+import 'package:muslim/ui/ayah_player.dart';
+import 'package:muslim/ui/reader_screen.dart';
+import 'package:muslim/core/design/theme.dart';
+import 'package:muslim/l10n/app_localizations.dart';
+
+import '../support/test_services.dart';
+
+class FakePlayer extends AyahPlayer {
+  FakePlayer({this.isSupported = true});
+  final bool isSupported;
+  int? playedAyah;
+  @override
+  bool get supported => isSupported;
+  @override
+  bool get playing => playedAyah != null;
+  @override
+  int? get currentSurah => playedAyah == null ? null : 112;
+  @override
+  int? get currentAyah => playedAyah;
+  @override
+  Future<void> playFrom({
+    required Reciter reciter,
+    required Map<int, int> counts,
+    required int surah,
+    required int ayah,
+    downloader,
+  }) async {
+    playedAyah = ayah;
+    notifyListeners();
+  }
+
+  @override
+  Future<void> stop() async {
+    playedAyah = null;
+    notifyListeners();
+  }
+}
+
+Widget host(Widget child, {Locale locale = const Locale('en')}) => MaterialApp(
+  locale: locale,
+  theme: buildTheme(
+    brightness: Brightness.light,
+    languageCode: locale.languageCode,
+  ),
+  localizationsDelegates: [
+    AppLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ],
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: child,
+);
+
+void main() {
+  testWidgets(
+    'reader shows the unmodified Arabic and an attributed translation',
+    (tester) async {
+      unmountOnTearDown(tester);
+      final s = await tester.runAsync(() async {
+        final x = await testServices();
+        await preloadTranslations(x);
+        return x;
+      });
+      final a1 = s!.quran.firstWhere((a) => a.surah == 112 && a.ayah == 1);
+      final parts = splitBasmala(a1, s.basmala);
+      await tester.pumpWidget(
+        host(ReaderScreen(services: s, surah: 112, player: FakePlayer())),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining(parts.rest, findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.text(parts.basmala!), findsOneWidget); // header, once
+      expect('${parts.basmala} ${parts.rest}', a1.text);
+      expect(find.textContaining('Saheeh International'), findsWidgets);
+      expect(
+        find.textContaining('Say, "He is Allah, [who is] One'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('basmala is a surah header, not part of the numbered ayah 1', (
+    tester,
+  ) async {
+    unmountOnTearDown(tester);
+    final s = await tester.runAsync(testServices);
+    await tester.pumpWidget(
+      host(ReaderScreen(services: s!, surah: 2, player: FakePlayer())),
+    );
+    await tester.pumpAndSettle();
+    // The header shows the basmala once, as its own text...
+    expect(find.text(s.basmala), findsOneWidget);
+    // ...and the ayah block holds only the rest plus its end marker.
+    expect(find.textContaining('الٓمٓ', findRichText: true), findsOneWidget);
+    expect(find.textContaining(s.basmala, findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('surah 1 has no header: its basmala is the numbered ayah 1', (
+    tester,
+  ) async {
+    unmountOnTearDown(tester);
+    final s = await tester.runAsync(testServices);
+    await tester.pumpWidget(
+      host(ReaderScreen(services: s!, surah: 1, player: FakePlayer())),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(s.basmala), findsNothing);
+    expect(find.textContaining(s.basmala, findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('a surah-only reciter shows the Tanzil credit and the note', (
+    tester,
+  ) async {
+    unmountOnTearDown(tester);
+    final s = await tester.runAsync(
+      () => testServices(
+        settings: const Settings(reciterId: 'ar.yasseraldossari'),
+      ),
+    );
+    await tester.pumpWidget(
+      host(ReaderScreen(services: s!, surah: 112, player: FakePlayer())),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.textContaining('Tanzil Project'), 500);
+    expect(find.textContaining('Tanzil Project'), findsOneWidget);
+    expect(find.textContaining('whole-surah files only'), findsOneWidget);
+  });
+
+  testWidgets('each chosen translation is shown with its own translator', (
+    tester,
+  ) async {
+    unmountOnTearDown(tester);
+    final s = await tester.runAsync(() async {
+      final x = await testServices(
+        settings: const Settings(translationIds: ['en.sahih', 'tr.diyanet']),
+      );
+      await preloadTranslations(x);
+      return x;
+    });
+    await tester.pumpWidget(
+      host(ReaderScreen(services: s!, surah: 112, player: FakePlayer())),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Saheeh International'), findsWidgets);
+    expect(find.textContaining('Diyanet'), findsWidgets);
+  });
+
+  testWidgets('bookmark is saved to the database and can be removed', (
+    tester,
+  ) async {
+    unmountOnTearDown(tester);
+    final s = await tester.runAsync(() async {
+      final x = await testServices();
+      await preloadTranslations(x);
+      return x;
+    });
+    await tester.pumpWidget(
+      host(ReaderScreen(services: s!, surah: 112, player: FakePlayer())),
+    );
+    await tester.pumpAndSettle();
+    final first = s.quran.firstWhere((a) => a.surah == 112 && a.ayah == 1);
+    final rest = splitBasmala(first, s.basmala).rest;
+    await tester.tap(
+      find.textContaining(rest.substring(0, 6), findRichText: true).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bookmark'));
+    await tester.pumpAndSettle();
+    var rows = await tester.runAsync(() => s.db.select(s.db.bookmarks).get());
+    expect(rows!.map((r) => r.itemId), ['quran:112:1']);
+    await tester.tap(
+      find.textContaining(rest.substring(0, 6), findRichText: true).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Remove bookmark'));
+    await tester.pumpAndSettle();
+    rows = await tester.runAsync(() => s.db.select(s.db.bookmarks).get());
+    expect(rows, isEmpty);
+  });
+
+  testWidgets(
+    'tapping an ayah shows its actions and no buttons sit on the page',
+    (tester) async {
+      unmountOnTearDown(tester);
+      final s = await tester.runAsync(() async {
+        final x = await testServices();
+        await preloadTranslations(x);
+        return x;
+      });
+      await tester.pumpWidget(
+        host(ReaderScreen(services: s!, surah: 112, player: FakePlayer())),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.play_circle_outline), findsNothing);
+      expect(find.byIcon(Icons.bookmark_border), findsNothing);
+      final rest = splitBasmala(
+        s.quran.firstWhere((a) => a.surah == 112 && a.ayah == 1),
+        s.basmala,
+      ).rest;
+      await tester.tap(
+        find.textContaining(rest.substring(0, 6), findRichText: true).first,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Play this ayah'), findsOneWidget);
+      expect(find.text('Bookmark'), findsOneWidget);
+      expect(find.text('Copy reference'), findsOneWidget);
+    },
+  );
+
+  testWidgets('opening a surah records the reading position', (tester) async {
+    unmountOnTearDown(tester);
+    final s = await tester.runAsync(() async {
+      final x = await testServices();
+      await preloadTranslations(x);
+      return x;
+    });
+    await tester.pumpWidget(
+      host(ReaderScreen(services: s!, surah: 36, player: FakePlayer())),
+    );
+    await tester.pumpAndSettle();
+    expect(s.settings.value.lastRead, (36, 1));
+  });
+
+  testWidgets(
+    'unsupported audio platform says so instead of failing silently',
+    (tester) async {
+      unmountOnTearDown(tester);
+      final s = await tester.runAsync(() async {
+        final x = await testServices();
+        await preloadTranslations(x);
+        return x;
+      });
+      await tester.pumpWidget(
+        host(
+          ReaderScreen(
+            services: s!,
+            surah: 112,
+            player: FakePlayer(isSupported: false),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final rest = splitBasmala(
+        s.quran.firstWhere((a) => a.surah == 112 && a.ayah == 1),
+        s.basmala,
+      ).rest;
+      await tester.tap(
+        find.textContaining(rest.substring(0, 6), findRichText: true).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Play this ayah'));
+      await tester.pump();
+      expect(
+        find.text('Audio playback is not supported on this platform yet.'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('Arabic locale renders the reader right-to-left', (tester) async {
+    unmountOnTearDown(tester);
+    final s = await tester.runAsync(() async {
+      final x = await testServices();
+      await preloadTranslations(x);
+      return x;
+    });
+    await tester.pumpWidget(
+      host(
+        ReaderScreen(services: s!, surah: 112, player: FakePlayer()),
+        locale: const Locale('ar'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final ctx = tester.element(find.byType(Scaffold));
+    expect(Directionality.of(ctx), TextDirection.rtl);
+    expect(find.textContaining('الترجمة'), findsWidgets);
+  });
+}

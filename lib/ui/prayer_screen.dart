@@ -1,0 +1,185 @@
+import 'package:intl/intl.dart' show DateFormat;
+import 'package:material_ui/material_ui.dart';
+import 'package:timezone/timezone.dart' as tz;
+
+import '../app_services.dart';
+import '../core/design/components.dart';
+import '../core/design/theme.dart';
+import '../core/time/timezones.dart';
+import '../features/prayer/schedule_service.dart';
+import '../l10n/app_localizations.dart';
+import 'labels.dart';
+import 'location_picker.dart';
+import 'method_picker.dart';
+import 'prayer_widgets.dart';
+import 'qibla_screen.dart';
+import 'search_screen.dart';
+import 'settings_screen.dart';
+
+class PrayerScreen extends StatefulWidget {
+  const PrayerScreen({super.key, required this.services});
+  final AppServices services;
+
+  @override
+  State<PrayerScreen> createState() => _PrayerScreenState();
+}
+
+class _PrayerScreenState extends State<PrayerScreen> {
+  int _dayOffset = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.services.settings.addListener(_changed);
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    widget.services.settings.removeListener(_changed);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final svc = widget.services;
+    final s = svc.settings.value;
+    final c = context.colors;
+    final t = Theme.of(context).textTheme;
+    final locale = Localizations.localeOf(context).toString();
+    final children = <Widget>[
+      PageHeader(
+          title: l.navPrayer,
+          image: 'assets/images/scenes/courtyard_arch_mosque.webp',
+          actions: [
+        IconButton(
+            tooltip: l.searchTitle,
+            icon: const Icon(Icons.search),
+            onPressed: () => openSearch(context, svc)),
+      ]),
+    ];
+    if (s.place == null) {
+      children.add(SetupPanel(
+          title: l.chooseLocation,
+          body: l.chooseLocationHint,
+          onTap: () => pickLocation(context, svc)));
+    } else if (s.method == null) {
+      children.add(SetupPanel(
+          title: l.chooseMethod,
+          body: l.chooseMethodHint,
+          onTap: () => pickMethod(context, svc)));
+    } else {
+      final place = s.place!;
+      final nowUtc = svc.now().toUtc();
+      final loc = locationFor(place.timeZone);
+      final base = tz.TZDateTime.from(nowUtc, loc);
+      final day = DateTime(base.year, base.month, base.day + _dayOffset);
+      final sched = scheduleFor(
+          place: place,
+          year: day.year,
+          month: day.month,
+          day: day.day,
+          method: s.method!,
+          asr: s.asr,
+          isRamadan: s.ramadan);
+      final todaySched = scheduleFor(
+          place: place,
+          year: base.year,
+          month: base.month,
+          day: base.day,
+          method: s.method!,
+          asr: s.asr,
+          isRamadan: s.ramadan);
+      final next = nextPrayer(
+          place: place,
+          method: s.method!,
+          nowUtc: nowUtc,
+          asr: s.asr,
+          isRamadan: s.ramadan);
+      children.addAll([
+        PrayerPanel(
+          next: next,
+          today: todaySched,
+          nowUtc: nowUtc,
+          placeName: place.name,
+          methodName: methodName(l, s.method!.id),
+        ),
+        const SizedBox(height: Space.xl),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Space.s),
+          child: Row(
+            children: [
+              IconButton(
+                  tooltip: MaterialLocalizations.of(context).previousPageTooltip,
+                  icon: const Icon(Icons.chevron_left),
+                  onPressed: () => setState(() => _dayOffset--)),
+              Expanded(
+                child: Text(latinDigits(DateFormat.yMMMMEEEEd(locale).format(day)),
+                    textAlign: TextAlign.center, style: t.titleMedium),
+              ),
+              IconButton(
+                  tooltip: MaterialLocalizations.of(context).nextPageTooltip,
+                  icon: const Icon(Icons.chevron_right),
+                  onPressed: () => setState(() => _dayOffset++)),
+            ],
+          ),
+        ),
+        PrayerDayList(
+            schedule: sched, highlight: _dayOffset == 0 ? next.prayer : null),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Space.page, Space.m, Space.page, Space.s),
+          child: Text(
+              '${place.timeZone}\n'
+              '${s.method!.ramadanIshaExtraMinutes > 0 ? '${l.ramadanIshaNote}\n' : ''}'
+              '${l.roundingNote}',
+              style: t.labelMedium),
+        ),
+        const SizedBox(height: Space.l),
+        HairlineRow(
+          leading: ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: SizedBox(
+              width: 56,
+              height: 40,
+              child: ExcludeSemantics(
+                child: Image.asset('assets/images/scenes/kaaba_illustration.webp',
+                    fit: BoxFit.cover),
+              ),
+            ),
+          ),
+          title: l.qiblaTitle,
+          trailing: Icon(Icons.chevron_right, color: c.quiet),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) =>
+                  QiblaScreen(place: place, compass: svc.compass))),
+        ),
+        HairlineRow(
+          title: l.prayerAlertsRow,
+          subtitle: l.prayerAlertsRowHint,
+          trailing: Icon(Icons.chevron_right, color: c.quiet),
+          onTap: () => openSettings(context, svc),
+        ),
+        HairlineRow(
+          title: l.methodSetting,
+          subtitle: methodName(l, s.method!.id),
+          trailing: Icon(Icons.chevron_right, color: c.quiet),
+          onTap: () => pickMethod(context, svc),
+        ),
+        HairlineRow(
+          title: l.locationLabel,
+          subtitle: place.name,
+          trailing: Text(l.changeLocation,
+              style: t.labelLarge!.copyWith(color: c.primary)),
+          onTap: () => pickLocation(context, svc),
+          last: true,
+        ),
+      ]);
+    }
+    return ListView(
+        padding: const EdgeInsets.only(bottom: Space.huge), children: children);
+  }
+}

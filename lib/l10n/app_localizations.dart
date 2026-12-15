@@ -1,0 +1,1106 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Muslim'**
+  String get appTitle;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get navQuran;
+
+  /// No description provided for @navWorship.
+  ///
+  /// In en, this message translates to:
+  /// **'Worship'**
+  String get navWorship;
+
+  /// No description provided for @navExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get navExplore;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @prayerFajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr'**
+  String get prayerFajr;
+
+  /// No description provided for @prayerSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get prayerSunrise;
+
+  /// No description provided for @prayerDhuhr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhuhr'**
+  String get prayerDhuhr;
+
+  /// No description provided for @prayerAsr.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr'**
+  String get prayerAsr;
+
+  /// No description provided for @prayerMaghrib.
+  ///
+  /// In en, this message translates to:
+  /// **'Maghrib'**
+  String get prayerMaghrib;
+
+  /// No description provided for @prayerIsha.
+  ///
+  /// In en, this message translates to:
+  /// **'Isha'**
+  String get prayerIsha;
+
+  /// No description provided for @nextPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Next prayer'**
+  String get nextPrayer;
+
+  /// No description provided for @timeRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'in {hours} h {minutes} min'**
+  String timeRemaining(int hours, int minutes);
+
+  /// No description provided for @chooseLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your location'**
+  String get chooseLocation;
+
+  /// No description provided for @chooseLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times need a place. Nothing is guessed.'**
+  String get chooseLocationHint;
+
+  /// No description provided for @chooseMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a calculation method'**
+  String get chooseMethod;
+
+  /// No description provided for @chooseMethodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Methods differ by region. Pick the one your community follows.'**
+  String get chooseMethodHint;
+
+  /// No description provided for @methodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Method: {name}'**
+  String methodLabel(String name);
+
+  /// No description provided for @estimatedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated (high latitude)'**
+  String get estimatedTime;
+
+  /// No description provided for @unavailableTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available at this place and date'**
+  String get unavailableTime;
+
+  /// No description provided for @continueReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue reading'**
+  String get continueReading;
+
+  /// No description provided for @startReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Start reading the Quran'**
+  String get startReading;
+
+  /// No description provided for @surahsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs'**
+  String get surahsTitle;
+
+  /// No description provided for @ayatCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ayat'**
+  String ayatCount(int count);
+
+  /// No description provided for @meccan.
+  ///
+  /// In en, this message translates to:
+  /// **'Meccan'**
+  String get meccan;
+
+  /// No description provided for @medinan.
+  ///
+  /// In en, this message translates to:
+  /// **'Medinan'**
+  String get medinan;
+
+  /// No description provided for @translatorBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation: {name} ({translator})'**
+  String translatorBy(String name, String translator);
+
+  /// No description provided for @bookmarkAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark'**
+  String get bookmarkAdd;
+
+  /// No description provided for @bookmarkRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get bookmarkRemove;
+
+  /// No description provided for @playAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Play this ayah'**
+  String get playAyah;
+
+  /// No description provided for @stopAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopAudio;
+
+  /// No description provided for @audioUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio playback is not supported on this platform yet.'**
+  String get audioUnsupported;
+
+  /// No description provided for @audioSurahOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This reciter has whole-surah files only, so verses are not highlighted.'**
+  String get audioSurahOnly;
+
+  /// No description provided for @worshipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times'**
+  String get worshipTitle;
+
+  /// No description provided for @qiblaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla'**
+  String get qiblaTitle;
+
+  /// No description provided for @qiblaBearing.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla is {degrees}° from true north'**
+  String qiblaBearing(String degrees);
+
+  /// No description provided for @qiblaDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km to the Kaaba'**
+  String qiblaDistance(String km);
+
+  /// No description provided for @qiblaNoCompass.
+  ///
+  /// In en, this message translates to:
+  /// **'No compass on this device. Use the bearing above with a map or a physical compass.'**
+  String get qiblaNoCompass;
+
+  /// No description provided for @qiblaDeclinationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected for magnetic declination ({degrees} degrees) with an approximate model. It can still be off by a degree or more. Keep away from metal and electronics.'**
+  String qiblaDeclinationNote(String degrees);
+
+  /// No description provided for @qiblaMagneticWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass readings are magnetic and can be off by several degrees. Keep away from metal and electronics.'**
+  String get qiblaMagneticWarning;
+
+  /// No description provided for @exploreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get exploreTitle;
+
+  /// No description provided for @exploreSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith, Sunnah, stories and learning arrive in later phases. They will appear only when their sources are cleared and reviewed.'**
+  String get exploreSoon;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Device language'**
+  String get languageSystem;
+
+  /// No description provided for @locationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationLabel;
+
+  /// No description provided for @searchCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Search city'**
+  String get searchCity;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my current location'**
+  String get useMyLocation;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission was not granted. Search for a city instead.'**
+  String get locationDenied;
+
+  /// No description provided for @methodSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation method'**
+  String get methodSetting;
+
+  /// No description provided for @asrSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr calculation'**
+  String get asrSetting;
+
+  /// No description provided for @asrStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard (Shafi\'i, Maliki, Hanbali)'**
+  String get asrStandard;
+
+  /// No description provided for @asrHanafi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hanafi'**
+  String get asrHanafi;
+
+  /// No description provided for @methodMwl.
+  ///
+  /// In en, this message translates to:
+  /// **'Muslim World League'**
+  String get methodMwl;
+
+  /// No description provided for @methodIsna.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic Society of North America'**
+  String get methodIsna;
+
+  /// No description provided for @methodEgyptian.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian General Authority of Survey'**
+  String get methodEgyptian;
+
+  /// No description provided for @methodKarachi.
+  ///
+  /// In en, this message translates to:
+  /// **'University of Islamic Sciences, Karachi'**
+  String get methodKarachi;
+
+  /// No description provided for @methodMakkah.
+  ///
+  /// In en, this message translates to:
+  /// **'Umm al-Qura, Makkah'**
+  String get methodMakkah;
+
+  /// No description provided for @ramadanIshaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Umm al-Qura adds 30 minutes to Isha in Ramadan. Switch Ramadan on in Settings.'**
+  String get ramadanIshaNote;
+
+  /// No description provided for @translationsSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran translations'**
+  String get translationsSetting;
+
+  /// No description provided for @reciterSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reciter'**
+  String get reciterSetting;
+
+  /// No description provided for @textSizeSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic text size'**
+  String get textSizeSetting;
+
+  /// No description provided for @alertsSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer alerts'**
+  String get alertsSetting;
+
+  /// No description provided for @alertStyleFiveTick.
+  ///
+  /// In en, this message translates to:
+  /// **'Five-tick signature'**
+  String get alertStyleFiveTick;
+
+  /// No description provided for @alertStyleAzan.
+  ///
+  /// In en, this message translates to:
+  /// **'Azan (no licensed recording bundled yet)'**
+  String get alertStyleAzan;
+
+  /// No description provided for @alertStyleStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard notification'**
+  String get alertStyleStandard;
+
+  /// No description provided for @alertStyleSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent'**
+  String get alertStyleSilent;
+
+  /// No description provided for @alertsReliability.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts depend on the phone: battery limits or denied exact-alarm permission can delay or drop them.'**
+  String get alertsReliability;
+
+  /// No description provided for @alertsUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled alerts are not supported on this platform.'**
+  String get alertsUnsupported;
+
+  /// No description provided for @alertsApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} alerts scheduled'**
+  String alertsApplied(int count);
+
+  /// No description provided for @licencesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources and licences'**
+  String get licencesTitle;
+
+  /// No description provided for @licencesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything religious in this app comes from a recorded source. Nothing here has been reviewed yet.'**
+  String get licencesIntro;
+
+  /// No description provided for @quranTextCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran text: Tanzil Project (tanzil.net), CC BY 3.0, unmodified.'**
+  String get quranTextCredit;
+
+  /// No description provided for @translationsCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations: Tanzil Project (tanzil.net), non-commercial use.'**
+  String get translationsCredit;
+
+  /// No description provided for @audioCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitations: Islamic Network (alquran.cloud). Recordings belong to their reciters; used for personal and educational purposes.'**
+  String get audioCredit;
+
+  /// No description provided for @citiesCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Cities: GeoNames (geonames.org), CC BY 4.0.'**
+  String get citiesCredit;
+
+  /// No description provided for @fontCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fonts: SIL Open Font License.'**
+  String get fontCredit;
+
+  /// No description provided for @statusUnreviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreviewed'**
+  String get statusUnreviewed;
+
+  /// No description provided for @reportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Report an error'**
+  String get reportError;
+
+  /// No description provided for @reportErrorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Found a mistake in a verse, translation or time? Tell the project owner with the item and what is wrong.'**
+  String get reportErrorHint;
+
+  /// No description provided for @dataError.
+  ///
+  /// In en, this message translates to:
+  /// **'The Quran data failed its integrity check and was not loaded.'**
+  String get dataError;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @greetingPeace.
+  ///
+  /// In en, this message translates to:
+  /// **'As-salamu alaykum'**
+  String get greetingPeace;
+
+  /// No description provided for @todayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get todayLabel;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get noResults;
+
+  /// No description provided for @offlineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline'**
+  String get offlineNote;
+
+  /// No description provided for @downloadAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Download this surah for offline listening'**
+  String get downloadAudio;
+
+  /// No description provided for @downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get downloaded;
+
+  /// No description provided for @downloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed. Nothing partial was kept.'**
+  String get downloadFailed;
+
+  /// No description provided for @timeRemainingMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'in {minutes} min'**
+  String timeRemainingMinutes(int minutes);
+
+  /// No description provided for @openSourceLicences.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get openSourceLicences;
+
+  /// No description provided for @translationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation: {name}'**
+  String translationLabel(String name);
+
+  /// No description provided for @ramadanSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'It is Ramadan'**
+  String get ramadanSetting;
+
+  /// No description provided for @ramadanSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The app does not detect Ramadan yet. Switch this on to apply Umm al-Qura\'s later Isha (+30 minutes).'**
+  String get ramadanSettingHint;
+
+  /// No description provided for @roundingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are shown to the minute: start times round up and sunrise rounds down, so nothing is ever shown early.'**
+  String get roundingNote;
+
+  /// No description provided for @alertsPlannedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} alerts scheduled until {date}. Opening the app plans the next days.'**
+  String alertsPlannedUntil(int count, String date);
+
+  /// No description provided for @alertsPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for this app, so no alerts are scheduled. Turn them on in your phone\'s settings.'**
+  String get alertsPermissionDenied;
+
+  /// No description provided for @alertsNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a location, a method and at least one prayer first.'**
+  String get alertsNothing;
+
+  /// No description provided for @navLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get navLearn;
+
+  /// No description provided for @navPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer'**
+  String get navPrayer;
+
+  /// No description provided for @navLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get navLibrary;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the Quran in Arabic or English'**
+  String get searchHint;
+
+  /// No description provided for @searchSurahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs'**
+  String get searchSurahs;
+
+  /// No description provided for @searchVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'Verses'**
+  String get searchVerses;
+
+  /// No description provided for @searchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a surah name, a word, or a reference such as 2:255.'**
+  String get searchEmpty;
+
+  /// No description provided for @tabSurahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs'**
+  String get tabSurahs;
+
+  /// No description provided for @tabJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz'**
+  String get tabJuz;
+
+  /// No description provided for @juzLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz {number}'**
+  String juzLabel(int number);
+
+  /// No description provided for @juzStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at {surah}, ayah {ayah}'**
+  String juzStarts(String surah, int ayah);
+
+  /// No description provided for @learnIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning journeys will appear here once their sources are cleared and reviewed. Nothing is shown before that.'**
+  String get learnIntro;
+
+  /// No description provided for @learnToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Available now'**
+  String get learnToday;
+
+  /// No description provided for @learnTodayQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the Quran with translations'**
+  String get learnTodayQuran;
+
+  /// No description provided for @learnTodayPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times and Qibla'**
+  String get learnTodayPrayer;
+
+  /// No description provided for @learnSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming after review'**
+  String get learnSoon;
+
+  /// No description provided for @learnSeerah.
+  ///
+  /// In en, this message translates to:
+  /// **'The life of the Prophet'**
+  String get learnSeerah;
+
+  /// No description provided for @learnProphets.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories of the Prophets'**
+  String get learnProphets;
+
+  /// No description provided for @learnSahaba.
+  ///
+  /// In en, this message translates to:
+  /// **'The Companions'**
+  String get learnSahaba;
+
+  /// No description provided for @learnHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith'**
+  String get learnHadith;
+
+  /// No description provided for @learnSunnah.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah'**
+  String get learnSunnah;
+
+  /// No description provided for @learnDuas.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas and adhkar'**
+  String get learnDuas;
+
+  /// No description provided for @learnPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for source review'**
+  String get learnPending;
+
+  /// No description provided for @libraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get libraryTitle;
+
+  /// No description provided for @libraryBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get libraryBookmarks;
+
+  /// No description provided for @libraryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet'**
+  String get libraryEmptyTitle;
+
+  /// No description provided for @libraryEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a verse while reading to bookmark it. Your bookmarks stay on this device.'**
+  String get libraryEmptyBody;
+
+  /// No description provided for @libraryLastRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you stopped'**
+  String get libraryLastRead;
+
+  /// No description provided for @dailyVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse of the day'**
+  String get dailyVerse;
+
+  /// No description provided for @dailyVerseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This selection has not been reviewed yet.'**
+  String get dailyVerseNote;
+
+  /// No description provided for @exploreTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get exploreTitle2;
+
+  /// No description provided for @readerSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get readerSettings;
+
+  /// No description provided for @showTranslations.
+  ///
+  /// In en, this message translates to:
+  /// **'Show translations'**
+  String get showTranslations;
+
+  /// No description provided for @actionCopyRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy reference'**
+  String get actionCopyRef;
+
+  /// No description provided for @copiedRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied {ref}'**
+  String copiedRef(String ref);
+
+  /// No description provided for @ayahLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {number}'**
+  String ayahLabel(int number);
+
+  /// No description provided for @prayerAlertsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer alerts'**
+  String get prayerAlertsRow;
+
+  /// No description provided for @prayerAlertsRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose sounds and reminders'**
+  String get prayerAlertsRowHint;
+
+  /// No description provided for @readMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get readMore;
+
+  /// No description provided for @changeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeLocation;
+
+  /// No description provided for @nowPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing {reciter}'**
+  String nowPlaying(String reciter);
+
+  /// No description provided for @chooseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get chooseAction;
+
+  /// No description provided for @storyStudyRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah Yusuf'**
+  String get storyStudyRow;
+
+  /// No description provided for @storyStudyRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout study, built from the Quran text only'**
+  String get storyStudyRowHint;
+
+  /// No description provided for @storyCoverDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'From the Quran, chapter 12'**
+  String get storyCoverDeck;
+
+  /// No description provided for @storyReading.
+  ///
+  /// In en, this message translates to:
+  /// **'About {minutes} min reading'**
+  String storyReading(int minutes);
+
+  /// No description provided for @storyPassages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} passages'**
+  String storyPassages(int count);
+
+  /// No description provided for @storyPlaceholderNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout study. Passage titles are placeholders and no history is added.'**
+  String get storyPlaceholderNote;
+
+  /// No description provided for @storyPassageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Passage {number}'**
+  String storyPassageLabel(int number);
+
+  /// No description provided for @storyVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'Verses {from} to {to}'**
+  String storyVerses(int from, int to);
+
+  /// No description provided for @storySources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get storySources;
+
+  /// No description provided for @storySourcesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran {surah}:{from} to {to}. Arabic text: Tanzil Project. Translation: {translation}. No commentary or historical detail has been added.'**
+  String storySourcesBody(int surah, int from, int to, String translation);
+
+  /// No description provided for @storyWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where this passage sits in the surah'**
+  String get storyWhere;
+
+  /// No description provided for @storyCh1.
+  ///
+  /// In en, this message translates to:
+  /// **'The best of stories'**
+  String get storyCh1;
+
+  /// No description provided for @storyCh2.
+  ///
+  /// In en, this message translates to:
+  /// **'A dream told to a father'**
+  String get storyCh2;
+
+  /// No description provided for @storyCh3.
+  ///
+  /// In en, this message translates to:
+  /// **'Yusuf and his brothers'**
+  String get storyCh3;
+
+  /// No description provided for @learnStories.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories'**
+  String get learnStories;
+
+  /// No description provided for @studyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Study this verse'**
+  String get studyAction;
+
+  /// No description provided for @studyTranslations.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations side by side'**
+  String get studyTranslations;
+
+  /// No description provided for @studyPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse {ayah} of {total}, {juz}'**
+  String studyPosition(int ayah, int total, String juz);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

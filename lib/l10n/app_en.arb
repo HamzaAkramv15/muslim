@@ -1,0 +1,368 @@
+{
+  "@@locale": "en",
+  "appTitle": "Muslim",
+  "navHome": "Home",
+  "navQuran": "Quran",
+  "navWorship": "Worship",
+  "navExplore": "Explore",
+  "navProfile": "Profile",
+  "prayerFajr": "Fajr",
+  "prayerSunrise": "Sunrise",
+  "prayerDhuhr": "Dhuhr",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Isha",
+  "nextPrayer": "Next prayer",
+  "timeRemaining": "in {hours} h {minutes} min",
+  "@timeRemaining": {
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "chooseLocation": "Choose your location",
+  "chooseLocationHint": "Prayer times need a place. Nothing is guessed.",
+  "chooseMethod": "Choose a calculation method",
+  "chooseMethodHint": "Methods differ by region. Pick the one your community follows.",
+  "methodLabel": "Method: {name}",
+  "@methodLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedTime": "Estimated (high latitude)",
+  "unavailableTime": "Not available at this place and date",
+  "continueReading": "Continue reading",
+  "startReading": "Start reading the Quran",
+  "surahsTitle": "Surahs",
+  "ayatCount": "{count} ayat",
+  "@ayatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "meccan": "Meccan",
+  "medinan": "Medinan",
+  "translatorBy": "Translation: {name} ({translator})",
+  "@translatorBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "translator": {
+        "type": "String"
+      }
+    }
+  },
+  "bookmarkAdd": "Bookmark",
+  "bookmarkRemove": "Remove bookmark",
+  "playAyah": "Play this ayah",
+  "stopAudio": "Stop",
+  "audioUnsupported": "Audio playback is not supported on this platform yet.",
+  "audioSurahOnly": "This reciter has whole-surah files only, so verses are not highlighted.",
+  "worshipTitle": "Prayer times",
+  "qiblaTitle": "Qibla",
+  "qiblaBearing": "Qibla is {degrees}° from true north",
+  "@qiblaBearing": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDistance": "{km} km to the Kaaba",
+  "@qiblaDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaNoCompass": "No compass on this device. Use the bearing above with a map or a physical compass.",
+  "qiblaDeclinationNote": "Corrected for magnetic declination ({degrees} degrees) with an approximate model. It can still be off by a degree or more. Keep away from metal and electronics.",
+  "@qiblaDeclinationNote": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaMagneticWarning": "Compass readings are magnetic and can be off by several degrees. Keep away from metal and electronics.",
+  "exploreTitle": "Explore",
+  "exploreSoon": "Hadith, Sunnah, stories and learning arrive in later phases. They will appear only when their sources are cleared and reviewed.",
+  "settingsTitle": "Settings",
+  "languageLabel": "Language",
+  "languageSystem": "Device language",
+  "locationLabel": "Location",
+  "searchCity": "Search city",
+  "useMyLocation": "Use my current location",
+  "locationDenied": "Location permission was not granted. Search for a city instead.",
+  "methodSetting": "Calculation method",
+  "asrSetting": "Asr calculation",
+  "asrStandard": "Standard (Shafi'i, Maliki, Hanbali)",
+  "asrHanafi": "Hanafi",
+  "methodMwl": "Muslim World League",
+  "methodIsna": "Islamic Society of North America",
+  "methodEgyptian": "Egyptian General Authority of Survey",
+  "methodKarachi": "University of Islamic Sciences, Karachi",
+  "methodMakkah": "Umm al-Qura, Makkah",
+  "ramadanIshaNote": "Umm al-Qura adds 30 minutes to Isha in Ramadan. Switch Ramadan on in Settings.",
+  "translationsSetting": "Quran translations",
+  "reciterSetting": "Reciter",
+  "textSizeSetting": "Arabic text size",
+  "alertsSetting": "Prayer alerts",
+  "alertStyleFiveTick": "Five-tick signature",
+  "alertStyleAzan": "Azan (no licensed recording bundled yet)",
+  "alertStyleStandard": "Standard notification",
+  "alertStyleSilent": "Silent",
+  "alertsReliability": "Alerts depend on the phone: battery limits or denied exact-alarm permission can delay or drop them.",
+  "alertsUnsupported": "Scheduled alerts are not supported on this platform.",
+  "alertsApplied": "{count} alerts scheduled",
+  "@alertsApplied": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "licencesTitle": "Sources and licences",
+  "licencesIntro": "Everything religious in this app comes from a recorded source. Nothing here has been reviewed yet.",
+  "quranTextCredit": "Quran text: Tanzil Project (tanzil.net), CC BY 3.0, unmodified.",
+  "translationsCredit": "Translations: Tanzil Project (tanzil.net), non-commercial use.",
+  "audioCredit": "Recitations: Islamic Network (alquran.cloud). Recordings belong to their reciters; used for personal and educational purposes.",
+  "citiesCredit": "Cities: GeoNames (geonames.org), CC BY 4.0.",
+  "fontCredit": "Fonts: SIL Open Font License.",
+  "statusUnreviewed": "Unreviewed",
+  "reportError": "Report an error",
+  "reportErrorHint": "Found a mistake in a verse, translation or time? Tell the project owner with the item and what is wrong.",
+  "dataError": "The Quran data failed its integrity check and was not loaded.",
+  "retry": "Retry",
+  "close": "Close",
+  "save": "Save",
+  "greetingPeace": "As-salamu alaykum",
+  "todayLabel": "Today",
+  "noResults": "No results",
+  "offlineNote": "Works offline",
+  "downloadAudio": "Download this surah for offline listening",
+  "downloaded": "Downloaded",
+  "downloadFailed": "Download failed. Nothing partial was kept.",
+  "timeRemainingMinutes": "in {minutes} min",
+  "@timeRemainingMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "openSourceLicences": "Open-source licences",
+  "translationLabel": "Translation: {name}",
+  "@translationLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanSetting": "It is Ramadan",
+  "ramadanSettingHint": "The app does not detect Ramadan yet. Switch this on to apply Umm al-Qura's later Isha (+30 minutes).",
+  "roundingNote": "Times are shown to the minute: start times round up and sunrise rounds down, so nothing is ever shown early.",
+  "alertsPlannedUntil": "{count} alerts scheduled until {date}. Opening the app plans the next days.",
+  "alertsPermissionDenied": "Notifications are off for this app, so no alerts are scheduled. Turn them on in your phone's settings.",
+  "alertsNothing": "Choose a location, a method and at least one prayer first.",
+  "@alertsPlannedUntil": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "navLearn": "Learn",
+  "navPrayer": "Prayer",
+  "navLibrary": "Library",
+  "searchTitle": "Search",
+  "searchHint": "Search the Quran in Arabic or English",
+  "searchSurahs": "Surahs",
+  "searchVerses": "Verses",
+  "searchEmpty": "Type a surah name, a word, or a reference such as 2:255.",
+  "tabSurahs": "Surahs",
+  "tabJuz": "Juz",
+  "juzLabel": "Juz {number}",
+  "@juzLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "juzStarts": "Starts at {surah}, ayah {ayah}",
+  "@juzStarts": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "learnIntro": "Learning journeys will appear here once their sources are cleared and reviewed. Nothing is shown before that.",
+  "learnToday": "Available now",
+  "learnTodayQuran": "Read the Quran with translations",
+  "learnTodayPrayer": "Prayer times and Qibla",
+  "learnSoon": "Coming after review",
+  "learnSeerah": "The life of the Prophet",
+  "learnProphets": "Stories of the Prophets",
+  "learnSahaba": "The Companions",
+  "learnHadith": "Hadith",
+  "learnSunnah": "Sunnah",
+  "learnDuas": "Duas and adhkar",
+  "learnPending": "Waiting for source review",
+  "libraryTitle": "Library",
+  "libraryBookmarks": "Bookmarks",
+  "libraryEmptyTitle": "Nothing saved yet",
+  "libraryEmptyBody": "Tap a verse while reading to bookmark it. Your bookmarks stay on this device.",
+  "libraryLastRead": "Where you stopped",
+  "dailyVerse": "Verse of the day",
+  "dailyVerseNote": "This selection has not been reviewed yet.",
+  "exploreTitle2": "Explore",
+  "readerSettings": "Reading",
+  "showTranslations": "Show translations",
+  "actionCopyRef": "Copy reference",
+  "copiedRef": "Copied {ref}",
+  "@copiedRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "ayahLabel": "Ayah {number}",
+  "@ayahLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "prayerAlertsRow": "Prayer alerts",
+  "prayerAlertsRowHint": "Choose sounds and reminders",
+  "readMore": "Continue",
+  "changeLocation": "Change",
+  "nowPlaying": "Playing {reciter}",
+  "@nowPlaying": {
+    "placeholders": {
+      "reciter": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseAction": "Choose",
+  "storyStudyRow": "Surah Yusuf",
+  "storyStudyRowHint": "Layout study, built from the Quran text only",
+  "storyCoverDeck": "From the Quran, chapter 12",
+  "storyReading": "About {minutes} min reading",
+  "@storyReading": {
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "storyPassages": "{count} passages",
+  "@storyPassages": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "storyPlaceholderNote": "Layout study. Passage titles are placeholders and no history is added.",
+  "storyPassageLabel": "Passage {number}",
+  "@storyPassageLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "storyVerses": "Verses {from} to {to}",
+  "@storyVerses": {
+    "placeholders": {
+      "from": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "to": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "storySources": "Sources",
+  "storySourcesBody": "Quran {surah}:{from} to {to}. Arabic text: Tanzil Project. Translation: {translation}. No commentary or historical detail has been added.",
+  "@storySourcesBody": {
+    "placeholders": {
+      "surah": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "from": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "to": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "translation": {
+        "type": "String"
+      }
+    }
+  },
+  "storyWhere": "Where this passage sits in the surah",
+  "storyCh1": "The best of stories",
+  "storyCh2": "A dream told to a father",
+  "storyCh3": "Yusuf and his brothers",
+  "learnStories": "Stories",
+  "studyAction": "Study this verse",
+  "studyTranslations": "Translations side by side",
+  "studyPosition": "Verse {ayah} of {total}, {juz}",
+  "@studyPosition": {
+    "placeholders": {
+      "ayah": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "juz": {
+        "type": "String"
+      }
+    }
+  }
+}

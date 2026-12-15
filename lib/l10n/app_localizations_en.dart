@@ -1,0 +1,644 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Muslim';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navQuran => 'Quran';
+
+  @override
+  String get navWorship => 'Worship';
+
+  @override
+  String get navExplore => 'Explore';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get prayerFajr => 'Fajr';
+
+  @override
+  String get prayerSunrise => 'Sunrise';
+
+  @override
+  String get prayerDhuhr => 'Dhuhr';
+
+  @override
+  String get prayerAsr => 'Asr';
+
+  @override
+  String get prayerMaghrib => 'Maghrib';
+
+  @override
+  String get prayerIsha => 'Isha';
+
+  @override
+  String get nextPrayer => 'Next prayer';
+
+  @override
+  String timeRemaining(int hours, int minutes) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'in $hoursString h $minutesString min';
+  }
+
+  @override
+  String get chooseLocation => 'Choose your location';
+
+  @override
+  String get chooseLocationHint =>
+      'Prayer times need a place. Nothing is guessed.';
+
+  @override
+  String get chooseMethod => 'Choose a calculation method';
+
+  @override
+  String get chooseMethodHint =>
+      'Methods differ by region. Pick the one your community follows.';
+
+  @override
+  String methodLabel(String name) {
+    return 'Method: $name';
+  }
+
+  @override
+  String get estimatedTime => 'Estimated (high latitude)';
+
+  @override
+  String get unavailableTime => 'Not available at this place and date';
+
+  @override
+  String get continueReading => 'Continue reading';
+
+  @override
+  String get startReading => 'Start reading the Quran';
+
+  @override
+  String get surahsTitle => 'Surahs';
+
+  @override
+  String ayatCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString ayat';
+  }
+
+  @override
+  String get meccan => 'Meccan';
+
+  @override
+  String get medinan => 'Medinan';
+
+  @override
+  String translatorBy(String name, String translator) {
+    return 'Translation: $name ($translator)';
+  }
+
+  @override
+  String get bookmarkAdd => 'Bookmark';
+
+  @override
+  String get bookmarkRemove => 'Remove bookmark';
+
+  @override
+  String get playAyah => 'Play this ayah';
+
+  @override
+  String get stopAudio => 'Stop';
+
+  @override
+  String get audioUnsupported =>
+      'Audio playback is not supported on this platform yet.';
+
+  @override
+  String get audioSurahOnly =>
+      'This reciter has whole-surah files only, so verses are not highlighted.';
+
+  @override
+  String get worshipTitle => 'Prayer times';
+
+  @override
+  String get qiblaTitle => 'Qibla';
+
+  @override
+  String qiblaBearing(String degrees) {
+    return 'Qibla is $degrees° from true north';
+  }
+
+  @override
+  String qiblaDistance(String km) {
+    return '$km km to the Kaaba';
+  }
+
+  @override
+  String get qiblaNoCompass =>
+      'No compass on this device. Use the bearing above with a map or a physical compass.';
+
+  @override
+  String qiblaDeclinationNote(String degrees) {
+    return 'Corrected for magnetic declination ($degrees degrees) with an approximate model. It can still be off by a degree or more. Keep away from metal and electronics.';
+  }
+
+  @override
+  String get qiblaMagneticWarning =>
+      'Compass readings are magnetic and can be off by several degrees. Keep away from metal and electronics.';
+
+  @override
+  String get exploreTitle => 'Explore';
+
+  @override
+  String get exploreSoon =>
+      'Hadith, Sunnah, stories and learning arrive in later phases. They will appear only when their sources are cleared and reviewed.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get languageSystem => 'Device language';
+
+  @override
+  String get locationLabel => 'Location';
+
+  @override
+  String get searchCity => 'Search city';
+
+  @override
+  String get useMyLocation => 'Use my current location';
+
+  @override
+  String get locationDenied =>
+      'Location permission was not granted. Search for a city instead.';
+
+  @override
+  String get methodSetting => 'Calculation method';
+
+  @override
+  String get asrSetting => 'Asr calculation';
+
+  @override
+  String get asrStandard => 'Standard (Shafi\'i, Maliki, Hanbali)';
+
+  @override
+  String get asrHanafi => 'Hanafi';
+
+  @override
+  String get methodMwl => 'Muslim World League';
+
+  @override
+  String get methodIsna => 'Islamic Society of North America';
+
+  @override
+  String get methodEgyptian => 'Egyptian General Authority of Survey';
+
+  @override
+  String get methodKarachi => 'University of Islamic Sciences, Karachi';
+
+  @override
+  String get methodMakkah => 'Umm al-Qura, Makkah';
+
+  @override
+  String get ramadanIshaNote =>
+      'Umm al-Qura adds 30 minutes to Isha in Ramadan. Switch Ramadan on in Settings.';
+
+  @override
+  String get translationsSetting => 'Quran translations';
+
+  @override
+  String get reciterSetting => 'Reciter';
+
+  @override
+  String get textSizeSetting => 'Arabic text size';
+
+  @override
+  String get alertsSetting => 'Prayer alerts';
+
+  @override
+  String get alertStyleFiveTick => 'Five-tick signature';
+
+  @override
+  String get alertStyleAzan => 'Azan (no licensed recording bundled yet)';
+
+  @override
+  String get alertStyleStandard => 'Standard notification';
+
+  @override
+  String get alertStyleSilent => 'Silent';
+
+  @override
+  String get alertsReliability =>
+      'Alerts depend on the phone: battery limits or denied exact-alarm permission can delay or drop them.';
+
+  @override
+  String get alertsUnsupported =>
+      'Scheduled alerts are not supported on this platform.';
+
+  @override
+  String alertsApplied(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString alerts scheduled';
+  }
+
+  @override
+  String get licencesTitle => 'Sources and licences';
+
+  @override
+  String get licencesIntro =>
+      'Everything religious in this app comes from a recorded source. Nothing here has been reviewed yet.';
+
+  @override
+  String get quranTextCredit =>
+      'Quran text: Tanzil Project (tanzil.net), CC BY 3.0, unmodified.';
+
+  @override
+  String get translationsCredit =>
+      'Translations: Tanzil Project (tanzil.net), non-commercial use.';
+
+  @override
+  String get audioCredit =>
+      'Recitations: Islamic Network (alquran.cloud). Recordings belong to their reciters; used for personal and educational purposes.';
+
+  @override
+  String get citiesCredit => 'Cities: GeoNames (geonames.org), CC BY 4.0.';
+
+  @override
+  String get fontCredit => 'Fonts: SIL Open Font License.';
+
+  @override
+  String get statusUnreviewed => 'Unreviewed';
+
+  @override
+  String get reportError => 'Report an error';
+
+  @override
+  String get reportErrorHint =>
+      'Found a mistake in a verse, translation or time? Tell the project owner with the item and what is wrong.';
+
+  @override
+  String get dataError =>
+      'The Quran data failed its integrity check and was not loaded.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get greetingPeace => 'As-salamu alaykum';
+
+  @override
+  String get todayLabel => 'Today';
+
+  @override
+  String get noResults => 'No results';
+
+  @override
+  String get offlineNote => 'Works offline';
+
+  @override
+  String get downloadAudio => 'Download this surah for offline listening';
+
+  @override
+  String get downloaded => 'Downloaded';
+
+  @override
+  String get downloadFailed => 'Download failed. Nothing partial was kept.';
+
+  @override
+  String timeRemainingMinutes(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'in $minutesString min';
+  }
+
+  @override
+  String get openSourceLicences => 'Open-source licences';
+
+  @override
+  String translationLabel(String name) {
+    return 'Translation: $name';
+  }
+
+  @override
+  String get ramadanSetting => 'It is Ramadan';
+
+  @override
+  String get ramadanSettingHint =>
+      'The app does not detect Ramadan yet. Switch this on to apply Umm al-Qura\'s later Isha (+30 minutes).';
+
+  @override
+  String get roundingNote =>
+      'Times are shown to the minute: start times round up and sunrise rounds down, so nothing is ever shown early.';
+
+  @override
+  String alertsPlannedUntil(int count, String date) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString alerts scheduled until $date. Opening the app plans the next days.';
+  }
+
+  @override
+  String get alertsPermissionDenied =>
+      'Notifications are off for this app, so no alerts are scheduled. Turn them on in your phone\'s settings.';
+
+  @override
+  String get alertsNothing =>
+      'Choose a location, a method and at least one prayer first.';
+
+  @override
+  String get navLearn => 'Learn';
+
+  @override
+  String get navPrayer => 'Prayer';
+
+  @override
+  String get navLibrary => 'Library';
+
+  @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get searchHint => 'Search the Quran in Arabic or English';
+
+  @override
+  String get searchSurahs => 'Surahs';
+
+  @override
+  String get searchVerses => 'Verses';
+
+  @override
+  String get searchEmpty =>
+      'Type a surah name, a word, or a reference such as 2:255.';
+
+  @override
+  String get tabSurahs => 'Surahs';
+
+  @override
+  String get tabJuz => 'Juz';
+
+  @override
+  String juzLabel(int number) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'Juz $numberString';
+  }
+
+  @override
+  String juzStarts(String surah, int ayah) {
+    final intl.NumberFormat ayahNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String ayahString = ayahNumberFormat.format(ayah);
+
+    return 'Starts at $surah, ayah $ayahString';
+  }
+
+  @override
+  String get learnIntro =>
+      'Learning journeys will appear here once their sources are cleared and reviewed. Nothing is shown before that.';
+
+  @override
+  String get learnToday => 'Available now';
+
+  @override
+  String get learnTodayQuran => 'Read the Quran with translations';
+
+  @override
+  String get learnTodayPrayer => 'Prayer times and Qibla';
+
+  @override
+  String get learnSoon => 'Coming after review';
+
+  @override
+  String get learnSeerah => 'The life of the Prophet';
+
+  @override
+  String get learnProphets => 'Stories of the Prophets';
+
+  @override
+  String get learnSahaba => 'The Companions';
+
+  @override
+  String get learnHadith => 'Hadith';
+
+  @override
+  String get learnSunnah => 'Sunnah';
+
+  @override
+  String get learnDuas => 'Duas and adhkar';
+
+  @override
+  String get learnPending => 'Waiting for source review';
+
+  @override
+  String get libraryTitle => 'Library';
+
+  @override
+  String get libraryBookmarks => 'Bookmarks';
+
+  @override
+  String get libraryEmptyTitle => 'Nothing saved yet';
+
+  @override
+  String get libraryEmptyBody =>
+      'Tap a verse while reading to bookmark it. Your bookmarks stay on this device.';
+
+  @override
+  String get libraryLastRead => 'Where you stopped';
+
+  @override
+  String get dailyVerse => 'Verse of the day';
+
+  @override
+  String get dailyVerseNote => 'This selection has not been reviewed yet.';
+
+  @override
+  String get exploreTitle2 => 'Explore';
+
+  @override
+  String get readerSettings => 'Reading';
+
+  @override
+  String get showTranslations => 'Show translations';
+
+  @override
+  String get actionCopyRef => 'Copy reference';
+
+  @override
+  String copiedRef(String ref) {
+    return 'Copied $ref';
+  }
+
+  @override
+  String ayahLabel(int number) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'Ayah $numberString';
+  }
+
+  @override
+  String get prayerAlertsRow => 'Prayer alerts';
+
+  @override
+  String get prayerAlertsRowHint => 'Choose sounds and reminders';
+
+  @override
+  String get readMore => 'Continue';
+
+  @override
+  String get changeLocation => 'Change';
+
+  @override
+  String nowPlaying(String reciter) {
+    return 'Playing $reciter';
+  }
+
+  @override
+  String get chooseAction => 'Choose';
+
+  @override
+  String get storyStudyRow => 'Surah Yusuf';
+
+  @override
+  String get storyStudyRowHint =>
+      'Layout study, built from the Quran text only';
+
+  @override
+  String get storyCoverDeck => 'From the Quran, chapter 12';
+
+  @override
+  String storyReading(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return 'About $minutesString min reading';
+  }
+
+  @override
+  String storyPassages(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString passages';
+  }
+
+  @override
+  String get storyPlaceholderNote =>
+      'Layout study. Passage titles are placeholders and no history is added.';
+
+  @override
+  String storyPassageLabel(int number) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'Passage $numberString';
+  }
+
+  @override
+  String storyVerses(int from, int to) {
+    final intl.NumberFormat fromNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String fromString = fromNumberFormat.format(from);
+    final intl.NumberFormat toNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String toString = toNumberFormat.format(to);
+
+    return 'Verses $fromString to $toString';
+  }
+
+  @override
+  String get storySources => 'Sources';
+
+  @override
+  String storySourcesBody(int surah, int from, int to, String translation) {
+    final intl.NumberFormat surahNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String surahString = surahNumberFormat.format(surah);
+    final intl.NumberFormat fromNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String fromString = fromNumberFormat.format(from);
+    final intl.NumberFormat toNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String toString = toNumberFormat.format(to);
+
+    return 'Quran $surahString:$fromString to $toString. Arabic text: Tanzil Project. Translation: $translation. No commentary or historical detail has been added.';
+  }
+
+  @override
+  String get storyWhere => 'Where this passage sits in the surah';
+
+  @override
+  String get storyCh1 => 'The best of stories';
+
+  @override
+  String get storyCh2 => 'A dream told to a father';
+
+  @override
+  String get storyCh3 => 'Yusuf and his brothers';
+
+  @override
+  String get learnStories => 'Stories';
+
+  @override
+  String get studyAction => 'Study this verse';
+
+  @override
+  String get studyTranslations => 'Translations side by side';
+
+  @override
+  String studyPosition(int ayah, int total, String juz) {
+    final intl.NumberFormat ayahNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String ayahString = ayahNumberFormat.format(ayah);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Verse $ayahString of $totalString, $juz';
+  }
+}

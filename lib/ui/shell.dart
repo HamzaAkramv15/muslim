@@ -1,0 +1,79 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../app_services.dart';
+import '../core/design/theme.dart';
+import '../l10n/app_localizations.dart';
+import 'home_screen.dart';
+import 'learn_screen.dart';
+import 'library_screen.dart';
+import 'prayer_screen.dart';
+import 'quran_screen.dart';
+
+/// Five destinations: Home, Quran, Learn, Prayer, Library. Search and
+/// settings are reachable from the headers, not from the bar.
+class Shell extends StatefulWidget {
+  const Shell(
+      {super.key, required this.services, this.initialIndex = 0, this.onStart});
+  final AppServices services;
+  final int initialIndex;
+  final Future<void> Function(BuildContext)? onStart;
+
+  @override
+  State<Shell> createState() => _ShellState();
+}
+
+class _ShellState extends State<Shell> {
+  late int _index = widget.initialIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.onStart != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onStart!(context);
+      });
+    }
+  }
+
+  void _open(int i) => setState(() => _index = i);
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final s = widget.services;
+    final pages = [
+      HomeScreen(services: s, onOpenTab: _open),
+      QuranScreen(services: s),
+      LearnScreen(services: s, onOpenTab: _open),
+      PrayerScreen(services: s),
+      LibraryScreen(services: s),
+    ];
+    return Scaffold(
+      body: SafeArea(top: false, child: IndexedStack(index: _index, children: pages)),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: _open,
+        destinations: [
+          _dest(NavGlyph.home, l.navHome),
+          _dest(NavGlyph.quran, l.navQuran),
+          _dest(NavGlyph.learn, l.navLearn),
+          _dest(NavGlyph.prayer, l.navPrayer),
+          _dest(NavGlyph.library, l.navLibrary),
+        ],
+      ),
+    );
+  }
+
+  NavigationDestination _dest(NavGlyph g, String label) => NavigationDestination(
+        icon: Builder(
+            builder: (c) => NavIcon(g, color: c.colors.quiet)),
+        selectedIcon: Builder(
+            builder: (c) => TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0.88, end: 1.0),
+                duration: const Duration(milliseconds: 260),
+                curve: Curves.easeOutCubic,
+                builder: (_, v, w) => Transform.scale(scale: v, child: w),
+                child: NavIcon(g, color: c.colors.primary))),
+        label: label,
+      );
+}

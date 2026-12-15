@@ -1,0 +1,61 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart'
+    show kIsWeb, LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:drift_flutter/drift_flutter.dart';
+import 'package:flutter/widgets.dart';
+import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
+
+import 'app.dart';
+import 'app_services.dart';
+import 'core/time/timezones.dart';
+import 'dev_scene.dart';
+import 'data/app_database.dart';
+import 'features/audio/downloader.dart';
+import 'features/notifications/alert_scheduler.dart';
+import 'features/quran/quran_importer.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  initTimeZones();
+  LicenseRegistry.addLicense(() async* {
+    for (final (pkg, asset) in [
+      ('Amiri', 'assets/fonts/amiri_OFL.txt'),
+      ('Amiri Quran', 'assets/fonts/amiriquran_OFL.txt'),
+      ('IBM Plex Serif', 'assets/fonts/ibmplexserif_OFL.txt'),
+      ('IBM Plex Sans Arabic', 'assets/fonts/ibmplexsansarabic_OFL.txt'),
+    ]) {
+      yield LicenseEntryWithLineBreaks([pkg], await rootBundle.loadString(asset));
+    }
+  });
+  runApp(await _boot());
+}
+
+Future<Widget> _boot() async {
+  final scene = await devSceneApp();
+  if (scene != null) return scene;
+  if (kIsWeb) {
+    // Web storage (sqlite3.wasm and drift_worker.js) is not set up yet.
+    return const DataErrorApp(
+        message: 'The web version is not ready yet. Please use the Android, iOS or desktop app.');
+  }
+  try {
+    final db = AppDatabase(driftDatabase(name: 'muslim'));
+    AudioDownloader? downloader;
+    try {
+      final dir = await getApplicationDocumentsDirectory();
+      downloader = AudioDownloader(
+          client: http.Client(), root: Directory('${dir.path}/audio'));
+    } catch (_) {
+      downloader = null; // web has no documents directory
+    }
+    final services = await AppServices.load(
+        db: db, scheduler: LocalNotificationScheduler(), downloader: downloader);
+    services.startAlertSync();
+    return MuslimApp(services: services);
+  } on QuranImportError catch (e) {
+    return DataErrorApp(message: e.message);
+  }
+}

@@ -1,0 +1,159 @@
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../app_services.dart';
+import '../features/location/place.dart';
+import '../l10n/app_localizations.dart';
+
+/// Provides the device position on request only (no continuous tracking).
+abstract class DeviceLocation {
+  /// Returns null when permission is denied or location is unavailable.
+  Future<Place?> current();
+}
+
+class GeolocatorLocation implements DeviceLocation {
+  @override
+  Future<Place?> current() async {
+    try {
+      var perm = await Geolocator.checkPermission();
+      if (perm == LocationPermission.denied) {
+        perm = await Geolocator.requestPermission();
+      }
+      if (perm == LocationPermission.denied ||
+          perm == LocationPermission.deniedForever) {
+        return null;
+      }
+      final pos = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.low,
+        ),
+      );
+      final tzInfo = await FlutterTimezone.getLocalTimezone();
+      return Place(
+        name: 'GPS',
+        latitude: pos.latitude,
+        longitude: pos.longitude,
+        timeZone: tzInfo.identifier,
+      );
+    } catch (e) {
+      debugPrint('location failed: $e');
+      return null;
+    }
+  }
+}
+
+Future<void> pickLocation(
+  BuildContext context,
+  AppServices services, {
+  DeviceLocation? device,
+}) async {
+  final place = await Navigator.of(context).push<Place>(
+    MaterialPageRoute(
+      builder: (_) => LocationPickerScreen(
+        services: services,
+        device: device ?? GeolocatorLocation(),
+      ),
+    ),
+  );
+  if (place != null) {
+    await services.settings.update(
+      services.settings.value.copyWith(place: place),
+    );
+  }
+}
+
+class LocationPickerScreen extends StatefulWidget {
+  const LocationPickerScreen({
+    super.key,
+    required this.services,
+    required this.device,
+  });
+  final AppServices services;
+  final DeviceLocation device;
+
+  @override
+  State<LocationPickerScreen> createState() => _LocationPickerScreenState();
+}
+
+class _LocationPickerScreenState extends State<LocationPickerScreen> {
+  final _controller = TextEditingController();
+  String _query = '';
+  bool _denied = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final results = widget.services.cities.search(_query);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.locationLabel)),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: TextField(
+              controller: _controller,
+              autofocus: false,
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                labelText: l.searchCity,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              onChanged: (v) => setState(() => _query = v),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.my_location),
+            title: Text(l.useMyLocation),
+            onTap: () async {
+              final p = await widget.device.current();
+              if (!context.mounted) return;
+              if (p == null) {
+                setState(() => _denied = true);
+              } else {
+                final near = widget.services.cities.nearest(
+                  p.latitude,
+                  p.longitude,
+                  withinKm: 50,
+                );
+                Navigator.of(context).pop(
+                  Place(
+                    name: near?.place.name ?? p.name,
+                    latitude: p.latitude,
+                    longitude: p.longitude,
+                    timeZone: p.timeZone,
+                  ),
+                );
+              }
+            },
+          ),
+          if (_denied)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(
+                l.locationDenied,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+          Expanded(
+            child: _query.trim().isNotEmpty && results.isEmpty
+                ? Center(child: Text(l.noResults))
+                : ListView.builder(
+                    itemCount: results.length,
+                    itemBuilder: (_, i) {
+                      final c = results[i];
+                      return ListTile(
+                        title: Text(c.place.name),
+                        subtitle: Text('${c.country} · ${c.place.timeZone}'),
+                        onTap: () => Navigator.of(context).pop(c.place),
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}

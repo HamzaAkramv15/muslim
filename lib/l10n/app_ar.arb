@@ -1,0 +1,368 @@
+{
+  "@@locale": "ar",
+  "appTitle": "مسلم",
+  "navHome": "الرئيسية",
+  "navQuran": "القرآن",
+  "navWorship": "العبادة",
+  "navExplore": "استكشاف",
+  "navProfile": "الملف الشخصي",
+  "prayerFajr": "الفجر",
+  "prayerSunrise": "الشروق",
+  "prayerDhuhr": "الظهر",
+  "prayerAsr": "العصر",
+  "prayerMaghrib": "المغرب",
+  "prayerIsha": "العشاء",
+  "nextPrayer": "الصلاة القادمة",
+  "timeRemaining": "بعد {hours} س {minutes} د",
+  "@timeRemaining": {
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "chooseLocation": "اختر موقعك",
+  "chooseLocationHint": "تحتاج مواقيت الصلاة إلى مكان. لا نخمّن شيئاً.",
+  "chooseMethod": "اختر طريقة الحساب",
+  "chooseMethodHint": "تختلف الطرق بحسب المنطقة. اختر ما تتبعه جماعتك.",
+  "methodLabel": "الطريقة: {name}",
+  "@methodLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedTime": "تقديري (خطوط العرض العليا)",
+  "unavailableTime": "غير متاح في هذا المكان والتاريخ",
+  "continueReading": "تابع القراءة",
+  "startReading": "ابدأ قراءة القرآن",
+  "surahsTitle": "السور",
+  "ayatCount": "{count} آيات",
+  "@ayatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "meccan": "مكية",
+  "medinan": "مدنية",
+  "translatorBy": "الترجمة: {name} ({translator})",
+  "@translatorBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "translator": {
+        "type": "String"
+      }
+    }
+  },
+  "bookmarkAdd": "إضافة علامة",
+  "bookmarkRemove": "إزالة العلامة",
+  "playAyah": "تشغيل الآية",
+  "stopAudio": "إيقاف",
+  "audioUnsupported": "تشغيل الصوت غير مدعوم على هذه المنصة بعد.",
+  "audioSurahOnly": "لدى هذا القارئ ملفات سور كاملة فقط، لذلك لا تُميَّز الآيات.",
+  "worshipTitle": "مواقيت الصلاة",
+  "qiblaTitle": "القبلة",
+  "qiblaBearing": "القبلة {degrees}° من الشمال الحقيقي",
+  "@qiblaBearing": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDistance": "{km} كم إلى الكعبة",
+  "@qiblaDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaNoCompass": "لا توجد بوصلة في هذا الجهاز. استعمل الزاوية أعلاه مع خريطة أو بوصلة.",
+  "qiblaDeclinationNote": "تم التصحيح للانحراف المغناطيسي ({degrees} درجة) بنموذج تقريبي، وقد يبقى خطأ درجة أو أكثر. ابتعد عن المعادن والأجهزة.",
+  "@qiblaDeclinationNote": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaMagneticWarning": "قراءات البوصلة مغناطيسية وقد تنحرف عدة درجات. ابتعد عن المعادن والأجهزة.",
+  "exploreTitle": "استكشاف",
+  "exploreSoon": "الحديث والسنة والقصص والتعلّم ستأتي في مراحل لاحقة، ولن تظهر إلا بعد التحقق من مصادرها ومراجعتها.",
+  "settingsTitle": "الإعدادات",
+  "languageLabel": "اللغة",
+  "languageSystem": "لغة الجهاز",
+  "locationLabel": "الموقع",
+  "searchCity": "ابحث عن مدينة",
+  "useMyLocation": "استخدم موقعي الحالي",
+  "locationDenied": "لم يُمنح إذن الموقع. ابحث عن مدينة بدلاً من ذلك.",
+  "methodSetting": "طريقة الحساب",
+  "asrSetting": "حساب العصر",
+  "asrStandard": "القياسي (الشافعي والمالكي والحنبلي)",
+  "asrHanafi": "الحنفي",
+  "methodMwl": "رابطة العالم الإسلامي",
+  "methodIsna": "الجمعية الإسلامية لأمريكا الشمالية",
+  "methodEgyptian": "الهيئة المصرية العامة للمساحة",
+  "methodKarachi": "جامعة العلوم الإسلامية بكراتشي",
+  "methodMakkah": "أم القرى، مكة المكرمة",
+  "ramadanIshaNote": "تضيف أم القرى 30 دقيقة إلى العشاء في رمضان. فعّل رمضان من الإعدادات.",
+  "translationsSetting": "ترجمات القرآن",
+  "reciterSetting": "القارئ",
+  "textSizeSetting": "حجم الخط العربي",
+  "alertsSetting": "تنبيهات الصلاة",
+  "alertStyleFiveTick": "نغمة الخمس نقرات",
+  "alertStyleAzan": "الأذان (لا يوجد تسجيل مرخّص بعد)",
+  "alertStyleStandard": "إشعار عادي",
+  "alertStyleSilent": "صامت",
+  "alertsReliability": "تعتمد التنبيهات على الهاتف: قد تؤخرها أو تلغيها قيود البطارية أو رفض إذن المنبّهات الدقيقة.",
+  "alertsUnsupported": "التنبيهات المجدولة غير مدعومة على هذه المنصة.",
+  "alertsApplied": "تمت جدولة {count} تنبيهاً",
+  "@alertsApplied": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "licencesTitle": "المصادر والتراخيص",
+  "licencesIntro": "كل محتوى ديني في التطبيق له مصدر مسجّل. لم تتم مراجعة أي شيء بعد.",
+  "quranTextCredit": "نص القرآن: مشروع تنزيل (tanzil.net)، CC BY 3.0، دون تعديل.",
+  "translationsCredit": "الترجمات: مشروع تنزيل (tanzil.net)، للاستخدام غير التجاري.",
+  "audioCredit": "التلاوات: الشبكة الإسلامية (alquran.cloud). التسجيلات ملك لقرّائها وتُستعمل للأغراض الشخصية والتعليمية.",
+  "citiesCredit": "المدن: GeoNames (geonames.org)، CC BY 4.0.",
+  "fontCredit": "الخطوط: رخصة الخطوط المفتوحة SIL.",
+  "statusUnreviewed": "لم تتم مراجعته",
+  "reportError": "الإبلاغ عن خطأ",
+  "reportErrorHint": "وجدت خطأً في آية أو ترجمة أو وقت؟ أبلغ مالك المشروع بالعنصر وبما هو خاطئ.",
+  "dataError": "فشل التحقق من سلامة بيانات القرآن ولم يتم تحميلها.",
+  "retry": "إعادة المحاولة",
+  "close": "إغلاق",
+  "save": "حفظ",
+  "greetingPeace": "السلام عليكم",
+  "todayLabel": "اليوم",
+  "noResults": "لا توجد نتائج",
+  "offlineNote": "يعمل دون اتصال",
+  "downloadAudio": "نزّل هذه السورة للاستماع دون اتصال",
+  "downloaded": "تم التنزيل",
+  "downloadFailed": "فشل التنزيل. لم يُحتفظ بأي ملف ناقص.",
+  "timeRemainingMinutes": "بعد {minutes} د",
+  "@timeRemainingMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "openSourceLicences": "تراخيص البرمجيات المفتوحة",
+  "translationLabel": "الترجمة: {name}",
+  "@translationLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanSetting": "نحن في رمضان",
+  "ramadanSettingHint": "لا يكتشف التطبيق رمضان بعد. فعّل هذا الخيار لتطبيق تأخير العشاء في أم القرى (+30 دقيقة).",
+  "roundingNote": "تُعرض الأوقات بالدقيقة: تُقرَّب أوقات البدء إلى الأعلى والشروق إلى الأسفل، فلا يظهر وقت قبل أوانه.",
+  "alertsPlannedUntil": "تمت جدولة {count} تنبيهاً حتى {date}. فتح التطبيق يجدول الأيام التالية.",
+  "alertsPermissionDenied": "الإشعارات متوقفة لهذا التطبيق، لذلك لم تُجدول أي تنبيهات. فعّلها من إعدادات الهاتف.",
+  "alertsNothing": "اختر أولاً الموقع والطريقة وصلاة واحدة على الأقل.",
+  "@alertsPlannedUntil": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "navLearn": "تعلّم",
+  "navPrayer": "الصلاة",
+  "navLibrary": "مكتبتي",
+  "searchTitle": "بحث",
+  "searchHint": "ابحث في القرآن بالعربية أو الإنجليزية",
+  "searchSurahs": "السور",
+  "searchVerses": "الآيات",
+  "searchEmpty": "اكتب اسم سورة أو كلمة أو رقم آية مثل 2:255.",
+  "tabSurahs": "السور",
+  "tabJuz": "الأجزاء",
+  "juzLabel": "الجزء {number}",
+  "@juzLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "juzStarts": "يبدأ عند {surah}، الآية {ayah}",
+  "@juzStarts": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "learnIntro": "ستظهر هنا مسارات التعلّم بعد التحقق من مصادرها ومراجعتها. لا يُعرض شيء قبل ذلك.",
+  "learnToday": "متاح الآن",
+  "learnTodayQuran": "اقرأ القرآن مع الترجمات",
+  "learnTodayPrayer": "مواقيت الصلاة والقبلة",
+  "learnSoon": "قريباً بعد المراجعة",
+  "learnSeerah": "سيرة النبي",
+  "learnProphets": "قصص الأنبياء",
+  "learnSahaba": "الصحابة",
+  "learnHadith": "الحديث",
+  "learnSunnah": "السنة",
+  "learnDuas": "الأدعية والأذكار",
+  "learnPending": "بانتظار مراجعة المصادر",
+  "libraryTitle": "مكتبتي",
+  "libraryBookmarks": "العلامات",
+  "libraryEmptyTitle": "لا شيء محفوظ بعد",
+  "libraryEmptyBody": "اضغط على آية أثناء القراءة لحفظها. تبقى علاماتك على هذا الجهاز.",
+  "libraryLastRead": "حيث توقفت",
+  "dailyVerse": "آية اليوم",
+  "dailyVerseNote": "لم تتم مراجعة هذا الاختيار بعد.",
+  "exploreTitle2": "استكشف",
+  "readerSettings": "القراءة",
+  "showTranslations": "إظهار الترجمات",
+  "actionCopyRef": "نسخ المرجع",
+  "copiedRef": "تم نسخ {ref}",
+  "@copiedRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "ayahLabel": "الآية {number}",
+  "@ayahLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "prayerAlertsRow": "تنبيهات الصلاة",
+  "prayerAlertsRowHint": "اختر النغمات والتذكيرات",
+  "readMore": "تابع",
+  "changeLocation": "تغيير",
+  "nowPlaying": "يُشغَّل {reciter}",
+  "@nowPlaying": {
+    "placeholders": {
+      "reciter": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseAction": "اختيار",
+  "storyStudyRow": "سورة يوسف",
+  "storyStudyRowHint": "دراسة تصميم مبنية على نص القرآن فقط",
+  "storyCoverDeck": "من القرآن، السورة 12",
+  "storyReading": "نحو {minutes} د للقراءة",
+  "@storyReading": {
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "storyPassages": "{count} مقاطع",
+  "@storyPassages": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "storyPlaceholderNote": "دراسة تصميم. عناوين المقاطع مؤقتة ولا تُضاف أي معلومات تاريخية.",
+  "storyPassageLabel": "المقطع {number}",
+  "@storyPassageLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "storyVerses": "الآيات {from} إلى {to}",
+  "@storyVerses": {
+    "placeholders": {
+      "from": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "to": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "storySources": "المصادر",
+  "storySourcesBody": "القرآن {surah}:{from} إلى {to}. النص العربي: مشروع تنزيل. الترجمة: {translation}. لم تُضف أي تفسيرات أو تفاصيل تاريخية.",
+  "@storySourcesBody": {
+    "placeholders": {
+      "surah": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "from": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "to": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "translation": {
+        "type": "String"
+      }
+    }
+  },
+  "storyWhere": "موضع هذا المقطع في السورة",
+  "storyCh1": "أحسن القصص",
+  "storyCh2": "رؤيا يرويها لأبيه",
+  "storyCh3": "يوسف وإخوته",
+  "learnStories": "القصص",
+  "studyAction": "ادرس هذه الآية",
+  "studyTranslations": "الترجمات جنباً إلى جنب",
+  "studyPosition": "الآية {ayah} من {total}، {juz}",
+  "@studyPosition": {
+    "placeholders": {
+      "ayah": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "juz": {
+        "type": "String"
+      }
+    }
+  }
+}
