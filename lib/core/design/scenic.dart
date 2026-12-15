@@ -491,7 +491,7 @@ class _SettleZoom extends StatelessWidget {
 /// The owner's lantern and crescent artwork (assets/images/season), shown
 /// next to the Ramadan greeting only.
 class RamadanMark extends StatelessWidget {
-  const RamadanMark({super.key, this.height = 52});
+  const RamadanMark({super.key, this.height = 34});
   final double height;
 
   @override
@@ -501,7 +501,7 @@ class RamadanMark extends StatelessWidget {
               height: height, filterQuality: FilterQuality.medium),
           SizedBox(width: height * 0.12),
           Image.asset('assets/images/season/crescent.png',
-              height: height * 0.78, filterQuality: FilterQuality.medium),
+              height: height * 0.9, filterQuality: FilterQuality.medium),
         ]),
       );
 }

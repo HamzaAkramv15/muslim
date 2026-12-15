@@ -180,13 +180,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                 height: 1.4,
                                 color: const Color(0xFFF7F0DF))
                             : type.editorialTitle(c,
-                                size: season == Season.hajj ? 30 : (season == Season.ramadan ? 32 : 38),
+                                size: season == Season.hajj ? 30 : 38,
                                 color: const Color(0xFFF7F0DF)),
                       )),
                         // A small lantern and crescent, Ramadan only.
                         if (season == Season.ramadan) ...[
                           const SizedBox(width: Space.m),
-                          const RamadanMark(height: 54),
+                          const RamadanMark(height: 34),
                         ],
                       ])
                     else ...[
