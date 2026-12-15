@@ -157,6 +157,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hijriCalculated => 'حساب أم القرى';
 
   @override
+  String prayerMarkLabel(String prayer) {
+    return 'تعليم $prayer كمُصلّاة';
+  }
+
+  @override
+  String prayerMarkedCount(int count) {
+    return '$count من 5 معلَّمة';
+  }
+
+  @override
+  String get prayerMarkPrivate =>
+      'خاص بهذا الجهاز. بلا سلاسل ولا تذكيرات بشأنه.';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

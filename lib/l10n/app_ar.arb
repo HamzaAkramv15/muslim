@@ -91,6 +91,23 @@
   },
   "qiblaNoCompass": "لا توجد بوصلة في هذا الجهاز. استعمل الزاوية أعلاه مع خريطة أو بوصلة.",
   "hijriCalculated": "حساب أم القرى",
+  "prayerMarkLabel": "تعليم {prayer} كمُصلّاة",
+  "@prayerMarkLabel": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerMarkedCount": "{count} من 5 معلَّمة",
+  "@prayerMarkedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerMarkPrivate": "خاص بهذا الجهاز. بلا سلاسل ولا تذكيرات بشأنه.",
   "tasbihTitle": "عدّاد التسبيح",
   "tasbihHint": "عدّاد بسيط. أنت تختار العدد المطلوب.",
   "tasbihTap": "اضغط للعد",

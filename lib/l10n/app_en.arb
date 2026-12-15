@@ -91,6 +91,23 @@
   },
   "qiblaNoCompass": "No compass on this device. Use the bearing above with a map or a physical compass.",
   "hijriCalculated": "calculated, Umm al-Qura",
+  "prayerMarkLabel": "Mark {prayer} as prayed",
+  "@prayerMarkLabel": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerMarkedCount": "{count} of 5 marked",
+  "@prayerMarkedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prayerMarkPrivate": "Private to this device. No streaks, no reminders about it.",
   "tasbihTitle": "Tasbih counter",
   "tasbihHint": "A simple counter. You choose the target.",
   "tasbihTap": "Tap to count",

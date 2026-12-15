@@ -338,6 +338,24 @@ abstract class AppLocalizations {
   /// **'calculated, Umm al-Qura'**
   String get hijriCalculated;
 
+  /// No description provided for @prayerMarkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {prayer} as prayed'**
+  String prayerMarkLabel(String prayer);
+
+  /// No description provided for @prayerMarkedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 5 marked'**
+  String prayerMarkedCount(int count);
+
+  /// No description provided for @prayerMarkPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private to this device. No streaks, no reminders about it.'**
+  String get prayerMarkPrivate;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

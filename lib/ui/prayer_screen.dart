@@ -6,6 +6,7 @@ import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../core/time/timezones.dart';
+import '../features/prayer/prayer_tracker.dart';
 import '../features/prayer/schedule_service.dart';
 import '../l10n/app_localizations.dart';
 import 'labels.dart';
@@ -94,6 +95,8 @@ class _PrayerScreenState extends State<PrayerScreen> {
           method: s.method!,
           asr: s.asr,
           isRamadan: s.ramadan);
+      final tracker = PrayerTracker(svc.db);
+      final dayKey = PrayerTracker.dayKey(day.year, day.month, day.day);
       final next = nextPrayer(
           place: place,
           method: s.method!,
@@ -128,8 +131,26 @@ class _PrayerScreenState extends State<PrayerScreen> {
             ],
           ),
         ),
-        PrayerDayList(
-            schedule: sched, highlight: _dayOffset == 0 ? next.prayer : null),
+        StreamBuilder<Set<Prayer>>(
+          stream: tracker.watchDay(dayKey),
+          builder: (context, snap) {
+            final done = snap.data ?? const <Prayer>{};
+            return Column(children: [
+              PrayerDayList(
+                  schedule: sched,
+                  highlight: _dayOffset == 0 ? next.prayer : null,
+                  done: done,
+                  onToggle: (p) => tracker.toggle(dayKey, p)),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Space.page, Space.s, Space.page, 0),
+                child: Text(
+                    '${l.prayerMarkedCount(done.length)}. ${l.prayerMarkPrivate}',
+                    textAlign: TextAlign.center,
+                    style: t.labelMedium),
+              ),
+            ]);
+          },
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(Space.page, Space.m, Space.page, Space.s),
           child: Text(

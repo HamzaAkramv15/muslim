@@ -207,9 +207,18 @@ class SetupPanel extends StatelessWidget {
 /// The day's six times as a quiet list. The next prayer is marked with the
 /// accent tick and a soft background.
 class PrayerDayList extends StatelessWidget {
-  const PrayerDayList({super.key, required this.schedule, this.highlight});
+  const PrayerDayList(
+      {super.key,
+      required this.schedule,
+      this.highlight,
+      this.done = const {},
+      this.onToggle});
   final DaySchedule schedule;
   final Prayer? highlight;
+
+  /// Prayers the user has marked as prayed on this day (private).
+  final Set<Prayer> done;
+  final void Function(Prayer)? onToggle;
 
   @override
   Widget build(BuildContext context) {
@@ -268,11 +277,62 @@ class PrayerDayList extends StatelessWidget {
                               style: t.labelSmall!.copyWith(color: c.accentText)),
                       ],
                     ),
+                  if (onToggle != null && obligatory.contains(p) && e != null)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: Space.m),
+                      child: _MarkButton(
+                          done: done.contains(p),
+                          label: l.prayerMarkLabel(prayerLabel(l, p)),
+                          onTap: () => onToggle!(p)),
+                    ),
                 ],
               ),
             )));
           }),
       ],
+    );
+  }
+}
+
+
+/// Round tick the user taps to note that they prayed. Quiet when empty, gold
+/// when marked; there is no "missed" look.
+class _MarkButton extends StatelessWidget {
+  const _MarkButton({required this.done, required this.label, required this.onTap});
+  final bool done;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      button: true,
+      checked: done,
+      label: label,
+      child: InkResponse(
+        onTap: onTap,
+        radius: 26,
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Center(
+            child: AnimatedContainer(
+              duration: motion(context, Motion.quick),
+              width: 26,
+              height: 26,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: done ? c.accent : Colors.transparent,
+                border: Border.all(color: done ? c.accent : c.quiet.withValues(alpha: 0.6), width: 1.5),
+              ),
+              child: done
+                  ? Icon(Icons.check, size: 16, color: c.onPrimary)
+                  : null,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

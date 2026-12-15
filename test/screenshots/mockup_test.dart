@@ -349,4 +349,17 @@ void main() {
     await t.pumpAndSettle();
     await shot(t, key, '24-wide-window-desktop');
   });
+
+  testWidgets('25 prayer marks', (t) async {
+    await scene(t, '25-prayer-marked', base, tab: 3, after: (t) async {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
+      await t.pumpAndSettle();
+      final marks = find.byType(InkResponse);
+      await t.tap(marks.at(0));
+      await t.pump(const Duration(milliseconds: 100));
+      await t.tap(marks.at(1));
+      await t.pumpAndSettle();
+      expect(find.textContaining('2 of 5 marked'), findsOneWidget);
+    });
+  });
 }
