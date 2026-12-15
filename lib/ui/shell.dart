@@ -68,12 +68,7 @@ class _ShellState extends State<Shell> {
         icon: Builder(
             builder: (c) => NavIcon(g, color: c.colors.quiet)),
         selectedIcon: Builder(
-            builder: (c) => TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0.88, end: 1.0),
-                duration: const Duration(milliseconds: 260),
-                curve: Curves.easeOutCubic,
-                builder: (_, v, w) => Transform.scale(scale: v, child: w),
-                child: NavIcon(g, color: c.colors.primary))),
+            builder: (c) => NavIcon(g, color: c.colors.primary)),
         label: label,
       );
 }

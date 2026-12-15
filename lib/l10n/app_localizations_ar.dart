@@ -296,6 +296,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hadithNoArabic => 'لا يوجد نص عربي لهذا الحديث في البيانات.';
 
   @override
+  String get audioTryInstead => 'استمع بأحد هؤلاء بدلًا منه';
+
+  @override
+  String get studyTabExplanation => 'التفسير';
+
+  @override
+  String get studyTabTranslations => 'الترجمات';
+
+  @override
+  String get tafsirLoadFailed =>
+      'تعذر تحميل التفسير. تحقق من الاتصال. بعد التحميل يبقى على جهازك.';
+
+  @override
+  String get tafsirNone => 'لا يوجد في هذا الكتاب تفسير لهذه الآية.';
+
+  @override
+  String get tafsirBooks => 'الكتاب';
+
+  @override
+  String tafsirSource(String name, String author) {
+    return '$name، تأليف $author. من مجموعة tafsir-api المفتوحة التي تأخذه من quran.com. غير مراجَع. قد يشرح الكتاب مجموعة آيات معًا.';
+  }
+
+  @override
+  String get azanCredit =>
+      'الأذان الأول: «الأذان - دعوة المسلمين للصلاة» لعاقب عزيز (رفعه Atcovi)، CC0، ويكيميديا كومنز. الأذان الثاني: «أذان المسجد الحرام بمكة، 21 يناير 2013» لـ Seyfula Islam، CC BY 3.0، ويكيميديا كومنز (الصوت مستخرج من الفيديو).';
+
+  @override
+  String get hadithCredit =>
+      'الحديث: مجموعة hadith-api المفتوحة (إصدار مثبّت) التي تجمع النصوص العربية والترجمات الإنجليزية والدرجات المنسوبة لأصحابها من al-maktaba.org وsunnah.com وغيرها. لم يراجعها عالم.';
+
+  @override
+  String get tafsirCredit =>
+      'التفسير: مجموعة tafsir-api المفتوحة (MIT) المأخوذة من quran.com. غير مراجَعة.';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override
@@ -410,7 +446,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alertStyleFiveTick => 'نغمة الخمس نقرات';
 
   @override
-  String get alertStyleAzan => 'الأذان (لا يوجد تسجيل مرخّص بعد)';
+  String get alertStyleAzan => 'الأذان الأول';
+
+  @override
+  String get alertStyleAzan2 => 'الأذان الثاني (مكة)';
+
+  @override
+  String get alertFiveTickToggle => 'إشارة النقرات الخمس قبل الصلاة بدقيقة';
+
+  @override
+  String alertOptionsFor(String prayer) {
+    return 'صوت $prayer';
+  }
 
   @override
   String get alertStyleStandard => 'إشعار عادي';
@@ -792,7 +839,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get learnStories => 'القصص';
 
   @override
-  String get studyAction => 'ادرس هذه الآية';
+  String get studyAction => 'التفسير والترجمات';
 
   @override
   String get studyTranslations => 'الترجمات جنباً إلى جنب';

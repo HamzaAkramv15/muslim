@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
-# Installs an Azan recording as the app's Azan alert sound for every platform.
-#   tool/install_azan.sh path/to/azan.mp3
-# Android gets the full recording (res/raw/azan_default.mp3). iOS and macOS only
-# allow notification sounds up to 30 seconds, so they get the first 29 seconds
-# with a 2 second fade-out (res: ios/Runner/azan_default.wav, macos/Runner).
-# After installing, add the Xcode membership note in docs (iOS needs the file in
-# the Runner target) and record the recording's source in docs/sources/registry.yaml.
+# Installs an Azan recording as one of the app's two Azan alert voices.
+#   tool/install_azan.sh path/to/azan.(mp3|webm|wav) [voice: 1 or 2]
+# Voice 1 is stored as azan_default, voice 2 as azan_2.
+# Android gets the full recording (android/app/src/main/res/raw). iOS and macOS
+# only allow notification sounds up to 30 seconds, so they get the first 29
+# seconds with a 2 second fade-out (ios/Runner and macos/Runner, .wav).
+# After installing: add the iOS file to the Xcode Runner target, and record the
+# recording's source in docs/sources/registry.yaml.
 set -euo pipefail
-in="${1:?usage: tool/install_azan.sh <audio file>}"
+in="${1:?usage: tool/install_azan.sh <audio file> [voice: 1 or 2]}"
+voice="${2:-1}"
+name="azan_default"
+if [ "$voice" = "2" ]; then name="azan_2"; fi
 root="$(cd "$(dirname "$0")/.." && pwd)"
-ffmpeg -y -loglevel error -i "$in" -ac 2 -ar 44100 -b:a 128k "$root/android/app/src/main/res/raw/azan_default.mp3"
-ffmpeg -y -loglevel error -i "$in" -t 29 -af "afade=t=out:st=27:d=2" -ac 1 -ar 22050 -c:a pcm_s16le "$root/ios/Runner/azan_default.wav"
-cp "$root/ios/Runner/azan_default.wav" "$root/macos/Runner/azan_default.wav"
-echo "Installed Azan from: $in"
+ffmpeg -y -loglevel error -i "$in" -vn -ac 2 -ar 44100 -b:a 128k "$root/android/app/src/main/res/raw/$name.mp3"
+ffmpeg -y -loglevel error -i "$in" -vn -t 29 -af "afade=t=out:st=27:d=2" -ac 1 -ar 22050 -c:a pcm_s16le "$root/ios/Runner/$name.wav"
+cp "$root/ios/Runner/$name.wav" "$root/macos/Runner/$name.wav"
+echo "Installed Azan voice $voice ($name) from: $in"

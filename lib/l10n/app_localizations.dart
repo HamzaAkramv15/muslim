@@ -554,6 +554,66 @@ abstract class AppLocalizations {
   /// **'No Arabic text for this hadith in the dataset.'**
   String get hadithNoArabic;
 
+  /// No description provided for @audioTryInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen with one of these instead'**
+  String get audioTryInstead;
+
+  /// No description provided for @studyTabExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get studyTabExplanation;
+
+  /// No description provided for @studyTabTranslations.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations'**
+  String get studyTabTranslations;
+
+  /// No description provided for @tafsirLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the explanation. Check your connection. Once loaded, it stays on your device.'**
+  String get tafsirLoadFailed;
+
+  /// No description provided for @tafsirNone.
+  ///
+  /// In en, this message translates to:
+  /// **'This book has no explanation for this verse.'**
+  String get tafsirNone;
+
+  /// No description provided for @tafsirBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get tafsirBooks;
+
+  /// No description provided for @tafsirSource.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, by {author}. From the open tafsir-api dataset, which takes it from quran.com. Not reviewed. A book may explain a group of verses together.'**
+  String tafsirSource(String name, String author);
+
+  /// No description provided for @azanCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Azan 1: \"The Adhan - Muslim Call to Prayer\" by Aaqib Azeez (uploaded by Atcovi), CC0, Wikimedia Commons. Azan 2: \"Adhan, Great Mosque of Mecca, 21 Jan 2013\" by Seyfula Islam, CC BY 3.0, Wikimedia Commons (audio extracted from the video).'**
+  String get azanCredit;
+
+  /// No description provided for @hadithCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith: the open hadith-api dataset (pinned version), which compiles Arabic texts, English translations and named gradings from al-maktaba.org, sunnah.com and others. Not reviewed by a scholar.'**
+  String get hadithCredit;
+
+  /// No description provided for @tafsirCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanations (tafsir): the open tafsir-api dataset (MIT), taken from quran.com. Not reviewed.'**
+  String get tafsirCredit;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:
@@ -761,8 +821,26 @@ abstract class AppLocalizations {
   /// No description provided for @alertStyleAzan.
   ///
   /// In en, this message translates to:
-  /// **'Azan (no licensed recording bundled yet)'**
+  /// **'Azan 1'**
   String get alertStyleAzan;
+
+  /// No description provided for @alertStyleAzan2.
+  ///
+  /// In en, this message translates to:
+  /// **'Azan 2 (Makkah)'**
+  String get alertStyleAzan2;
+
+  /// No description provided for @alertFiveTickToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Five-tick signal one minute before'**
+  String get alertFiveTickToggle;
+
+  /// No description provided for @alertOptionsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound for {prayer}'**
+  String alertOptionsFor(String prayer);
 
   /// No description provided for @alertStyleStandard.
   ///
@@ -1325,7 +1403,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyAction.
   ///
   /// In en, this message translates to:
-  /// **'Study this verse'**
+  /// **'Explanation and translations'**
   String get studyAction;
 
   /// No description provided for @studyTranslations.

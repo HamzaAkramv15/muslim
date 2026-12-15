@@ -137,3 +137,29 @@ Uri surahUrl(Reciter r, int surah) {
   }
   return Uri.parse('$_cdn/audio-surah/${r.bitrate}/${r.id}/$surah.mp3');
 }
+
+
+String _nameKey(String s) =>
+    s.toLowerCase().replaceAll(RegExp(r"[\s\-'’`.()]|\b(al|el|ad|as)\b"), '');
+
+/// Reciters to suggest when [r] has no recording of [surah]: other recordings
+/// by the same reciter first, then reciters that cover every surah and can
+/// follow the verse being recited. Never includes [r] itself.
+List<Reciter> alternativesFor(Reciter r, int surah, {int limit = 5}) {
+  final key = _nameKey(r.englishName);
+  final out = <Reciter>[];
+  bool add(Reciter c) {
+    if (c.id == r.id || !c.hasSurah(surah) || out.any((o) => o.id == c.id)) return false;
+    out.add(c);
+    return true;
+  }
+
+  for (final c in allReciters) {
+    if (_nameKey(c.englishName) == key) add(c);
+  }
+  for (final c in allReciters) {
+    if (out.length >= limit) break;
+    if (c.surahs == null && c.followsAyah) add(c);
+  }
+  return out.take(limit).toList();
+}

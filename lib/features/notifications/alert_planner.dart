@@ -2,16 +2,23 @@ import '../location/place.dart';
 import '../prayer/methods.dart';
 import '../prayer/schedule_service.dart';
 
-enum AlertStyle { fiveTick, azan, standard, silent }
+/// azan = Azan voice 1, azan2 = Azan voice 2. fiveTick as a main style is the
+/// old behaviour (tick only); new settings use [AlertSetting.fiveTick] instead.
+enum AlertStyle { fiveTick, azan, standard, silent, azan2 }
 
 class AlertSetting {
   const AlertSetting({
     required this.enabled,
     required this.style,
     this.reminderMinutes,
+    this.fiveTick = false,
   });
   final bool enabled;
   final AlertStyle style;
+
+  /// Independent add-on: the five-tick signal plays one minute BEFORE the
+  /// prayer so it never overlaps the Azan or the standard sound.
+  final bool fiveTick;
 
   /// Optional extra reminder this many minutes before the prayer.
   final int? reminderMinutes;
@@ -40,10 +47,11 @@ const int maxPlannedAlerts = 60;
 /// Stable id: yyyymmdd * 100 + prayerIndex * 10 + (reminder ? 1 : 0).
 /// Same prayer and day always map to the same id, so replans overwrite
 /// instead of duplicating. Fits in 31 bits until the year 2147.
-int alertId(DateTime localDate, Prayer p, bool reminder) =>
+int alertId(DateTime localDate, Prayer p, bool reminder, {bool tick = false}) =>
     (localDate.year * 10000 + localDate.month * 100 + localDate.day) * 100 +
     p.index * 10 +
-    (reminder ? 1 : 0);
+    (reminder ? 1 : 0) +
+    (tick ? 2 : 0);
 
 List<PlannedAlert> planAlerts({
   required Place place,
@@ -78,6 +86,19 @@ List<PlannedAlert> planAlerts({
             prayer: e.prayer,
             style: s.style,
             isReminder: false));
+      }
+      // Five-tick add-on, one minute before, when the main sound is not itself
+      // the tick or silence.
+      if (s.fiveTick && s.style != AlertStyle.fiveTick && s.style != AlertStyle.silent) {
+        final t = e.utc.subtract(const Duration(minutes: 1));
+        if (t.isAfter(nowUtc)) {
+          out.add(PlannedAlert(
+              id: alertId(d, e.prayer, false, tick: true),
+              utc: t,
+              prayer: e.prayer,
+              style: AlertStyle.fiveTick,
+              isReminder: false));
+        }
       }
       final lead = s.reminderMinutes;
       if (lead != null) {

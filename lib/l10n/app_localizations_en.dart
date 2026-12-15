@@ -297,6 +297,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hadithNoArabic => 'No Arabic text for this hadith in the dataset.';
 
   @override
+  String get audioTryInstead => 'Listen with one of these instead';
+
+  @override
+  String get studyTabExplanation => 'Explanation';
+
+  @override
+  String get studyTabTranslations => 'Translations';
+
+  @override
+  String get tafsirLoadFailed =>
+      'Could not load the explanation. Check your connection. Once loaded, it stays on your device.';
+
+  @override
+  String get tafsirNone => 'This book has no explanation for this verse.';
+
+  @override
+  String get tafsirBooks => 'Book';
+
+  @override
+  String tafsirSource(String name, String author) {
+    return '$name, by $author. From the open tafsir-api dataset, which takes it from quran.com. Not reviewed. A book may explain a group of verses together.';
+  }
+
+  @override
+  String get azanCredit =>
+      'Azan 1: \"The Adhan - Muslim Call to Prayer\" by Aaqib Azeez (uploaded by Atcovi), CC0, Wikimedia Commons. Azan 2: \"Adhan, Great Mosque of Mecca, 21 Jan 2013\" by Seyfula Islam, CC BY 3.0, Wikimedia Commons (audio extracted from the video).';
+
+  @override
+  String get hadithCredit =>
+      'Hadith: the open hadith-api dataset (pinned version), which compiles Arabic texts, English translations and named gradings from al-maktaba.org, sunnah.com and others. Not reviewed by a scholar.';
+
+  @override
+  String get tafsirCredit =>
+      'Explanations (tafsir): the open tafsir-api dataset (MIT), taken from quran.com. Not reviewed.';
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override
@@ -411,7 +447,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alertStyleFiveTick => 'Five-tick signature';
 
   @override
-  String get alertStyleAzan => 'Azan (no licensed recording bundled yet)';
+  String get alertStyleAzan => 'Azan 1';
+
+  @override
+  String get alertStyleAzan2 => 'Azan 2 (Makkah)';
+
+  @override
+  String get alertFiveTickToggle => 'Five-tick signal one minute before';
+
+  @override
+  String alertOptionsFor(String prayer) {
+    return 'Sound for $prayer';
+  }
 
   @override
   String get alertStyleStandard => 'Standard notification';
@@ -796,7 +843,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learnStories => 'Stories';
 
   @override
-  String get studyAction => 'Study this verse';
+  String get studyAction => 'Explanation and translations';
 
   @override
   String get studyTranslations => 'Translations side by side';

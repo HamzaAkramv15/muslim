@@ -116,6 +116,7 @@ class Settings {
               'enabled': e.value.enabled,
               'style': e.value.style.name,
               'reminder': e.value.reminderMinutes,
+              'fiveTick': e.value.fiveTick,
             }
         },
         'arabicFontScale': arabicFontScale,
@@ -141,7 +142,8 @@ class Settings {
         alerts[prayer] = AlertSetting(
             enabled: m['enabled'] == true,
             style: style,
-            reminderMinutes: m['reminder'] as int?);
+            reminderMinutes: m['reminder'] as int?,
+            fiveTick: m['fiveTick'] == true);
       }
     });
     return Settings(

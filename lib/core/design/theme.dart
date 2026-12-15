@@ -38,12 +38,6 @@ ThemeData buildTheme(
     fontFamily: AppType.ui,
     fontFamilyFallback: type.fallback,
     splashFactory: InkRipple.splashFactory,
-    pageTransitionsTheme: const PageTransitionsTheme(builders: {
-      TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-      TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
-      TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
-      TargetPlatform.fuchsia: FadeForwardsPageTransitionsBuilder(),
-    }),
     dividerColor: c.line,
     dividerTheme: DividerThemeData(color: c.line, thickness: 1, space: 1),
     appBarTheme: AppBarThemeData(

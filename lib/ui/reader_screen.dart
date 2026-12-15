@@ -577,6 +577,39 @@ class _ReaderScreenState extends State<ReaderScreen> {
     );
   }
 
+  /// The chosen reciter has no recording of this surah: say so and offer
+  /// working alternatives (same reciter's other recordings first).
+  Future<void> _suggestReciters(AppLocalizations l, Ayah a) async {
+    final options = alternativesFor(_reciter, a.surah);
+    final picked = await showModalBottomSheet<Reciter>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.l),
+          children: [
+            Text(l.audioNoSurah, style: Theme.of(ctx).textTheme.bodyMedium),
+            const SizedBox(height: Space.m),
+            Text(l.audioTryInstead, style: Theme.of(ctx).textTheme.titleSmall),
+            const SizedBox(height: Space.s),
+            for (final r in options)
+              HairlineRow(
+                title: reciterLabel(ctx, r.englishName, r.arabicName),
+                subtitle: r.recitation,
+                trailing: Icon(r.followsAyah ? Icons.format_list_numbered : Icons.play_arrow),
+                onTap: () => Navigator.of(ctx).pop(r),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    final st = widget.services.settings;
+    await st.update(st.value.copyWith(reciterId: picked.id));
+    if (mounted) await _togglePlay(l, a);
+  }
+
   Future<void> _togglePlay(AppLocalizations l, Ayah a) async {
     if (!_player.supported) {
       ScaffoldMessenger.of(context)
@@ -588,8 +621,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
       return;
     }
     if (!_reciter.hasSurah(a.surah)) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l.audioNoSurah)));
+      await _suggestReciters(l, a);
       return;
     }
     await _remember(a.ayah);

@@ -35,7 +35,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   AppServices get _svc => widget.services;
 
   static const _defaultAlert =
-      AlertSetting(enabled: false, style: AlertStyle.fiveTick);
+      AlertSetting(enabled: false, style: AlertStyle.azan);
 
   @override
   void initState() {
@@ -166,39 +166,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 builder: (_) => ReciterPickerScreen(services: _svc))),
           ),
           SectionTitle(l.alertsSetting),
-          for (final p in obligatoryPrayers)
-            SwitchListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: Space.page),
-              title: Text(prayerLabel(l, p), style: t.titleMedium),
-              subtitle: Text(alertStyleLabel(l, (s.alerts[p] ?? _defaultAlert).style),
-                  style: t.bodySmall),
-              value: (s.alerts[p] ?? _defaultAlert).enabled,
-              onChanged: (v) {
-                final cur = s.alerts[p] ?? _defaultAlert;
-                _svc.settings.update(s.copyWith(alerts: {
-                  ...s.alerts,
-                  p: AlertSetting(
-                      enabled: v,
-                      style: cur.style,
-                      reminderMinutes: cur.reminderMinutes)
-                }));
-              },
-            ),
-          HairlineRow(
-            title: alertStyleLabel(l, _commonStyle(s)),
-            trailing: Icon(Icons.swap_horiz, color: c.quiet),
-            onTap: () {
-              final next = AlertStyle
-                  .values[(_commonStyle(s).index + 1) % AlertStyle.values.length];
-              _svc.settings.update(s.copyWith(alerts: {
-                for (final p in obligatoryPrayers)
-                  p: AlertSetting(
-                      enabled: (s.alerts[p] ?? _defaultAlert).enabled,
-                      style: next,
-                      reminderMinutes: (s.alerts[p] ?? _defaultAlert).reminderMinutes)
-              }));
-            },
-          ),
+          for (final p in obligatoryPrayers) _alertCard(context, l, c, t, s, p),
           Padding(
             padding: const EdgeInsets.fromLTRB(
                 Space.page, Space.l, Space.page, Space.s),
@@ -236,8 +204,60 @@ class _SettingsScreenState extends State<SettingsScreen> {
     Prayer.isha
   ];
 
-  AlertStyle _commonStyle(Settings s) =>
-      (s.alerts[Prayer.fajr] ?? _defaultAlert).style;
+  void _setAlert(Settings s, Prayer p, AlertSetting a) =>
+      _svc.settings.update(s.copyWith(alerts: {...s.alerts, p: a}));
+
+  /// One card per prayer: on/off, which sound (Azan 1, Azan 2, standard or
+  /// silent) and the independent five-tick signal.
+  Widget _alertCard(BuildContext context, AppLocalizations l, AppColors c,
+      TextTheme t, Settings s, Prayer p) {
+    final cur = s.alerts[p] ?? _defaultAlert;
+    // Old settings used the tick as the main sound: show it as the add-on.
+    final main = cur.style == AlertStyle.fiveTick ? AlertStyle.silent : cur.style;
+    final tick = cur.fiveTick || cur.style == AlertStyle.fiveTick;
+    AlertSetting make({bool? enabled, AlertStyle? style, bool? fiveTick}) => AlertSetting(
+        enabled: enabled ?? cur.enabled,
+        style: style ?? main,
+        reminderMinutes: cur.reminderMinutes,
+        fiveTick: fiveTick ?? tick);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 4),
+      child: CreamCard(
+        radius: 16,
+        padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, Space.m),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Expanded(child: Text(prayerLabel(l, p), style: t.titleMedium)),
+            Switch(
+                value: cur.enabled,
+                onChanged: (v) => _setAlert(s, p, make(enabled: v))),
+          ]),
+          if (cur.enabled) ...[
+            Wrap(spacing: Space.s, runSpacing: Space.s, children: [
+              for (final st in const [
+                AlertStyle.azan,
+                AlertStyle.azan2,
+                AlertStyle.standard,
+                AlertStyle.silent
+              ])
+                ChoiceChip(
+                  label: Text(alertStyleLabel(l, st)),
+                  selected: main == st,
+                  onSelected: (_) => _setAlert(s, p, make(style: st)),
+                ),
+            ]),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              title: Text(l.alertFiveTickToggle, style: t.bodyMedium),
+              value: tick,
+              onChanged: (v) => _setAlert(s, p, make(fiveTick: v)),
+            ),
+          ],
+        ]),
+      ),
+    );
+  }
 
   Future<void> _applyAlerts(AppLocalizations l) async {
     final r = await _svc.syncAlerts(requestPermission: true);

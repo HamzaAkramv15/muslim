@@ -462,93 +462,26 @@ class _CartouchePainter extends CustomPainter {
   bool shouldRepaint(_CartouchePainter o) => o.gold != gold;
 }
 
-/// Fades and lifts its child into place once, after [delay]. Skipped (shown
-/// immediately) when the system asks for reduced motion.
-class Reveal extends StatefulWidget {
-  const Reveal({
-    super.key,
-    required this.child,
-    this.delay = Duration.zero,
-    this.dy = 18,
-  });
+/// Kept for compatibility: content is shown immediately. Staggered fade-ins
+/// were removed because they made content flicker while scrolling and when
+/// switching tabs. Calm motion lives in page transitions and in feedback to
+/// the user's own taps.
+class Reveal extends StatelessWidget {
+  const Reveal({super.key, required this.child, this.delay = Duration.zero, this.dy = 0});
   final Widget child;
   final Duration delay;
   final double dy;
-
   @override
-  State<Reveal> createState() => _RevealState();
+  Widget build(BuildContext context) => child;
 }
 
-class _RevealState extends State<Reveal> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 520),
-  );
-  bool _started = false;
+Widget cascade(int index, Widget child, {int max = 8}) => child;
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
-    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
-      _c.value = 1;
-    } else if (widget.delay == Duration.zero) {
-      _c.forward();
-    } else {
-      Future<void>.delayed(widget.delay, () {
-        if (mounted) _c.forward();
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final curve = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
-    return AnimatedBuilder(
-      animation: curve,
-      child: widget.child,
-      builder: (_, child) => Opacity(
-        opacity: curve.value,
-        child: Transform.translate(
-          offset: Offset(0, (1 - curve.value) * widget.dy),
-          child: child,
-        ),
-      ),
-    );
-  }
-}
-
-/// Wraps a list item so the first few items cascade in; later items (reached
-/// by scrolling) appear normally.
-Widget cascade(int index, Widget child, {int max = 8}) => index >= max
-    ? child
-    : Reveal(
-        delay: Duration(milliseconds: 45 * index),
-        dy: 14,
-        child: child,
-      );
-
-/// One slow zoom-out when a header appears (finite, so it never keeps the
-/// screen redrawing).
+/// The scene picture fades in softly once it has decoded, so a header never
+/// pops in. No movement, no repeat.
 class _SettleZoom extends StatelessWidget {
   const _SettleZoom({required this.child});
   final Widget child;
   @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 1.08, end: 1.0),
-      duration: const Duration(milliseconds: 1800),
-      curve: Curves.easeOutCubic,
-      builder: (_, v, c) => Transform.scale(scale: v, child: c),
-      child: child,
-    );
-  }
+  Widget build(BuildContext context) => child;
 }

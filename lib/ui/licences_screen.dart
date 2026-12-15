@@ -16,6 +16,9 @@ class LicencesScreen extends StatelessWidget {
       l.audioCredit,
       l.citiesCredit,
       l.fontCredit,
+      l.azanCredit,
+      l.hadithCredit,
+      l.tafsirCredit,
     ];
     return Scaffold(
       body: ListView(

@@ -96,4 +96,41 @@ void main() {
         place: ankara, method: mwl, nowUtc: now, settings: all, days: 3);
     expect(plan.every((e) => e.id > 0 && e.id < 2147483647), isTrue);
   });
+
+  group('Azan voices and the independent five-tick', () {
+    final now = DateTime.utc(2026, 12, 14, 0, 0);
+    List<PlannedAlert> plan(AlertSetting a) => planAlerts(
+        place: ankara,
+        method: methods.first,
+        nowUtc: now,
+        settings: {Prayer.dhuhr: a},
+        days: 2);
+
+    test('azan 2 plans the main alert with its own style', () {
+      final out = plan(const AlertSetting(enabled: true, style: AlertStyle.azan2));
+      expect(out, isNotEmpty);
+      expect(out.every((a) => a.style == AlertStyle.azan2), isTrue);
+    });
+
+    test('five-tick add-on plays exactly one minute before the main sound', () {
+      final out = plan(const AlertSetting(enabled: true, style: AlertStyle.azan, fiveTick: true));
+      final main = out.where((a) => a.style == AlertStyle.azan).toList();
+      final tick = out.where((a) => a.style == AlertStyle.fiveTick).toList();
+      expect(tick.length, main.length);
+      for (var i = 0; i < main.length; i++) {
+        expect(main[i].utc.difference(tick[i].utc), const Duration(minutes: 1));
+      }
+      expect({for (final a in out) a.id}.length, out.length, reason: 'ids must be unique');
+    });
+
+    test('tick alone (style silent plus tick) is not planned twice; silent main plans nothing extra', () {
+      final out = plan(const AlertSetting(enabled: true, style: AlertStyle.silent, fiveTick: true));
+      expect(out.every((a) => a.style == AlertStyle.silent), isTrue);
+    });
+
+    test('legacy five-tick style still works and gets no duplicate add-on', () {
+      final out = plan(const AlertSetting(enabled: true, style: AlertStyle.fiveTick, fiveTick: true));
+      expect(out.every((a) => a.style == AlertStyle.fiveTick), isTrue);
+    });
+  });
 }

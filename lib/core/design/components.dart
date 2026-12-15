@@ -286,14 +286,7 @@ class HairlineRow extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 3),
         child: DecoratedBox(
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                    color: c.shadow.withValues(alpha: 0.06),
-                    blurRadius: 10,
-                    offset: const Offset(0, 3))
-              ]),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
           child: Material(
             color: c.surface,
             shape: RoundedRectangleBorder(

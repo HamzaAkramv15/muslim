@@ -928,6 +928,39 @@ sources:
     owner_override: "Owner decision 2026-12-15: include these texts, translations and gradings regardless of unconfirmed rights; the app is non-profit. Recorded so reviewers can see this was a decision, not an oversight."
     bundle_offline: true
     review_status: "unreviewed"
+  - id: "azan-seyfula-mecca"
+    title: "Adhan, Great Mosque of Mecca, 21 Jan 2013 (Seyfula Islam)"
+    kind: "audio"
+    author: "Seyfula Islam (YouTube channel), via Wikimedia Commons"
+    edition: "webm video, audio extracted by tool/install_azan.sh as Azan voice 2"
+    url: "https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm"
+    licence: "CC BY 3.0 (read from the Commons file metadata 2026-12-15). Attribution is shown on the Sources and licences screen."
+    retrieved: "2026-12-15"
+    provides: "Azan voice 2 for prayer alerts. sha256 of the original file f4acc1bcc6e7919fce60b21162a3c794952c562a6df7b6aa7971f80d191eb5f0."
+    limitations: "Live recording from the mosque; may contain crowd noise. iOS and macOS use a 29 second cut. Not reviewed by a scholar."
+    offline: true
+    update_policy: "Replace with tool/install_azan.sh <file> 2"
+    fallback: "Azan voice 1"
+    redistribution_allowed: true
+    bundle_offline: true
+    review_status: "unreviewed"
+  - id: "tafsir-api-dataset"
+    title: "tafsir-api (spa5k): Quran tafsir as static JSON"
+    kind: "other"
+    author: "spa5k and contributors; texts taken from quran.com"
+    edition: "commit 311a038bf532fa84566ca1bb2cdbeb210da3d5ed (pinned), 123 tafsirs, 10 offered in the app"
+    url: "https://github.com/spa5k/tafsir_api"
+    licence: "MIT on the compilation (LICENSE read 2026-12-15). The tafsir texts belong to their authors and publishers; rights not confirmed. Owner decision 2026-12-15: include regardless."
+    retrieved: "2026-12-15"
+    provides: "Per-verse explanations fetched on demand, then cached on the device."
+    limitations: "Not reviewed. Some books explain a group of verses together, so a verse may show the shared text. English Ibn Kathir is abridged. Needs internet the first time a verse is opened."
+    offline: false
+    update_policy: "Change the pinned commit and re-test"
+    fallback: "Translations tab only"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-15: use these texts regardless of unconfirmed rights; non-profit app. Recorded so reviewers see a decision."
+    bundle_offline: false
+    review_status: "unreviewed"
   - id: "noaa-wmm"
     title: "NOAA World Magnetic Model"
     kind: "other"

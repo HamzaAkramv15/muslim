@@ -6,7 +6,11 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:muslim/app.dart';
+import 'package:muslim/features/tafsir/tafsir_store.dart';
+import 'package:muslim/ui/study_sheet.dart';
 import 'package:muslim/data/app_database.dart';
 import 'package:muslim/features/location/place.dart';
 import 'package:muslim/features/settings/settings.dart';
@@ -507,4 +511,30 @@ void main() {
       await t.pumpAndSettle();
     });
   });
+
+  Future<void> studyScene(WidgetTester t, String name, {String locale = 'en', ThemeMode mode = ThemeMode.light, bool translationsTab = false}) async {
+    tafsirClientFactory = () => MockClient((req) async {
+          final f = req.url.path.contains('/ar-')
+              ? 'test/fixtures/tafsir_ar_muyassar_2_255.json'
+              : 'test/fixtures/tafsir_en_jalalayn_2_255.json';
+          return http.Response.bytes(File(f).readAsBytesSync(), 200,
+              headers: {'content-type': 'application/json; charset=utf-8'});
+        });
+    await scene(t, name, base, locale: locale, mode: mode, tab: 1, after: (t) async {
+      final ctx = t.element(find.byType(Scaffold).first);
+      final svc = (t.widget(find.byType(MuslimApp)) as MuslimApp).services;
+      final ayah = svc.quran.firstWhere((a) => a.surah == 2 && a.ayah == 255);
+      showStudy(ctx, svc, ayah);
+      await t.pumpAndSettle();
+      if (translationsTab) {
+        await t.tap(find.text(locale == 'ar' ? 'الترجمات' : 'Translations'));
+        await t.pumpAndSettle();
+      }
+    });
+  }
+
+  testWidgets('38 study explanation', (t) async => studyScene(t, '38-study-explanation', locale: 'en'));
+  testWidgets('39 study translations', (t) async => studyScene(t, '39-study-translations', translationsTab: true));
+  testWidgets('40 study explanation arabic dark', (t) async =>
+      studyScene(t, '40-study-explanation-arabic-dark', locale: 'ar', mode: ThemeMode.dark));
 }
