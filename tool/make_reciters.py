@@ -13,6 +13,8 @@ def get(lang):
         return json.load(r)["reciters"]
 
 en, ar = get("eng"), get("ar")
+with urllib.request.urlopen("https://mp3quran.net/api/v3/ayat_timing/reads", timeout=60) as r:
+    reads = {x["folder_url"].rstrip("/") + "/": x["id"] for x in json.load(r)}
 ar_by_id = {x["id"]: x for x in ar}
 out = []
 for r in en:
@@ -29,6 +31,7 @@ for r in en:
             "recitation": name.replace("Rewayat Hafs A'n Assem - ", "").strip(),
             "recitationAr": (arm or {}).get("name", "").replace("حفص عن عاصم - ", "").strip(),
             "server": m["server"],
+            "timingId": reads.get(m["server"].rstrip("/") + "/"),
             "surahs": None if len(surahs) == 114 else surahs,
         })
 out.sort(key=lambda e: (e["reciter"].lower(), e["recitation"]))

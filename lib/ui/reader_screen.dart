@@ -560,7 +560,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(l.quranTextCredit, style: style),
-          if (!_reciter.canHighlightAyah) ...[
+          if (!_reciter.followsAyah) ...[
             const SizedBox(height: 6),
             Text(l.audioSurahOnly, style: style),
           ],

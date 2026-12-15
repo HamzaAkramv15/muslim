@@ -10,7 +10,7 @@ enum ReciterMode { verseByVerse, surahOnly }
 
 class Reciter {
   const Reciter(this.id, this.englishName, this.mode, this.bitrate,
-      {this.server, this.arabicName, this.recitation, this.surahs});
+      {this.server, this.arabicName, this.recitation, this.surahs, this.timingId});
 
   /// alquran.cloud edition identifier, or `mq.<id>` for mp3quran.net.
   final String id;
@@ -27,6 +27,13 @@ class Reciter {
 
   /// Surahs the source actually has; null means all 114.
   final Set<int>? surahs;
+
+  /// mp3quran.net `ayat_timing` id; when set, the app can follow the verse
+  /// being recited inside a whole-surah file.
+  final int? timingId;
+
+  /// True when the reader can highlight the current ayah while playing.
+  bool get followsAyah => canHighlightAyah || timingId != null;
 
   bool hasSurah(int surah) => surahs == null || surahs!.contains(surah);
 
@@ -104,6 +111,7 @@ List<Reciter> parseReciterCatalogue(String json) {
       arabicName: (e['reciterAr'] as String?)?.isEmpty ?? true ? null : e['reciterAr'] as String,
       recitation: rec.isEmpty ? null : rec,
       surahs: surahs == null ? null : Set.unmodifiable(surahs),
+      timingId: e['timingId'] as int?,
     ));
   }
   return out;

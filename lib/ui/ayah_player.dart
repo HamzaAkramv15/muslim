@@ -1,8 +1,12 @@
 import 'dart:async';
+import 'dart:io' show Directory;
 
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
+import 'package:http/http.dart' as http;
+
+import '../features/audio/ayah_timings.dart';
 import '../features/audio/downloader.dart';
 import '../features/audio/reciters.dart';
 
@@ -34,6 +38,9 @@ class JustAudioAyahPlayer extends AyahPlayer {
   int? _surah;
   int? _firstAyah;
   bool _playing = false;
+  List<AyahSpan>? _spans; // timings of the surah file being played
+  int? _timedAyah;
+  TimingStore? _timings;
 
   @override
   bool get supported =>
@@ -49,9 +56,11 @@ class JustAudioAyahPlayer extends AyahPlayer {
   @override
   int? get currentSurah => _surah;
   @override
-  int? get currentAyah => _currentIndex == null || _firstAyah == null
-      ? null
-      : _firstAyah! + _currentIndex!;
+  int? get currentAyah => _spans != null
+      ? _timedAyah
+      : (_currentIndex == null || _firstAyah == null
+          ? null
+          : _firstAyah! + _currentIndex!);
   int? _currentIndex;
 
   @override
@@ -69,12 +78,23 @@ class JustAudioAyahPlayer extends AyahPlayer {
         _currentIndex = i;
         notifyListeners();
       }));
+      _subs.add(player.positionStream.listen((pos) {
+        final spans = _spans;
+        if (spans == null) return;
+        final a = ayahAt(spans, pos.inMilliseconds);
+        if (a != _timedAyah) {
+          _timedAyah = a;
+          notifyListeners();
+        }
+      }));
       _subs.add(player.playingStream.listen((p) {
         _playing = p;
         notifyListeners();
       }));
     }
     _surah = surah;
+    _spans = null;
+    _timedAyah = null;
     if (reciter.canHighlightAyah) {
       _firstAyah = ayah;
       final sources = <AudioSource>[
@@ -87,6 +107,20 @@ class JustAudioAyahPlayer extends AyahPlayer {
       _firstAyah = null;
       await player.setAudioSource(_source(
           downloader?.fileFor(reciter, surah), surahUrl(reciter, surah)));
+      final readId = reciter.timingId;
+      if (readId != null && !kIsWeb) {
+        _timings ??= TimingStore(
+            client: http.Client(),
+            cacheDir: downloader == null
+                ? null
+                : Directory('${downloader.root.path}/timings'));
+        final spans = await _timings!.load(readId, surah);
+        if (spans != null) {
+          _spans = spans;
+          final start = ayah > 1 ? startOf(spans, ayah) : null;
+          if (start != null) await player.seek(Duration(milliseconds: start));
+        }
+      }
     }
     await player.play();
   }
