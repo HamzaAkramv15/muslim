@@ -10,6 +10,7 @@ String record({
   String redistribution = 'true',
   String bundle = 'false',
   bool omitLicence = false,
+  String override = '',
 }) =>
     '''
 sources:
@@ -28,6 +29,7 @@ sources:
     fallback: none
     redistribution_allowed: $redistribution
     bundle_offline: $bundle
+    $override
     review_status: $status
 ''';
 
@@ -60,5 +62,18 @@ void main() {
   test('real registry file validates', () {
     final text = File('docs/sources/registry.yaml').readAsStringSync();
     expect(validateRegistry(text), isEmpty);
+  });
+
+  test('bundling without redistribution rights needs a written owner decision', () {
+    final without = validateRegistry(record(redistribution: 'false', bundle: 'true'));
+    expect(without.any((e) => e.contains('owner_override')), isTrue);
+    final short = validateRegistry(
+        record(redistribution: 'false', bundle: 'true', override: 'owner_override: "ok"'));
+    expect(short.any((e) => e.contains('owner_override')), isTrue);
+    final ok = validateRegistry(record(
+        redistribution: 'false',
+        bundle: 'true',
+        override: 'owner_override: "Owner decision 2026-12-15: include anyway, non-profit app."'));
+    expect(ok, isEmpty);
   });
 }

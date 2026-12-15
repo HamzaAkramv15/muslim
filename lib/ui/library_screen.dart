@@ -8,6 +8,7 @@ import '../data/app_database.dart';
 import '../features/quran/surah_info.dart';
 import '../l10n/app_localizations.dart';
 import 'labels.dart';
+import 'hadith_screens.dart';
 import 'reader_screen.dart';
 import 'search_screen.dart';
 
@@ -68,7 +69,9 @@ class LibraryScreen extends StatelessWidget {
                                   services: services,
                                   surah: last.$1,
                                   initialAyah: last.$2)))),
-                  _tile(c, t, Icons.format_quote, l.learnHadith, l.learnPending, false),
+                  _tile(c, t, Icons.format_quote, l.hadithTitle, '', true,
+                      onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => HadithLibraryScreen(services: services)))),
                   _tile(c, t, Icons.back_hand_outlined, l.learnDuas, l.learnPending, false),
                 ],
               )),

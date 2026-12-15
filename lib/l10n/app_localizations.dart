@@ -464,6 +464,90 @@ abstract class AppLocalizations {
   /// **'Recitations: mp3quran.net and Islamic Network. Recordings belong to their reciters.'**
   String get reciterSource;
 
+  /// No description provided for @hadithTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith'**
+  String get hadithTitle;
+
+  /// No description provided for @hadithOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get hadithOnDevice;
+
+  /// No description provided for @hadithToDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download once, then read offline'**
+  String get hadithToDownload;
+
+  /// No description provided for @hadithDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download ({size} MB)'**
+  String hadithDownload(String size);
+
+  /// No description provided for @hadithDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading'**
+  String get hadithDownloading;
+
+  /// No description provided for @hadithDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed or did not pass its integrity check. Nothing was saved.'**
+  String get hadithDownloadFailed;
+
+  /// No description provided for @hadithCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hadith'**
+  String hadithCount(int count);
+
+  /// No description provided for @hadithRef.
+  ///
+  /// In en, this message translates to:
+  /// **'{book}, hadith {number}'**
+  String hadithRef(String book, int number);
+
+  /// No description provided for @hadithGradings.
+  ///
+  /// In en, this message translates to:
+  /// **'Gradings'**
+  String get hadithGradings;
+
+  /// No description provided for @hadithNoGrading.
+  ///
+  /// In en, this message translates to:
+  /// **'No grading is given for this hadith in the dataset. The app does not add one.'**
+  String get hadithNoGrading;
+
+  /// No description provided for @hadithNoEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'No English translation for this hadith in the dataset.'**
+  String get hadithNoEnglish;
+
+  /// No description provided for @hadithSourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Text from the open hadith-api dataset (pinned version). It credits its sources but not each translator, so translations are shown as unreviewed. Check against a printed edition.'**
+  String get hadithSourceNote;
+
+  /// No description provided for @hadithDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from this device'**
+  String get hadithDelete;
+
+  /// No description provided for @hadithChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}'**
+  String hadithChapter(int number);
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

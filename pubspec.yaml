@@ -88,6 +88,7 @@ flutter:
   assets:
     - assets/data/
     - assets/data/translations/
+    - assets/data/hadith/
     - assets/fonts/
     - assets/sounds/
     - assets/images/scenes/

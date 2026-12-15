@@ -70,9 +70,12 @@ List<String> validateRegistry(String yamlText) {
     if (kind != null && !_allowedKinds.contains(kind)) {
       errors.add('$id: unknown kind "$kind"');
     }
+    final override = entry['owner_override'];
     if (entry['redistribution_allowed'] == false &&
-        entry['bundle_offline'] == true) {
-      errors.add('$id: bundle_offline true but redistribution not allowed');
+        entry['bundle_offline'] == true &&
+        !(override is String && override.trim().length > 20)) {
+      errors.add('$id: bundle_offline true but redistribution not allowed '
+          '(needs a written owner_override naming the decision and date)');
     }
   }
   return errors;

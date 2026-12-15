@@ -911,6 +911,23 @@ sources:
     redistribution_allowed: false
     bundle_offline: false
     review_status: "gap"
+  - id: "hadith-api-dataset"
+    title: "hadith-api (fawazahmed0): Arabic editions, English translations and gradings"
+    kind: "other"
+    author: "fawazahmed0 and contributors; collections after Bukhari, Muslim, Abu Dawud, Tirmidhi, an-Nasai, Ibn Majah, Malik, Nawawi 40, Qudsi 40, Dehlawi 40"
+    edition: "commit df57907be35291c91ad6a6691180e22ca9920784 (pinned), sha256 of every file recorded in assets/data/hadith_manifest.json"
+    url: "https://github.com/fawazahmed0/hadith-api"
+    licence: "Repository licence: Unlicense (LICENSE file read 2026-12-15). That covers the compilation only. The Arabic of classical works is not under copyright, but individual English translations and the gradings come from named third parties (see References.md in the repo: al-maktaba.org, sunnah.com, zubairalizai.com and others) whose rights the builder could not confirm. Owner decision 2026-12-15: include anyway for a non-profit app and record this plainly."
+    retrieved: "2026-12-15"
+    provides: "Bundled: Nawawi 40 (42), Qudsi 40, Dehlawi 40 with English and gradings. Downloadable on demand with sha256 verification: Bukhari, Muslim, Abu Dawud, Tirmidhi, an-Nasai, Ibn Majah, Malik."
+    limitations: "Not reviewed by a scholar. Arabic transcription and English translators are not individually credited by the dataset. Gradings are shown only with the authority's name and only when the dataset has them; the app never adds one. Some English texts end abruptly (seen in Bukhari 1). Rights of translations and gradings are an owner-accepted risk, to be resolved before any store release."
+    offline: true
+    update_policy: "Re-run tool/make_hadith.py with a new pinned commit and review the diff"
+    fallback: "Hide the Hadith section"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-15: include these texts, translations and gradings regardless of unconfirmed rights; the app is non-profit. Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
   - id: "noaa-wmm"
     title: "NOAA World Magnetic Model"
     kind: "other"

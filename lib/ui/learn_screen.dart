@@ -4,6 +4,7 @@ import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../l10n/app_localizations.dart';
+import 'hadith_screens.dart';
 import 'search_screen.dart';
 import 'story_screen.dart';
 
@@ -31,7 +32,7 @@ class LearnScreen extends StatelessWidget {
       (l.learnSeerah, 'assets/images/scenes/desert_city_dusk.webp'),
       (l.learnSahaba, 'assets/images/scenes/watercolor_courtyard.webp'),
     ];
-    final more = [l.learnHadith, l.learnSunnah, l.learnDuas];
+    final more = [l.learnSunnah, l.learnDuas];
     return ListView(
       padding: const EdgeInsets.only(bottom: Space.huge),
       children: [
@@ -115,6 +116,8 @@ class LearnScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: Space.m),
+        _tile(c, t, Icons.format_quote, l.hadithTitle, () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => HadithLibraryScreen(services: services)))),
         for (final m in more)
           Padding(
             padding: const EdgeInsets.symmetric(

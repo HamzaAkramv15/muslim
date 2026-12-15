@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import 'data/app_database.dart';
 import 'features/audio/downloader.dart';
+import 'features/hadith/hadith_data.dart';
 import 'features/audio/reciters.dart';
 import 'features/location/city_search.dart';
 import 'features/notifications/alert_coordinator.dart';
@@ -46,6 +47,7 @@ class AppServices {
     required this.scheduler,
     required this.loadTranslationText,
     this.downloader,
+    this.hadith,
     CompassSource? compass,
     DateTime Function()? now,
   })  : compass = compass ?? DeviceCompass(),
@@ -61,6 +63,7 @@ class AppServices {
   final AppDatabase db;
   final AlertScheduler scheduler;
   final AudioDownloader? downloader;
+  final HadithLibrary? hadith;
   final CompassSource compass;
   final DateTime Function() now;
 
@@ -150,7 +153,14 @@ class AppServices {
         importQuran(text: text, expectedSha256: sha, ayahCountsBySurah: counts);
     final cities = CityIndex.parse(
         await rootBundle.loadString('assets/data/cities.tsv'));
+    HadithLibrary? hadith;
+    try {
+      hadith = await HadithLibrary.load(rootBundle, root: downloader?.root.parent);
+    } catch (_) {
+      hadith = null; // the rest of the app works without it
+    }
     return AppServices(
+      hadith: hadith,
       settings: settings ?? await SettingsStore.load(),
       quran: quran,
       counts: counts,

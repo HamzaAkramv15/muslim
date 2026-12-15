@@ -470,4 +470,41 @@ void main() {
     await scene(t, '34-library-arabic-dark', base, tab: 4, locale: 'ar',
         mode: ThemeMode.dark, bookmarks: true);
   });
+
+  testWidgets('35 hadith library', (t) async {
+    await scene(t, '35-hadith-library', base, tab: 2, after: (t) async {
+      await t.scrollUntilVisible(find.text('Hadith'), 300,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Hadith'));
+      await t.pumpAndSettle();
+    });
+  });
+  testWidgets('36 hadith detail', (t) async {
+    await scene(t, '36-hadith-detail-nawawi', base, tab: 2, after: (t) async {
+      await t.scrollUntilVisible(find.text('Hadith'), 300,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Hadith'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Forty Hadith of an-Nawawi'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('#1'));
+      await t.pumpAndSettle();
+    });
+  });
+  testWidgets('37 hadith detail arabic dark', (t) async {
+    await scene(t, '37-hadith-detail-arabic-dark', base, tab: 2, locale: 'ar',
+        mode: ThemeMode.dark, after: (t) async {
+      await t.scrollUntilVisible(find.text('الحديث'), 300,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('الحديث').last);
+      await t.pumpAndSettle();
+      await t.tap(find.text('الأربعون النووية'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('#1'));
+      await t.pumpAndSettle();
+    });
+  });
 }

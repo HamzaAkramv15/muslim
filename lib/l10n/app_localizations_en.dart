@@ -240,6 +240,60 @@ class AppLocalizationsEn extends AppLocalizations {
       'Recitations: mp3quran.net and Islamic Network. Recordings belong to their reciters.';
 
   @override
+  String get hadithTitle => 'Hadith';
+
+  @override
+  String get hadithOnDevice => 'On this device';
+
+  @override
+  String get hadithToDownload => 'Download once, then read offline';
+
+  @override
+  String hadithDownload(String size) {
+    return 'Download ($size MB)';
+  }
+
+  @override
+  String get hadithDownloading => 'Downloading';
+
+  @override
+  String get hadithDownloadFailed =>
+      'Download failed or did not pass its integrity check. Nothing was saved.';
+
+  @override
+  String hadithCount(int count) {
+    return '$count hadith';
+  }
+
+  @override
+  String hadithRef(String book, int number) {
+    return '$book, hadith $number';
+  }
+
+  @override
+  String get hadithGradings => 'Gradings';
+
+  @override
+  String get hadithNoGrading =>
+      'No grading is given for this hadith in the dataset. The app does not add one.';
+
+  @override
+  String get hadithNoEnglish =>
+      'No English translation for this hadith in the dataset.';
+
+  @override
+  String get hadithSourceNote =>
+      'Text from the open hadith-api dataset (pinned version). It credits its sources but not each translator, so translations are shown as unreviewed. Check against a printed edition.';
+
+  @override
+  String get hadithDelete => 'Remove from this device';
+
+  @override
+  String hadithChapter(int number) {
+    return 'Chapter $number';
+  }
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override

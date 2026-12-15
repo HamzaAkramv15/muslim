@@ -239,6 +239,60 @@ class AppLocalizationsAr extends AppLocalizations {
       'التلاوات: mp3quran.net وشبكة إسلامك. التسجيلات ملك لقرّائها.';
 
   @override
+  String get hadithTitle => 'الحديث';
+
+  @override
+  String get hadithOnDevice => 'على هذا الجهاز';
+
+  @override
+  String get hadithToDownload => 'حمّل مرة واحدة ثم اقرأ بلا إنترنت';
+
+  @override
+  String hadithDownload(String size) {
+    return 'تحميل ($size م.ب)';
+  }
+
+  @override
+  String get hadithDownloading => 'جارٍ التحميل';
+
+  @override
+  String get hadithDownloadFailed =>
+      'فشل التحميل أو لم يجتز فحص السلامة. لم يُحفظ شيء.';
+
+  @override
+  String hadithCount(int count) {
+    return '$count حديثًا';
+  }
+
+  @override
+  String hadithRef(String book, int number) {
+    return '$book، الحديث $number';
+  }
+
+  @override
+  String get hadithGradings => 'الدرجات';
+
+  @override
+  String get hadithNoGrading =>
+      'لا توجد درجة لهذا الحديث في البيانات، ولا يضيف التطبيق درجة من عنده.';
+
+  @override
+  String get hadithNoEnglish =>
+      'لا توجد ترجمة إنجليزية لهذا الحديث في البيانات.';
+
+  @override
+  String get hadithSourceNote =>
+      'النص من مجموعة hadith-api المفتوحة (إصدار مثبّت). تذكر مصادرها ولا تذكر كل مترجم، لذا تُعرض الترجمات غير مراجَعة. قارن بطبعة مطبوعة.';
+
+  @override
+  String get hadithDelete => 'إزالة من هذا الجهاز';
+
+  @override
+  String hadithChapter(int number) {
+    return 'الباب $number';
+  }
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override
