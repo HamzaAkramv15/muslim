@@ -357,6 +357,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'كل نقطة حديث من كتب الحديث مع مصدره واسم العالم الذي حكم عليه إن وُجد في البيانات. العناوين من عندنا ولم تُراجَع.';
 
   @override
+  String get prayerGuideConfirms => 'ما يؤكد ذلك:';
+
+  @override
   String get prayerGuideTap => 'عن هذه الصلاة';
 
   @override
@@ -367,6 +370,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get prayerGuideNoneYet => 'لم يُختر حديث لهذا الجزء بعد.';
+
+  @override
+  String get appearanceTitle => 'المظهر';
+
+  @override
+  String get appearanceSystem => 'حسب الهاتف';
+
+  @override
+  String get appearanceLight => 'فاتح';
+
+  @override
+  String get appearanceDark => 'داكن';
+
+  @override
+  String get fullQuranTitle => 'المصحف كاملًا';
+
+  @override
+  String get fullQuranHint =>
+      'اقرأ من البداية إلى النهاية دون الخروج من الصفحة.';
+
+  @override
+  String get fullQuranContinue => 'تابع من حيث توقفت';
+
+  @override
+  String get fullQuranEnd => 'لقد وصلت إلى نهاية القرآن الكريم.';
+
+  @override
+  String get fullQuranAgain => 'ابدأ من جديد';
+
+  @override
+  String get khatmDuaPending =>
+      'سيُضاف هنا دعاء ختم القرآن بعد التأكد من نصه ومصدره.';
+
+  @override
+  String get fullQuranJump => 'اذهب إلى سورة';
 
   @override
   String get tasbihTitle => 'عدّاد التسبيح';

@@ -112,6 +112,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
               trailing: _check(s.asr == m),
               onTap: () => _svc.settings.update(s.copyWith(asr: m)),
             ),
+          SectionTitle(l.appearanceTitle),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.page),
+            child: Wrap(spacing: Space.s, runSpacing: Space.s, children: [
+              for (final (id, label, icon) in [
+                ('system', l.appearanceSystem, Icons.brightness_auto),
+                ('light', l.appearanceLight, Icons.light_mode_outlined),
+                ('dark', l.appearanceDark, Icons.dark_mode_outlined),
+              ])
+                ChoiceChip(
+                  avatar: Icon(icon, size: 18),
+                  label: Text(label),
+                  selected: s.themeMode == id,
+                  onSelected: (_) => _svc.settings.update(s.copyWith(themeMode: id)),
+                ),
+            ]),
+          ),
           SectionTitle(l.readerSettings),
           SwitchListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: Space.page),

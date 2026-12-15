@@ -14,8 +14,10 @@ class GuideHadith {
     required this.arabic,
     required this.english,
     required this.grades,
+    required this.claimEn,
+    required this.claimAr,
   });
-  final String bookName, bookNameAr, arabic, english;
+  final String bookName, bookNameAr, arabic, english, claimEn, claimAr;
   final int number;
   final List<HadithGrade> grades;
 }
@@ -42,6 +44,8 @@ Map<String, PrayerGuide> parsePrayerGuides(String raw, {required String expected
         number: (j['n'] as num).toInt(),
         arabic: j['ar'] as String,
         english: j['en'] as String,
+        claimEn: j['claimEn'] as String,
+        claimAr: j['claimAr'] as String,
         grades: [
           for (final g in (j['grades'] as List).cast<Map<String, dynamic>>())
             HadithGrade(g['by'] as String, g['grade'] as String)

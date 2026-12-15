@@ -59,6 +59,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
   @override
   void initState() {
     super.initState();
+    _useCachedTranslations();
     _load();
     _player.addListener(_changed);
     // Reading progress follows the first visible item.
@@ -81,6 +82,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
   void _changed() {
     if (mounted) setState(() {});
+  }
+
+  void _useCachedTranslations() {
+    final ids = widget.services.settings.value.translationIds;
+    final have = [for (final id in ids) widget.services.cachedTranslation(id)];
+    if (have.every((t) => t != null)) {
+      _translations.addAll(have.whereType<Translation>());
+    }
   }
 
   Future<void> _load() async {

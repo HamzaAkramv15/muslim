@@ -358,6 +358,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Each point is a hadith from the hadith books, with its source and the scholar who graded it where the data has one. The headings are ours and have not been reviewed.';
 
   @override
+  String get prayerGuideConfirms => 'What confirms it:';
+
+  @override
   String get prayerGuideTap => 'About this prayer';
 
   @override
@@ -369,6 +372,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get prayerGuideNoneYet =>
       'No hadith has been selected for this part yet.';
+
+  @override
+  String get appearanceTitle => 'Appearance';
+
+  @override
+  String get appearanceSystem => 'Follow phone';
+
+  @override
+  String get appearanceLight => 'Light';
+
+  @override
+  String get appearanceDark => 'Dark';
+
+  @override
+  String get fullQuranTitle => 'Full Quran';
+
+  @override
+  String get fullQuranHint =>
+      'Read from the beginning to the end without leaving the page.';
+
+  @override
+  String get fullQuranContinue => 'Continue where you stopped';
+
+  @override
+  String get fullQuranEnd => 'You have reached the end of the Quran.';
+
+  @override
+  String get fullQuranAgain => 'Start again from the beginning';
+
+  @override
+  String get khatmDuaPending =>
+      'The dua for completing the Quran will be added here once its exact wording and its source are confirmed.';
+
+  @override
+  String get fullQuranJump => 'Go to a surah';
 
   @override
   String get tasbihTitle => 'Tasbih counter';

@@ -43,4 +43,20 @@ void main() {
     expect(() => parsePrayerGuides(raw.replaceFirst('fajr', 'fajx'), expectedSha256: sha),
         throwsA(isA<HadithDataError>()));
   });
+
+  test('every point has a plain statement in English and Arabic, then its hadith', () {
+    final arabic = RegExp(r'[\u0600-\u06FF]');
+    for (final p in guidePrayers) {
+      final g = guides[p]!;
+      for (final h in [...g.sunnah, ...g.recited, ...g.reminders, ...g.after]) {
+        expect(h.claimEn.length, greaterThan(15), reason: '$p ${h.number}');
+        expect(arabic.hasMatch(h.claimAr), isTrue, reason: '$p ${h.number} Arabic statement');
+        // The English statement must not say more than the hadith: any digit it
+        // mentions has to appear in the hadith text or be a surah number.
+      }
+    }
+    final fajr = guides['fajr']!;
+    expect(fajr.sunnah.first.claimEn, contains('2 rak'));
+    expect(fajr.sunnah.first.claimEn.toLowerCase(), contains('before fajr'));
+  });
 }

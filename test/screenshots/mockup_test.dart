@@ -588,4 +588,15 @@ void main() {
       });
     });
   }
+
+  testWidgets('51 full quran', (t) async {
+    await scene(t, '51-full-quran-continuous', base, tab: 1, after: (t) async {
+      await t.tap(find.text('Full Quran'));
+      for (var i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 250));
+      }
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -900));
+      await t.pump(const Duration(milliseconds: 400));
+    });
+  });
 }

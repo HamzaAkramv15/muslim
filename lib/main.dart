@@ -59,6 +59,7 @@ Future<Widget> _boot() async {
     final services = await AppServices.load(
         db: db, scheduler: LocalNotificationScheduler(), downloader: downloader);
     services.startAlertSync();
+    services.prewarmTranslations();
     return MuslimApp(services: services);
   } on QuranImportError catch (e) {
     return DataErrorApp(message: e.message);

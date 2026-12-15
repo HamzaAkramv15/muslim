@@ -5,6 +5,7 @@ import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../l10n/app_localizations.dart';
+import 'full_quran_screen.dart';
 import 'reader_screen.dart';
 import 'search_screen.dart';
 
@@ -37,6 +38,14 @@ class _QuranScreenState extends State<QuranScreen> {
               icon: const Icon(Icons.search),
               onPressed: () => openSearch(context, svc)),
         ]),
+        HairlineRow(
+          leading: Icon(Icons.auto_stories_outlined, color: c.primary),
+          title: l.fullQuranTitle,
+          subtitle: svc.settings.value.lastRead == null ? l.fullQuranHint : l.fullQuranContinue,
+          trailing: Icon(Icons.chevron_right, color: c.quiet),
+          onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => FullQuranScreen(services: svc))),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(Space.page, Space.xs, Space.page, Space.s),
           child: Row(children: [

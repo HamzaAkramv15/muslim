@@ -1,4 +1,6 @@
 import 'dart:async';
+
+import 'package:flutter/foundation.dart' show compute;
 import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:flutter/services.dart';
@@ -35,6 +37,9 @@ const bundledTranslationIds = [
 
 /// Everything the screens need. Built once at start-up; any failed integrity
 /// check throws and the app shows an error instead of partial data.
+Translation _parseTranslation((String, Set<String>) a) =>
+    importTranslation(text: a.$1, expectedVerseKeys: a.$2);
+
 class AppServices {
   AppServices({
     required this.settings,
@@ -121,12 +126,29 @@ class AppServices {
 
   String get basmala => quran.first.text;
 
-  Future<Translation> translation(String id) async {
+  /// A translation already in memory, or null. Lets screens show it on the
+  /// very first frame instead of waiting.
+  Translation? cachedTranslation(String id) => _translations[id];
+
+  final _loading = <String, Future<Translation>>{};
+
+  /// Parses the 6,236-verse file in a background isolate so the screen never
+  /// freezes while it is read; each file is parsed once and kept.
+  Future<Translation> translation(String id) {
     final cached = _translations[id];
-    if (cached != null) return cached;
-    final t = importTranslation(
-        text: await loadTranslationText(id), expectedVerseKeys: _verseKeys);
-    return _translations[id] = t;
+    if (cached != null) return Future.value(cached);
+    return _loading[id] ??= () async {
+      final text = await loadTranslationText(id);
+      final t = await compute(_parseTranslation, (text, _verseKeys));
+      return _translations[id] = t;
+    }();
+  }
+
+  /// Gets the user's translations ready in the background right after launch.
+  void prewarmTranslations() {
+    for (final id in settings.value.translationIds) {
+      unawaited(translation(id));
+    }
   }
 
   /// Loads and verifies the bundled data. Throws [QuranImportError] when the

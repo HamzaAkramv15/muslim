@@ -18,7 +18,7 @@ class MuslimApp extends StatelessWidget {
     required this.services,
     this.locale,
     this.initialTab = 0,
-    this.themeMode = ThemeMode.system,
+    this.themeMode,
     this.startup,
     this.seasonOverride,
   });
@@ -26,7 +26,8 @@ class MuslimApp extends StatelessWidget {
   final AppServices services;
   final Locale? locale;
   final int initialTab;
-  final ThemeMode themeMode;
+  /// Tests only; normally the user's Appearance setting decides.
+  final ThemeMode? themeMode;
 
   /// Tests and screenshots only; normally the season comes from the Hijri date.
   final Season? seasonOverride;
@@ -53,21 +54,31 @@ class MuslimApp extends StatelessWidget {
           supportedLocales: AppLocalizations.supportedLocales,
           onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
           builder: (context, child) => SeasonScope(
-          season: seasonOverride ?? seasonFor(services.now()),
-          child: PaperBackdrop(
-            // On wide windows (tablet, desktop, web) keep a phone-width
-            // reading column in the middle; the paper fills the sides.
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 640),
-                child: ClipRect(child: child!),
-              ),
-            ),
-          )),
+            season: seasonOverride ?? seasonFor(services.now()),
+            // On a phone every page already carries its own paper, so no second
+            // full-screen layer is drawn. On wide windows (tablet, desktop,
+            // web) a phone-width column sits in the middle and the paper
+            // fills the sides.
+            child: MediaQuery.sizeOf(context).width <= 640
+                ? child!
+                : PaperBackdrop(
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 640),
+                        child: ClipRect(child: child!),
+                      ),
+                    ),
+                  ),
+          ),
           theme: buildTheme(brightness: Brightness.light, languageCode: lang),
           darkTheme:
               buildTheme(brightness: Brightness.dark, languageCode: lang),
-          themeMode: themeMode,
+          themeMode: themeMode ??
+              switch (services.settings.value.themeMode) {
+                'light' => ThemeMode.light,
+                'dark' => ThemeMode.dark,
+                _ => ThemeMode.system,
+              },
           home: Shell(
               services: services, initialIndex: initialTab, onStart: startup),
         );

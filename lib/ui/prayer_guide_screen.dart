@@ -95,23 +95,31 @@ class _GuideCardState extends State<_GuideCard> {
     final ar = Localizations.localeOf(context).languageCode == 'ar';
     final h = widget.h;
     final book = ar ? h.bookNameAr : h.bookName;
+    final claim = ar ? h.claimAr : h.claimEn;
     final english = Text(h.english,
-        maxLines: _open ? null : 5,
+        maxLines: _open ? null : 3,
         overflow: _open ? TextOverflow.visible : TextOverflow.ellipsis,
-        style: AppType('en').reading(c, lang: 'en'));
+        style: AppType('en').reading(c, lang: 'en').copyWith(fontSize: 15));
     final arabic = Text(h.arabic,
         textDirection: TextDirection.rtl,
-        maxLines: _open ? null : 4,
+        maxLines: _open ? null : 3,
         overflow: _open ? TextOverflow.visible : TextOverflow.ellipsis,
-        style: TextStyle(fontFamily: AppType.arabicDisplay, fontSize: 22, height: 1.9, color: c.ink));
+        style: TextStyle(fontFamily: AppType.arabicDisplay, fontSize: 20, height: 1.9, color: c.ink));
     return CreamCard(
       radius: 16,
       padding: const EdgeInsets.all(Space.m),
       onTap: () => setState(() => _open = !_open),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(l.hadithRef(book, '${h.number}'), style: t.labelLarge!.copyWith(color: c.accentText)),
+        // What the Prophet \ufdfa did, in one plain line.
+        Text(claim, style: t.titleMedium!.copyWith(fontWeight: FontWeight.w600, height: 1.4)),
         const SizedBox(height: Space.s),
-        if (ar) ...[arabic, const SizedBox(height: Space.s), english] else ...[english, if (_open) ...[const SizedBox(height: Space.s), arabic]],
+        Divider(height: 1, color: c.line),
+        const SizedBox(height: Space.s),
+        Text(l.prayerGuideConfirms, style: t.labelMedium!.copyWith(color: c.accentText)),
+        const SizedBox(height: 2),
+        Text(l.hadithRef(book, '${h.number}'), style: t.labelLarge!.copyWith(color: c.primary)),
+        const SizedBox(height: Space.xs),
+        if (ar) ...[arabic, const SizedBox(height: Space.xs), if (_open) english] else ...[english, if (_open) ...[const SizedBox(height: Space.s), arabic]],
         if (h.grades.isNotEmpty) ...[
           const SizedBox(height: Space.s),
           Wrap(spacing: Space.s, runSpacing: 4, children: [

@@ -662,6 +662,12 @@ abstract class AppLocalizations {
   /// **'Each point is a hadith from the hadith books, with its source and the scholar who graded it where the data has one. The headings are ours and have not been reviewed.'**
   String get prayerGuideNote;
 
+  /// No description provided for @prayerGuideConfirms.
+  ///
+  /// In en, this message translates to:
+  /// **'What confirms it:'**
+  String get prayerGuideConfirms;
+
   /// No description provided for @prayerGuideTap.
   ///
   /// In en, this message translates to:
@@ -685,6 +691,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No hadith has been selected for this part yet.'**
   String get prayerGuideNoneYet;
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearanceTitle;
+
+  /// No description provided for @appearanceSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow phone'**
+  String get appearanceSystem;
+
+  /// No description provided for @appearanceLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appearanceLight;
+
+  /// No description provided for @appearanceDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceDark;
+
+  /// No description provided for @fullQuranTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Quran'**
+  String get fullQuranTitle;
+
+  /// No description provided for @fullQuranHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from the beginning to the end without leaving the page.'**
+  String get fullQuranHint;
+
+  /// No description provided for @fullQuranContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you stopped'**
+  String get fullQuranContinue;
+
+  /// No description provided for @fullQuranEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the end of the Quran.'**
+  String get fullQuranEnd;
+
+  /// No description provided for @fullQuranAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again from the beginning'**
+  String get fullQuranAgain;
+
+  /// No description provided for @khatmDuaPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The dua for completing the Quran will be added here once its exact wording and its source are confirmed.'**
+  String get khatmDuaPending;
+
+  /// No description provided for @fullQuranJump.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to a surah'**
+  String get fullQuranJump;
 
   /// No description provided for @tasbihTitle.
   ///

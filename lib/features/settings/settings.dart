@@ -25,6 +25,7 @@ class Settings {
     this.lastReadAyah,
     this.ramadan = false,
     this.showTranslations = true,
+    this.themeMode = 'system',
   });
 
   final String? localeCode; // null = follow device
@@ -42,6 +43,9 @@ class Settings {
   /// data). Used for the Umm al-Qura Isha adjustment.
   final bool ramadan;
   final bool showTranslations;
+
+  /// 'system' (follow the phone), 'light' or 'dark'.
+  final String themeMode;
 
   /// (surah, ayah) where the user last read or played, if any.
   (int, int)? get lastRead => lastReadSurah == null
@@ -66,6 +70,7 @@ class Settings {
         lastReadAyah: lastReadAyah,
         ramadan: ramadan,
         showTranslations: showTranslations,
+        themeMode: themeMode,
       );
 
   Settings copyWith({
@@ -81,6 +86,7 @@ class Settings {
     int? lastReadAyah,
     bool? ramadan,
     bool? showTranslations,
+    String? themeMode,
   }) =>
       Settings(
         localeCode: localeCode ?? this.localeCode,
@@ -95,6 +101,7 @@ class Settings {
         lastReadAyah: lastReadAyah ?? this.lastReadAyah,
         ramadan: ramadan ?? this.ramadan,
         showTranslations: showTranslations ?? this.showTranslations,
+        themeMode: themeMode ?? this.themeMode,
       );
 
   Map<String, Object?> toJson() => {
@@ -125,6 +132,7 @@ class Settings {
         'lastReadAyah': lastReadAyah,
         'ramadan': ramadan,
         'showTranslations': showTranslations,
+        'themeMode': themeMode,
       };
 
   static Settings fromJson(Map<String, Object?> j) {
@@ -167,6 +175,7 @@ class Settings {
       lastReadAyah: j['lastReadAyah'] as int?,
       ramadan: j['ramadan'] == true,
       showTranslations: j['showTranslations'] != false,
+      themeMode: const {'light', 'dark'}.contains(j['themeMode']) ? j['themeMode'] as String : 'system',
     );
   }
 }
