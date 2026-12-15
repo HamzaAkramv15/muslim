@@ -25,9 +25,27 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> {
   late int _index = widget.initialIndex;
 
+  /// Tabs are built the first time they are opened and kept afterwards, so
+  /// starting the app no longer builds all five pages at once.
+  late final Set<int> _built = {widget.initialIndex};
+
   @override
   void initState() {
     super.initState();
+    // Decode the pictures every tab uses once the first frame is out, so a
+    // tab opens with its header already in memory.
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      for (final path in const [
+        'assets/images/scenes/watercolor_courtyard.webp',
+        'assets/images/scenes/desert_ruins_oasis.webp',
+        'assets/images/scenes/library_interior.webp',
+        'assets/images/scenes/courtyard_arch_mosque.webp',
+      ]) {
+        if (!mounted) return;
+        await precacheImage(ResizeImage(AssetImage(path), width: 1080), context);
+      }
+    });
     if (widget.onStart != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) widget.onStart!(context);
@@ -35,7 +53,10 @@ class _ShellState extends State<Shell> {
     }
   }
 
-  void _open(int i) => setState(() => _index = i);
+  void _open(int i) => setState(() {
+        _index = i;
+        _built.add(i);
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +70,10 @@ class _ShellState extends State<Shell> {
       LibraryScreen(services: s),
     ];
     return Scaffold(
-      body: SafeArea(top: false, child: IndexedStack(index: _index, children: pages)),
+      body: SafeArea(top: false, child: IndexedStack(index: _index, children: [
+        for (var i = 0; i < pages.length; i++)
+          _built.contains(i) ? pages[i] : const SizedBox.shrink(),
+      ])),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: _open,

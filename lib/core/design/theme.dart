@@ -1,5 +1,7 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
 
+import 'paper.dart';
 import 'tokens.dart';
 import 'typography.dart';
 
@@ -38,6 +40,14 @@ ThemeData buildTheme(
     fontFamily: AppType.ui,
     fontFamilyFallback: type.fallback,
     splashFactory: InkRipple.splashFactory,
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {
+      TargetPlatform.android: PaperPageTransitions(ZoomPageTransitionsBuilder()),
+      TargetPlatform.iOS: PaperPageTransitions(CupertinoPageTransitionsBuilder()),
+      TargetPlatform.macOS: PaperPageTransitions(CupertinoPageTransitionsBuilder()),
+      TargetPlatform.linux: PaperPageTransitions(ZoomPageTransitionsBuilder()),
+      TargetPlatform.windows: PaperPageTransitions(ZoomPageTransitionsBuilder()),
+      TargetPlatform.fuchsia: PaperPageTransitions(ZoomPageTransitionsBuilder()),
+    }),
     dividerColor: c.line,
     dividerTheme: DividerThemeData(color: c.line, thickness: 1, space: 1),
     appBarTheme: AppBarThemeData(

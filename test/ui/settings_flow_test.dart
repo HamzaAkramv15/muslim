@@ -57,13 +57,27 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.tune));
     await tester.pumpAndSettle();
+    // There is no Save button: any change saves itself after a short pause.
     await tester.scrollUntilVisible(
-      find.text('Save'),
+      find.text('Fajr'),
       400,
       scrollable: find.byType(Scrollable).last,
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Save'));
+    final fajrSwitch = find.descendant(
+        of: find.ancestor(of: find.text('Fajr'), matching: find.byType(CreamCard)).first,
+        matching: find.byType(Switch)).first;
+    await tester.tap(fajrSwitch);
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(fajrSwitch);
+    await tester.pump(const Duration(milliseconds: 1000));
+    await tester.pumpAndSettle();
+    // The result note sits at the bottom of the list.
+    await tester.scrollUntilVisible(
+      find.text('Sources and licences'),
+      400,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.pumpAndSettle();
     expect(find.textContaining('Notifications are off'), findsOneWidget);
     expect(find.textContaining('alerts scheduled'), findsNothing);
@@ -143,13 +157,27 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.tune));
     await tester.pumpAndSettle();
+    // There is no Save button: any change saves itself after a short pause.
     await tester.scrollUntilVisible(
-      find.text('Save'),
+      find.text('Fajr'),
       400,
       scrollable: find.byType(Scrollable).last,
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Save'));
+    final fajrSwitch = find.descendant(
+        of: find.ancestor(of: find.text('Fajr'), matching: find.byType(CreamCard)).first,
+        matching: find.byType(Switch)).first;
+    await tester.tap(fajrSwitch);
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(fajrSwitch);
+    await tester.pump(const Duration(milliseconds: 1000));
+    await tester.pumpAndSettle();
+    // The result note sits at the bottom of the list.
+    await tester.scrollUntilVisible(
+      find.text('Sources and licences'),
+      400,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.pumpAndSettle();
     expect(sched.last.length, 60);
     expect(find.textContaining('60 alerts scheduled until'), findsOneWidget);

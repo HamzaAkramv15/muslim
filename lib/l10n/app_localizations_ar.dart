@@ -475,6 +475,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alertStyleSilent => 'صامت';
 
   @override
+  String get alertsAutoSaved => 'يُحفظ تلقائيًا.';
+
+  @override
   String get alertsReliability =>
       'تعتمد التنبيهات على الهاتف: قد تؤخرها أو تلغيها قيود البطارية أو رفض إذن المنبّهات الدقيقة.';
 

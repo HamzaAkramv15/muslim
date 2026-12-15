@@ -872,6 +872,12 @@ abstract class AppLocalizations {
   /// **'Silent'**
   String get alertStyleSilent;
 
+  /// No description provided for @alertsAutoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved automatically.'**
+  String get alertsAutoSaved;
+
   /// No description provided for @alertsReliability.
   ///
   /// In en, this message translates to:

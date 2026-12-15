@@ -93,6 +93,7 @@ class _PaperBackdropState extends State<PaperBackdrop> {
                               ? 'assets/images/frames/bg_app_dark.webp'
                               : 'assets/images/frames/bg_app_light.webp'),
                       fit: BoxFit.cover,
+                      cacheWidth: 1080,
                       gaplessPlayback: true),
                 ),
                 if (grainOn && _tile != null)
@@ -162,5 +163,21 @@ class InsetSurface extends StatelessWidget {
       ),
       child: Padding(padding: padding, child: child),
     );
+  }
+}
+
+
+/// Every page carries its own solid paper. Pages have transparent scaffolds,
+/// so without this the page underneath shows through while a page is opening
+/// or closing and the two overlap like a ghost.
+class PaperPageTransitions extends PageTransitionsBuilder {
+  const PaperPageTransitions(this.inner);
+  final PageTransitionsBuilder inner;
+
+  @override
+  Widget buildTransitions<T>(PageRoute<T> route, BuildContext context,
+      Animation<double> animation, Animation<double> secondaryAnimation, Widget child) {
+    return inner.buildTransitions<T>(
+        route, context, animation, secondaryAnimation, PaperBackdrop(child: child));
   }
 }

@@ -1,4 +1,6 @@
 import 'package:intl/intl.dart' show DateFormat;
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app_services.dart';
@@ -49,6 +51,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   void dispose() {
+    _saveTimer?.cancel();
     _svc.settings.removeListener(_changed);
     super.dispose();
   }
@@ -161,20 +164,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           SectionTitle(l.alertsSetting),
           for (final p in obligatoryPrayers) _alertCard(context, l, c, t, s, p),
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-                Space.page, Space.l, Space.page, Space.s),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: FilledButton(
-                onPressed:
-                    s.place == null || s.method == null ? null : () => _applyAlerts(l),
-                child: Text(l.save),
-              ),
-            ),
-          ),
-          Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.page),
-            child: Text(_alertNote ?? l.alertsReliability, style: t.labelMedium),
+            child: Text('${l.alertsAutoSaved} ${_alertNote ?? l.alertsReliability}', style: t.labelMedium),
           ),
           const SizedBox(height: Space.xl),
           HairlineRow(
@@ -197,8 +188,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
     Prayer.isha
   ];
 
-  void _setAlert(Settings s, Prayer p, AlertSetting a) =>
-      _svc.settings.update(s.copyWith(alerts: {...s.alerts, p: a}));
+  Timer? _saveTimer;
+
+  /// Every change is saved and the alerts re-planned automatically after a
+  /// short pause (so several taps in a row do one update). There is no Save
+  /// button to forget.
+  void _setAlert(Settings s, Prayer p, AlertSetting a) {
+    _svc.settings.update(s.copyWith(alerts: {...s.alerts, p: a}));
+    _saveTimer?.cancel();
+    _saveTimer = Timer(const Duration(milliseconds: 700), () {
+      if (!mounted) return;
+      final cur = _svc.settings.value;
+      if (cur.place == null || cur.method == null) return;
+      _applyAlerts(AppLocalizations.of(context));
+    });
+  }
 
   /// One card per prayer: on/off, which sound (Azan 1, Azan 2, standard or
   /// silent) and the independent five-tick signal.

@@ -18,14 +18,25 @@ abstract class AyahPlayer extends ChangeNotifier {
   bool get playing;
   int? get currentSurah;
   int? get currentAyah;
+
+  /// Plays from [ayah]. With [onlyThis] it stops after that one verse (when the
+  /// recitation allows it: verse-by-verse files and timed surah files).
   Future<void> playFrom({
     required Reciter reciter,
     required Map<int, int> counts,
     required int surah,
     required int ayah,
     AudioDownloader? downloader,
+    bool onlyThis = false,
   });
   Future<void> stop();
+
+  /// Gets things ready before the user taps play (creates the player and
+  /// loads verse timings) so that playback starts without waiting.
+  Future<void> prepare({Reciter? reciter, int? surah, AudioDownloader? downloader}) async {}
+
+  /// True when [reciter] can stop after one verse.
+  bool canPlayOnlyThis(Reciter reciter) => reciter.followsAyah;
 }
 
 AyahPlayer createAyahPlayer() => JustAudioAyahPlayer();
@@ -39,6 +50,7 @@ class JustAudioAyahPlayer extends AyahPlayer {
   int? _firstAyah;
   bool _playing = false;
   List<AyahSpan>? _spans; // timings of the surah file being played
+  int? _stopAtMs; // for "only this verse" on timed surah files
   int? _timedAyah;
   TimingStore? _timings;
 
@@ -63,6 +75,56 @@ class JustAudioAyahPlayer extends AyahPlayer {
           : _firstAyah! + _currentIndex!);
   int? _currentIndex;
 
+  AudioPlayer _ensurePlayer() {
+    var player = _player;
+    if (player != null) return player;
+    player = _player = AudioPlayer();
+    _subs.add(player.currentIndexStream.listen((i) {
+      _currentIndex = i;
+      notifyListeners();
+    }));
+    _subs.add(player.positionStream.listen((pos) {
+      final spans = _spans;
+      if (spans == null) return;
+      final ms = pos.inMilliseconds;
+      final stopAt = _stopAtMs;
+      if (stopAt != null && ms >= stopAt) {
+        _stopAtMs = null;
+        _player?.pause();
+        return;
+      }
+      final a = ayahAt(spans, ms);
+      if (a != _timedAyah) {
+        _timedAyah = a;
+        notifyListeners();
+      }
+    }));
+    _subs.add(player.playingStream.listen((p) {
+      _playing = p;
+      notifyListeners();
+    }));
+    return player;
+  }
+
+  TimingStore _timingStore(AudioDownloader? downloader) => _timings ??= TimingStore(
+      client: http.Client(),
+      cacheDir: downloader == null
+          ? null
+          : Directory('${downloader.root.path}/timings'));
+
+  @override
+  bool canPlayOnlyThis(Reciter reciter) => reciter.followsAyah;
+
+  @override
+  Future<void> prepare({Reciter? reciter, int? surah, AudioDownloader? downloader}) async {
+    _ensurePlayer();
+    final id = reciter?.timingId;
+    if (id != null && surah != null && !kIsWeb) {
+      // Warm the timings cache now; playback will find them ready.
+      unawaited(_timingStore(downloader).load(id, surah));
+    }
+  }
+
   @override
   Future<void> playFrom({
     required Reciter reciter,
@@ -70,61 +132,49 @@ class JustAudioAyahPlayer extends AyahPlayer {
     required int surah,
     required int ayah,
     AudioDownloader? downloader,
+    bool onlyThis = false,
   }) async {
-    var player = _player;
-    if (player == null) {
-      player = _player = AudioPlayer();
-      _subs.add(player.currentIndexStream.listen((i) {
-        _currentIndex = i;
-        notifyListeners();
-      }));
-      _subs.add(player.positionStream.listen((pos) {
-        final spans = _spans;
-        if (spans == null) return;
-        final a = ayahAt(spans, pos.inMilliseconds);
-        if (a != _timedAyah) {
-          _timedAyah = a;
-          notifyListeners();
-        }
-      }));
-      _subs.add(player.playingStream.listen((p) {
-        _playing = p;
-        notifyListeners();
-      }));
-    }
+    final player = _ensurePlayer();
     _surah = surah;
     _spans = null;
     _timedAyah = null;
+    _stopAtMs = null;
     if (reciter.canHighlightAyah) {
       _firstAyah = ayah;
+      final last = onlyThis ? ayah : counts[surah]!;
       final have = downloader?.downloadedAyat(reciter, surah) ?? const <int>{};
-      final sources = <AudioSource>[
-        for (var a = ayah; a <= counts[surah]!; a++)
-          have.contains(a)
-              ? AudioSource.file(downloader!.fileFor(reciter, surah, a).path)
-              : AudioSource.uri(ayahUrl(reciter, counts, surah, a))
-      ];
-      await player.setAudioSources(sources);
-    } else {
-      _firstAyah = null;
-      await player.setAudioSource(_source(
-          downloader?.fileFor(reciter, surah), surahUrl(reciter, surah)));
-      final readId = reciter.timingId;
-      if (readId != null && !kIsWeb) {
-        _timings ??= TimingStore(
-            client: http.Client(),
-            cacheDir: downloader == null
-                ? null
-                : Directory('${downloader.root.path}/timings'));
-        final spans = await _timings!.load(readId, surah);
-        if (spans != null) {
-          _spans = spans;
-          final start = ayah > 1 ? startOf(spans, ayah) : null;
-          if (start != null) await player.seek(Duration(milliseconds: start));
-        }
+      AudioSource src(int a) => have.contains(a)
+          ? AudioSource.file(downloader!.fileFor(reciter, surah, a).path)
+          : AudioSource.uri(ayahUrl(reciter, counts, surah, a));
+      // Start with the first few verses so sound begins at once; the rest of
+      // the queue is added while it plays.
+      final firstBatchEnd = (ayah + 2) < last ? ayah + 2 : last;
+      await player.setAudioSources([for (var a = ayah; a <= firstBatchEnd; a++) src(a)]);
+      unawaited(player.play());
+      if (firstBatchEnd < last) {
+        await player.addAudioSources([for (var a = firstBatchEnd + 1; a <= last; a++) src(a)]);
+      }
+      return;
+    }
+    _firstAyah = null;
+    final readId = reciter.timingId;
+    // Load the timings while the file buffers, instead of one after the other.
+    final timingsFuture = (readId != null && !kIsWeb)
+        ? _timingStore(downloader).load(readId, surah)
+        : Future<List<AyahSpan>?>.value(null);
+    await player.setAudioSource(
+        _source(downloader?.fileFor(reciter, surah), surahUrl(reciter, surah)));
+    final spans = await timingsFuture.timeout(const Duration(seconds: 3), onTimeout: () => null);
+    if (spans != null) {
+      _spans = spans;
+      final start = ayah > 1 ? startOf(spans, ayah) : null;
+      if (start != null) await player.seek(Duration(milliseconds: start));
+      if (onlyThis) {
+        final end = spans.where((e) => e.ayah == ayah).map((e) => e.endMs).firstOrNull;
+        _stopAtMs = end;
       }
     }
-    await player.play();
+    unawaited(player.play());
   }
 
   AudioSource _source(dynamic file, Uri url) {

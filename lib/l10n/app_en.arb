@@ -220,6 +220,7 @@
   "@alertOptionsFor": {"placeholders": {"prayer": {"type": "String"}}},
   "alertStyleStandard": "Standard notification",
   "alertStyleSilent": "Silent",
+  "alertsAutoSaved": "Saved automatically.",
   "alertsReliability": "Alerts depend on the phone: battery limits or denied exact-alarm permission can delay or drop them.",
   "alertsUnsupported": "Scheduled alerts are not supported on this platform.",
   "alertsApplied": "{count} alerts scheduled",

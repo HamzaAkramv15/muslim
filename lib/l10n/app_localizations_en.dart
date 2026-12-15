@@ -476,6 +476,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alertStyleSilent => 'Silent';
 
   @override
+  String get alertsAutoSaved => 'Saved automatically.';
+
+  @override
   String get alertsReliability =>
       'Alerts depend on the phone: battery limits or denied exact-alarm permission can delay or drop them.';
 

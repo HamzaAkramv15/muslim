@@ -220,6 +220,7 @@
   "@alertOptionsFor": {"placeholders": {"prayer": {"type": "String"}}},
   "alertStyleStandard": "إشعار عادي",
   "alertStyleSilent": "صامت",
+  "alertsAutoSaved": "يُحفظ تلقائيًا.",
   "alertsReliability": "تعتمد التنبيهات على الهاتف: قد تؤخرها أو تلغيها قيود البطارية أو رفض إذن المنبّهات الدقيقة.",
   "alertsUnsupported": "التنبيهات المجدولة غير مدعومة على هذه المنصة.",
   "alertsApplied": "تمت جدولة {count} تنبيهاً",

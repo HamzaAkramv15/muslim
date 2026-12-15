@@ -29,6 +29,7 @@ class FakePlayer extends AyahPlayer {
     required int surah,
     required int ayah,
     downloader,
+    bool onlyThis = false,
   }) async {
     playedAyah = ayah;
     notifyListeners();
