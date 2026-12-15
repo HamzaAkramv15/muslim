@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart'
-    show kIsWeb, LicenseEntryWithLineBreaks, LicenseRegistry;
+    show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter/widgets.dart';
@@ -11,7 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import 'app.dart';
 import 'app_services.dart';
 import 'core/time/timezones.dart';
-import 'dev_scene.dart';
+import 'dev_scene_stub.dart' if (dart.library.io) 'dev_scene.dart';
 import 'data/app_database.dart';
 import 'features/audio/downloader.dart';
 import 'features/notifications/alert_scheduler.dart';
@@ -36,13 +36,14 @@ Future<void> main() async {
 Future<Widget> _boot() async {
   final scene = await devSceneApp();
   if (scene != null) return scene;
-  if (kIsWeb) {
-    // Web storage (sqlite3.wasm and drift_worker.js) is not set up yet.
-    return const DataErrorApp(
-        message: 'The web version is not ready yet. Please use the Android, iOS or desktop app.');
-  }
   try {
-    final db = AppDatabase(driftDatabase(name: 'muslim'));
+    final db = AppDatabase(driftDatabase(
+        name: 'muslim',
+        // Web needs these two files in web/ (see docs/sources/registry.yaml,
+        // ids drift-web-sqlite3-wasm and drift-web-worker).
+        web: DriftWebOptions(
+            sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+            driftWorker: Uri.parse('drift_worker.js'))));
     AudioDownloader? downloader;
     try {
       final dir = await getApplicationDocumentsDirectory();

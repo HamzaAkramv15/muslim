@@ -783,6 +783,38 @@ sources:
     redistribution_allowed: true
     bundle_offline: true
     review_status: "unreviewed"
+  - id: "drift-web-sqlite3-wasm"
+    title: "SQLite compiled to WebAssembly (drift web)"
+    kind: "package"
+    author: "Simon Binder (drift) and the SQLite project"
+    edition: "drift 2.36.0 release asset"
+    url: "https://github.com/simolus3/drift/releases/tag/drift-2.36.0"
+    licence: "MIT (drift LICENSE read in the pub package); SQLite is public domain"
+    retrieved: "2026-12-15"
+    provides: "SQLite for the browser. Stored as web/sqlite3.wasm, sha256 e7451780e78c56ff864fe9317a0fbcd6aeb2e8de3beba7f5efd963202f7ec3d9."
+    limitations: "Downloaded from the release page; the builder did not rebuild it from source. Web build compiles but has not been run in a browser yet."
+    offline: true
+    update_policy: "Replace both web files together when drift is upgraded"
+    fallback: "Native apps are unaffected; web shows the data error page without them"
+    redistribution_allowed: true
+    bundle_offline: true
+    review_status: "unreviewed"
+  - id: "drift-web-worker"
+    title: "drift shared worker (web)"
+    kind: "package"
+    author: "Simon Binder (drift) and the SQLite project"
+    edition: "drift 2.36.0 release asset"
+    url: "https://github.com/simolus3/drift/releases/tag/drift-2.36.0"
+    licence: "MIT (drift LICENSE read in the pub package); SQLite is public domain"
+    retrieved: "2026-12-15"
+    provides: "Worker that shares the database across tabs. Stored as web/drift_worker.js, sha256 cebb509de894b51b0d3afb424a4c7576de42f0b0929a2f9fa83711fc029ff46d."
+    limitations: "Downloaded from the release page; the builder did not rebuild it from source. Web build compiles but has not been run in a browser yet."
+    offline: true
+    update_policy: "Replace both web files together when drift is upgraded"
+    fallback: "Native apps are unaffected; web shows the data error page without them"
+    redistribution_allowed: true
+    bundle_offline: true
+    review_status: "unreviewed"
   - id: "noaa-wmm"
     title: "NOAA World Magnetic Model"
     kind: "other"
