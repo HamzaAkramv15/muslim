@@ -46,7 +46,16 @@ class MuslimApp extends StatelessWidget {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
-          builder: (context, child) => PaperBackdrop(child: child!),
+          builder: (context, child) => PaperBackdrop(
+            // On wide windows (tablet, desktop, web) keep a phone-width
+            // reading column in the middle; the paper fills the sides.
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
+                child: ClipRect(child: child!),
+              ),
+            ),
+          ),
           theme: buildTheme(brightness: Brightness.light, languageCode: lang),
           darkTheme:
               buildTheme(brightness: Brightness.dark, languageCode: lang),

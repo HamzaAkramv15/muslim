@@ -318,4 +318,35 @@ void main() {
       await t.pumpAndSettle();
     });
   });
+
+  testWidgets('24 wide window', (t) async {
+    unmountOnTearDown(t);
+    final s = await t.runAsync(() async {
+      final x = await testServices(settings: base);
+      await preloadTranslations(x);
+      return x;
+    });
+    final key = GlobalKey();
+    await t.binding.setSurfaceSize(const Size(1280, 800));
+    await t.pumpWidget(Directionality(
+        textDirection: TextDirection.ltr,
+        child: RepaintBoundary(
+            key: key,
+            child: SizedBox(
+                width: 1280,
+                height: 800,
+                child: MuslimApp(
+                    services: s!,
+                    locale: const Locale('en'),
+                    themeMode: ThemeMode.light)))));
+    await t.pumpAndSettle();
+    await t.runAsync(() async {
+      final ctx = t.element(find.byType(Scaffold).first);
+      for (final f in Directory('assets/images/scenes').listSync()) {
+        await precacheImage(AssetImage(f.path), ctx);
+      }
+    });
+    await t.pumpAndSettle();
+    await shot(t, key, '24-wide-window-desktop');
+  });
 }
