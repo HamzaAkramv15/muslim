@@ -37,3 +37,9 @@ String hijriLabel(HijriDay d, String languageCode) {
   final names = languageCode == 'ar' ? hijriMonthsAr : hijriMonthsEn;
   return '${d.day} ${names[d.month - 1]} ${d.year}';
 }
+
+
+/// Ramadan is read from the calculated Hijri calendar (Umm al-Qura): the 9th
+/// month. It only changes the Isha rule of methods that have one (Umm al-Qura),
+/// so a one-day difference from local moon sighting has a small effect.
+bool isRamadanOn(DateTime localDate) => hijriFor(localDate)?.month == 9;

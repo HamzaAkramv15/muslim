@@ -332,6 +332,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'التفسير: مجموعة tafsir-api المفتوحة (MIT) المأخوذة من quran.com. غير مراجَعة.';
 
   @override
+  String get seasonRamadan => 'رمضان مبارك';
+
+  @override
+  String get seasonEid => 'عيد مبارك';
+
+  @override
+  String get seasonHajj => 'لبيك اللهم لبيك';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

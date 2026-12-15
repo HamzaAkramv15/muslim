@@ -1,6 +1,5 @@
 import 'dart:ui' as ui;
 
-import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:timezone/timezone.dart' as tz;
 
@@ -24,8 +23,7 @@ int? motifIndex(Prayer? next) {
   return i < 0 ? null : i;
 }
 
-String _hm(BuildContext context, DateTime t) =>
-    latinDigits(DateFormat.Hm(Localizations.localeOf(context).toString()).format(t));
+String _hm(BuildContext context, DateTime t) => timeLabel(context, t);
 
 /// The prayer overview: the one bold element on Home and Prayer. A forest
 /// band that bleeds off the leading edge, with the next prayer set large and

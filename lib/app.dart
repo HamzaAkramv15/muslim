@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app_services.dart';
 import 'core/design/paper.dart';
+import 'core/design/season_scope.dart';
+import 'features/calendar/season.dart';
 import 'core/design/theme.dart';
 import 'l10n/app_localizations.dart';
 import 'ui/shell.dart';
@@ -18,12 +20,16 @@ class MuslimApp extends StatelessWidget {
     this.initialTab = 0,
     this.themeMode = ThemeMode.system,
     this.startup,
+    this.seasonOverride,
   });
 
   final AppServices services;
   final Locale? locale;
   final int initialTab;
   final ThemeMode themeMode;
+
+  /// Tests and screenshots only; normally the season comes from the Hijri date.
+  final Season? seasonOverride;
 
   /// Runs once after the first frame (development scenes only).
   final Future<void> Function(BuildContext)? startup;
@@ -46,7 +52,9 @@ class MuslimApp extends StatelessWidget {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
-          builder: (context, child) => PaperBackdrop(
+          builder: (context, child) => SeasonScope(
+          season: seasonOverride ?? seasonFor(services.now()),
+          child: PaperBackdrop(
             // On wide windows (tablet, desktop, web) keep a phone-width
             // reading column in the middle; the paper fills the sides.
             child: Center(
@@ -55,7 +63,7 @@ class MuslimApp extends StatelessWidget {
                 child: ClipRect(child: child!),
               ),
             ),
-          ),
+          )),
           theme: buildTheme(brightness: Brightness.light, languageCode: lang),
           darkTheme:
               buildTheme(brightness: Brightness.dark, languageCode: lang),

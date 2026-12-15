@@ -1,3 +1,4 @@
+import '../calendar/hijri_date.dart';
 import '../settings/settings.dart';
 import 'alert_planner.dart';
 import 'alert_scheduler.dart';
@@ -34,7 +35,6 @@ class AlertCoordinator {
             : '${s.place!.latitude},${s.place!.longitude},${s.place!.timeZone}',
         s.methodId ?? '',
         s.asr.name,
-        '${s.ramadan}',
         for (final e in s.alerts.entries)
           '${e.key.name}:${e.value.enabled}:${e.value.style.name}:${e.value.reminderMinutes}',
       ].join('|');
@@ -61,7 +61,7 @@ class AlertCoordinator {
       nowUtc: nowUtc,
       settings: settings.alerts,
       asr: settings.asr,
-      isRamadan: (_) => settings.ramadan,
+      isRamadan: isRamadanOn,
     );
     final report = await scheduler.replaceAll(plan, title: title, body: body);
     return ReplanResult(

@@ -6,6 +6,7 @@ import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../core/time/timezones.dart';
+import '../features/calendar/hijri_date.dart';
 import '../features/prayer/prayer_tracker.dart';
 import '../features/prayer/schedule_service.dart';
 import '../l10n/app_localizations.dart';
@@ -86,7 +87,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
           day: day.day,
           method: s.method!,
           asr: s.asr,
-          isRamadan: s.ramadan);
+          isRamadan: isRamadanOn(day));
       final todaySched = scheduleFor(
           place: place,
           year: base.year,
@@ -94,7 +95,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
           day: base.day,
           method: s.method!,
           asr: s.asr,
-          isRamadan: s.ramadan);
+          isRamadan: isRamadanOn(base));
       final tracker = PrayerTracker(svc.db);
       final dayKey = PrayerTracker.dayKey(day.year, day.month, day.day);
       final next = nextPrayer(
@@ -102,7 +103,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
           method: s.method!,
           nowUtc: nowUtc,
           asr: s.asr,
-          isRamadan: s.ramadan);
+          isRamadan: isRamadanOn(base));
       children.addAll([
         PrayerPanel(
           next: next,

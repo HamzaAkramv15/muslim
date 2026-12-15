@@ -614,6 +614,24 @@ abstract class AppLocalizations {
   /// **'Explanations (tafsir): the open tafsir-api dataset (MIT), taken from quran.com. Not reviewed.'**
   String get tafsirCredit;
 
+  /// No description provided for @seasonRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan Mubarak'**
+  String get seasonRamadan;
+
+  /// No description provided for @seasonEid.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid Mubarak'**
+  String get seasonEid;
+
+  /// No description provided for @seasonHajj.
+  ///
+  /// In en, this message translates to:
+  /// **'Labbayk Allahumma Labbayk'**
+  String get seasonHajj;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

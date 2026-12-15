@@ -1,4 +1,5 @@
-import 'package:material_ui/material_ui.dart' show BuildContext, Localizations;
+import 'package:intl/intl.dart' show DateFormat;
+import 'package:material_ui/material_ui.dart' show BuildContext, Localizations, MediaQuery;
 
 import '../features/notifications/alert_planner.dart';
 import '../features/quran/surah_info.dart';
@@ -68,3 +69,12 @@ String verseRef(BuildContext context, SurahInfo s, int ayah) =>
 /// Reciter name in the app language when the catalogue has an Arabic name.
 String reciterLabel(BuildContext context, String english, String? arabic) =>
     Localizations.localeOf(context).languageCode == 'ar' && arabic != null ? arabic : english;
+
+
+/// Clock time in the phone's own style: 24-hour when the phone is set to it,
+/// otherwise 12-hour with AM/PM. Digits are always Western.
+String timeLabel(BuildContext context, DateTime t) {
+  final locale = Localizations.localeOf(context).toString();
+  final h24 = MediaQuery.alwaysUse24HourFormatOf(context);
+  return latinDigits((h24 ? DateFormat.Hm(locale) : DateFormat.jm(locale)).format(t));
+}

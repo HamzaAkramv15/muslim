@@ -3,6 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/calendar/season.dart';
+import 'season_scope.dart';
 import 'tokens.dart';
 
 /// The page itself: warm paper that drifts slightly darker toward the bottom,
@@ -81,9 +83,11 @@ class _PaperBackdropState extends State<PaperBackdrop> {
           Positioned.fill(
             child: ExcludeSemantics(
               child: Image.asset(
-                  Theme.of(context).brightness == Brightness.dark
-                      ? 'assets/images/frames/bg_app_dark.webp'
-                      : 'assets/images/frames/bg_app_light.webp',
+                  SeasonScope.of(context).background(
+                          dark: Theme.of(context).brightness == Brightness.dark) ??
+                      (Theme.of(context).brightness == Brightness.dark
+                          ? 'assets/images/frames/bg_app_dark.webp'
+                          : 'assets/images/frames/bg_app_light.webp'),
                   fit: BoxFit.cover,
                   gaplessPlayback: true),
             ),

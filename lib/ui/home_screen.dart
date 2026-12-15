@@ -18,7 +18,9 @@ import 'method_picker.dart';
 import 'prayer_widgets.dart';
 import 'reader_screen.dart';
 import 'search_screen.dart';
+import '../core/design/season_scope.dart';
 import '../features/calendar/hijri_date.dart';
+import '../features/calendar/season.dart';
 import 'khatm_screen.dart';
 import 'settings_screen.dart';
 import 'tasbih_screen.dart';
@@ -70,6 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final locale = Localizations.localeOf(context);
     final nowUtc = svc.now().toUtc();
     final c = context.colors;
+    final season = SeasonScope.of(context);
     final type = AppType(locale.languageCode);
 
     final loc = s.place == null ? null : locationFor(s.place!.timeZone);
@@ -96,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
         method: s.method!,
         nowUtc: nowUtc,
         asr: s.asr,
-        isRamadan: s.ramadan,
+        isRamadan: isRamadanOn(localNow),
       );
       final today = scheduleFor(
         place: s.place!,
@@ -105,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
         day: localNow.day,
         method: s.method!,
         asr: s.asr,
-        isRamadan: s.ramadan,
+        isRamadan: isRamadanOn(localNow),
       );
       card = _nextCard(
         context,
@@ -127,11 +130,13 @@ class _HomeScreenState extends State<HomeScreen> {
           clipBehavior: Clip.none,
           children: [
             SceneHeader(
-              image: Theme.of(context).brightness == Brightness.dark
-                  ? 'assets/images/scenes/night_arch_crescent.webp'
-                  : 'assets/images/scenes/arch_sunset_plaza.webp',
+              image: season.scene ??
+                  (Theme.of(context).brightness == Brightness.dark
+                      ? 'assets/images/scenes/night_arch_crescent.webp'
+                      : 'assets/images/scenes/arch_sunset_plaza.webp'),
               height: 330 + top,
-              alignment: const Alignment(0, -0.3),
+              scrim: season == Season.none ? 0 : 0.34,
+              alignment: season == Season.none ? const Alignment(0, -0.3) : const Alignment(0, 0.1),
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(
                   Space.page,
@@ -160,17 +165,34 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                     const Spacer(),
-                    Text(
-                      'السلام عليكم',
-                      style: TextStyle(
-                        fontFamily: AppType.arabicDisplay,
-                        fontSize: 40,
-                        height: 1.4,
-                        color: c.ink,
+                    if (season != Season.none)
+                      Text(
+                        switch (season) {
+                          Season.ramadan => l.seasonRamadan,
+                          Season.hajj => l.seasonHajj,
+                          _ => l.seasonEid,
+                        },
+                        style: type.arabic
+                            ? TextStyle(
+                                fontFamily: AppType.arabicDisplay,
+                                fontSize: 42,
+                                height: 1.4,
+                                color: const Color(0xFFF7F0DF))
+                            : type.editorialTitle(c, size: 36, color: const Color(0xFFF7F0DF)),
+                      )
+                    else ...[
+                      Text(
+                        'السلام عليكم',
+                        style: TextStyle(
+                          fontFamily: AppType.arabicDisplay,
+                          fontSize: 40,
+                          height: 1.4,
+                          color: c.ink,
+                        ),
                       ),
-                    ),
-                    if (!type.arabic)
-                      Text(l.greetingPeace, style: type.editorialDeck(c)),
+                      if (!type.arabic)
+                        Text(l.greetingPeace, style: type.editorialDeck(c)),
+                    ],
                     const SizedBox(height: Space.xs),
                     Text(
                       latinDigits(
@@ -240,7 +262,6 @@ class _HomeScreenState extends State<HomeScreen> {
   ) {
     final remaining = next.utc.difference(nowUtc);
     final h = remaining.inHours, m = remaining.inMinutes % 60;
-    final fmt = DateFormat.Hm(Localizations.localeOf(context).toString());
     final five = [
       for (final p in obligatory)
         today.entries.where((e) => e.prayer == p).firstOrNull,
@@ -320,7 +341,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          latinDigits(fmt.format(e.local)),
+                          timeLabel(context, e.local),
                           textDirection: ui.TextDirection.ltr,
                           style: type
                               .label(c)

@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:muslim/app.dart';
+import 'package:muslim/features/calendar/season.dart';
 import 'package:muslim/features/tafsir/tafsir_store.dart';
 import 'package:muslim/ui/study_sheet.dart';
 import 'package:muslim/data/app_database.dart';
@@ -62,6 +63,7 @@ void main() {
     int tab = 0,
     ThemeMode mode = ThemeMode.light,
     bool bookmarks = false,
+    Season? season,
     Future<void> Function(WidgetTester)? after,
   }) async {
     unmountOnTearDown(tester);
@@ -92,6 +94,7 @@ void main() {
           locale: Locale(locale),
           initialTab: tab,
           themeMode: mode,
+          seasonOverride: season,
         ),
       ),
     );
@@ -537,4 +540,32 @@ void main() {
   testWidgets('39 study translations', (t) async => studyScene(t, '39-study-translations', translationsTab: true));
   testWidgets('40 study explanation arabic dark', (t) async =>
       studyScene(t, '40-study-explanation-arabic-dark', locale: 'ar', mode: ThemeMode.dark));
+
+  testWidgets('41 alert settings', (t) async {
+    await scene(t, '41-alert-settings', base, after: (t) async {
+      await t.tap(find.byIcon(Icons.tune));
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.text('Fajr'), 500,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.byType(Switch).first);
+      await t.pumpAndSettle();
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -200));
+      await t.pumpAndSettle();
+    });
+  });
+
+  for (final (name, season, locale, mode) in [
+    ('42-season-ramadan-light-en', Season.ramadan, 'en', ThemeMode.light),
+    ('43-season-ramadan-dark-ar', Season.ramadan, 'ar', ThemeMode.dark),
+    ('44-season-eid-light-en', Season.eidFitr, 'en', ThemeMode.light),
+    ('45-season-eid-dark-ar', Season.eidAdha, 'ar', ThemeMode.dark),
+    ('46-season-hajj-light-en', Season.hajj, 'en', ThemeMode.light),
+    ('47-season-hajj-dark-ar', Season.hajj, 'ar', ThemeMode.dark),
+    ('48-season-none-normal-day', Season.none, 'en', ThemeMode.light),
+  ]) {
+    testWidgets(name, (t) async {
+      await scene(t, name, base, season: season, locale: locale, mode: mode);
+    });
+  }
 }
