@@ -13,6 +13,7 @@ import '../l10n/app_localizations.dart';
 import 'labels.dart';
 import 'location_picker.dart';
 import 'method_picker.dart';
+import 'prayer_guide_screen.dart';
 import 'prayer_widgets.dart';
 import 'qibla_screen.dart';
 import 'search_screen.dart';
@@ -141,7 +142,9 @@ class _PrayerScreenState extends State<PrayerScreen> {
                   schedule: sched,
                   highlight: _dayOffset == 0 ? next.prayer : null,
                   done: done,
-                  onToggle: (p) => tracker.toggle(dayKey, p)),
+                  onToggle: (p) => tracker.toggle(dayKey, p),
+                  onOpen: (p) => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => PrayerGuideScreen(prayer: p)))),
               Padding(
                 padding: const EdgeInsets.fromLTRB(Space.page, Space.s, Space.page, 0),
                 child: Text(

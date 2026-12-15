@@ -632,6 +632,60 @@ abstract class AppLocalizations {
   /// **'Labbayk Allahumma Labbayk'**
   String get seasonHajj;
 
+  /// No description provided for @prayerGuideSunnah.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunnah prayers'**
+  String get prayerGuideSunnah;
+
+  /// No description provided for @prayerGuideRecited.
+  ///
+  /// In en, this message translates to:
+  /// **'What the Prophet ﷺ recited'**
+  String get prayerGuideRecited;
+
+  /// No description provided for @prayerGuideReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and virtues'**
+  String get prayerGuideReminders;
+
+  /// No description provided for @prayerGuideAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After the prayer'**
+  String get prayerGuideAfter;
+
+  /// No description provided for @prayerGuideNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each point is a hadith from the hadith books, with its source and the scholar who graded it where the data has one. The headings are ours and have not been reviewed.'**
+  String get prayerGuideNote;
+
+  /// No description provided for @prayerGuideTap.
+  ///
+  /// In en, this message translates to:
+  /// **'About this prayer'**
+  String get prayerGuideTap;
+
+  /// No description provided for @prayerGuideMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the full hadith'**
+  String get prayerGuideMore;
+
+  /// No description provided for @prayerGuideLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get prayerGuideLess;
+
+  /// No description provided for @prayerGuideNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No hadith has been selected for this part yet.'**
+  String get prayerGuideNoneYet;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

@@ -342,6 +342,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seasonHajj => 'Labbayk Allahumma Labbayk';
 
   @override
+  String get prayerGuideSunnah => 'Sunnah prayers';
+
+  @override
+  String get prayerGuideRecited => 'What the Prophet ﷺ recited';
+
+  @override
+  String get prayerGuideReminders => 'Reminders and virtues';
+
+  @override
+  String get prayerGuideAfter => 'After the prayer';
+
+  @override
+  String get prayerGuideNote =>
+      'Each point is a hadith from the hadith books, with its source and the scholar who graded it where the data has one. The headings are ours and have not been reviewed.';
+
+  @override
+  String get prayerGuideTap => 'About this prayer';
+
+  @override
+  String get prayerGuideMore => 'Read the full hadith';
+
+  @override
+  String get prayerGuideLess => 'Show less';
+
+  @override
+  String get prayerGuideNoneYet =>
+      'No hadith has been selected for this part yet.';
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override

@@ -341,6 +341,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get seasonHajj => 'لبيك اللهم لبيك';
 
   @override
+  String get prayerGuideSunnah => 'سنن الصلاة';
+
+  @override
+  String get prayerGuideRecited => 'ما كان النبي ﷺ يقرأ';
+
+  @override
+  String get prayerGuideReminders => 'تذكير وفضائل';
+
+  @override
+  String get prayerGuideAfter => 'بعد الصلاة';
+
+  @override
+  String get prayerGuideNote =>
+      'كل نقطة حديث من كتب الحديث مع مصدره واسم العالم الذي حكم عليه إن وُجد في البيانات. العناوين من عندنا ولم تُراجَع.';
+
+  @override
+  String get prayerGuideTap => 'عن هذه الصلاة';
+
+  @override
+  String get prayerGuideMore => 'اقرأ الحديث كاملًا';
+
+  @override
+  String get prayerGuideLess => 'عرض أقل';
+
+  @override
+  String get prayerGuideNoneYet => 'لم يُختر حديث لهذا الجزء بعد.';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

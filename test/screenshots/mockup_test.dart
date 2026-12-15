@@ -9,7 +9,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:muslim/app.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:muslim/features/calendar/season.dart';
+import 'package:muslim/features/prayer/prayer_guide.dart';
 import 'package:muslim/features/tafsir/tafsir_store.dart';
 import 'package:muslim/ui/study_sheet.dart';
 import 'package:muslim/data/app_database.dart';
@@ -566,6 +568,24 @@ void main() {
   ]) {
     testWidgets(name, (t) async {
       await scene(t, name, base, season: season, locale: locale, mode: mode);
+    });
+  }
+
+  for (final (name, loc, mode, row) in [
+    ('49-prayer-guide-fajr-en', 'en', ThemeMode.light, 'Fajr'),
+    ('50-prayer-guide-isha-ar-dark', 'ar', ThemeMode.dark, 'العشاء'),
+  ]) {
+    testWidgets(name, (t) async {
+      await scene(t, name, base, tab: 3, locale: loc, mode: mode, after: (t) async {
+        await t.runAsync(() => loadPrayerGuides(rootBundle));
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
+        await t.pumpAndSettle();
+        await t.tap(find.text(row).last);
+        // Step through the page transition instead of waiting for "settled".
+        for (var i = 0; i < 6; i++) {
+          await t.pump(const Duration(milliseconds: 250));
+        }
+      });
     });
   }
 }

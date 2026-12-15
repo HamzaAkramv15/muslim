@@ -223,13 +223,17 @@ class PrayerDayList extends StatelessWidget {
       required this.schedule,
       this.highlight,
       this.done = const {},
-      this.onToggle});
+      this.onToggle,
+      this.onOpen});
   final DaySchedule schedule;
   final Prayer? highlight;
 
   /// Prayers the user has marked as prayed on this day (private).
   final Set<Prayer> done;
   final void Function(Prayer)? onToggle;
+
+  /// Opens the guide for a prayer (sunnah, what the Prophet recited).
+  final void Function(Prayer)? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -244,7 +248,10 @@ class PrayerDayList extends StatelessWidget {
             final hi = p == highlight;
             return cascade(i, Padding(
               padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 3),
-              child: Container(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onOpen == null || p == Prayer.sunrise ? null : () => onOpen!(p),
+                child: Container(
               decoration: BoxDecoration(
                   color: hi ? c.mist : c.surface,
                   borderRadius: BorderRadius.circular(16),
@@ -298,7 +305,7 @@ class PrayerDayList extends StatelessWidget {
                     ),
                 ],
               ),
-            )));
+            ))));
           }),
       ],
     );
