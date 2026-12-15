@@ -38,3 +38,5 @@ SCREENSHOT NOTE: screenshots come from test/screenshots/mockup_test.dart (real s
 RECOVERY (2026-12-15): an interrupted session lost some edits (pubspec image assets + icon config, PageHeader hero, HairlineRow cards, reader cartouche/dividers, story cover). Re-applied: pubspec, PageHeader, HairlineRow, story cover. Reader still to redo. LESSON: after every edit batch, run analyze + tests and write a ledger line.
 RECOVERY DONE: pubspec, PageHeader, HairlineRow, story cover, reader plate/dividers/appbar re-applied; declination (geomag WMM-2015, approximate, disclosed in UI) + smooth compass dial added. 185 tests pass.
 RECOVERY: palette tokens re-applied (cream/forest/gold). Always verify with screenshots after a restart.
+SAVED: local git repo initialised (no remote) and first checkpoint committed 2026-12-15. Commit after each milestone.
+TASBIH (2026-12-15): lib/features/tasbih + lib/ui/tasbih_screen.dart, no religious text, user-chosen target (33/99/100/none), stored on device, 3 logic tests, Home index row, screenshot 23. NEXT: Hijri date (calculated, labelled), web DB assets, desktop audio.

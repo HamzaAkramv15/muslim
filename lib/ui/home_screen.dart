@@ -19,6 +19,7 @@ import 'prayer_widgets.dart';
 import 'reader_screen.dart';
 import 'search_screen.dart';
 import 'settings_screen.dart';
+import 'tasbih_screen.dart';
 
 /// Home is a personal front page, not a dashboard: a quiet greeting, the day
 /// drawn to scale, a ribbon for where you stopped, one editorial spread for
@@ -640,6 +641,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         line(l.navQuran, l.learnTodayQuran, onTap: () => widget.onOpenTab(1)),
         line(l.navPrayer, l.learnTodayPrayer, onTap: () => widget.onOpenTab(3)),
+        line(l.tasbihTitle, l.tasbihHint,
+            onTap: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const TasbihScreen()))),
         line(
           '${l.learnSeerah}, ${l.learnHadith}, ${l.learnSunnah}',
           l.learnPending,

@@ -154,6 +154,36 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا توجد بوصلة في هذا الجهاز. استعمل الزاوية أعلاه مع خريطة أو بوصلة.';
 
   @override
+  String get tasbihTitle => 'عدّاد التسبيح';
+
+  @override
+  String get tasbihHint => 'عدّاد بسيط. أنت تختار العدد المطلوب.';
+
+  @override
+  String get tasbihTap => 'اضغط للعد';
+
+  @override
+  String get tasbihTarget => 'العدد المطلوب';
+
+  @override
+  String get tasbihNoTarget => 'بلا حد';
+
+  @override
+  String get tasbihReached => 'اكتمل العدد';
+
+  @override
+  String get tasbihReset => 'إعادة';
+
+  @override
+  String tasbihOf(int target) {
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return 'من $targetString';
+  }
+
+  @override
   String qiblaDeclinationNote(String degrees) {
     return 'تم التصحيح للانحراف المغناطيسي ($degrees درجة) بنموذج تقريبي، وقد يبقى خطأ درجة أو أكثر. ابتعد عن المعادن والأجهزة.';
   }

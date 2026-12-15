@@ -90,6 +90,22 @@
     }
   },
   "qiblaNoCompass": "لا توجد بوصلة في هذا الجهاز. استعمل الزاوية أعلاه مع خريطة أو بوصلة.",
+  "tasbihTitle": "عدّاد التسبيح",
+  "tasbihHint": "عدّاد بسيط. أنت تختار العدد المطلوب.",
+  "tasbihTap": "اضغط للعد",
+  "tasbihTarget": "العدد المطلوب",
+  "tasbihNoTarget": "بلا حد",
+  "tasbihReached": "اكتمل العدد",
+  "tasbihReset": "إعادة",
+  "tasbihOf": "من {target}",
+  "@tasbihOf": {
+    "placeholders": {
+      "target": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "qiblaDeclinationNote": "تم التصحيح للانحراف المغناطيسي ({degrees} درجة) بنموذج تقريبي، وقد يبقى خطأ درجة أو أكثر. ابتعد عن المعادن والأجهزة.",
   "@qiblaDeclinationNote": {
     "placeholders": {

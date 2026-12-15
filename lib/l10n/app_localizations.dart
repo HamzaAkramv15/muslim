@@ -332,6 +332,54 @@ abstract class AppLocalizations {
   /// **'No compass on this device. Use the bearing above with a map or a physical compass.'**
   String get qiblaNoCompass;
 
+  /// No description provided for @tasbihTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih counter'**
+  String get tasbihTitle;
+
+  /// No description provided for @tasbihHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A simple counter. You choose the target.'**
+  String get tasbihHint;
+
+  /// No description provided for @tasbihTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to count'**
+  String get tasbihTap;
+
+  /// No description provided for @tasbihTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get tasbihTarget;
+
+  /// No description provided for @tasbihNoTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get tasbihNoTarget;
+
+  /// No description provided for @tasbihReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Target reached'**
+  String get tasbihReached;
+
+  /// No description provided for @tasbihReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get tasbihReset;
+
+  /// No description provided for @tasbihOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {target}'**
+  String tasbihOf(int target);
+
   /// No description provided for @qiblaDeclinationNote.
   ///
   /// In en, this message translates to:

@@ -155,6 +155,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'No compass on this device. Use the bearing above with a map or a physical compass.';
 
   @override
+  String get tasbihTitle => 'Tasbih counter';
+
+  @override
+  String get tasbihHint => 'A simple counter. You choose the target.';
+
+  @override
+  String get tasbihTap => 'Tap to count';
+
+  @override
+  String get tasbihTarget => 'Target';
+
+  @override
+  String get tasbihNoTarget => 'None';
+
+  @override
+  String get tasbihReached => 'Target reached';
+
+  @override
+  String get tasbihReset => 'Reset';
+
+  @override
+  String tasbihOf(int target) {
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return 'of $targetString';
+  }
+
+  @override
   String qiblaDeclinationNote(String degrees) {
     return 'Corrected for magnetic declination ($degrees degrees) with an approximate model. It can still be off by a degree or more. Keep away from metal and electronics.';
   }

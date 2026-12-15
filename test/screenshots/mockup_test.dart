@@ -303,4 +303,19 @@ void main() {
       after: (t) => openReader(t, 'Al-Ikhlaas'),
     );
   });
+
+  testWidgets('22 tasbih', (t) async {
+    await scene(t, '23-tasbih', base, after: (t) async {
+      await t.scrollUntilVisible(find.text('Tasbih counter'), 300,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Tasbih counter'));
+      await t.pumpAndSettle();
+      for (var i = 0; i < 21; i++) {
+        await t.tapAt(const Offset(215, 330));
+        await t.pump(const Duration(milliseconds: 20));
+      }
+      await t.pumpAndSettle();
+    });
+  });
 }

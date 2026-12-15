@@ -90,6 +90,22 @@
     }
   },
   "qiblaNoCompass": "No compass on this device. Use the bearing above with a map or a physical compass.",
+  "tasbihTitle": "Tasbih counter",
+  "tasbihHint": "A simple counter. You choose the target.",
+  "tasbihTap": "Tap to count",
+  "tasbihTarget": "Target",
+  "tasbihNoTarget": "None",
+  "tasbihReached": "Target reached",
+  "tasbihReset": "Reset",
+  "tasbihOf": "of {target}",
+  "@tasbihOf": {
+    "placeholders": {
+      "target": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "qiblaDeclinationNote": "Corrected for magnetic declination ({degrees} degrees) with an approximate model. It can still be off by a degree or more. Keep away from metal and electronics.",
   "@qiblaDeclinationNote": {
     "placeholders": {
