@@ -154,6 +154,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا توجد بوصلة في هذا الجهاز. استعمل الزاوية أعلاه مع خريطة أو بوصلة.';
 
   @override
+  String get hijriCalculated => 'حساب أم القرى';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

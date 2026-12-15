@@ -155,6 +155,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No compass on this device. Use the bearing above with a map or a physical compass.';
 
   @override
+  String get hijriCalculated => 'calculated, Umm al-Qura';
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override

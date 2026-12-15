@@ -332,6 +332,12 @@ abstract class AppLocalizations {
   /// **'No compass on this device. Use the bearing above with a map or a physical compass.'**
   String get qiblaNoCompass;
 
+  /// No description provided for @hijriCalculated.
+  ///
+  /// In en, this message translates to:
+  /// **'calculated, Umm al-Qura'**
+  String get hijriCalculated;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

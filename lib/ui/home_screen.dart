@@ -18,6 +18,7 @@ import 'method_picker.dart';
 import 'prayer_widgets.dart';
 import 'reader_screen.dart';
 import 'search_screen.dart';
+import '../features/calendar/hijri_date.dart';
 import 'settings_screen.dart';
 import 'tasbih_screen.dart';
 
@@ -177,7 +178,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       style: type.metadata(c),
                     ),
-                    const SizedBox(height: Space.xxl + Space.s),
+                    Builder(builder: (_) {
+                      final hd = hijriFor(localNow);
+                      if (hd == null) return const SizedBox.shrink();
+                      return Text(
+                        '${latinDigits(hijriLabel(hd, locale.languageCode))}, ${l.hijriCalculated}',
+                        style: type.metadata(c),
+                      );
+                    }),
+                    const SizedBox(height: Space.xxl),
                   ],
                 ),
               ),

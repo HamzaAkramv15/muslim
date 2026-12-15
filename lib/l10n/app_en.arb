@@ -90,6 +90,7 @@
     }
   },
   "qiblaNoCompass": "No compass on this device. Use the bearing above with a map or a physical compass.",
+  "hijriCalculated": "calculated, Umm al-Qura",
   "tasbihTitle": "Tasbih counter",
   "tasbihHint": "A simple counter. You choose the target.",
   "tasbihTap": "Tap to count",

@@ -40,3 +40,4 @@ RECOVERY DONE: pubspec, PageHeader, HairlineRow, story cover, reader plate/divid
 RECOVERY: palette tokens re-applied (cream/forest/gold). Always verify with screenshots after a restart.
 SAVED: local git repo initialised (no remote) and first checkpoint committed 2026-12-15. Commit after each milestone.
 TASBIH (2026-12-15): lib/features/tasbih + lib/ui/tasbih_screen.dart, no religious text, user-chosen target (33/99/100/none), stored on device, 3 logic tests, Home index row, screenshot 23. NEXT: Hijri date (calculated, labelled), web DB assets, desktop audio.
+HIJRI (2026-12-15): lib/features/calendar/hijri_date.dart (hijri package, Umm al-Qura table, registry id hijri-package, unreviewed, labelled 'calculated' on Home, null outside table range), 4 tests. 193 tests pass.

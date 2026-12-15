@@ -767,6 +767,22 @@ sources:
     redistribution_allowed: true
     bundle_offline: true
     review_status: "unreviewed"
+  - id: "hijri-package"
+    title: "hijri (Umm al-Qura calendar conversion, Dart)"
+    kind: "package"
+    author: "Ahmed Aljoaid (pub.dev: hijri)"
+    edition: "3.0.1"
+    url: "https://pub.dev/packages/hijri"
+    licence: "BSD-2-Clause (LICENSE file read in the package, 2026-12-15)"
+    retrieved: "2026-12-15"
+    provides: "Gregorian to Hijri conversion from a bundled Umm al-Qura table (code comment cites R.H. van Gent's tables)."
+    limitations: "A calculated calendar. Local moon sighting can differ by one day, so the app labels every Hijri date as calculated. Table range is limited: dates outside it return no value. Not yet checked by the builder against an official Umm al-Qura publication."
+    offline: true
+    update_policy: "pub.dev releases; pin and review"
+    fallback: "Show the Gregorian date only"
+    redistribution_allowed: true
+    bundle_offline: true
+    review_status: "unreviewed"
   - id: "noaa-wmm"
     title: "NOAA World Magnetic Model"
     kind: "other"

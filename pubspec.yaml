@@ -55,6 +55,7 @@ dependencies:
 
   cupertino_ui: any
   geomag: ^0.3.0
+  hijri: ^3.0.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
