@@ -815,6 +815,22 @@ sources:
     redistribution_allowed: true
     bundle_offline: true
     review_status: "unreviewed"
+  - id: "just-audio-media-kit"
+    title: "just_audio_media_kit + media_kit libs (Linux and Windows audio engine)"
+    kind: "package"
+    author: "pub.dev: just_audio_media_kit, media_kit_libs_linux, media_kit_libs_windows_audio"
+    edition: "see pubspec.lock"
+    url: "https://pub.dev/packages/just_audio_media_kit"
+    licence: "just_audio_media_kit: public domain (Unlicense, LICENSE read 2026-12-15). Native libs (libmpv/FFmpeg) carry their own licences; media_kit libs licences not yet read by the builder."
+    retrieved: "2026-12-15"
+    provides: "Audio playback for just_audio on Linux and Windows."
+    limitations: "Linux build compiles and the app starts. Audio playback itself not yet tested on a device. libmpv licence review pending (LGPL/GPL build variants), must be confirmed before any store release."
+    offline: true
+    update_policy: "pub.dev releases; pin and review"
+    fallback: "No playback on Linux and Windows"
+    redistribution_allowed: true
+    bundle_offline: true
+    review_status: "unreviewed"
   - id: "noaa-wmm"
     title: "NOAA World Magnetic Model"
     kind: "other"

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
+import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'app.dart';
@@ -20,6 +21,9 @@ import 'features/quran/quran_importer.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   initTimeZones();
+  // Linux and Windows have no native just_audio engine; media_kit provides it.
+  // Android, iOS, macOS and web use just_audio's own implementations.
+  JustAudioMediaKit.ensureInitialized(linux: true, windows: true);
   LicenseRegistry.addLicense(() async* {
     for (final (pkg, asset) in [
       ('Amiri', 'assets/fonts/amiri_OFL.txt'),
