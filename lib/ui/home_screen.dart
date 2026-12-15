@@ -19,6 +19,7 @@ import 'prayer_widgets.dart';
 import 'reader_screen.dart';
 import 'search_screen.dart';
 import '../features/calendar/hijri_date.dart';
+import 'khatm_screen.dart';
 import 'settings_screen.dart';
 import 'tasbih_screen.dart';
 
@@ -650,6 +651,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         line(l.navQuran, l.learnTodayQuran, onTap: () => widget.onOpenTab(1)),
         line(l.navPrayer, l.learnTodayPrayer, onTap: () => widget.onOpenTab(3)),
+        line(l.khatmTitle, l.khatmHint,
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => KhatmScreen(services: widget.services)))),
         line(l.tasbihTitle, l.tasbihHint,
             onTap: () => Navigator.of(context)
                 .push(MaterialPageRoute(builder: (_) => const TasbihScreen()))),

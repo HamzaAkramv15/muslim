@@ -172,6 +172,53 @@ class AppLocalizationsEn extends AppLocalizations {
       'Private to this device. No streaks, no reminders about it.';
 
   @override
+  String get khatmTitle => 'Reading plan';
+
+  @override
+  String get khatmHint =>
+      'Split the Quran into equal daily readings. You choose the number of days.';
+
+  @override
+  String khatmDays(int count) {
+    return '$count days';
+  }
+
+  @override
+  String get khatmStart => 'Start plan';
+
+  @override
+  String khatmToday(int day, int total) {
+    return 'Day $day of $total';
+  }
+
+  @override
+  String khatmRange(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get khatmOpen => 'Open in reader';
+
+  @override
+  String get khatmMarkRead => 'Mark as read';
+
+  @override
+  String get khatmRead => 'Read';
+
+  @override
+  String get khatmComplete => 'Plan complete';
+
+  @override
+  String get khatmRestart => 'Start over';
+
+  @override
+  String get khatmNext => 'Coming up';
+
+  @override
+  String get khatmNote =>
+      'Just arithmetic on the real ayah counts. Stored on this device only.';
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override

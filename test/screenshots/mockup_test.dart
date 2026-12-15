@@ -362,4 +362,28 @@ void main() {
       expect(find.textContaining('2 of 5 marked'), findsOneWidget);
     });
   });
+
+  testWidgets('26 khatm setup and plan', (t) async {
+    await scene(t, '26-khatm-setup', base, after: (t) async {
+      await t.scrollUntilVisible(find.text('Reading plan'), 300,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Reading plan'));
+      await t.pumpAndSettle();
+    });
+  });
+  testWidgets('27 khatm in progress', (t) async {
+    await scene(t, '27-khatm-plan', base, after: (t) async {
+      await t.scrollUntilVisible(find.text('Reading plan'), 300,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Reading plan'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Start plan'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Mark as read'));
+      await t.pumpAndSettle();
+      expect(find.text('Read'), findsOneWidget);
+    });
+  });
 }

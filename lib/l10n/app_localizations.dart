@@ -356,6 +356,84 @@ abstract class AppLocalizations {
   /// **'Private to this device. No streaks, no reminders about it.'**
   String get prayerMarkPrivate;
 
+  /// No description provided for @khatmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading plan'**
+  String get khatmTitle;
+
+  /// No description provided for @khatmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the Quran into equal daily readings. You choose the number of days.'**
+  String get khatmHint;
+
+  /// No description provided for @khatmDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String khatmDays(int count);
+
+  /// No description provided for @khatmStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start plan'**
+  String get khatmStart;
+
+  /// No description provided for @khatmToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of {total}'**
+  String khatmToday(int day, int total);
+
+  /// No description provided for @khatmRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String khatmRange(String from, String to);
+
+  /// No description provided for @khatmOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in reader'**
+  String get khatmOpen;
+
+  /// No description provided for @khatmMarkRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get khatmMarkRead;
+
+  /// No description provided for @khatmRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get khatmRead;
+
+  /// No description provided for @khatmComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan complete'**
+  String get khatmComplete;
+
+  /// No description provided for @khatmRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get khatmRestart;
+
+  /// No description provided for @khatmNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get khatmNext;
+
+  /// No description provided for @khatmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Just arithmetic on the real ayah counts. Stored on this device only.'**
+  String get khatmNote;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

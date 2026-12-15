@@ -171,6 +171,53 @@ class AppLocalizationsAr extends AppLocalizations {
       'خاص بهذا الجهاز. بلا سلاسل ولا تذكيرات بشأنه.';
 
   @override
+  String get khatmTitle => 'خطة القراءة';
+
+  @override
+  String get khatmHint =>
+      'قسّم القرآن إلى قراءات يومية متساوية. أنت تختار عدد الأيام.';
+
+  @override
+  String khatmDays(int count) {
+    return '$count يومًا';
+  }
+
+  @override
+  String get khatmStart => 'ابدأ الخطة';
+
+  @override
+  String khatmToday(int day, int total) {
+    return 'اليوم $day من $total';
+  }
+
+  @override
+  String khatmRange(String from, String to) {
+    return 'من $from إلى $to';
+  }
+
+  @override
+  String get khatmOpen => 'افتح في القارئ';
+
+  @override
+  String get khatmMarkRead => 'تم قراءته';
+
+  @override
+  String get khatmRead => 'مقروء';
+
+  @override
+  String get khatmComplete => 'اكتملت الخطة';
+
+  @override
+  String get khatmRestart => 'ابدأ من جديد';
+
+  @override
+  String get khatmNext => 'القادم';
+
+  @override
+  String get khatmNote =>
+      'حساب بسيط على عدد الآيات الفعلي. يُحفظ على هذا الجهاز فقط.';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override
