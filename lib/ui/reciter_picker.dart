@@ -29,12 +29,34 @@ class _ReciterPickerScreenState extends State<ReciterPickerScreen> {
       .replaceAll(RegExp(r"[\s\-'’`.]"), '')
       .replaceAll(RegExp(r'^(al|el)'), '');
 
+  /// Spellings people actually type for names that have several in English.
+  static const _aliases = {
+    'okely': 'muaiqly', 'okaily': 'muaiqly', 'oqayli': 'muaiqly', 'moaiqly': 'muaiqly', 'mueaqly': 'muaiqly',
+    'sudays': 'sudais', 'sudeis': 'sudais', 'shuraim': 'shuraym', 'shureim': 'shuraym',
+    'afasy': 'alafasy', 'afasi': 'alafasy', 'abdelbasit': 'abdulbasit', 'abdelbaset': 'abdulbasit',
+    'hosary': 'husary', 'hussary': 'husary', 'huzaifi': 'hudhaify', 'huthaify': 'hudhaify',
+  };
+
+  /// Consonant skeleton: "Refat", "Rifat" and "Refaat" all become "rft";
+  /// "Minshawi", "Menshawi" and "Manshawy" become "mnshw". Used when plain
+  /// matching finds nothing, so spelling variants still find the reciter.
+  static String skeleton(String s) => s
+      .toLowerCase()
+      .replaceAll('ph', 'f')
+      .replaceAll('q', 'k')
+      .replaceAll(RegExp(r'[^a-z]'), '')
+      .replaceAll(RegExp(r'[aeiouy]'), '')
+      .replaceAllMapped(RegExp(r'(.)\1+'), (m) => m[1]!);
+
   static bool matches(Reciter r, String query) {
-    final q = fold(query);
+    var q = fold(query);
     if (q.isEmpty) return true;
+    q = _aliases[q] ?? q;
     final hay = [fold(r.englishName), fold(r.arabicName ?? ''), fold(r.recitation ?? '')];
     final stripped = q.replaceAll(RegExp(r'^(al|el)'), '');
-    return hay.any((h) => h.contains(q) || h.contains(stripped));
+    if (hay.any((h) => h.contains(q) || h.contains(stripped))) return true;
+    final sk = skeleton(stripped);
+    return sk.length >= 3 && skeleton(r.englishName).contains(sk);
   }
 
   bool _isAr(BuildContext c) => Localizations.localeOf(c).languageCode == 'ar';

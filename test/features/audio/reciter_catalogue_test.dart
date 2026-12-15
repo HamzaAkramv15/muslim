@@ -50,6 +50,17 @@ void main() {
     expect(has('hossam'), isFalse);
   });
 
+  test('spelling variants still find the reciter', () {
+    bool has(String q) => cat.any((r) => ReciterPickerScreenSearch.matches(r, q));
+    for (final q in ['rifat', 'refaat', 'rifaat', 'menshawi', 'manshawy', 'minshawy', 'tablawi', 'tablawy', 'mohamed refat']) {
+      expect(has(q), isTrue, reason: q);
+    }
+    expect(all.any((r) => ReciterPickerScreenSearch.matches(r, 'okely')), isTrue, reason: 'Maher el Okely');
+    expect(all.any((r) => ReciterPickerScreenSearch.matches(r, 'zzzzqqq')), isFalse);
+    // Short or vowel-only queries must not match everything.
+    expect(all.where((r) => ReciterPickerScreenSearch.matches(r, 'ai')).length, lessThan(all.length ~/ 2));
+  });
+
   test('search ignores al/el, hyphens, case and Arabic marks', () {
     final m = cat.firstWhere((e) => e.id == 'mq.112');
     for (final q in ['el minshawi', 'Al-Minshawi', 'MINSHAWI', 'siddiq']) {

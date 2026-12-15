@@ -21,6 +21,8 @@ String methodName(AppLocalizations l, String id) => switch (id) {
       'egyptian' => l.methodEgyptian,
       'karachi' => l.methodKarachi,
       'makkah' => l.methodMakkah,
+      'singapore' => l.methodSingapore,
+      'russia' => l.methodRussia,
       _ => id,
     };
 

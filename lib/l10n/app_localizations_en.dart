@@ -463,6 +463,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get methodKarachi => 'University of Islamic Sciences, Karachi';
 
   @override
+  String get methodSingapore => 'Islamic Religious Council of Singapore';
+
+  @override
+  String get methodRussia => 'Spiritual Administration of Muslims of Russia';
+
+  @override
+  String methodAuto(String name) {
+    return 'Chosen for your region: $name. You can change it in Settings.';
+  }
+
+  @override
   String get methodMakkah => 'Umm al-Qura, Makkah';
 
   @override

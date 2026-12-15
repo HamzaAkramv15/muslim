@@ -848,6 +848,24 @@ abstract class AppLocalizations {
   /// **'University of Islamic Sciences, Karachi'**
   String get methodKarachi;
 
+  /// No description provided for @methodSingapore.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic Religious Council of Singapore'**
+  String get methodSingapore;
+
+  /// No description provided for @methodRussia.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiritual Administration of Muslims of Russia'**
+  String get methodRussia;
+
+  /// No description provided for @methodAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen for your region: {name}. You can change it in Settings.'**
+  String methodAuto(String name);
+
   /// No description provided for @methodMakkah.
   ///
   /// In en, this message translates to:

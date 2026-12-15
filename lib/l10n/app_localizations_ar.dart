@@ -461,6 +461,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get methodKarachi => 'جامعة العلوم الإسلامية بكراتشي';
 
   @override
+  String get methodSingapore => 'مجلس الشؤون الدينية الإسلامية في سنغافورة';
+
+  @override
+  String get methodRussia => 'الإدارة الروحية لمسلمي روسيا';
+
+  @override
+  String methodAuto(String name) {
+    return 'اختيرت لمنطقتك: $name. يمكنك تغييرها من الإعدادات.';
+  }
+
+  @override
   String get methodMakkah => 'أم القرى، مكة المكرمة';
 
   @override

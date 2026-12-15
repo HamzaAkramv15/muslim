@@ -31,6 +31,8 @@ const methods = <CalculationMethod>[
   CalculationMethod(id: 'isna', fajrAngle: 15, ishaAngle: 15),
   CalculationMethod(id: 'egyptian', fajrAngle: 19.5, ishaAngle: 17.5),
   CalculationMethod(id: 'karachi', fajrAngle: 18, ishaAngle: 18),
+  CalculationMethod(id: 'singapore', fajrAngle: 20, ishaAngle: 18),
+  CalculationMethod(id: 'russia', fajrAngle: 16, ishaAngle: 15),
   CalculationMethod(
       id: 'makkah',
       fajrAngle: 18.5,

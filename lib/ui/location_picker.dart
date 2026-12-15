@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_services.dart';
 import '../features/location/place.dart';
+import '../features/prayer/method_recommendation.dart';
 import '../l10n/app_localizations.dart';
+import 'labels.dart';
 
 /// Provides the device position on request only (no continuous tracking).
 abstract class DeviceLocation {
@@ -57,9 +59,17 @@ Future<void> pickLocation(
     ),
   );
   if (place != null) {
+    // The calculation method follows the place automatically; the user is
+    // told which one was used and can change it in Settings.
+    final method = recommendMethodFor(place, services.cities);
     await services.settings.update(
-      services.settings.value.copyWith(place: place),
+      services.settings.value.copyWith(place: place, methodId: method),
     );
+    if (method != null && context.mounted) {
+      final l = AppLocalizations.of(context);
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          SnackBar(content: Text(l.methodAuto(methodName(l, method)))));
+    }
   }
 }
 
