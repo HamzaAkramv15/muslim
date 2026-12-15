@@ -102,12 +102,25 @@ class PrayerPanel extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.baseline,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
-                        Text(prayerLabel(l, next.prayer),
-                            style: type.editorialTitle(c, color: c.onPanel, size: 46)),
-                        const Spacer(),
-                        Text(_hm(context, next.local),
-                            textDirection: ui.TextDirection.ltr,
-                            style: type.numeralLarge(c, c.onPanel)),
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(prayerLabel(l, next.prayer),
+                                style: type.editorialTitle(c, color: c.onPanel, size: 46)),
+                          ),
+                        ),
+                        const SizedBox(width: Space.m),
+                        // 12-hour times are longer; scale down instead of overflowing.
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: Text(_hm(context, next.local),
+                                textDirection: ui.TextDirection.ltr,
+                                style: type.numeralLarge(c, c.onPanel)),
+                          ),
+                        ),
                       ],
                     ),
                     Text(

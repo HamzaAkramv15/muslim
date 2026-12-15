@@ -617,13 +617,13 @@ abstract class AppLocalizations {
   /// No description provided for @seasonRamadan.
   ///
   /// In en, this message translates to:
-  /// **'Ramadan Mubarak'**
+  /// **'Happy Ramadan'**
   String get seasonRamadan;
 
   /// No description provided for @seasonEid.
   ///
   /// In en, this message translates to:
-  /// **'Eid Mubarak'**
+  /// **'Happy Eid'**
   String get seasonEid;
 
   /// No description provided for @seasonHajj.

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:muslim/features/prayer/methods.dart';
 import 'package:muslim/features/location/place.dart';
 import 'package:muslim/features/notifications/alert_planner.dart';
 import 'package:muslim/features/prayer/schedule_service.dart';
@@ -62,7 +63,7 @@ void main() {
     expect(sched.calls, calls);
   });
 
-  test('changing the method or Ramadan re-plans', () async {
+  test('changing the method re-plans (Ramadan is automatic, not a setting)', () async {
     final sched = FakeScheduler();
     final s = await testServices(settings: withAlerts, scheduler: sched);
     s.startAlertSync();
@@ -70,7 +71,7 @@ void main() {
     final calls = sched.calls;
     await s.settings.update(s.settings.value.copyWith(methodId: 'karachi'));
     await s.alertSyncIdle();
-    await s.settings.update(s.settings.value.copyWith(ramadan: true));
+    await s.settings.update(s.settings.value.copyWith(asr: AsrMethod.hanafi));
     await s.alertSyncIdle();
     expect(sched.calls, calls + 2);
   });

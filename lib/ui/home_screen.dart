@@ -166,7 +166,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const Spacer(),
                     if (season != Season.none)
-                      Text(
+                      Row(children: [
+                        Flexible(child: Text(
                         switch (season) {
                           Season.ramadan => l.seasonRamadan,
                           Season.hajj => l.seasonHajj,
@@ -178,8 +179,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                 fontSize: 42,
                                 height: 1.4,
                                 color: const Color(0xFFF7F0DF))
-                            : type.editorialTitle(c, size: 36, color: const Color(0xFFF7F0DF)),
-                      )
+                            : type.editorialTitle(c,
+                                size: season == Season.hajj ? 30 : (season == Season.ramadan ? 32 : 38),
+                                color: const Color(0xFFF7F0DF)),
+                      )),
+                        // A small lantern and crescent, Ramadan only.
+                        if (season == Season.ramadan) ...[
+                          const SizedBox(width: Space.m),
+                          const RamadanMark(height: 54),
+                        ],
+                      ])
                     else ...[
                       Text(
                         'السلام عليكم',

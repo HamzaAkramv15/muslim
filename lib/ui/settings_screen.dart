@@ -109,13 +109,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
               trailing: _check(s.asr == m),
               onTap: () => _svc.settings.update(s.copyWith(asr: m)),
             ),
-          SwitchListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: Space.page),
-            title: Text(l.ramadanSetting, style: t.titleMedium),
-            subtitle: Text(l.ramadanSettingHint, style: t.bodySmall),
-            value: s.ramadan,
-            onChanged: (v) => _svc.settings.update(s.copyWith(ramadan: v)),
-          ),
           SectionTitle(l.readerSettings),
           SwitchListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: Space.page),

@@ -21,6 +21,23 @@ class AudioDownloader {
   final http.Client client;
   final Directory root;
 
+  /// Ayah numbers of [surah] already on the device for [r], from ONE directory
+  /// listing (the player used to check hundreds of files one by one).
+  Set<int> downloadedAyat(Reciter r, int surah) {
+    final dir = Directory(p.join(root.path, r.id));
+    if (!dir.existsSync()) return const {};
+    final out = <int>{};
+    final prefix = '${surah}_';
+    for (final e in dir.listSync(followLinks: false)) {
+      final name = p.basename(e.path);
+      if (name.startsWith(prefix) && name.endsWith('.mp3')) {
+        final n = int.tryParse(name.substring(prefix.length, name.length - 4));
+        if (n != null) out.add(n);
+      }
+    }
+    return out;
+  }
+
   File fileFor(Reciter r, int surah, [int? ayah]) => File(p.join(
       root.path,
       r.id,

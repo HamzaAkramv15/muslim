@@ -95,6 +95,7 @@ flutter:
     - assets/images/scenes/
     - assets/images/frames/
     - assets/images/sheets/
+    - assets/images/season/
   fonts:
     - family: AmiriQuran
       fonts:

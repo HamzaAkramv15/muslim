@@ -333,10 +333,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Explanations (tafsir): the open tafsir-api dataset (MIT), taken from quran.com. Not reviewed.';
 
   @override
-  String get seasonRamadan => 'Ramadan Mubarak';
+  String get seasonRamadan => 'Happy Ramadan';
 
   @override
-  String get seasonEid => 'Eid Mubarak';
+  String get seasonEid => 'Happy Eid';
 
   @override
   String get seasonHajj => 'Labbayk Allahumma Labbayk';

@@ -97,10 +97,12 @@ class JustAudioAyahPlayer extends AyahPlayer {
     _timedAyah = null;
     if (reciter.canHighlightAyah) {
       _firstAyah = ayah;
+      final have = downloader?.downloadedAyat(reciter, surah) ?? const <int>{};
       final sources = <AudioSource>[
         for (var a = ayah; a <= counts[surah]!; a++)
-          _source(downloader?.fileFor(reciter, surah, a),
-              ayahUrl(reciter, counts, surah, a))
+          have.contains(a)
+              ? AudioSource.file(downloader!.fileFor(reciter, surah, a).path)
+              : AudioSource.uri(ayahUrl(reciter, counts, surah, a))
       ];
       await player.setAudioSources(sources);
     } else {

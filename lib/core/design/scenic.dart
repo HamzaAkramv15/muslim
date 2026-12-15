@@ -48,6 +48,7 @@ class SceneHeader extends StatelessWidget {
                 fit: BoxFit.cover,
                 alignment: alignment,
                 gaplessPlayback: true,
+                cacheWidth: 1080,
               ),
             ),
           ),
@@ -484,4 +485,23 @@ class _SettleZoom extends StatelessWidget {
   final Widget child;
   @override
   Widget build(BuildContext context) => child;
+}
+
+
+/// The owner's lantern and crescent artwork (assets/images/season), shown
+/// next to the Ramadan greeting only.
+class RamadanMark extends StatelessWidget {
+  const RamadanMark({super.key, this.height = 52});
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Image.asset('assets/images/season/lantern.png',
+              height: height, filterQuality: FilterQuality.medium),
+          SizedBox(width: height * 0.12),
+          Image.asset('assets/images/season/crescent.png',
+              height: height * 0.78, filterQuality: FilterQuality.medium),
+        ]),
+      );
 }

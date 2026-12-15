@@ -80,24 +80,27 @@ class _PaperBackdropState extends State<PaperBackdrop> {
         children: [
           // Owner-supplied lattice paper, fixed behind every screen. The
           // Mushaf reader and Qibla paint their own opaque pages over it.
+          // The paper (lattice picture plus grain) is a static layer of its own:
+          // it is painted once and never repainted while content scrolls.
           Positioned.fill(
-            child: ExcludeSemantics(
-              child: Image.asset(
-                  SeasonScope.of(context).background(
-                          dark: Theme.of(context).brightness == Brightness.dark) ??
-                      (Theme.of(context).brightness == Brightness.dark
-                          ? 'assets/images/frames/bg_app_dark.webp'
-                          : 'assets/images/frames/bg_app_light.webp'),
-                  fit: BoxFit.cover,
-                  gaplessPlayback: true),
+            child: RepaintBoundary(
+              child: Stack(fit: StackFit.expand, children: [
+                ExcludeSemantics(
+                  child: Image.asset(
+                      SeasonScope.of(context).background(
+                              dark: Theme.of(context).brightness == Brightness.dark) ??
+                          (Theme.of(context).brightness == Brightness.dark
+                              ? 'assets/images/frames/bg_app_dark.webp'
+                              : 'assets/images/frames/bg_app_light.webp'),
+                      fit: BoxFit.cover,
+                      gaplessPlayback: true),
+                ),
+                if (grainOn && _tile != null)
+                  CustomPaint(painter: _GrainPainter(_tile!), size: Size.infinite),
+              ]),
             ),
           ),
-          grainOn && _tile != null
-              ? CustomPaint(
-                  painter: _GrainPainter(_tile!),
-                  child: widget.child,
-                )
-              : widget.child,
+          widget.child,
         ],
       ),
     );
