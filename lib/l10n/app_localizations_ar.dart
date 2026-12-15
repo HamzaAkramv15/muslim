@@ -218,6 +218,27 @@ class AppLocalizationsAr extends AppLocalizations {
       'حساب بسيط على عدد الآيات الفعلي. يُحفظ على هذا الجهاز فقط.';
 
   @override
+  String get reciterSearch => 'ابحث عن قارئ';
+
+  @override
+  String reciterCount(int count) {
+    return '$count تلاوة';
+  }
+
+  @override
+  String reciterPartial(int count) {
+    return '$count من 114 سورة متاحة';
+  }
+
+  @override
+  String get audioNoSurah =>
+      'لا يوجد لهذا القارئ تسجيل لهذه السورة في الفهرس. اختر قارئًا آخر.';
+
+  @override
+  String get reciterSource =>
+      'التلاوات: mp3quran.net وشبكة إسلامك. التسجيلات ملك لقرّائها.';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

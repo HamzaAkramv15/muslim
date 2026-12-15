@@ -134,7 +134,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
   Reciter get _reciter {
     final id = widget.services.settings.value.reciterId;
-    return reciters.firstWhere((r) => r.id == id, orElse: () => reciters.first);
+    return allReciters.firstWhere((r) => r.id == id, orElse: () => reciters.first);
   }
 
   @override
@@ -169,7 +169,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                   Space.m,
                 ),
                 child: Text(
-                  '${info.transliteration} ${a.surah}:${a.ayah}',
+                  verseRef(ctx, info, a.ayah),
                   style: Theme.of(ctx).textTheme.titleLarge,
                 ),
               ),
@@ -305,7 +305,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
         scrolledUnderElevation: 3,
         shadowColor: c.shadow.withValues(alpha: 0.25),
         shape: const Border(),
-        title: Text(info.transliteration),
+        title: Text(surahLabel(context, info)),
         actions: [
           IconButton(
             tooltip: l.readerSettings,
@@ -577,6 +577,11 @@ class _ReaderScreenState extends State<ReaderScreen> {
     }
     if (_player.playing && _player.currentAyah == a.ayah) {
       await _player.stop();
+      return;
+    }
+    if (!_reciter.hasSurah(a.surah)) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.audioNoSurah)));
       return;
     }
     await _remember(a.ayah);

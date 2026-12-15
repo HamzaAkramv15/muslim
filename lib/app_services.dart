@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import 'data/app_database.dart';
 import 'features/audio/downloader.dart';
+import 'features/audio/reciters.dart';
 import 'features/location/city_search.dart';
 import 'features/notifications/alert_coordinator.dart';
 import 'l10n/app_localizations.dart';
@@ -135,6 +136,11 @@ class AppServices {
     DateTime Function()? now,
     SettingsStore? settings,
   }) async {
+    try {
+      await loadReciterCatalogue(rootBundle);
+    } catch (_) {
+      // The built-in reciters still work without the extra catalogue.
+    }
     final xml = await rootBundle.loadString('assets/data/quran-data.xml');
     final counts = ayahCountsFromMetadataXml(xml);
     final text = await rootBundle.loadString('assets/data/quran-uthmani.txt');

@@ -1,4 +1,7 @@
+import 'package:material_ui/material_ui.dart' show BuildContext, Localizations;
+
 import '../features/notifications/alert_planner.dart';
+import '../features/quran/surah_info.dart';
 import '../features/prayer/schedule_service.dart';
 import '../l10n/app_localizations.dart';
 
@@ -49,3 +52,18 @@ String latinDigits(String s) {
   }
   return b.toString();
 }
+
+
+/// Surah name in the app language: Arabic name in Arabic, transliteration
+/// otherwise.
+String surahLabel(BuildContext context, SurahInfo s) =>
+    Localizations.localeOf(context).languageCode == 'ar' ? s.arabicName : s.transliteration;
+
+/// "Name 2:255" with the name isolated and the numbers kept left-to-right so
+/// the reference reads correctly inside Arabic text.
+String verseRef(BuildContext context, SurahInfo s, int ayah) =>
+    '${isolate(surahLabel(context, s))} \u2066${s.number}:$ayah\u2069';
+
+/// Reciter name in the app language when the catalogue has an Arabic name.
+String reciterLabel(BuildContext context, String english, String? arabic) =>
+    Localizations.localeOf(context).languageCode == 'ar' && arabic != null ? arabic : english;

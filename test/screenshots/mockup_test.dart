@@ -386,4 +386,88 @@ void main() {
       expect(find.text('Read'), findsOneWidget);
     });
   });
+
+  testWidgets('28 reciter picker', (t) async {
+    await scene(t, '28-reciter-picker', base, after: (t) async {
+      await t.tap(find.byIcon(Icons.tune));
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.text('Reciter'), 400,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Mishary Alafasy').first);
+      await t.pumpAndSettle();
+    });
+  });
+  testWidgets('29 reciter search minshawi', (t) async {
+    await scene(t, '29-reciter-search-minshawi', base, after: (t) async {
+      await t.tap(find.byIcon(Icons.tune));
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.text('Reciter'), 400,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Mishary Alafasy').first);
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextField), 'minshawi');
+      await t.pumpAndSettle();
+      expect(find.textContaining('Minshawi'), findsWidgets);
+    });
+  });
+
+  testWidgets('30 tasbih arabic dark', (t) async {
+    await scene(t, '30-tasbih-arabic-dark', base, locale: 'ar', mode: ThemeMode.dark,
+        after: (t) async {
+      await t.scrollUntilVisible(find.text('عدّاد التسبيح'), 300,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('عدّاد التسبيح'));
+      await t.pumpAndSettle();
+      for (var i = 0; i < 12; i++) {
+        await t.tapAt(const Offset(215, 330));
+        await t.pump(const Duration(milliseconds: 20));
+      }
+      await t.pumpAndSettle();
+    });
+  });
+  testWidgets('31 khatm arabic dark', (t) async {
+    await scene(t, '31-khatm-arabic-dark', base, locale: 'ar', mode: ThemeMode.dark,
+        after: (t) async {
+      await t.scrollUntilVisible(find.text('خطة القراءة'), 300,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('خطة القراءة'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('ابدأ الخطة'));
+      await t.pumpAndSettle();
+    });
+  });
+  testWidgets('32 reciter search arabic dark', (t) async {
+    await scene(t, '32-reciter-search-arabic-dark', base, locale: 'ar', mode: ThemeMode.dark,
+        after: (t) async {
+      await t.tap(find.byIcon(Icons.tune));
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.text('مشاري راشد العفاسي'), 400,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('مشاري راشد العفاسي').first);
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextField), 'منشاوي');
+      await t.pumpAndSettle();
+    });
+  });
+  testWidgets('33 prayer marks dark', (t) async {
+    await scene(t, '33-prayer-marked-dark', base, tab: 3, mode: ThemeMode.dark,
+        after: (t) async {
+      await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
+      await t.pumpAndSettle();
+      final marks = find.byType(InkResponse);
+      await t.tap(marks.at(0));
+      await t.pump(const Duration(milliseconds: 100));
+      await t.tap(marks.at(2));
+      await t.pumpAndSettle();
+    });
+  });
+  testWidgets('34 library arabic dark', (t) async {
+    await scene(t, '34-library-arabic-dark', base, tab: 4, locale: 'ar',
+        mode: ThemeMode.dark, bookmarks: true);
+  });
 }

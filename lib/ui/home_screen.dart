@@ -459,7 +459,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(height: Space.m),
                               Text(
-                                '${isolate(surah.transliteration)} ${ref.surah}:${ref.ayah}, ${isolate(tr.meta.name.trim())}',
+                                '${verseRef(context, surah, ref.ayah)}, ${isolate(tr.meta.name.trim())}',
                                 textAlign: TextAlign.center,
                                 style: type.margin(
                                   c,
@@ -542,7 +542,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: type.metadata(c),
                   ),
                   Text(
-                    surah?.transliteration ?? l.navQuran,
+                    surah == null ? l.navQuran : surahLabel(context, surah),
                     style: type.editorialTitle(c, size: 22),
                   ),
                   if (surah != null) ...[

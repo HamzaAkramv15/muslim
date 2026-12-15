@@ -7,6 +7,7 @@ import '../core/design/theme.dart';
 import '../data/app_database.dart';
 import '../features/quran/surah_info.dart';
 import '../l10n/app_localizations.dart';
+import 'labels.dart';
 import 'reader_screen.dart';
 import 'search_screen.dart';
 
@@ -58,7 +59,7 @@ class LibraryScreen extends StatelessWidget {
                       t,
                       Icons.menu_book_outlined,
                       l.libraryLastRead,
-                      last == null ? '–' : services.surahs[last.$1 - 1].transliteration,
+                      last == null ? '–' : surahLabel(context, services.surahs[last.$1 - 1]),
                       last != null,
                       onTap: last == null
                           ? null
@@ -128,7 +129,7 @@ class LibraryScreen extends StatelessWidget {
                 style: TextStyle(
                     fontFamily: AppType.quran, fontSize: 24, height: 1.9, color: c.ink)),
             const SizedBox(height: Space.xs),
-            Text('${surah.transliteration} $s:$a', style: t.labelMedium),
+            Text(verseRef(context, surah, a), style: t.labelMedium),
           ],
         ),
       ),

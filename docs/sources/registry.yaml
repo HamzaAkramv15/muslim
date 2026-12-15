@@ -863,6 +863,54 @@ sources:
     redistribution_allowed: false
     bundle_offline: false
     review_status: "gap"
+  - id: "mp3quran-audio"
+    title: "MP3Quran.net recitation catalogue and audio files"
+    kind: "audio"
+    author: "MP3Quran.net (recordings belong to their reciters)"
+    edition: "API v3, 237 Hafs recitations of 221 reciters"
+    url: "https://mp3quran.net/api/v3/reciters"
+    licence: "NO licence text found on the pages the builder read (about, API). The API is documented for use by third-party apps. Recordings remain the property of their reciters. Owner decision: non-profit, personal and educational use."
+    retrieved: "2026-12-15"
+    provides: "Per-surah MP3 streaming for 221 reciters (Hafs an Asim only). Catalogue bundled as assets/data/reciters_mp3quran.json. All 237 first-surah URLs answered HTTP 200 on 2026-12-15."
+    limitations: "Licence is an owner-accepted risk, not a cleared licence: reviewers must confirm before any store release. Surah-level files only, no ayah highlighting yet (a timing API exists). Some reciters are partial (e.g. Mohammad Refat has 31 surahs). Other narrations (Warsh, Qalon) are excluded because the app shows the Hafs text."
+    offline: false
+    update_policy: "Re-run tool/make_reciters.py and review the diff"
+    fallback: "Built-in reciters"
+    redistribution_allowed: true
+    bundle_offline: false
+    review_status: "unreviewed"
+  - id: "reciter-gap-naqshbandi"
+    title: "Sheikh Sayyid Naqshbandi recitation (requested by owner)"
+    kind: "audio"
+    author: "unknown"
+    edition: "none found"
+    url: "https://mp3quran.net/api/v3/reciters"
+    licence: "unknown"
+    retrieved: "2026-12-15"
+    provides: "Nothing."
+    limitations: "GAP. Searched Latin and Arabic names in mp3quran.net (246 reciters), the alquran.cloud audio edition list and everyayah.com on 2026-12-15 and found no match. Owner can name a source."
+    offline: false
+    update_policy: "Re-run tool/make_reciters.py and review the diff"
+    fallback: "Built-in reciters"
+    redistribution_allowed: false
+    bundle_offline: false
+    review_status: "gap"
+  - id: "reciter-gap-hossam-ebady"
+    title: "Hossam el-Deen Ebady recitation (requested by owner)"
+    kind: "audio"
+    author: "unknown"
+    edition: "none found"
+    url: "https://mp3quran.net/api/v3/reciters"
+    licence: "unknown"
+    retrieved: "2026-12-15"
+    provides: "Nothing."
+    limitations: "GAP. Same catalogues searched on 2026-12-15, spellings Ebady, Abadi, Hossam, Husam and Arabic variants, no match. Owner can name a source."
+    offline: false
+    update_policy: "Re-run tool/make_reciters.py and review the diff"
+    fallback: "Built-in reciters"
+    redistribution_allowed: false
+    bundle_offline: false
+    review_status: "gap"
   - id: "noaa-wmm"
     title: "NOAA World Magnetic Model"
     kind: "other"

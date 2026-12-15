@@ -219,6 +219,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'Just arithmetic on the real ayah counts. Stored on this device only.';
 
   @override
+  String get reciterSearch => 'Search reciters';
+
+  @override
+  String reciterCount(int count) {
+    return '$count recitations';
+  }
+
+  @override
+  String reciterPartial(int count) {
+    return '$count of 114 surahs available';
+  }
+
+  @override
+  String get audioNoSurah =>
+      'This reciter has no recording of this surah in the catalogue. Choose another reciter.';
+
+  @override
+  String get reciterSource =>
+      'Recitations: mp3quran.net and Islamic Network. Recordings belong to their reciters.';
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override

@@ -5,6 +5,7 @@ import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../features/audio/reciters.dart';
+import 'reciter_picker.dart';
 import '../features/notifications/alert_planner.dart';
 import '../features/prayer/methods.dart';
 import '../features/prayer/schedule_service.dart';
@@ -51,6 +52,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _svc.settings.removeListener(_changed);
     super.dispose();
   }
+
+  Reciter _currentReciter(Settings s) => allReciters.firstWhere(
+      (r) => r.id == (s.reciterId ?? reciters.first.id),
+      orElse: () => reciters.first);
 
   Widget _check(bool on) => Icon(on ? Icons.check : null,
       color: context.colors.primary, size: 22);
@@ -149,13 +154,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
               },
             ),
           SectionTitle(l.reciterSetting),
-          for (final r in reciters)
-            HairlineRow(
-              title: r.englishName,
-              subtitle: r.canHighlightAyah ? null : l.audioSurahOnly,
-              trailing: _check((s.reciterId ?? reciters.first.id) == r.id),
-              onTap: () => _svc.settings.update(s.copyWith(reciterId: r.id)),
-            ),
+          HairlineRow(
+            title: reciterLabel(context, _currentReciter(s).englishName,
+                _currentReciter(s).arabicName),
+            subtitle: (Localizations.localeOf(context).languageCode == 'ar'
+                    ? null
+                    : _currentReciter(s).arabicName) ??
+                (_currentReciter(s).canHighlightAyah ? null : l.audioSurahOnly),
+            trailing: Icon(Icons.chevron_right, color: c.quiet),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => ReciterPickerScreen(services: _svc))),
+          ),
           SectionTitle(l.alertsSetting),
           for (final p in obligatoryPrayers)
             SwitchListTile(

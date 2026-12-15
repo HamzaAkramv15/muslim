@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show AssetBundle;
+
 /// Recitation catalog. Source: registry `alquran-cloud-audio`; each edition
 /// and bitrate below was confirmed to exist with an HTTP request on
 /// 2026-12-14. Recordings stay the property of their reciters (personal and
@@ -5,41 +9,58 @@
 enum ReciterMode { verseByVerse, surahOnly }
 
 class Reciter {
-  const Reciter(this.id, this.englishName, this.mode, this.bitrate);
-  final String id; // alquran.cloud edition identifier
-  final String englishName; // as the API lists it
+  const Reciter(this.id, this.englishName, this.mode, this.bitrate,
+      {this.server, this.arabicName, this.recitation, this.surahs});
+
+  /// alquran.cloud edition identifier, or `mq.<id>` for mp3quran.net.
+  final String id;
+  final String englishName; // as the source lists it
   final ReciterMode mode;
   final int bitrate;
-  String get sourceId => 'alquran-cloud-audio';
+
+  /// Base URL of surah files for mp3quran.net recitations (null otherwise).
+  final String? server;
+  final String? arabicName;
+
+  /// e.g. Murattal or Mujawwad, when the source gives it.
+  final String? recitation;
+
+  /// Surahs the source actually has; null means all 114.
+  final Set<int>? surahs;
+
+  bool hasSurah(int surah) => surahs == null || surahs!.contains(surah);
+
+  String get sourceId => server == null ? 'alquran-cloud-audio' : 'mp3quran-audio';
 
   /// Only verse-by-verse files let us highlight the verse being recited
   /// without separate timing data.
   bool get canHighlightAyah => mode == ReciterMode.verseByVerse;
 }
 
+/// Arabic names on the built-in reciters are the builder's, unreviewed.
 const reciters = <Reciter>[
-  Reciter('ar.alafasy', 'Mishary Alafasy', ReciterMode.verseByVerse, 128),
+  Reciter('ar.alafasy', 'Mishary Alafasy', ReciterMode.verseByVerse, 128, arabicName: 'مشاري راشد العفاسي'),
   Reciter('ar.abdurrahmaansudais', 'Abdurrahmaan As-Sudais',
-      ReciterMode.verseByVerse, 192),
+      ReciterMode.verseByVerse, 192, arabicName: 'عبد الرحمن السديس'),
   Reciter('ar.saoodshuraym', 'Saood bin Ibraaheem Ash-Shuraym',
-      ReciterMode.verseByVerse, 64),
-  Reciter('ar.husary', 'Husary', ReciterMode.verseByVerse, 128),
-  Reciter('ar.husarymujawwad', 'Husary (Mujawwad)', ReciterMode.verseByVerse, 128),
-  Reciter('ar.mahermuaiqly', 'Maher Al Muaiqly', ReciterMode.verseByVerse, 128),
-  Reciter('ar.hudhaify', 'Hudhaify', ReciterMode.verseByVerse, 128),
-  Reciter('ar.shaatree', 'Abu Bakr Ash-Shaatree', ReciterMode.verseByVerse, 128),
-  Reciter('ar.ahmedajamy', 'Ahmed ibn Ali al-Ajamy', ReciterMode.verseByVerse, 128),
-  Reciter('ar.hanirifai', 'Hani Rifai', ReciterMode.verseByVerse, 192),
-  Reciter('ar.abdullahbasfar', 'Abdullah Basfar', ReciterMode.verseByVerse, 192),
-  Reciter('ar.aymanswoaid', 'Ayman Sowaid', ReciterMode.verseByVerse, 64),
-  Reciter('ar.muhammadayyoub', 'Muhammad Ayyoub', ReciterMode.verseByVerse, 128),
-  Reciter('ar.muhammadjibreel', 'Muhammad Jibreel', ReciterMode.verseByVerse, 128),
-  Reciter('ar.abdulsamad', 'Abdul Samad', ReciterMode.verseByVerse, 64),
-  Reciter('ar.abdulbasitmurattal', 'Abdul Basit', ReciterMode.verseByVerse, 192),
-  Reciter('ar.minshawi', 'Minshawi', ReciterMode.verseByVerse, 128),
-  Reciter('ar.yasseraldossari', 'Yasser ad-Dossari', ReciterMode.surahOnly, 128),
-  Reciter('ar.adilkalbani', 'Adil al-Kalbani', ReciterMode.surahOnly, 128),
-  Reciter('ar.mohamedtablawi', 'Mohamed at-Tablawi', ReciterMode.surahOnly, 128),
+      ReciterMode.verseByVerse, 64, arabicName: 'سعود الشريم'),
+  Reciter('ar.husary', 'Husary', ReciterMode.verseByVerse, 128, arabicName: 'محمود خليل الحصري'),
+  Reciter('ar.husarymujawwad', 'Husary (Mujawwad)', ReciterMode.verseByVerse, 128, arabicName: 'محمود خليل الحصري (المجوّد)'),
+  Reciter('ar.mahermuaiqly', 'Maher Al Muaiqly', ReciterMode.verseByVerse, 128, arabicName: 'ماهر المعيقلي'),
+  Reciter('ar.hudhaify', 'Hudhaify', ReciterMode.verseByVerse, 128, arabicName: 'علي الحذيفي'),
+  Reciter('ar.shaatree', 'Abu Bakr Ash-Shaatree', ReciterMode.verseByVerse, 128, arabicName: 'أبو بكر الشاطري'),
+  Reciter('ar.ahmedajamy', 'Ahmed ibn Ali al-Ajamy', ReciterMode.verseByVerse, 128, arabicName: 'أحمد بن علي العجمي'),
+  Reciter('ar.hanirifai', 'Hani Rifai', ReciterMode.verseByVerse, 192, arabicName: 'هاني الرفاعي'),
+  Reciter('ar.abdullahbasfar', 'Abdullah Basfar', ReciterMode.verseByVerse, 192, arabicName: 'عبد الله بصفر'),
+  Reciter('ar.aymanswoaid', 'Ayman Sowaid', ReciterMode.verseByVerse, 64, arabicName: 'أيمن سويد'),
+  Reciter('ar.muhammadayyoub', 'Muhammad Ayyoub', ReciterMode.verseByVerse, 128, arabicName: 'محمد أيوب'),
+  Reciter('ar.muhammadjibreel', 'Muhammad Jibreel', ReciterMode.verseByVerse, 128, arabicName: 'محمد جبريل'),
+  Reciter('ar.abdulsamad', 'Abdul Samad', ReciterMode.verseByVerse, 64, arabicName: 'عبد الباسط عبد الصمد'),
+  Reciter('ar.abdulbasitmurattal', 'Abdul Basit', ReciterMode.verseByVerse, 192, arabicName: 'عبد الباسط عبد الصمد (مرتّل)'),
+  Reciter('ar.minshawi', 'Minshawi', ReciterMode.verseByVerse, 128, arabicName: 'محمد صديق المنشاوي'),
+  Reciter('ar.yasseraldossari', 'Yasser ad-Dossari', ReciterMode.surahOnly, 128, arabicName: 'ياسر الدوسري'),
+  Reciter('ar.adilkalbani', 'Adil al-Kalbani', ReciterMode.surahOnly, 128, arabicName: 'عادل الكلباني'),
+  Reciter('ar.mohamedtablawi', 'Mohamed at-Tablawi', ReciterMode.surahOnly, 128, arabicName: 'محمد الطبلاوي'),
 ];
 
 /// 1-based position of an ayah in the whole Quran (1..6236), computed from the
@@ -55,6 +76,39 @@ int globalAyahNumber(Map<int, int> counts, int surah, int ayah) {
   return before + ayah;
 }
 
+/// Every reciter the app can play: the verse-by-verse set above plus the
+/// mp3quran.net catalogue once [loadReciterCatalogue] has run.
+List<Reciter> allReciters = List.of(reciters);
+
+/// Adds the bundled mp3quran.net catalogue (assets/data/reciters_mp3quran.json,
+/// built by tool/make_reciters.py). Safe to call more than once.
+Future<void> loadReciterCatalogue(AssetBundle bundle) async {
+  final raw = await bundle.loadString('assets/data/reciters_mp3quran.json');
+  allReciters = [...reciters, ...parseReciterCatalogue(raw)];
+}
+
+List<Reciter> parseReciterCatalogue(String json) {
+  final doc = jsonDecode(json) as Map<String, dynamic>;
+  final out = <Reciter>[];
+  for (final e in (doc['recitations'] as List).cast<Map<String, dynamic>>()) {
+    final server = e['server'] as String?;
+    if (server == null || !server.startsWith('https://')) continue;
+    final surahs = (e['surahs'] as List?)?.cast<int>();
+    final rec = (e['recitation'] as String?) ?? '';
+    out.add(Reciter(
+      e['id'] as String,
+      (e['reciter'] as String).replaceAll(RegExp(r'\s+'), ' '),
+      ReciterMode.surahOnly,
+      0,
+      server: server.endsWith('/') ? server : '$server/',
+      arabicName: (e['reciterAr'] as String?)?.isEmpty ?? true ? null : e['reciterAr'] as String,
+      recitation: rec.isEmpty ? null : rec,
+      surahs: surahs == null ? null : Set.unmodifiable(surahs),
+    ));
+  }
+  return out;
+}
+
 const _cdn = 'https://cdn.islamic.network/quran';
 
 Uri ayahUrl(Reciter r, Map<int, int> counts, int surah, int ayah) {
@@ -67,5 +121,11 @@ Uri ayahUrl(Reciter r, Map<int, int> counts, int surah, int ayah) {
 
 Uri surahUrl(Reciter r, int surah) {
   if (surah < 1 || surah > 114) throw RangeError.range(surah, 1, 114, 'surah');
+  if (r.server != null) {
+    if (!r.hasSurah(surah)) {
+      throw StateError('${r.englishName} has no recording of surah $surah');
+    }
+    return Uri.parse('${r.server}${surah.toString().padLeft(3, '0')}.mp3');
+  }
   return Uri.parse('$_cdn/audio-surah/${r.bitrate}/${r.id}/$surah.mp3');
 }

@@ -40,7 +40,7 @@ class _StudyBody extends StatelessWidget {
           shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(Space.page, Space.s, Space.page, Space.huge),
           children: [
-            Text('${isolate(surah.transliteration)} ${ayah.surah}:${ayah.ayah}',
+            Text(verseRef(context, surah, ayah.ayah),
                 style: type.editorialTitle(c, size: 28)),
             const SizedBox(height: Space.xs),
             Text(l.studyPosition(ayah.ayah, surah.ayat, l.juzLabel(juz)),

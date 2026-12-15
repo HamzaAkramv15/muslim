@@ -85,7 +85,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     if (_results.surahs.isNotEmpty) SectionTitle(l.searchSurahs),
                     for (final s in _results.surahs)
                       HairlineRow(
-                        title: s.transliteration,
+                        title: surahLabel(context, s),
                         subtitle: s.englishName,
                         trailing: Text(s.arabicName,
                             style: TextStyle(
@@ -140,7 +140,7 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
             const SizedBox(height: Space.xs),
             Text(
-                '${isolate(surah.transliteration)} ${v.surah}:${v.ayah}${source == null ? '' : ', ${isolate(source.meta.name.trim())}'}',
+                '${verseRef(context, surah, v.ayah)}${source == null ? '' : ', ${isolate(source.meta.name.trim())}'}',
                 style: t.labelMedium),
           ],
         ),

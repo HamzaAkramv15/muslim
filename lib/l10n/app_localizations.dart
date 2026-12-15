@@ -434,6 +434,36 @@ abstract class AppLocalizations {
   /// **'Just arithmetic on the real ayah counts. Stored on this device only.'**
   String get khatmNote;
 
+  /// No description provided for @reciterSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search reciters'**
+  String get reciterSearch;
+
+  /// No description provided for @reciterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} recitations'**
+  String reciterCount(int count);
+
+  /// No description provided for @reciterPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 114 surahs available'**
+  String reciterPartial(int count);
+
+  /// No description provided for @audioNoSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'This reciter has no recording of this surah in the catalogue. Choose another reciter.'**
+  String get audioNoSurah;
+
+  /// No description provided for @reciterSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitations: mp3quran.net and Islamic Network. Recordings belong to their reciters.'**
+  String get reciterSource;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

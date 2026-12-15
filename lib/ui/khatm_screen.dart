@@ -45,7 +45,7 @@ class _KhatmScreenState extends State<KhatmScreen> {
     });
   }
 
-  String _ref(int s, int a) => '${isolate(widget.services.surahs[s - 1].transliteration)} $s:$a';
+  String _ref(int s, int a) => verseRef(context, widget.services.surahs[s - 1], a);
 
   String _rangeText(AppLocalizations l, AyahRange r) =>
       l.khatmRange(_ref(r.fromSurah, r.fromAyah), _ref(r.toSurah, r.toAyah));
