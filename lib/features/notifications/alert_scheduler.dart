@@ -45,6 +45,7 @@ class LocalNotificationScheduler implements AlertScheduler {
   bool _ready = false;
 
   static const _fiveTickSound = 'five_tick';
+  static const _azanSound = 'azan_default';
 
   /// The plugin implements zonedSchedule for Android, iOS and macOS only
   /// (registry `flutter-local-notifications`); Linux, Windows and web have no
@@ -137,9 +138,21 @@ class LocalNotificationScheduler implements AlertScheduler {
           iOS: DarwinNotificationDetails(presentSound: false),
           macOS: DarwinNotificationDetails(presentSound: false),
         );
-      // No licensed Azan audio is bundled yet (registry gap), so the azan
-      // style uses the standard channel until one is cleared.
       case AlertStyle.azan:
+        // Azan recording from tool/install_azan.sh (source in the registry).
+        // iOS and macOS use a 29 second cut because of the OS 30 second limit.
+        return const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'prayer_azan',
+            'Prayer alerts (Azan)',
+            channelDescription: 'Prayer time alerts with the Azan',
+            importance: Importance.high,
+            priority: Priority.high,
+            sound: RawResourceAndroidNotificationSound(_azanSound),
+          ),
+          iOS: DarwinNotificationDetails(sound: '$_azanSound.wav'),
+          macOS: DarwinNotificationDetails(sound: '$_azanSound.wav'),
+        );
       case AlertStyle.standard:
         return const NotificationDetails(
           android: AndroidNotificationDetails(

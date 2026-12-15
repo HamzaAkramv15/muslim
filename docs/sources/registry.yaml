@@ -831,6 +831,38 @@ sources:
     redistribution_allowed: true
     bundle_offline: true
     review_status: "unreviewed"
+  - id: "azan-aaqib-azeez"
+    title: "The Adhan - Muslim Call to Prayer (Aaqib Azeez)"
+    kind: "audio"
+    author: "Uploader Atcovi (own work), reciter credited as Aaqib Azeez in the file title"
+    edition: "Wikimedia Commons file, 86 seconds"
+    url: "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3"
+    licence: "CC0 1.0 public domain dedication (read from the file page metadata, 2026-12-15)"
+    retrieved: "2026-12-15"
+    provides: "Built-in Azan alert sound (android res/raw, ios/macos 29 second cut). sha256 of original 0faa59e2028bbb2f60a670b53ec89ffcf628f3c195b43fb41d9bdbc99000c1b3."
+    limitations: "Wording and tajweed of the recording are not reviewed by a scholar. iOS and macOS use a 29 second cut with fade (30 second OS limit). iOS file must be added to the Xcode Runner target."
+    offline: true
+    update_policy: "Replace with tool/install_azan.sh"
+    fallback: "Standard system notification sound"
+    redistribution_allowed: true
+    bundle_offline: true
+    review_status: "unreviewed"
+  - id: "azan-muhammad-refaat"
+    title: "Adhan by Sheikh Muhammad Refaat (requested by owner)"
+    kind: "audio"
+    author: "Muhammad Refaat (1882-1950)"
+    edition: "none found"
+    url: "https://en.wikipedia.org/wiki/Muhammad_Rifat"
+    licence: "unknown"
+    retrieved: "2026-12-15"
+    provides: "Nothing yet."
+    limitations: "GAP. No copy with a readable licence was found on Wikimedia Commons, Internet Archive, or the mp3quran, alquran.cloud and everyayah catalogues. Owner said licence does not matter; the builder still will not download an unidentified file and label it as his, because a mislabelled religious recording is an accuracy problem. Owner can supply the file and run tool/install_azan.sh <file>."
+    offline: false
+    update_policy: "Owner supplies the file"
+    fallback: "azan-aaqib-azeez"
+    redistribution_allowed: false
+    bundle_offline: false
+    review_status: "gap"
   - id: "noaa-wmm"
     title: "NOAA World Magnetic Model"
     kind: "other"
