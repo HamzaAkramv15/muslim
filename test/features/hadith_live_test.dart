@@ -11,7 +11,8 @@ void main() {
   test('download, verify and open Muwatta Malik', () async {
     final m = jsonDecode(File('assets/data/hadith_manifest.json').readAsStringSync()) as Map<String, dynamic>;
     final books = (m['books'] as List).cast<Map<String, dynamic>>().map(DownloadableBook.fromJson).toList();
-    final malik = books.firstWhere((b) => b.id == 'malik');
+    final id = Platform.environment['BOOK'] ?? 'malik';
+    final malik = books.firstWhere((b) => b.id == id);
     final dir = Directory.systemTemp.createTempSync('hadith_live');
     final lib = HadithLibrary(bundled: const [], downloadable: books, root: dir);
     expect(lib.isDownloaded(malik), isFalse);
@@ -21,8 +22,8 @@ void main() {
     // ignore: avoid_print
     print('malik: ${book.entries.length} hadith, sections ${book.usedSections.length}, '
         'first grades ${book.entries.first.grades.length}');
-    expect(book.entries.length, greaterThan(1500));
-    expect(book.entries.first.arabic, isNotEmpty);
+    expect(book.entries.length, greaterThan(1000));
+    expect(book.entries.any((e) => e.arabic.isNotEmpty), isTrue);
     dir.deleteSync(recursive: true);
   }, skip: live ? false : 'set LIVE=1 to run', timeout: const Timeout(Duration(minutes: 5)));
 }

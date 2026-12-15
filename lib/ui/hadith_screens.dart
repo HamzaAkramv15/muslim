@@ -33,8 +33,11 @@ class _HadithLibraryScreenState extends State<HadithLibraryScreen> {
       await lib.download(b, onProgress: (p) {
         if (mounted) setState(() => _progress[b.id] = p);
       });
-    } catch (_) {
-      if (mounted) setState(() => _error = AppLocalizations.of(context).hadithDownloadFailed);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error =
+            '${AppLocalizations.of(context).hadithDownloadFailed}\n$e');
+      }
     }
     if (mounted) setState(() => _progress.remove(b.id));
   }
@@ -110,8 +113,8 @@ class _HadithLibraryScreenState extends State<HadithLibraryScreen> {
                     if (!context.mounted) return;
                     Navigator.of(context).push(MaterialPageRoute(
                         builder: (_) => HadithBookScreen(book: book))).then((_) => setState(() {}));
-                  } catch (_) {
-                    if (mounted) setState(() => _error = l.hadithDownloadFailed);
+                  } catch (e) {
+                    if (mounted) setState(() => _error = '${l.hadithDownloadFailed}\n$e');
                   }
                 }
               : () => _download(lib, b),
@@ -193,13 +196,15 @@ class HadithListScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => HadithDetailScreen(book: book, entry: e))),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text('#${e.number}', style: t.labelMedium!.copyWith(color: c.accentText)),
+                  Text('#${e.numberLabel}', style: t.labelMedium!.copyWith(color: c.accentText)),
                   const SizedBox(height: Space.xs),
-                  Text(e.arabic,
+                  Text(e.arabic.isNotEmpty ? e.arabic : e.english,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      textDirection: TextDirection.rtl,
-                      style: TextStyle(fontFamily: AppType.arabicDisplay, fontSize: 20, height: 1.9, color: c.ink)),
+                      textDirection: e.arabic.isNotEmpty ? TextDirection.rtl : TextDirection.ltr,
+                      style: e.arabic.isNotEmpty
+                          ? TextStyle(fontFamily: AppType.arabicDisplay, fontSize: 20, height: 1.9, color: c.ink)
+                          : AppType('en').reading(c, lang: 'en')),
                 ]),
               ),
             );
@@ -235,13 +240,16 @@ class HadithDetailScreen extends StatelessWidget {
             child: CreamCard(
               padding: const EdgeInsets.all(Space.l),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(l.hadithRef(name, entry.number),
+                Text(l.hadithRef(name, entry.numberLabel),
                     style: t.labelLarge!.copyWith(color: c.accentText)),
                 const SizedBox(height: Space.m),
-                SelectableText(entry.arabic,
-                    textDirection: TextDirection.rtl,
-                    style: TextStyle(fontFamily: AppType.arabicDisplay, fontSize: 26, height: 2.0, color: c.ink)),
-                const OrnamentDivider(),
+                if (entry.arabic.isNotEmpty) ...[
+                  SelectableText(entry.arabic,
+                      textDirection: TextDirection.rtl,
+                      style: TextStyle(fontFamily: AppType.arabicDisplay, fontSize: 26, height: 2.0, color: c.ink)),
+                  const OrnamentDivider(),
+                ] else
+                  Text(l.hadithNoArabic, style: t.bodyMedium!.copyWith(color: c.quiet)),
                 const SizedBox(height: Space.m),
                 if (entry.english.isNotEmpty)
                   SelectableText(entry.english,

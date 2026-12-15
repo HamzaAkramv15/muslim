@@ -510,7 +510,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{book}, hadith {number}'**
-  String hadithRef(String book, int number);
+  String hadithRef(String book, String number);
 
   /// No description provided for @hadithGradings.
   ///
@@ -547,6 +547,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chapter {number}'**
   String hadithChapter(int number);
+
+  /// No description provided for @hadithNoArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'No Arabic text for this hadith in the dataset.'**
+  String get hadithNoArabic;
 
   /// No description provided for @tasbihTitle.
   ///

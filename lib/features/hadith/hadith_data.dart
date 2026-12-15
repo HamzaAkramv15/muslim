@@ -23,12 +23,16 @@ class HadithEntry {
     required this.section,
     required this.numberInSection,
   });
-  final int number; // the collection's own numbering
+  /// The collection's own numbering. Some books number sub-hadith like 3.1,
+  /// so this is a num; show it with [numberLabel].
+  final num number;
   final String arabic;
   final String english; // empty when the dataset has none
   final List<HadithGrade> grades;
   final int section; // book/chapter number inside the collection
-  final int numberInSection;
+  final num numberInSection;
+
+  String get numberLabel => number == number.truncate() ? '${number.toInt()}' : '$number';
 }
 
 class HadithBook {
@@ -73,15 +77,15 @@ HadithBook parseMergedBook(String raw, {required String expectedSha256}) {
   final entries = [
     for (final h in (d['hadiths'] as List).cast<Map<String, dynamic>>())
       HadithEntry(
-        number: h['n'] as int,
+        number: h['n'] as num,
         arabic: h['ar'] as String,
         english: (h['en'] as String?) ?? '',
         grades: [
           for (final g in (h['grades'] as List).cast<Map<String, dynamic>>())
             HadithGrade(g['by'] as String, g['grade'] as String)
         ],
-        section: h['book'] as int,
-        numberInSection: h['no'] as int,
+        section: (h['book'] as num).toInt(),
+        numberInSection: h['no'] as num,
       )
   ];
   if (entries.isEmpty || entries.any((e) => e.arabic.trim().isEmpty)) {
@@ -107,24 +111,28 @@ HadithBook parseEditions({
 }) {
   final ar = (jsonDecode(arabicJson) as Map<String, dynamic>)['hadiths'] as List;
   final en = (jsonDecode(englishJson) as Map<String, dynamic>)['hadiths'] as List;
-  final enBy = {for (final h in en.cast<Map<String, dynamic>>()) h['hadithnumber'] as int: h};
+  final enBy = {for (final h in en.cast<Map<String, dynamic>>()) (h['hadithnumber'] as num): h};
   final entries = <HadithEntry>[];
   for (final h in ar.cast<Map<String, dynamic>>()) {
-    final n = h['hadithnumber'] as int;
+    final n = h['hadithnumber'] as num;
     if (n < 1) continue;
     final e = enBy[n];
     final grades = (h['grades'] as List?)?.isNotEmpty == true ? h['grades'] as List : (e?['grades'] as List? ?? const []);
     final ref = h['reference'] as Map<String, dynamic>;
+    final arabicText = (h['text'] as String).trim();
+    final englishText = ((e?['text'] as String?) ?? '').trim();
+    // Some hadith have no Arabic in the dataset; keep them if they have English.
+    if (arabicText.isEmpty && englishText.isEmpty) continue;
     entries.add(HadithEntry(
       number: n,
-      arabic: (h['text'] as String).trim(),
-      english: ((e?['text'] as String?) ?? '').trim(),
+      arabic: arabicText,
+      english: englishText,
       grades: [
         for (final g in grades.cast<Map<String, dynamic>>())
           HadithGrade(g['name'] as String, g['grade'] as String)
       ],
-      section: ref['book'] as int,
-      numberInSection: ref['hadith'] as int,
+      section: (ref['book'] as num).toInt(),
+      numberInSection: ref['hadith'] as num,
     ));
   }
   if (entries.isEmpty) throw HadithDataError('Hadith data is incomplete.');

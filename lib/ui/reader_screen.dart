@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../app_services.dart';
 import '../core/design/components.dart';
@@ -49,7 +50,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
   final _translations = <Translation>[];
   Set<String> _bookmarked = {};
   late final AyahPlayer _player = widget.player ?? createAyahPlayer();
-  final _controller = ScrollController();
+  final _scroll = ItemScrollController();
+  final _positions = ItemPositionsListener.create();
   final _progress = ValueNotifier<double>(0);
   int? _selected;
   bool _error = false;
@@ -59,15 +61,22 @@ class _ReaderScreenState extends State<ReaderScreen> {
     super.initState();
     _load();
     _player.addListener(_changed);
-    _controller.addListener(() {
-      if (_controller.hasClients && _controller.position.maxScrollExtent > 0) {
-        _progress.value =
-            (_controller.offset / _controller.position.maxScrollExtent).clamp(
-              0.0,
-              1.0,
-            );
-      }
+    // Reading progress follows the first visible item.
+    _positions.itemPositions.addListener(() {
+      final pos = _positions.itemPositions.value;
+      if (pos.isEmpty || _ayat.isEmpty) return;
+      final first = pos.map((p) => p.index).reduce((a, b) => a < b ? a : b);
+      _progress.value = (first / (_ayat.length + 1)).clamp(0.0, 1.0);
     });
+    // Show which verse we jumped to, then let the highlight fade away.
+    if (widget.initialAyah > 1) {
+      _selected = widget.initialAyah;
+      Future<void>.delayed(const Duration(milliseconds: 2800), () {
+        if (mounted && _selected == widget.initialAyah) {
+          setState(() => _selected = null);
+        }
+      });
+    }
   }
 
   void _changed() {
@@ -91,13 +100,6 @@ class _ReaderScreenState extends State<ReaderScreen> {
         _bookmarked = rows.map((r) => r.itemId).toSet();
       });
       await _remember(widget.initialAyah);
-      if (widget.initialAyah > 1) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (_controller.hasClients) {
-            _controller.jumpTo((widget.initialAyah - 1) * 230.0 + 160);
-          }
-        });
-      }
     } catch (_) {
       if (mounted) setState(() => _error = true);
     }
@@ -141,7 +143,6 @@ class _ReaderScreenState extends State<ReaderScreen> {
   void dispose() {
     _player.removeListener(_changed);
     if (widget.player == null) _player.dispose();
-    _controller.dispose();
     _progress.dispose();
     super.dispose();
   }
@@ -328,8 +329,15 @@ class _ReaderScreenState extends State<ReaderScreen> {
       ),
       body: _error
           ? Center(child: Text(l.dataError))
-          : ListView.builder(
-              controller: _controller,
+          : ScrollablePositionedList.builder(
+              itemScrollController: _scroll,
+              itemPositionsListener: _positions,
+              // Item 0 is the surah header, item N is ayah N: the jump lands
+              // exactly on the chosen verse whatever the verse heights are.
+              initialScrollIndex:
+                  widget.initialAyah > 1 && widget.initialAyah <= _ayat.length
+                      ? widget.initialAyah
+                      : 0,
               padding: const EdgeInsets.only(bottom: Space.huge),
               itemCount: _ayat.length + 2,
               itemBuilder: (context, i) {

@@ -281,4 +281,25 @@ void main() {
     expect(Directionality.of(ctx), TextDirection.rtl);
     expect(find.textContaining('الترجمة'), findsWidgets);
   });
+
+  for (final target in [(2, 255), (2, 286), (18, 10), (3, 190)]) {
+    testWidgets('opening ${target.$1}:${target.$2} scrolls to exactly that ayah', (tester) async {
+      unmountOnTearDown(tester);
+      final s = await tester.runAsync(() async {
+        final x = await testServices();
+        await preloadTranslations(x);
+        return x;
+      });
+      final a = s!.quran.firstWhere((q) => q.surah == target.$1 && q.ayah == target.$2);
+      final probe = splitBasmala(a, s.basmala).rest.substring(0, 12);
+      await tester.binding.setSurfaceSize(const Size(430, 900));
+      await tester.pumpWidget(host(
+          ReaderScreen(services: s, surah: target.$1, initialAyah: target.$2, player: FakePlayer())));
+      await tester.pumpAndSettle(const Duration(seconds: 4));
+      expect(find.textContaining(probe, findRichText: true), findsWidgets,
+          reason: 'ayah ${target.$1}:${target.$2} must be on screen after opening');
+      // And the start of the surah (the header) is not what we landed on.
+      expect(find.byType(SurahCartouche).evaluate().isEmpty, isTrue);
+    });
+  }
 }

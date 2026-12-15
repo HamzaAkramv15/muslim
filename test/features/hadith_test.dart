@@ -44,6 +44,15 @@ void main() {
     }
   });
 
+  test('fractional hadith numbers like 3.1 are kept, not rejected', () {
+    final ar = jsonEncode({'hadiths': [
+      {'hadithnumber': 3, 'text': 'ثلاثة', 'grades': [], 'reference': {'book': 1, 'hadith': 3}},
+      {'hadithnumber': 3.1, 'text': 'ثلاثة ونصف', 'grades': [], 'reference': {'book': 1, 'hadith': 3.1}},
+    ]});
+    final b = parseEditions(id: 't', name: 'T', nameAr: 'ت', sections: {1: 'S'}, arabicJson: ar, englishJson: jsonEncode({'hadiths': []}));
+    expect([for (final e in b.entries) e.numberLabel], ['3', '3.1']);
+  });
+
   test('editions merge by hadith number and keep grades with their authority', () {
     final ar = jsonEncode({'hadiths': [
       {'hadithnumber': 0, 'text': 'x', 'reference': {'book': 0, 'hadith': 0}},

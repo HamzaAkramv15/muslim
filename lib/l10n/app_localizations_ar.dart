@@ -265,7 +265,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String hadithRef(String book, int number) {
+  String hadithRef(String book, String number) {
     return '$book، الحديث $number';
   }
 
@@ -291,6 +291,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String hadithChapter(int number) {
     return 'الباب $number';
   }
+
+  @override
+  String get hadithNoArabic => 'لا يوجد نص عربي لهذا الحديث في البيانات.';
 
   @override
   String get tasbihTitle => 'عدّاد التسبيح';
