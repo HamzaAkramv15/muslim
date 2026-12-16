@@ -7,23 +7,17 @@ import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../features/calendar/hijri_date.dart';
-import '../features/prayer/fasting_days.dart';
+import '../features/calendar/islamic_events.dart';
 import '../l10n/app_localizations.dart';
 import 'fasting_days_screen.dart';
+import 'prayer_guide_screen.dart' show GuideHadithCard;
 import 'labels.dart';
-
-enum _Mark { period, fast }
-
-class _Event {
-  const _Event(this.mark, this.title);
-  final _Mark mark;
-  final String title;
-}
 
 /// A month of the calculated (Umm al-Qura) Hijri calendar with the Gregorian
 /// date under each day. Marks are only what the app can stand behind: the
-/// month of Ramadan and the fasting days a hadith names (read from
-/// the pinned dataset). It never shows a made-up date.
+/// events of `assets/data/islamic_events.json`, each with how well it is
+/// backed (a hadith, a hadith for the event only, or observed by many with no
+/// source checked). It never presents an unsourced date as sourced.
 class HijriCalendarScreen extends StatefulWidget {
   const HijriCalendarScreen({
     super.key,
@@ -43,8 +37,8 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
   static const _minYear = 1360, _maxYear = 1500;
   late int _year, _month;
   late DateTime _selected;
-  final _fasting = loadFastingDays(rootBundle);
-  List<FastingDay> _days = const [];
+  final _loading = loadIslamicEvents(rootBundle);
+  List<IslamicEvent> _events = const [];
 
   DateTime get _today =>
       DateTime(widget.today.year, widget.today.month, widget.today.day);
@@ -56,8 +50,8 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
     final h = hijriFor(_today);
     _year = h?.year ?? 1448;
     _month = h?.month ?? 1;
-    _fasting.then((d) {
-      if (mounted) setState(() => _days = d);
+    _loading.then((d) {
+      if (mounted) setState(() => _events = d);
     }, onError: (_) {});
   }
 
@@ -96,30 +90,10 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
     return DateTime(g.year, g.month, g.day);
   }
 
-  List<_Event> _events(AppLocalizations l, DateTime date, bool ar) {
+  List<IslamicEvent> _on(DateTime date) {
     final h = hijriFor(date);
-    if (h == null) return const [];
-    final out = <_Event>[];
-    if (h.month == 9) out.add(_Event(_Mark.period, l.calendarRamadan));
-    for (final d in _days) {
-      final title = ar ? d.titleAr : d.titleEn;
-      if (d.kind == FastingKind.hijri &&
-          d.hijriMonth == h.month &&
-          d.hijriDay == h.day) {
-        out.add(_Event(_Mark.fast, title));
-      }
-    }
-    return out;
+    return h == null ? const [] : eventsOnDay(_events, h);
   }
-
-  /// Month-wide fasting items (the six days of Shawwal).
-  List<String> _monthItems(bool ar) => [
-    for (final d in _days)
-      if (d.kind == FastingKind.hijri &&
-          d.hijriDay == null &&
-          d.hijriMonth == _month)
-        ar ? d.titleAr : d.titleEn,
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -143,9 +117,10 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
                 '${DateFormat.yMMM(locale).format(end)}',
     );
     final rows = ((lead + length) / 7).ceil();
-    final selEvents = _events(l, _selected, ar);
+    final selEvents = _on(_selected);
     final selHijri = hijriFor(_selected);
-    final monthItems = _monthItems(ar);
+    final monthEvents = eventsOfMonth(_events, _month);
+    final upcoming = upcomingEvents(_events, _today);
     return Scaffold(
       body: ListView(
         padding: const EdgeInsets.only(bottom: Space.huge),
@@ -197,6 +172,26 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
                 child: Text(l.calendarToday),
               ),
             ),
+          for (final e in monthEvents)
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.page,
+                vertical: 2,
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.bookmark_outline, size: 16, color: c.accentText),
+                  const SizedBox(width: Space.xs),
+                  Expanded(
+                    child: Text(
+                      latinDigits(ar ? e.titleAr : e.titleEn),
+                      style: t.labelMedium!.copyWith(color: c.accentText),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: Space.xs),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.page),
             child: Row(
@@ -227,7 +222,6 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
                         Expanded(
                           child: _cell(
                             context,
-                            l,
                             r * 7 + col - lead + 1,
                             length,
                             ar,
@@ -239,7 +233,19 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
               ],
             ),
           ),
-          const SizedBox(height: Space.l),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              Space.page,
+              Space.s,
+              Space.page,
+              0,
+            ),
+            child: Text(
+              l.calendarLegend,
+              textAlign: TextAlign.center,
+              style: t.labelSmall!.copyWith(color: c.quiet),
+            ),
+          ),
           SectionTitle(
             latinDigits(DateFormat.yMMMMEEEEd(locale).format(_selected)),
           ),
@@ -261,7 +267,7 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
             _line(context, Icons.mosque_outlined, l.calendarFriday),
           if (_selected.weekday == DateTime.monday)
             _line(context, Icons.nights_stay_outlined, l.calendarFastingMonday),
-          for (final e in selEvents) _line(context, _icon(e.mark), e.title),
+          for (final e in selEvents) _eventCard(context, l, e, ar),
           if (selEvents.isEmpty &&
               _selected.weekday != DateTime.friday &&
               _selected.weekday != DateTime.monday)
@@ -269,10 +275,29 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
               padding: const EdgeInsets.symmetric(horizontal: Space.page),
               child: Text(l.calendarNothing, style: t.bodyMedium),
             ),
-          if (monthItems.isNotEmpty) ...[
-            SectionTitle(l.calendarThisMonth),
-            for (final m in monthItems)
-              _line(context, Icons.event_available_outlined, m),
+          if (upcoming.isNotEmpty) ...[
+            SectionTitle(l.calendarUpcoming),
+            for (final (date, e) in upcoming)
+              HairlineRow(
+                title: latinDigits(ar ? e.titleAr : e.titleEn),
+                subtitle: latinDigits(DateFormat.yMMMEd(locale).format(date)),
+                trailing: Icon(
+                  e.status == EventStatus.none
+                      ? Icons.radio_button_unchecked
+                      : Icons.circle,
+                  size: 12,
+                  color: c.accent,
+                ),
+                onTap: () {
+                  final h = hijriFor(date);
+                  if (h == null) return;
+                  setState(() {
+                    _year = h.year;
+                    _month = h.month;
+                    _selected = date;
+                  });
+                },
+              ),
           ],
           HairlineRow(
             title: l.calendarFastingLink,
@@ -302,10 +327,79 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
     );
   }
 
-  IconData _icon(_Mark m) => switch (m) {
-    _Mark.period => Icons.nightlight_outlined,
-    _Mark.fast => Icons.event_available_outlined,
-  };
+  Widget _eventCard(
+    BuildContext context,
+    AppLocalizations l,
+    IslamicEvent e,
+    bool ar,
+  ) {
+    final c = context.colors;
+    final t = Theme.of(context).textTheme;
+    final status = switch (e.status) {
+      EventStatus.hadith => l.calendarStatusHadith,
+      EventStatus.hadithEvent => l.calendarStatusHadithEvent,
+      EventStatus.none => l.calendarStatusNone,
+    };
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.l,
+        vertical: Space.xs,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Icon(
+                  e.status == EventStatus.none
+                      ? Icons.radio_button_unchecked
+                      : Icons.circle,
+                  size: 12,
+                  color: c.accent,
+                ),
+              ),
+              const SizedBox(width: Space.s),
+              Expanded(
+                child: Text(
+                  latinDigits(ar ? e.titleAr : e.titleEn),
+                  style: t.titleMedium!.copyWith(fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: Space.l,
+              top: 2,
+              bottom: Space.xs,
+            ),
+            child: Text(
+              status,
+              style: t.labelMedium!.copyWith(color: c.accentText),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: Space.l,
+              bottom: Space.xs,
+            ),
+            child: Text(
+              latinDigits(ar ? e.noteAr : e.noteEn),
+              style: t.bodyMedium,
+            ),
+          ),
+          for (final h in e.hadith)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: GuideHadithCard(h),
+            ),
+        ],
+      ),
+    );
+  }
 
   Widget _line(BuildContext context, IconData icon, String text) {
     final c = context.colors;
@@ -329,7 +423,6 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
 
   Widget _cell(
     BuildContext context,
-    AppLocalizations l,
     int day,
     int length,
     bool ar,
@@ -342,16 +435,20 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
     final date = _gregorian(day);
     final isToday = date == _today;
     final sel = date == _selected;
-    final ev = _events(l, date, ar);
-    final marks = {for (final e in ev) e.mark};
+    final ev = _on(date);
+    final eid = ev.any((e) => e.id == 'eid_fitr' || e.id == 'eid_adha');
+    final hajj = ev.any((e) => e.kind == EventKind.hajj);
+    final sourced = ev.any((e) => e.status != EventStatus.none);
+    final unsourced = ev.any((e) => e.status == EventStatus.none);
     final onFill = sel ? c.onPrimary : null;
+    final dot = sel ? c.onPrimary : c.accent;
     return Semantics(
       button: true,
       selected: sel,
       label:
           '${latinDigits(DateFormat.MMMMEEEEd(locale).format(date))}, '
           '${latinDigits('$day')} ${(ar ? hijriMonthsAr : hijriMonthsEn)[_month - 1]}'
-          '${ev.isEmpty ? '' : ', ${ev.map((e) => e.title).join(', ')}'}',
+          '${ev.isEmpty ? '' : ', ${ev.map((e) => latinDigits(ar ? e.titleAr : e.titleEn)).join(', ')}'}',
       excludeSemantics: true,
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
@@ -363,6 +460,10 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
             borderRadius: BorderRadius.circular(12),
             color: sel
                 ? c.primary
+                : eid
+                ? c.accent.withValues(alpha: 0.25)
+                : hajj
+                ? c.primary.withValues(alpha: 0.14)
                 : friday
                 ? c.mist.withValues(alpha: 0.6)
                 : null,
@@ -383,17 +484,14 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
               ),
               const SizedBox(height: 3),
               SizedBox(
-                height: 5,
-                child: marks.isEmpty
+                height: 6,
+                child: ev.isEmpty
                     ? null
                     : Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          if (marks.contains(_Mark.period) &&
-                              !marks.contains(_Mark.fast))
-                            _dot(sel ? c.onPrimary : c.primary),
-                          if (marks.contains(_Mark.fast))
-                            _dot(sel ? c.onPrimary : c.accent),
+                          if (sourced) _dot(dot, filled: true),
+                          if (unsourced) _dot(dot, filled: false),
                         ],
                       ),
               ),
@@ -404,10 +502,14 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
     );
   }
 
-  Widget _dot(Color color) => Container(
-    width: 5,
-    height: 5,
+  Widget _dot(Color color, {required bool filled}) => Container(
+    width: 6,
+    height: 6,
     margin: const EdgeInsets.symmetric(horizontal: 1),
-    decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: filled ? color : null,
+      border: filled ? null : Border.all(color: color, width: 1.2),
+    ),
   );
 }

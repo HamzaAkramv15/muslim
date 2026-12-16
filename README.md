@@ -22,7 +22,7 @@ A private, offline-first Muslim companion for Android, iOS, web, Windows, macOS 
 - **Wudu and voluntary prayers:** Duha, the night prayer, Witr and Istikhara, hadith only. Scholarly differences are stated as not yet sourced.
 - **Dhikr of the day** on Home (and a Friday card on Fridays), marked as not yet reviewed.
 - **Prayer guides** for each prayer, with the Sunnah prayers shown around the matching obligatory prayer.
-- **Hijri calendar** (Umm al-Qura, clearly labelled as calculated) with the Gregorian date under each day, Ramadan and the hadith-named fasting days, plus seasonal context for Ramadan, Eid and Hajj.
+- **Hijri calendar** (Umm al-Qura, clearly labelled as calculated) with the Gregorian date under each day and the Islamic events: Ashura, Ramadan and Laylat al-Qadr, the two Eids, the days of Hajj (Tarwiyah, Arafah, Nahr, Tashriq), the white days, the sacred months and more. Each event says how it is backed (a hadith, named in a hadith with the date by calendar, or observed by many with no source checked yet), plus seasonal context for Ramadan, Eid and Hajj.
 
 ### Ramadan and fasting
 - **Ramadan card** with suhoor and iftar times from your chosen method, and a private "I fasted this day" mark.
@@ -56,6 +56,9 @@ Cream paper, forest green and gold, with illustrated scene headers, following th
 <p align="center">
   <img src="docs/screenshots/mockup-design/62-hijri-calendar.png" width="190" alt="Hijri calendar">
   <img src="docs/screenshots/mockup-design/63-hijri-calendar-ramadan-ar-dark.png" width="190" alt="Hijri calendar in Ramadan, Arabic dark">
+  <img src="docs/screenshots/mockup-design/70-calendar-arafah-en.png" width="190" alt="Hijri calendar: Hajj days and Eid al-Adha">
+  <img src="docs/screenshots/mockup-design/72-calendar-qadr-en-dark.png" width="190" alt="Hijri calendar: last ten nights of Ramadan, dark">
+  <img src="docs/screenshots/mockup-design/71-calendar-ashura-ar-dark.png" width="190" alt="Ashura with its hadith, Arabic dark">
 </p>
 <p align="center">
   <img src="docs/screenshots/mockup-design/64-adhkar.png" width="190" alt="Adhkar and duas">

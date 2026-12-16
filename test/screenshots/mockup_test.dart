@@ -585,6 +585,60 @@ void main() {
     });
   }
 
+  for (final (name, loc, mode, row, at) in [
+    (
+      '70-calendar-arafah-en',
+      'en',
+      ThemeMode.light,
+      'Hijri calendar',
+      DateTime.utc(2027, 5, 15, 9),
+    ),
+    (
+      '71-calendar-ashura-ar-dark',
+      'ar',
+      ThemeMode.dark,
+      'التقويم الهجري',
+      DateTime.utc(2027, 6, 15, 9),
+    ),
+    (
+      '72-calendar-qadr-en-dark',
+      'en',
+      ThemeMode.dark,
+      'Hijri calendar',
+      DateTime.utc(2027, 3, 6, 9),
+    ),
+  ]) {
+    testWidgets(name, (t) async {
+      await scene(
+        t,
+        name,
+        base,
+        tab: 3,
+        locale: loc,
+        mode: mode,
+        at: at,
+        after: (t) async {
+          await t.scrollUntilVisible(
+            find.text(row),
+            300,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await t.pumpAndSettle();
+          await t.tap(find.text(row));
+          await t.pump(const Duration(seconds: 1));
+          await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 200)),
+          );
+          await t.pump(const Duration(seconds: 1));
+          if (name.contains('ashura')) {
+            await t.drag(find.byType(Scrollable).first, const Offset(0, -420));
+            await t.pump(const Duration(seconds: 1));
+          }
+        },
+      );
+    });
+  }
+
   for (final (name, loc, mode) in [
     ('56-ramadan-card', 'en', ThemeMode.light),
     ('57-ramadan-card-ar-dark', 'ar', ThemeMode.dark),

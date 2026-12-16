@@ -157,7 +157,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get calendarTitle => 'التقويم الهجري';
 
   @override
-  String get calendarRowHint => 'الأشهر ورمضان وأيام الصيام';
+  String get calendarRowHint => 'المناسبات ورمضان والعيد والحج وأيام الصيام';
 
   @override
   String get calendarToday => 'اليوم';
@@ -182,7 +182,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get calendarNote =>
-      'التواريخ من تقويم أم القرى الحسابي. وحيث يُعتمد على رؤية الهلال قد يختلف اليوم بيوم واحد. أيام الصيام هي ما ذكره حديث؛ انظر صفحة أيام الصيام للأحاديث. رمضان مُعلَّم بوصفه الشهر التاسع في هذا التقويم. لا تُعرض تواريخ العيدين وغيرها من المناسبات لأنه لم يُراجَع لها مصدر بعد.';
+      'التواريخ من تقويم أم القرى الحسابي. وحيث يُعتمد على رؤية الهلال قد يختلف اليوم بيوم واحد، والعيدان يتبعان الرؤية. يبيّن كل حدث درجة توثيقه. الأحاديث بالدرجات التي في المجموعة، والملخصات القصيرة من عندنا ولم تُراجَع.';
 
   @override
   String get adhkarTitle => 'الأذكار والأدعية';
@@ -247,6 +247,26 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get worshipNote =>
       'كل نقطة حديث من كتب الحديث مع الدرجات التي في المجموعة. الملخصات القصيرة من عندنا ولم تُراجَع.';
+
+  @override
+  String get calendarUpcoming => 'القادم';
+
+  @override
+  String get calendarStatusHadith => 'من حديث';
+
+  @override
+  String get calendarStatusHadithEvent => 'ذكره حديث، وتاريخه بحسب التقويم';
+
+  @override
+  String get calendarStatusNone =>
+      'يحييه كثيرون؛ لم يُراجَع له مصدر بعد والعلماء مختلفون';
+
+  @override
+  String get calendarInMonth => 'هذا الشهر';
+
+  @override
+  String get calendarLegend =>
+      'النقطة المملوءة: لها حديث. الحلقة: يحييها كثيرون ولم يُراجَع لها مصدر بعد.';
 
   @override
   String get hijriCalculated => 'حساب أم القرى';

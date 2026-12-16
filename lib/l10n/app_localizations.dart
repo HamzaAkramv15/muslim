@@ -341,7 +341,7 @@ abstract class AppLocalizations {
   /// No description provided for @calendarRowHint.
   ///
   /// In en, this message translates to:
-  /// **'Months, Ramadan and fasting days'**
+  /// **'Events, Ramadan, Eid, Hajj and fasting days'**
   String get calendarRowHint;
 
   /// No description provided for @calendarToday.
@@ -389,7 +389,7 @@ abstract class AppLocalizations {
   /// No description provided for @calendarNote.
   ///
   /// In en, this message translates to:
-  /// **'Dates follow the calculated Umm al-Qura calendar. Where the moon is sighted, a day can differ by one day. Fasting days are the ones a hadith names; see the Fasting days page for the hadith. Ramadan is marked as the ninth month of this calendar. The dates of the Eids and other events are not shown because no source for them has been checked yet.'**
+  /// **'Dates follow the calculated Umm al-Qura calendar. Where the moon is sighted, a day can differ by one day, and the Eids depend on sighting. Each event shows how it is backed. Hadith are shown with the gradings the dataset gives; the one-line summaries are ours and have not been reviewed.'**
   String get calendarNote;
 
   /// No description provided for @adhkarTitle.
@@ -505,6 +505,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each point is a hadith from the hadith books with the gradings the dataset gives. The one-line summaries are ours and have not been reviewed.'**
   String get worshipNote;
+
+  /// No description provided for @calendarUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get calendarUpcoming;
+
+  /// No description provided for @calendarStatusHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'From a hadith'**
+  String get calendarStatusHadith;
+
+  /// No description provided for @calendarStatusHadithEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Named in a hadith; the date follows the calendar'**
+  String get calendarStatusHadithEvent;
+
+  /// No description provided for @calendarStatusNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Observed by many; no source checked yet, scholars differ'**
+  String get calendarStatusNone;
+
+  /// No description provided for @calendarInMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get calendarInMonth;
+
+  /// No description provided for @calendarLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled dot: backed by a hadith. Ring: observed by many, no source checked yet.'**
+  String get calendarLegend;
 
   /// No description provided for @hijriCalculated.
   ///

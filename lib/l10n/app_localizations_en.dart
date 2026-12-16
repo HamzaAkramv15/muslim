@@ -158,7 +158,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarTitle => 'Hijri calendar';
 
   @override
-  String get calendarRowHint => 'Months, Ramadan and fasting days';
+  String get calendarRowHint => 'Events, Ramadan, Eid, Hajj and fasting days';
 
   @override
   String get calendarToday => 'Today';
@@ -184,7 +184,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarNote =>
-      'Dates follow the calculated Umm al-Qura calendar. Where the moon is sighted, a day can differ by one day. Fasting days are the ones a hadith names; see the Fasting days page for the hadith. Ramadan is marked as the ninth month of this calendar. The dates of the Eids and other events are not shown because no source for them has been checked yet.';
+      'Dates follow the calculated Umm al-Qura calendar. Where the moon is sighted, a day can differ by one day, and the Eids depend on sighting. Each event shows how it is backed. Hadith are shown with the gradings the dataset gives; the one-line summaries are ours and have not been reviewed.';
 
   @override
   String get adhkarTitle => 'Adhkar and duas';
@@ -249,6 +249,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get worshipNote =>
       'Each point is a hadith from the hadith books with the gradings the dataset gives. The one-line summaries are ours and have not been reviewed.';
+
+  @override
+  String get calendarUpcoming => 'Coming up';
+
+  @override
+  String get calendarStatusHadith => 'From a hadith';
+
+  @override
+  String get calendarStatusHadithEvent =>
+      'Named in a hadith; the date follows the calendar';
+
+  @override
+  String get calendarStatusNone =>
+      'Observed by many; no source checked yet, scholars differ';
+
+  @override
+  String get calendarInMonth => 'This month';
+
+  @override
+  String get calendarLegend =>
+      'Filled dot: backed by a hadith. Ring: observed by many, no source checked yet.';
 
   @override
   String get hijriCalculated => 'calculated, Umm al-Qura';
