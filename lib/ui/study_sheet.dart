@@ -54,7 +54,9 @@ class _StudyBodyState extends State<_StudyBody> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = context.colors;
-    final lang = Localizations.localeOf(context).languageCode;
+    // Explanation books follow the language chosen for the Quran, prayers and
+    // names, not the menu language.
+    final lang = ContentLanguage.of(context);
     final type = AppType(lang);
     final surah = widget.services.surahs[widget.ayah.surah - 1];
     final parts = splitBasmala(widget.ayah, widget.services.basmala);

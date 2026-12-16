@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_services.dart';
+import '../core/design/paper.dart' show PaperVeil;
 import '../core/design/theme.dart';
 import '../l10n/app_localizations.dart';
 import 'home_screen.dart';
@@ -120,17 +121,47 @@ class _ShellState extends State<Shell> {
 }
 
 /// One tab. Hidden tabs keep their state but are not painted, not touched and
-/// have their animations paused. Switching is immediate: the pages are built
-/// ahead of time, and fading whole screens of pictures was what made tab
-/// changes stutter.
-class _Tab extends StatelessWidget {
+/// have their animations paused. A tab that is opened melts in through a veil
+/// of paper colour (see [PaperVeil]); nothing is made see-through, so it costs
+/// one rectangle per frame.
+class _Tab extends StatefulWidget {
   const _Tab({required this.active, required this.child});
   final bool active;
   final Widget child;
+  @override
+  State<_Tab> createState() => _TabState();
+}
+
+class _TabState extends State<_Tab> with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 300), value: 1);
+  late final Animation<double> _cover =
+      ReverseAnimation(CurvedAnimation(parent: _c, curve: Curves.easeOut));
 
   @override
-  Widget build(BuildContext context) => Offstage(
-        offstage: !active,
-        child: TickerMode(enabled: active, child: child),
-      );
+  void didUpdateWidget(_Tab old) {
+    super.didUpdateWidget(old);
+    if (widget.active && !old.active) {
+      _c.forward(from: 0.0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // _c runs 0 -> 1 on opening, so the cover (1 - value) goes 1 -> 0, and a
+    // tab at rest (value 1) has no cover.
+    return Offstage(
+      offstage: !widget.active,
+      child: TickerMode(
+        enabled: widget.active,
+        child: PaperVeil(cover: _cover, child: widget.child),
+      ),
+    );
+  }
 }

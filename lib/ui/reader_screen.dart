@@ -58,6 +58,13 @@ class _ReaderScreenState extends State<ReaderScreen> {
   int? _selected;
   bool _error = false;
 
+  /// False while the page is still sliding in: the long list of verses (big
+  /// Arabic text, translations) is built only after the slide has finished, so
+  /// the slide itself stays smooth. Only the header plate shows meanwhile.
+  bool _ready = false;
+  Animation<double>? _routeAnim;
+  Timer? _rememberTimer;
+
   @override
   void initState() {
     super.initState();
@@ -66,7 +73,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
     _player.addListener(_changed);
     // Get the player and the verse timings ready now, so tapping play is instant.
     _player.prepare(
-        reciter: _reciter, surah: widget.surah, downloader: widget.services.downloader);
+      reciter: _reciter,
+      surah: widget.surah,
+      downloader: widget.services.downloader,
+    );
     // Reading progress follows the first visible item.
     _positions.itemPositions.addListener(() {
       final pos = _positions.itemPositions.value;
@@ -82,6 +92,25 @@ class _ReaderScreenState extends State<ReaderScreen> {
           setState(() => _selected = null);
         }
       });
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_ready || _routeAnim != null) return;
+    final anim = ModalRoute.of(context)?.animation;
+    if (anim == null || anim.isCompleted) {
+      _ready = true;
+    } else {
+      _routeAnim = anim..addStatusListener(_routeStatus);
+    }
+  }
+
+  void _routeStatus(AnimationStatus st) {
+    if (st == AnimationStatus.completed && mounted) {
+      _routeAnim?.removeStatusListener(_routeStatus);
+      setState(() => _ready = true);
     }
   }
 
@@ -113,7 +142,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
           ..addAll(loaded);
         _bookmarked = rows.map((r) => r.itemId).toSet();
       });
-      await _remember(widget.initialAyah);
+      // Saving the place rebuilds listeners; do it once the page has settled.
+      _rememberTimer = Timer(const Duration(milliseconds: 500), () {
+        if (mounted) _remember(widget.initialAyah);
+      });
     } catch (_) {
       if (mounted) setState(() => _error = true);
     }
@@ -150,13 +182,18 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
   Reciter get _reciter {
     final id = widget.services.settings.value.reciterId;
-    return allReciters.firstWhere((r) => r.id == id, orElse: () => reciters.first);
+    return allReciters.firstWhere(
+      (r) => r.id == id,
+      orElse: () => reciters.first,
+    );
   }
 
   @override
   void dispose() {
     _player.removeListener(_changed);
     if (widget.player == null) _player.dispose();
+    _rememberTimer?.cancel();
+    _routeAnim?.removeStatusListener(_routeStatus);
     _progress.dispose();
     super.dispose();
   }
@@ -362,6 +399,11 @@ class _ReaderScreenState extends State<ReaderScreen> {
       ),
       body: _error
           ? Center(child: Text(l.dataError))
+          : !_ready
+          ? ListView(
+              physics: const NeverScrollableScrollPhysics(),
+              children: [_header(context, info, basmala, s.arabicFontScale, l)],
+            )
           : ScrollablePositionedList.builder(
               itemScrollController: _scroll,
               itemPositionsListener: _positions,
@@ -369,8 +411,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
               // exactly on the chosen verse whatever the verse heights are.
               initialScrollIndex:
                   widget.initialAyah > 1 && widget.initialAyah <= _ayat.length
-                      ? widget.initialAyah
-                      : 0,
+                  ? widget.initialAyah
+                  : 0,
               padding: const EdgeInsets.only(bottom: Space.huge),
               itemCount: _ayat.length + 2,
               itemBuilder: (context, i) {
@@ -436,32 +478,31 @@ class _ReaderScreenState extends State<ReaderScreen> {
     final t = Theme.of(context).textTheme;
     final first = splitBasmala(_ayat.first, basmala);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        Space.l,
-        Space.l,
-        Space.l,
-        Space.l,
-      ),
+      padding: const EdgeInsets.fromLTRB(Space.l, Space.l, Space.l, Space.l),
       child: Column(
         children: [
           SurahCartouche(
             onTap: () => _askPlaySurah(AppLocalizations.of(context), info),
             child: Column(
               children: [
-                Text(info.arabicName,
-                    style: TextStyle(
-                        fontFamily: AppType.quran,
-                        fontSize: 44,
-                        height: 1.8,
-                        color: c.primary)),
+                Text(
+                  info.arabicName,
+                  style: TextStyle(
+                    fontFamily: AppType.quran,
+                    fontSize: 44,
+                    height: 1.8,
+                    color: c.primary,
+                  ),
+                ),
                 Text(info.transliteration, style: t.headlineMedium),
                 const SizedBox(height: Space.xs),
                 Text(
-                    contentIsArabic(context)
-                        ? '${l.ayatCount(info.ayat)}، ${info.meccan ? l.meccan : l.medinan}'
-                        : '${info.englishName}, ${l.ayatCount(info.ayat)}, ${info.meccan ? l.meccan : l.medinan}',
-                    textAlign: TextAlign.center,
-                    style: t.labelMedium),
+                  contentIsArabic(context)
+                      ? '${l.ayatCount(info.ayat)}، ${info.meccan ? l.meccan : l.medinan}'
+                      : '${info.englishName}, ${l.ayatCount(info.ayat)}, ${info.meccan ? l.meccan : l.medinan}',
+                  textAlign: TextAlign.center,
+                  style: t.labelMedium,
+                ),
               ],
             ),
           ),
@@ -484,16 +525,23 @@ class _ReaderScreenState extends State<ReaderScreen> {
     );
   }
 
-  Widget _ayahBlock(BuildContext context, Ayah a, String basmala, Settings s,
-      bool playing) {
+  Widget _ayahBlock(
+    BuildContext context,
+    Ayah a,
+    String basmala,
+    Settings s,
+    bool playing,
+  ) {
     final c = context.colors;
-    return Column(children: [
-      _ayahBody(context, a, basmala, s, playing),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Space.page),
-        child: Divider(height: 1, color: c.line),
-      ),
-    ]);
+    return Column(
+      children: [
+        _ayahBody(context, a, basmala, s, playing),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Space.page),
+          child: Divider(height: 1, color: c.line),
+        ),
+      ],
+    );
   }
 
   Widget _ayahBody(
@@ -631,7 +679,9 @@ class _ReaderScreenState extends State<ReaderScreen> {
               HairlineRow(
                 title: reciterLabel(ctx, r.englishName, r.arabicName),
                 subtitle: r.recitation,
-                trailing: Icon(r.followsAyah ? Icons.format_list_numbered : Icons.play_arrow),
+                trailing: Icon(
+                  r.followsAyah ? Icons.format_list_numbered : Icons.play_arrow,
+                ),
                 onTap: () => Navigator.of(ctx).pop(r),
               ),
           ],
@@ -649,22 +699,37 @@ class _ReaderScreenState extends State<ReaderScreen> {
     final yes = await showAppSheet<bool>(
       context,
       builder: (ctx) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(Space.page, Space.s, Space.page, Space.m),
-            child: Text(l.audioWholeSurahAsk(surahLabel(ctx, info)), style: Theme.of(ctx).textTheme.titleLarge),
-          ),
-          HairlineRow(
-            title: l.audioFromStart,
-            leading: Icon(Icons.play_circle_outline, color: ctx.colors.primary),
-            onTap: () => Navigator.of(ctx).pop(true),
-          ),
-          HairlineRow(
-            title: l.cancel,
-            leading: Icon(Icons.close, color: ctx.colors.quiet),
-            onTap: () => Navigator.of(ctx).pop(false),
-          ),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                Space.page,
+                Space.s,
+                Space.page,
+                Space.m,
+              ),
+              child: Text(
+                l.audioWholeSurahAsk(surahLabel(ctx, info)),
+                style: Theme.of(ctx).textTheme.titleLarge,
+              ),
+            ),
+            HairlineRow(
+              title: l.audioFromStart,
+              leading: Icon(
+                Icons.play_circle_outline,
+                color: ctx.colors.primary,
+              ),
+              onTap: () => Navigator.of(ctx).pop(true),
+            ),
+            HairlineRow(
+              title: l.cancel,
+              leading: Icon(Icons.close, color: ctx.colors.quiet),
+              onTap: () => Navigator.of(ctx).pop(false),
+            ),
+          ],
+        ),
       ),
     );
     if (yes != true || !mounted) return;
@@ -673,7 +738,11 @@ class _ReaderScreenState extends State<ReaderScreen> {
     await _togglePlay(l, first);
   }
 
-  Future<void> _togglePlay(AppLocalizations l, Ayah a, {bool onlyThis = false}) async {
+  Future<void> _togglePlay(
+    AppLocalizations l,
+    Ayah a, {
+    bool onlyThis = false,
+  }) async {
     if (!_player.supported) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l.audioUnsupported)));
@@ -700,4 +769,3 @@ class _ReaderScreenState extends State<ReaderScreen> {
     await started;
   }
 }
-

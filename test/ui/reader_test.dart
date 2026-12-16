@@ -229,6 +229,7 @@ void main() {
       host(ReaderScreen(services: s!, surah: 36, player: FakePlayer())),
     );
     await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 600)); // saved once the page has settled
     expect(s.settings.value.lastRead, (36, 1));
   });
 

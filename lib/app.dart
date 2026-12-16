@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:material_ui/material_ui.dart';
@@ -13,7 +14,7 @@ import 'ui/shell.dart';
 
 /// Root widget. Language follows the user's setting, or the device when unset.
 /// [locale] forces a language (tests, screenshots).
-class MuslimApp extends StatelessWidget {
+class MuslimApp extends StatefulWidget {
   const MuslimApp({
     super.key,
     required this.services,
@@ -27,6 +28,7 @@ class MuslimApp extends StatelessWidget {
   final AppServices services;
   final Locale? locale;
   final int initialTab;
+
   /// Tests only; normally the user's Appearance setting decides.
   final ThemeMode? themeMode;
 
@@ -37,56 +39,93 @@ class MuslimApp extends StatelessWidget {
   final Future<void> Function(BuildContext)? startup;
 
   @override
+  State<MuslimApp> createState() => _MuslimAppState();
+}
+
+class _MuslimAppState extends State<MuslimApp> {
+  Widget? _built;
+  String? _sig;
+
+  /// Reading progress changes on every verse and every opened surah. It must
+  /// not rebuild the whole app (theme, all five tabs) while a page is sliding
+  /// in, which is what made opening the Quran feel heavy. Everything else
+  /// still rebuilds as before.
+  String _signature() {
+    final j = widget.services.settings.value.toJson()
+      ..remove('lastReadSurah')
+      ..remove('lastReadAyah');
+    return jsonEncode(j);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: services.settings,
+      listenable: widget.services.settings,
       builder: (context, _) {
-        final code = services.settings.value.localeCode;
-        final lang = locale?.languageCode ??
-            code ??
-            PlatformDispatcher.instance.locale.languageCode;
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          locale: locale ?? (code == null ? null : Locale(code)),
-          localizationsDelegates: [
-            AppLocalizations.delegate,
-            ...GlobalMaterialLocalizations.delegates,
-          ],
-          supportedLocales: AppLocalizations.supportedLocales,
-          onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
-          builder: (context, child) => ContentLanguage(
-            code: services.settings.value.contentLocaleCode,
-            child: SeasonScope(
-            season: seasonOverride ?? seasonFor(services.now()),
-            // On a phone every page already carries its own paper, so no second
-            // full-screen layer is drawn. On wide windows (tablet, desktop,
-            // web) a phone-width column sits in the middle and the paper
-            // fills the sides.
-            child: MediaQuery.sizeOf(context).width <= 640
-                ? child!
-                : PaperBackdrop(
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 640),
-                        child: ClipRect(child: child!),
-                      ),
+        final sig = _signature();
+        final cached = _built;
+        if (cached != null && sig == _sig) return cached;
+        _sig = sig;
+        return _built = _buildApp(context);
+      },
+    );
+  }
+
+  Widget _buildApp(BuildContext context) {
+    final services = widget.services;
+    final locale = widget.locale;
+    final themeMode = widget.themeMode;
+    final seasonOverride = widget.seasonOverride;
+    final initialTab = widget.initialTab;
+    final startup = widget.startup;
+    final code = services.settings.value.localeCode;
+    final lang =
+        locale?.languageCode ??
+        code ??
+        PlatformDispatcher.instance.locale.languageCode;
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      locale: locale ?? (code == null ? null : Locale(code)),
+      localizationsDelegates: [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
+      builder: (context, child) => ContentLanguage(
+        code: services.settings.value.contentLocaleCode,
+        child: SeasonScope(
+          season: seasonOverride ?? seasonFor(services.now()),
+          // On a phone every page already carries its own paper, so no second
+          // full-screen layer is drawn. On wide windows (tablet, desktop,
+          // web) a phone-width column sits in the middle and the paper
+          // fills the sides.
+          child: MediaQuery.sizeOf(context).width <= 640
+              ? child!
+              : PaperBackdrop(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 640),
+                      child: ClipRect(child: child!),
                     ),
                   ),
-            ),
-          ),
-          theme: buildTheme(brightness: Brightness.light, languageCode: lang),
-          darkTheme:
-              buildTheme(brightness: Brightness.dark, languageCode: lang),
-          themeMode: themeMode ??
-              switch (services.settings.value.themeMode) {
-                'light' => ThemeMode.light,
-                'dark' => ThemeMode.dark,
-                _ => ThemeMode.system,
-              },
-          home: Shell(
-              services: services, initialIndex: initialTab, onStart: startup),
-        );
-      },
+                ),
+        ),
+      ),
+      theme: buildTheme(brightness: Brightness.light, languageCode: lang),
+      darkTheme: buildTheme(brightness: Brightness.dark, languageCode: lang),
+      themeMode:
+          themeMode ??
+          switch (services.settings.value.themeMode) {
+            'light' => ThemeMode.light,
+            'dark' => ThemeMode.dark,
+            _ => ThemeMode.system,
+          },
+      home: Shell(
+        services: services,
+        initialIndex: initialTab,
+        onStart: startup,
+      ),
     );
   }
 }
@@ -119,9 +158,11 @@ class DataErrorApp extends StatelessWidget {
                     const SizedBox(height: 12),
                     Text(l.dataError, textAlign: TextAlign.center),
                     const SizedBox(height: 8),
-                    Text(message,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 12)),
+                    Text(
+                      message,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 12),
+                    ),
                     if (onRetry != null)
                       TextButton(onPressed: onRetry, child: Text(l.retry)),
                   ],
@@ -134,7 +175,6 @@ class DataErrorApp extends StatelessWidget {
     );
   }
 }
-
 
 /// The first frame: the app's own paper colour with the icon, shown while the
 /// data loads. When the app is ready it fades in over it, so starting the app
@@ -159,7 +199,9 @@ class _BootGateState extends State<BootGate> {
 
   @override
   Widget build(BuildContext context) {
-    final dark = WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
+    final dark =
+        WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+        Brightness.dark;
     final bg = dark ? const Color(0xFF14291F) : const Color(0xFFF4EBDA);
     final app = _app;
     // The app takes over in one step. The launch screen, this splash and the
@@ -170,7 +212,11 @@ class _BootGateState extends State<BootGate> {
       child: ColoredBox(
         color: bg,
         child: Center(
-          child: Image.asset('assets/icons/app_icon.png', width: 112, height: 112),
+          child: Image.asset(
+            'assets/icons/app_icon.png',
+            width: 112,
+            height: 112,
+          ),
         ),
       ),
     );
