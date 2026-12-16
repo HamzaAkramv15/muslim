@@ -13,6 +13,7 @@ import '../features/notifications/alert_planner.dart';
 import '../features/prayer/methods.dart';
 import '../features/prayer/schedule_service.dart';
 import '../features/audio/sound_preview.dart';
+import '../features/quran/translation_importer.dart' show TranslationMeta;
 import '../features/settings/settings.dart';
 import '../l10n/app_localizations.dart';
 import 'labels.dart';
@@ -44,10 +45,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
     style: AlertStyle.azan,
   );
 
+  // Translation names are read after the page has finished opening, one file
+  // at a time, so opening Settings never competes with its own animation.
+  late final Future<void> _settled =
+      WidgetsBinding.instance is WidgetsFlutterBinding
+      ? Future<void>.delayed(const Duration(milliseconds: 700))
+      : Future<void>.value();
+  late final Map<String, Future<TranslationMeta?>> _metas = {
+    for (final id in bundledTranslationIds)
+      id: _settled.then((_) => _svc.translationMeta(id)),
+  };
+
   @override
   void initState() {
     super.initState();
     _svc.settings.addListener(_changed);
+    // Create the audio player while the page is quiet, not on the first tap.
+    _settled.then((_) {
+      if (mounted) soundPreview.warmUp();
+    });
   }
 
   void _changed() {
@@ -193,10 +209,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           SectionTitle(l.translationsSetting),
           for (final id in bundledTranslationIds)
-            FutureBuilder(
-              future: _svc.translation(id),
+            FutureBuilder<TranslationMeta?>(
+              future: _metas[id],
               builder: (_, snap) {
-                final meta = snap.data?.meta;
+                final meta = snap.data;
                 return CheckboxListTile(
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: Space.page,

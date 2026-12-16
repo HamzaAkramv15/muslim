@@ -26,6 +26,31 @@ class Translation {
   final Map<String, String> verses;
 }
 
+/// Reads only the attribution footer (the last few lines) without parsing the
+/// 6,236 verses, so a list can show names without loading every translation.
+TranslationMeta? parseTranslationMeta(String text) {
+  final tail = text.length > 4000 ? text.substring(text.length - 4000) : text;
+  final meta = <String, String>{};
+  final metaRe = RegExp(
+    r'^#\s+(Name|Translator|Language|ID|Last Update|Source):\s*(.*)$',
+  );
+  for (final line in tail.split('\n')) {
+    final m = metaRe.firstMatch(line);
+    if (m != null) meta[m.group(1)!] = m.group(2)!.trim();
+  }
+  for (final required in ['Translator', 'Language', 'ID', 'Name']) {
+    if ((meta[required] ?? '').isEmpty) return null;
+  }
+  return TranslationMeta(
+    id: meta['ID']!,
+    name: meta['Name']!,
+    translator: meta['Translator']!,
+    language: meta['Language']!,
+    lastUpdate: meta['Last Update'] ?? '',
+    source: meta['Source'] ?? '',
+  );
+}
+
 /// Parses a Tanzil translation file (registry `tanzil-translations`) and
 /// checks that it covers exactly the verses of the Quran text, nothing more.
 Translation importTranslation({

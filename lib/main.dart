@@ -73,8 +73,15 @@ Future<Widget> _boot() async {
       scheduler: LocalNotificationScheduler(),
       downloader: downloader,
     );
-    services.startAlertSync();
-    services.prewarmTranslations();
+    // Alert planning waits until the first screens are on and settled.
+    services.startAlertSync(initialDelay: const Duration(seconds: 8));
+    // The user's translations are parsed a little later, off the opening frames.
+    unawaited(
+      Future<void>.delayed(
+        const Duration(seconds: 3),
+        services.prewarmTranslations,
+      ),
+    );
     unawaited(registerAlertRefresh());
     return MuslimApp(services: services);
   } on QuranImportError catch (e) {

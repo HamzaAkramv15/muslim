@@ -32,6 +32,16 @@ void main() {
     expect(rows.single.state, 'done'); // the app never writes 'missed'
   });
 
+  test('watchMonth counts marks per day, only inside that month', () async {
+    await tracker.toggle('2026-12-01', Prayer.fajr);
+    await tracker.toggle('2026-12-01', Prayer.isha);
+    await tracker.toggle('2026-12-09', Prayer.asr);
+    await tracker.toggle('2026-11-30', Prayer.dhuhr);
+    await tracker.toggle('2027-12-01', Prayer.dhuhr);
+    expect(await tracker.watchMonth(2026, 12).first, {1: 2, 9: 1});
+    expect(await tracker.watchMonth(2026, 10).first, isEmpty);
+  });
+
   test('dayKey is zero padded', () {
     expect(PrayerTracker.dayKey(2026, 3, 5), '2026-03-05');
   });

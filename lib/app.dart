@@ -53,7 +53,11 @@ class _MuslimAppState extends State<MuslimApp> {
   String _signature() {
     final j = widget.services.settings.value.toJson()
       ..remove('lastReadSurah')
-      ..remove('lastReadAyah');
+      ..remove('lastReadAyah')
+      // Only the readers use the text size and they redraw themselves.
+      ..remove('arabicFontScale')
+      // Alert choices only matter to Settings and the alert planner.
+      ..remove('alerts');
     return jsonEncode(j);
   }
 

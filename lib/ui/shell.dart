@@ -33,6 +33,20 @@ class _ShellState extends State<Shell> {
   /// starting the app no longer builds all five pages at once.
   late final Set<int> _built = {widget.initialIndex};
 
+  /// Last time a finger was on the screen. Background warm-up (building tabs,
+  /// decoding pictures) only runs while the user is idle, never mid-scroll.
+  DateTime _lastTouch = DateTime.now();
+
+  Future<void> _untilIdle() async {
+    // (The widget-test binding forbids pending timers.)
+    if (WidgetsBinding.instance is! WidgetsFlutterBinding) return;
+    while (mounted &&
+        DateTime.now().difference(_lastTouch) <
+            const Duration(milliseconds: 900)) {
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -42,14 +56,21 @@ class _ShellState extends State<Shell> {
       // Not during the opening fade: decoding four big pictures right then
       // would make it stutter.
       if (WidgetsBinding.instance is WidgetsFlutterBinding) {
-        await Future<void>.delayed(const Duration(milliseconds: 1800));
+        await Future<void>.delayed(const Duration(milliseconds: 900));
       }
       if (!mounted) return;
-      for (final path in const [
+      final dark = Theme.of(context).brightness == Brightness.dark;
+      for (final path in [
+        // The paper behind every pushed page, then the Settings header.
+        dark
+            ? 'assets/images/frames/bg_app_dark.webp'
+            : 'assets/images/frames/bg_app_light.webp',
+        'assets/images/scenes/village_street.webp',
         'assets/images/scenes/watercolor_courtyard.webp',
         'assets/images/scenes/desert_ruins_oasis.webp',
         'assets/images/scenes/library_interior.webp',
         'assets/images/scenes/courtyard_arch_mosque.webp',
+        'assets/images/scenes/desert_city_dusk.webp',
       ]) {
         if (!mounted) return;
         await precacheImage(
@@ -73,6 +94,7 @@ class _ShellState extends State<Shell> {
   Future<void> _warm() async {
     await Future<void>.delayed(const Duration(milliseconds: 2500));
     for (var i = 0; i < 5; i++) {
+      await _untilIdle();
       if (!mounted) return;
       if (!_built.contains(i)) setState(() => _built.add(i));
       await Future<void>.delayed(const Duration(milliseconds: 500));
@@ -98,12 +120,18 @@ class _ShellState extends State<Shell> {
     return Scaffold(
       body: SafeArea(
         top: false,
-        child: IndexedStack(
-          index: _index,
-          children: [
-            for (var i = 0; i < pages.length; i++)
-              _built.contains(i) ? pages[i] : const SizedBox.shrink(),
-          ],
+        child: Listener(
+          behavior: HitTestBehavior.translucent,
+          onPointerDown: (_) => _lastTouch = DateTime.now(),
+          onPointerMove: (_) => _lastTouch = DateTime.now(),
+          onPointerUp: (_) => _lastTouch = DateTime.now(),
+          child: IndexedStack(
+            index: _index,
+            children: [
+              for (var i = 0; i < pages.length; i++)
+                _built.contains(i) ? pages[i] : const SizedBox.shrink(),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: NavigationBar(

@@ -172,11 +172,156 @@ class AppLocalizationsEn extends AppLocalizations {
       'Private to this device. No streaks, no reminders about it.';
 
   @override
+  String get prayerHistoryTitle => 'Prayer history';
+
+  @override
+  String get prayerHistoryHint =>
+      'Days with nothing marked are simply empty. Nothing is counted against you, and there are no streaks.';
+
+  @override
+  String prayerHistoryDay(int marked) {
+    return '$marked of 5 marked';
+  }
+
+  @override
+  String get ramadanTitle => 'Ramadan';
+
+  @override
+  String ramadanDay(int day) {
+    return 'Day $day of Ramadan (calculated)';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'Suhoor ends';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanFastedToday => 'I fasted this day';
+
+  @override
+  String ramadanFastedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days marked this Ramadan',
+      one: '1 day marked this Ramadan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ramadanNote =>
+      'Suhoor ends at the Fajr time and iftar is the Maghrib time shown above, from your chosen method. Private to this device. No streaks.';
+
+  @override
+  String get fastingDaysTitle => 'Fasting days';
+
+  @override
+  String get fastingDaysRowHint => 'Voluntary days the hadith name';
+
+  @override
+  String get fastingDaysNote =>
+      'Each day is a hadith from the hadith books. The headings and one-line summaries are ours and have not been reviewed. Dates come from the calculated Hijri calendar and can differ by a day where the moon is sighted.';
+
+  @override
+  String fastingNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get fastingEveryMonday => 'Every Monday';
+
+  @override
+  String fastingMonth(String month) {
+    return 'During $month';
+  }
+
+  @override
+  String get fastingDateFrom => 'The date comes from:';
+
+  @override
+  String get fastingMonthlyNote =>
+      'The hadith here do not say which three days. None are guessed.';
+
+  @override
+  String get fastingEidNote =>
+      'The dates of the two Eids are not stated here because no source for them has been checked yet.';
+
+  @override
+  String get khatmModeDays => 'By days';
+
+  @override
+  String get khatmModeTime => 'By daily time';
+
+  @override
+  String khatmMinutes(int count) {
+    return '$count min a day';
+  }
+
+  @override
+  String get khatmPaceLabel =>
+      'Your reading pace. Change it to match how you read.';
+
+  @override
+  String khatmPace(String pace) {
+    return '$pace ayat a minute';
+  }
+
+  @override
+  String khatmResultDays(int days, int ayat) {
+    return 'About $days days, around $ayat ayat a day';
+  }
+
+  @override
+  String get khatmSplitTitle => 'Spread each day\'s reading';
+
+  @override
+  String get khatmSplitOne => 'One sitting';
+
+  @override
+  String get khatmSplitPrayers => 'After each prayer (app times)';
+
+  @override
+  String get khatmSplitCustom => 'At times I choose';
+
+  @override
+  String get khatmAddTime => 'Add a time';
+
+  @override
+  String get khatmNeedPrayerTimes =>
+      'Choose your location and method to use the prayer times.';
+
+  @override
+  String get khatmBalance => 'Even by length of text';
+
+  @override
+  String get khatmBalanceHint =>
+      'Each day holds about the same amount of text, not the same number of ayat.';
+
+  @override
+  String get khatmOpenFull => 'Open in Full Quran';
+
+  @override
+  String get khatmSittings => 'Today\'s sittings';
+
+  @override
+  String khatmCatchUp(int day) {
+    return 'You are on day $day. The plan waits for you; nothing is counted as missed.';
+  }
+
+  @override
+  String khatmDaysEstimate(int days) {
+    return '$days days';
+  }
+
+  @override
   String get khatmTitle => 'Reading plan';
 
   @override
   String get khatmHint =>
-      'Split the Quran into equal daily readings. You choose the number of days.';
+      'Split the Quran into daily readings. Choose the number of days, or how long you can read each day.';
 
   @override
   String khatmDays(int count) {

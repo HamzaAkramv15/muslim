@@ -14,6 +14,10 @@ import 'labels.dart';
 import 'location_picker.dart';
 import 'method_picker.dart';
 import 'prayer_guide_screen.dart';
+import 'fasting_days_screen.dart';
+import 'prayer_history_screen.dart';
+import 'ramadan_card.dart';
+import '../features/prayer/fast_tracker.dart';
 import 'prayer_widgets.dart';
 import 'qibla_screen.dart';
 import 'search_screen.dart';
@@ -30,14 +34,20 @@ class PrayerScreen extends StatefulWidget {
 class _PrayerScreenState extends State<PrayerScreen> {
   int _dayOffset = 0;
 
+  static String _key(DateTime d) =>
+      PrayerTracker.dayKey(d.year, d.month, d.day);
+
   @override
   void initState() {
     super.initState();
     widget.services.settings.addListener(_changed);
   }
 
+  /// Tabs stay alive behind each other. A hidden tab ignores changes (reading
+  /// position, alerts, ...) and redraws when it is shown again, so scrolling
+  /// the Quran never redraws Home and Prayer in the background.
   void _changed() {
-    if (mounted) setState(() {});
+    if (mounted && TickerMode.of(context)) setState(() {});
   }
 
   @override
@@ -48,6 +58,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    TickerMode.of(context); // shown again => redraw with the latest values
     final l = AppLocalizations.of(context);
     final svc = widget.services;
     final s = svc.settings.value;
@@ -124,6 +135,15 @@ class _PrayerScreenState extends State<PrayerScreen> {
           placeName: place.name,
           methodName: methodName(l, s.method!.id),
         ),
+        if (hijriFor(day) case final h? when h.month == 9)
+          RamadanCard(
+            schedule: sched,
+            hijriDay: h.day,
+            tracker: FastTracker(svc.db),
+            day: dayKey,
+            ramadanFirst: _key(day.subtract(Duration(days: h.day - 1))),
+            ramadanLast: _key(day.add(Duration(days: 30 - h.day))),
+          ),
         const SizedBox(height: Space.xl),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Space.s),
@@ -217,6 +237,43 @@ class _PrayerScreenState extends State<PrayerScreen> {
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(
               builder: (_) => QiblaScreen(place: place, compass: svc.compass),
+            ),
+          ),
+        ),
+        HairlineRow(
+          title: l.prayerHistoryTitle,
+          trailing: Icon(Icons.chevron_right, color: c.quiet),
+          onTap: () async {
+            final picked = await Navigator.of(context).push<DateTime>(
+              MaterialPageRoute(
+                builder: (_) => PrayerHistoryScreen(
+                  services: svc,
+                  today: DateTime(base.year, base.month, base.day),
+                ),
+              ),
+            );
+            if (picked != null && mounted) {
+              setState(
+                () => _dayOffset =
+                    DateTime.utc(picked.year, picked.month, picked.day)
+                        .difference(
+                          DateTime.utc(base.year, base.month, base.day),
+                        )
+                        .inDays,
+              );
+            }
+          },
+        ),
+        HairlineRow(
+          title: l.fastingDaysTitle,
+          subtitle: l.fastingDaysRowHint,
+          trailing: Icon(Icons.chevron_right, color: c.quiet),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => FastingDaysScreen(
+                services: svc,
+                today: DateTime(base.year, base.month, base.day),
+              ),
             ),
           ),
         ),

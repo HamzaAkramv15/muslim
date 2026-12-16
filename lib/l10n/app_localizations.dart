@@ -356,6 +356,228 @@ abstract class AppLocalizations {
   /// **'Private to this device. No streaks, no reminders about it.'**
   String get prayerMarkPrivate;
 
+  /// No description provided for @prayerHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer history'**
+  String get prayerHistoryTitle;
+
+  /// No description provided for @prayerHistoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with nothing marked are simply empty. Nothing is counted against you, and there are no streaks.'**
+  String get prayerHistoryHint;
+
+  /// No description provided for @prayerHistoryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{marked} of 5 marked'**
+  String prayerHistoryDay(int marked);
+
+  /// No description provided for @ramadanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get ramadanTitle;
+
+  /// No description provided for @ramadanDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of Ramadan (calculated)'**
+  String ramadanDay(int day);
+
+  /// No description provided for @ramadanSuhoorEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor ends'**
+  String get ramadanSuhoorEnds;
+
+  /// No description provided for @ramadanIftar.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar'**
+  String get ramadanIftar;
+
+  /// No description provided for @ramadanFastedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'I fasted this day'**
+  String get ramadanFastedToday;
+
+  /// No description provided for @ramadanFastedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day marked this Ramadan} other{{count} days marked this Ramadan}}'**
+  String ramadanFastedCount(int count);
+
+  /// No description provided for @ramadanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor ends at the Fajr time and iftar is the Maghrib time shown above, from your chosen method. Private to this device. No streaks.'**
+  String get ramadanNote;
+
+  /// No description provided for @fastingDaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting days'**
+  String get fastingDaysTitle;
+
+  /// No description provided for @fastingDaysRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Voluntary days the hadith name'**
+  String get fastingDaysRowHint;
+
+  /// No description provided for @fastingDaysNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each day is a hadith from the hadith books. The headings and one-line summaries are ours and have not been reviewed. Dates come from the calculated Hijri calendar and can differ by a day where the moon is sighted.'**
+  String get fastingDaysNote;
+
+  /// No description provided for @fastingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String fastingNext(String date);
+
+  /// No description provided for @fastingEveryMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Every Monday'**
+  String get fastingEveryMonday;
+
+  /// No description provided for @fastingMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'During {month}'**
+  String fastingMonth(String month);
+
+  /// No description provided for @fastingDateFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'The date comes from:'**
+  String get fastingDateFrom;
+
+  /// No description provided for @fastingMonthlyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith here do not say which three days. None are guessed.'**
+  String get fastingMonthlyNote;
+
+  /// No description provided for @fastingEidNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The dates of the two Eids are not stated here because no source for them has been checked yet.'**
+  String get fastingEidNote;
+
+  /// No description provided for @khatmModeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'By days'**
+  String get khatmModeDays;
+
+  /// No description provided for @khatmModeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'By daily time'**
+  String get khatmModeTime;
+
+  /// No description provided for @khatmMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min a day'**
+  String khatmMinutes(int count);
+
+  /// No description provided for @khatmPaceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reading pace. Change it to match how you read.'**
+  String get khatmPaceLabel;
+
+  /// No description provided for @khatmPace.
+  ///
+  /// In en, this message translates to:
+  /// **'{pace} ayat a minute'**
+  String khatmPace(String pace);
+
+  /// No description provided for @khatmResultDays.
+  ///
+  /// In en, this message translates to:
+  /// **'About {days} days, around {ayat} ayat a day'**
+  String khatmResultDays(int days, int ayat);
+
+  /// No description provided for @khatmSplitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread each day\'s reading'**
+  String get khatmSplitTitle;
+
+  /// No description provided for @khatmSplitOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One sitting'**
+  String get khatmSplitOne;
+
+  /// No description provided for @khatmSplitPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'After each prayer (app times)'**
+  String get khatmSplitPrayers;
+
+  /// No description provided for @khatmSplitCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'At times I choose'**
+  String get khatmSplitCustom;
+
+  /// No description provided for @khatmAddTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a time'**
+  String get khatmAddTime;
+
+  /// No description provided for @khatmNeedPrayerTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your location and method to use the prayer times.'**
+  String get khatmNeedPrayerTimes;
+
+  /// No description provided for @khatmBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Even by length of text'**
+  String get khatmBalance;
+
+  /// No description provided for @khatmBalanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each day holds about the same amount of text, not the same number of ayat.'**
+  String get khatmBalanceHint;
+
+  /// No description provided for @khatmOpenFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Full Quran'**
+  String get khatmOpenFull;
+
+  /// No description provided for @khatmSittings.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s sittings'**
+  String get khatmSittings;
+
+  /// No description provided for @khatmCatchUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on day {day}. The plan waits for you; nothing is counted as missed.'**
+  String khatmCatchUp(int day);
+
+  /// No description provided for @khatmDaysEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String khatmDaysEstimate(int days);
+
   /// No description provided for @khatmTitle.
   ///
   /// In en, this message translates to:
@@ -365,7 +587,7 @@ abstract class AppLocalizations {
   /// No description provided for @khatmHint.
   ///
   /// In en, this message translates to:
-  /// **'Split the Quran into equal daily readings. You choose the number of days.'**
+  /// **'Split the Quran into daily readings. Choose the number of days, or how long you can read each day.'**
   String get khatmHint;
 
   /// No description provided for @khatmDays.

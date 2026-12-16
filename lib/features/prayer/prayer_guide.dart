@@ -16,10 +16,33 @@ class GuideHadith {
     required this.grades,
     required this.claimEn,
     required this.claimAr,
+    this.showEn = '',
+    this.showAr = '',
   });
   final String bookName, bookNameAr, arabic, english, claimEn, claimAr;
+
+  /// Verbatim tail of the text that a collapsed card opens at (the words that
+  /// matter rather than the chain of narrators). Empty: the card opens at the
+  /// start. The full text is always one tap away.
+  final String showEn, showAr;
   final int number;
   final List<HadithGrade> grades;
+
+  factory GuideHadith.fromJson(Map<String, dynamic> j) => GuideHadith(
+    bookName: j['bookName'] as String,
+    bookNameAr: j['bookNameAr'] as String,
+    number: (j['n'] as num).toInt(),
+    arabic: j['ar'] as String,
+    english: j['en'] as String,
+    claimEn: j['claimEn'] as String,
+    claimAr: j['claimAr'] as String,
+    showEn: (j['showEn'] as String?) ?? '',
+    showAr: (j['showAr'] as String?) ?? '',
+    grades: [
+      for (final g in (j['grades'] as List).cast<Map<String, dynamic>>())
+        HadithGrade(g['by'] as String, g['grade'] as String),
+    ],
+  );
 }
 
 class PrayerGuide {
@@ -41,19 +64,7 @@ Map<String, PrayerGuide> parsePrayerGuides(
   if (sha256Hex(utf8.encode(raw)) != expectedSha256.trim()) {
     throw HadithDataError('Prayer guide data failed its integrity check.');
   }
-  GuideHadith h(Map<String, dynamic> j) => GuideHadith(
-    bookName: j['bookName'] as String,
-    bookNameAr: j['bookNameAr'] as String,
-    number: (j['n'] as num).toInt(),
-    arabic: j['ar'] as String,
-    english: j['en'] as String,
-    claimEn: j['claimEn'] as String,
-    claimAr: j['claimAr'] as String,
-    grades: [
-      for (final g in (j['grades'] as List).cast<Map<String, dynamic>>())
-        HadithGrade(g['by'] as String, g['grade'] as String),
-    ],
-  );
+  GuideHadith h(Map<String, dynamic> j) => GuideHadith.fromJson(j);
   List<GuideHadith> list(Object? x) => [
     for (final e in (x as List).cast<Map<String, dynamic>>()) h(e),
   ];

@@ -65,12 +65,15 @@ void main() {
     int tab = 0,
     ThemeMode mode = ThemeMode.light,
     bool bookmarks = false,
+    bool prayerLog = false,
+    DateTime? at,
+    bool settle = true,
     Season? season,
     Future<void> Function(WidgetTester)? after,
   }) async {
     unmountOnTearDown(tester);
     final s = await tester.runAsync(() async {
-      final x = await testServices(settings: settings);
+      final x = await testServices(settings: settings, now: at);
       await preloadTranslations(x);
       if (bookmarks) {
         for (final (surah, ayah) in [(2, 255), (112, 1), (94, 5)]) {
@@ -82,6 +85,23 @@ void main() {
                   createdAt: DateTime.utc(2026, 12, 13),
                 ),
               );
+        }
+      }
+      if (prayerLog) {
+        const names = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+        for (var d = 1; d <= 13; d++) {
+          final n = d % 6 == 0 ? 0 : (d % 4 == 0 ? 3 : (d % 7 == 0 ? 2 : 5));
+          for (var i = 0; i < n; i++) {
+            await x.db
+                .into(x.db.prayerLog)
+                .insert(
+                  PrayerLogData(
+                    day: '2026-12-${d.toString().padLeft(2, '0')}',
+                    prayer: names[i],
+                    state: 'done',
+                  ),
+                );
+          }
         }
       }
       return x;
@@ -113,7 +133,11 @@ void main() {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 50)),
     );
-    await tester.pumpAndSettle();
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      await tester.pump(const Duration(milliseconds: 500));
+    }
     await shot(tester, key, name);
   }
 
@@ -392,6 +416,94 @@ void main() {
     );
   });
 
+  testWidgets('55 prayer history', (t) async {
+    await scene(
+      t,
+      '55-prayer-history',
+      base,
+      tab: 3,
+      prayerLog: true,
+      after: (t) async {
+        await t.scrollUntilVisible(
+          find.text('Prayer history'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('Prayer history'));
+        await t.pumpAndSettle();
+        expect(find.text('December 2026'), findsOneWidget);
+      },
+    );
+  });
+
+  for (final (name, loc, mode) in [
+    ('56-ramadan-card', 'en', ThemeMode.light),
+    ('57-ramadan-card-ar-dark', 'ar', ThemeMode.dark),
+  ]) {
+    testWidgets(name, (t) async {
+      await scene(
+        t,
+        name,
+        base,
+        tab: 3,
+        locale: loc,
+        mode: mode,
+        at: DateTime.utc(2027, 2, 14, 9, 0),
+        after: (t) async {
+          await t.drag(find.byType(Scrollable).first, const Offset(0, -430));
+          await t.pumpAndSettle();
+          await t.tap(find.byType(Switch));
+          await t.pumpAndSettle();
+        },
+      );
+    });
+  }
+
+  for (final (name, loc, mode) in [
+    ('58-fasting-days', 'en', ThemeMode.light),
+    ('59-fasting-days-ar-dark', 'ar', ThemeMode.dark),
+  ]) {
+    testWidgets(name, (t) async {
+      await scene(
+        t,
+        name,
+        base,
+        tab: 3,
+        locale: loc,
+        mode: mode,
+        after: (t) async {
+          // Read the data file in real time first (the asset bundle keeps the
+          // first read, which must not be made inside the fake test clock).
+          await t.runAsync(() async {
+            await rootBundle.loadString('assets/data/fasting_days.json');
+            await rootBundle.loadString('assets/data/fasting_days.sha256');
+          });
+          final title = loc == 'ar' ? 'أيام الصيام' : 'Fasting days';
+          await t.scrollUntilVisible(
+            find.text(title),
+            300,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await t.pumpAndSettle();
+          await t.tap(find.text(title));
+          await t.pump(const Duration(milliseconds: 100));
+          // The page reads its data file; give that real time to finish.
+          for (var i = 0; i < 40; i++) {
+            await t.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 100)),
+            );
+            await t.pump(const Duration(milliseconds: 50));
+            if (find.byType(CircularProgressIndicator).evaluate().isEmpty)
+              break;
+          }
+          expect(find.byType(CircularProgressIndicator), findsNothing);
+          await t.pumpAndSettle();
+        },
+      );
+    });
+  }
+
   testWidgets('26 khatm setup and plan', (t) async {
     await scene(
       t,
@@ -423,11 +535,76 @@ void main() {
         await t.pumpAndSettle();
         await t.tap(find.text('Reading plan'));
         await t.pumpAndSettle();
+        await t.scrollUntilVisible(
+          find.text('Start plan'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -150));
+        await t.pumpAndSettle();
         await t.tap(find.text('Start plan'));
         await t.pumpAndSettle();
+        await t.scrollUntilVisible(
+          find.text('Mark as read'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
         await t.tap(find.text('Mark as read'));
         await t.pumpAndSettle();
         expect(find.text('Read'), findsOneWidget);
+      },
+    );
+  });
+
+  Future<void> openPlan(WidgetTester t) async {
+    await t.scrollUntilVisible(
+      find.text('Reading plan'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.text('Reading plan'));
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('60 khatm by daily time, spread over prayers', (t) async {
+    await scene(
+      t,
+      '60-khatm-by-time',
+      base,
+      after: (t) async {
+        await openPlan(t);
+        await t.tap(find.text('By daily time'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('After each prayer (app times)'));
+        await t.pumpAndSettle();
+        await t.tap(find.byIcon(Icons.add).first);
+        await t.pumpAndSettle();
+      },
+    );
+  });
+
+  testWidgets('61 khatm plan with prayer sittings', (t) async {
+    await scene(
+      t,
+      '61-khatm-sittings',
+      base,
+      after: (t) async {
+        await openPlan(t);
+        await t.tap(find.text('After each prayer (app times)'));
+        await t.pumpAndSettle();
+        await t.scrollUntilVisible(
+          find.text('Start plan'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -150));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Start plan'));
+        await t.pumpAndSettle();
+        await t.drag(find.byType(Scrollable).first, const Offset(0, 900));
+        await t.pumpAndSettle();
+        expect(find.text("Today's sittings"), findsOneWidget);
       },
     );
   });

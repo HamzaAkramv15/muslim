@@ -88,21 +88,21 @@ class PrayerGuideScreen extends StatelessWidget {
               horizontal: Space.l,
               vertical: 4,
             ),
-            child: _GuideCard(h),
+            child: GuideHadithCard(h),
           ),
       ],
     );
   }
 }
 
-class _GuideCard extends StatefulWidget {
-  const _GuideCard(this.h);
+class GuideHadithCard extends StatefulWidget {
+  const GuideHadithCard(this.h);
   final GuideHadith h;
   @override
-  State<_GuideCard> createState() => _GuideCardState();
+  State<GuideHadithCard> createState() => GuideHadithCardState();
 }
 
-class _GuideCardState extends State<_GuideCard> {
+class GuideHadithCardState extends State<GuideHadithCard> {
   bool _open = false;
 
   @override
@@ -115,13 +115,13 @@ class _GuideCardState extends State<_GuideCard> {
     final book = ar ? h.bookNameAr : h.bookName;
     final claim = ar ? h.claimAr : h.claimEn;
     final english = Text(
-      h.english,
+      !_open && h.showEn.isNotEmpty ? h.showEn : h.english,
       maxLines: _open ? null : 3,
       overflow: _open ? TextOverflow.visible : TextOverflow.ellipsis,
       style: AppType('en').reading(c, lang: 'en').copyWith(fontSize: 15),
     );
     final arabic = Text(
-      h.arabic,
+      !_open && h.showAr.isNotEmpty ? h.showAr : h.arabic,
       textDirection: TextDirection.rtl,
       maxLines: _open ? null : 3,
       overflow: _open ? TextOverflow.visible : TextOverflow.ellipsis,

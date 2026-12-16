@@ -34,6 +34,17 @@ class _StudyBody extends StatefulWidget {
 }
 
 class _StudyBodyState extends State<_StudyBody> {
+  /// Translations arrive one at a time (each is parsed in the background), so
+  /// opening the sheet never starts ten parses at once and the first ones show
+  /// as soon as they are ready.
+  late final Stream<List<Translation>> _translationStream = () async* {
+    final got = <Translation>[];
+    for (final id in bundledTranslationIds) {
+      got.add(await widget.services.translation(id));
+      yield List.of(got);
+    }
+  }();
+
   late final TafsirStore _store = TafsirStore(
     client: tafsirClientFactory(),
     cacheDir: widget.services.downloader == null
@@ -232,10 +243,8 @@ class _StudyBodyState extends State<_StudyBody> {
     AppType type,
   ) {
     final ayah = widget.ayah;
-    return FutureBuilder<List<Translation>>(
-      future: Future.wait([
-        for (final id in bundledTranslationIds) widget.services.translation(id),
-      ]),
+    return StreamBuilder<List<Translation>>(
+      stream: _translationStream,
       builder: (context, snap) {
         final translations = snap.data ?? const <Translation>[];
         return ListView(

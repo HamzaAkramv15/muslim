@@ -48,13 +48,16 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _ticker = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (mounted) setState(() {});
+      if (mounted && TickerMode.of(context)) setState(() {});
     });
     widget.services.settings.addListener(_changed);
   }
 
+  /// Tabs stay alive behind each other. A hidden tab ignores changes (reading
+  /// position, alerts, ...) and redraws when it is shown again, so scrolling
+  /// the Quran never redraws Home and Prayer in the background.
   void _changed() {
-    if (mounted) setState(() {});
+    if (mounted && TickerMode.of(context)) setState(() {});
   }
 
   @override
@@ -66,6 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    TickerMode.of(context); // shown again => redraw with the latest values
     final l = AppLocalizations.of(context);
     final svc = widget.services;
     final s = svc.settings.value;

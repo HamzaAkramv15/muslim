@@ -171,11 +171,158 @@ class AppLocalizationsAr extends AppLocalizations {
       'خاص بهذا الجهاز. بلا سلاسل ولا تذكيرات بشأنه.';
 
   @override
+  String get prayerHistoryTitle => 'سجل الصلاة';
+
+  @override
+  String get prayerHistoryHint =>
+      'الأيام التي لم تُعلَّم تبقى فارغة ببساطة. لا يُحسب عليك شيء ولا توجد سلاسل متتالية.';
+
+  @override
+  String prayerHistoryDay(int marked) {
+    return '$marked من 5 معلَّمة';
+  }
+
+  @override
+  String get ramadanTitle => 'رمضان';
+
+  @override
+  String ramadanDay(int day) {
+    return 'اليوم $day من رمضان (حسابي)';
+  }
+
+  @override
+  String get ramadanSuhoorEnds => 'انتهاء السحور';
+
+  @override
+  String get ramadanIftar => 'الإفطار';
+
+  @override
+  String get ramadanFastedToday => 'صمتُ هذا اليوم';
+
+  @override
+  String ramadanFastedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يومًا معلَّمًا في هذا الرمضان',
+      few: '$count أيام معلَّمة في هذا الرمضان',
+      two: 'يومان معلَّمان في هذا الرمضان',
+      one: 'يوم واحد معلَّم في هذا الرمضان',
+      zero: 'لا أيام معلَّمة في هذا الرمضان',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ramadanNote =>
+      'ينتهي السحور عند وقت الفجر والإفطار عند وقت المغرب المعروضين أعلاه حسب الطريقة التي اخترتها. خاص بهذا الجهاز. بلا سلاسل.';
+
+  @override
+  String get fastingDaysTitle => 'أيام الصيام';
+
+  @override
+  String get fastingDaysRowHint => 'أيام تطوع ذكرتها الأحاديث';
+
+  @override
+  String get fastingDaysNote =>
+      'كل يوم مذكور في حديث من كتب الحديث. العناوين والملخصات القصيرة من عندنا ولم تُراجَع. التواريخ من التقويم الهجري الحسابي وقد تختلف بيوم حيث يُعتمد على رؤية الهلال.';
+
+  @override
+  String fastingNext(String date) {
+    return 'القادم: $date';
+  }
+
+  @override
+  String get fastingEveryMonday => 'كل يوم اثنين';
+
+  @override
+  String fastingMonth(String month) {
+    return 'خلال شهر $month';
+  }
+
+  @override
+  String get fastingDateFrom => 'مصدر التاريخ:';
+
+  @override
+  String get fastingMonthlyNote =>
+      'لا تحدد الأحاديث هنا أي ثلاثة أيام. لا نخمّن.';
+
+  @override
+  String get fastingEidNote =>
+      'لا نذكر تاريخي العيدين هنا لأنه لم يُفحص لهما مصدر بعد.';
+
+  @override
+  String get khatmModeDays => 'بالأيام';
+
+  @override
+  String get khatmModeTime => 'بالوقت اليومي';
+
+  @override
+  String khatmMinutes(int count) {
+    return '$count دقيقة يوميًا';
+  }
+
+  @override
+  String get khatmPaceLabel => 'سرعة قراءتك. غيّرها لتناسب قراءتك.';
+
+  @override
+  String khatmPace(String pace) {
+    return '$pace آية في الدقيقة';
+  }
+
+  @override
+  String khatmResultDays(int days, int ayat) {
+    return 'نحو $days يومًا، قرابة $ayat آية في اليوم';
+  }
+
+  @override
+  String get khatmSplitTitle => 'توزيع قراءة اليوم';
+
+  @override
+  String get khatmSplitOne => 'جلسة واحدة';
+
+  @override
+  String get khatmSplitPrayers => 'بعد كل صلاة (أوقات التطبيق)';
+
+  @override
+  String get khatmSplitCustom => 'في أوقات أختارها';
+
+  @override
+  String get khatmAddTime => 'إضافة وقت';
+
+  @override
+  String get khatmNeedPrayerTimes =>
+      'اختر موقعك وطريقتك لاستخدام أوقات الصلاة.';
+
+  @override
+  String get khatmBalance => 'متساوية بطول النص';
+
+  @override
+  String get khatmBalanceHint =>
+      'يحمل كل يوم قدرًا متقاربًا من النص لا عددًا متساويًا من الآيات.';
+
+  @override
+  String get khatmOpenFull => 'افتح في المصحف الكامل';
+
+  @override
+  String get khatmSittings => 'جلسات اليوم';
+
+  @override
+  String khatmCatchUp(int day) {
+    return 'أنت في اليوم $day. الخطة تنتظرك ولا يُحسب عليك شيء.';
+  }
+
+  @override
+  String khatmDaysEstimate(int days) {
+    return '$days يومًا';
+  }
+
+  @override
   String get khatmTitle => 'خطة القراءة';
 
   @override
   String get khatmHint =>
-      'قسّم القرآن إلى قراءات يومية متساوية. أنت تختار عدد الأيام.';
+      'قسّم القرآن إلى قراءات يومية. اختر عدد الأيام أو المدة التي تستطيع القراءة فيها كل يوم.';
 
   @override
   String khatmDays(int count) {

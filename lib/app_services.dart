@@ -21,6 +21,8 @@ import 'features/search/quran_search.dart';
 import 'features/quran/translation_importer.dart';
 import 'features/settings/settings.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 /// Translation ids bundled in assets/data/translations (registry
 /// `tanzil-translations`). The file footer supplies translator attribution.
 const bundledTranslationIds = [
@@ -40,6 +42,9 @@ const bundledTranslationIds = [
 /// check throws and the app shows an error instead of partial data.
 Translation _parseTranslation((String, Set<String>) a) =>
     importTranslation(text: a.$1, expectedVerseKeys: a.$2);
+
+List<Ayah> _importQuranIsolate((String, String, Map<int, int>) a) =>
+    importQuran(text: a.$1, expectedSha256: a.$2, ayahCountsBySurah: a.$3);
 
 class AppServices {
   AppServices({
@@ -90,9 +95,51 @@ class AppServices {
 
   /// Plans prayer alerts from the current settings. The permission prompt is
   /// shown only when [requestPermission] is true (the user pressed Save).
-  Future<ReplanResult> syncAlerts({bool requestPermission = false}) {
+  Future<ReplanResult> syncAlerts({bool requestPermission = false}) async {
     final s = settings.value;
     final l = _l();
+    final result = await _syncAlertsNow(s, l, requestPermission);
+    final until = result.plannedUntilUtc;
+    if (until != null && (result.report?.supported ?? false)) {
+      try {
+        (await SharedPreferences.getInstance()).setString(
+          _planKey,
+          '${AlertCoordinator.fingerprint(s)}#${until.millisecondsSinceEpoch}',
+        );
+      } catch (_) {}
+    }
+    return result;
+  }
+
+  static const _planKey = 'alerts.plan.v1';
+
+  /// True when the alerts already planned are for exactly these settings and
+  /// reach more than ten days ahead, so launching the app has no need to cancel
+  /// and set up hundreds of alarms again (that work competed with the first
+  /// screens).
+  Future<bool> _planIsFresh() async {
+    try {
+      final saved = (await SharedPreferences.getInstance()).getString(_planKey);
+      if (saved == null) return false;
+      final cut = saved.lastIndexOf('#');
+      if (cut < 0) return false;
+      final until = DateTime.fromMillisecondsSinceEpoch(
+        int.parse(saved.substring(cut + 1)),
+        isUtc: true,
+      );
+      return saved.substring(0, cut) ==
+              AlertCoordinator.fingerprint(settings.value) &&
+          until.difference(now().toUtc()) > const Duration(days: 10);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<ReplanResult> _syncAlertsNow(
+    Settings s,
+    AppLocalizations l,
+    bool requestPermission,
+  ) {
     return _coordinator.replan(
       settings: s,
       nowUtc: now().toUtc(),
@@ -111,9 +158,17 @@ class AppServices {
 
   /// Re-plans now (app launch) and whenever place, method, Asr, Ramadan or
   /// alert settings change.
-  void startAlertSync() {
+  void startAlertSync({Duration initialDelay = Duration.zero}) {
     _lastFingerprint = AlertCoordinator.fingerprint(settings.value);
-    _syncQueue = _syncQueue.then((_) => syncAlerts()).then((_) {});
+    _syncQueue = _syncQueue
+        .then((_) async {
+          if (initialDelay > Duration.zero) {
+            await Future<void>.delayed(initialDelay);
+          }
+          if (await _planIsFresh()) return;
+          await syncAlerts();
+        })
+        .then((_) {});
     settings.addListener(() {
       final f = AlertCoordinator.fingerprint(settings.value);
       if (f == _lastFingerprint) return;
@@ -150,6 +205,27 @@ class AppServices {
     }();
   }
 
+  var _metaQueue = Future<void>.value();
+  final _metas = <String, Future<TranslationMeta?>>{};
+
+  /// Name and translator of a bundled translation without parsing its verses.
+  /// Reads one file at a time so a list of ten never starts ten loads at once.
+  Future<TranslationMeta?> translationMeta(String id) {
+    final cached = _translations[id];
+    if (cached != null) return Future.value(cached.meta);
+    return _metas[id] ??= () {
+      final done = _metaQueue.then((_) async {
+        try {
+          return parseTranslationMeta(await loadTranslationText(id));
+        } catch (_) {
+          return null;
+        }
+      });
+      _metaQueue = done.then((_) {});
+      return done;
+    }();
+  }
+
   /// Gets the user's translations ready in the background right after launch.
   void prewarmTranslations() {
     for (final id in settings.value.translationIds) {
@@ -178,14 +254,14 @@ class AppServices {
     final sha = (await rootBundle.loadString(
       'assets/data/quran-uthmani.sha256',
     )).trim();
-    final quran = importQuran(
-      text: text,
-      expectedSha256: sha,
-      ayahCountsBySurah: counts,
-    );
-    final cities = CityIndex.parse(
-      await rootBundle.loadString('assets/data/cities.tsv'),
-    );
+    // The checksum, the verse parse and the 4 MB city list are heavy for the
+    // main thread; they run side by side in background isolates.
+    final citiesFuture = rootBundle
+        .loadString('assets/data/cities.tsv', cache: false)
+        .then((tsv) => compute(CityIndex.parse, tsv));
+    final quranFuture = compute(_importQuranIsolate, (text, sha, counts));
+    final quran = await quranFuture;
+    final cities = await citiesFuture;
     HadithLibrary? hadith;
     try {
       hadith = await HadithLibrary.load(
@@ -208,8 +284,10 @@ class AppServices {
       downloader: downloader,
       compass: compass,
       now: now,
-      loadTranslationText: (id) =>
-          rootBundle.loadString('assets/data/translations/$id.txt'),
+      loadTranslationText: (id) => rootBundle.loadString(
+        'assets/data/translations/$id.txt',
+        cache: false,
+      ),
     );
   }
 }

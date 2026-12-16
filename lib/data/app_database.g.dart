@@ -2714,6 +2714,158 @@ class PrayerLogCompanion extends UpdateCompanion<PrayerLogData> {
   }
 }
 
+class $FastLogTable extends FastLog with TableInfo<$FastLogTable, FastLogData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FastLogTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<String> day = GeneratedColumn<String>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [day];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fast_log';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FastLogData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {day};
+  @override
+  FastLogData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FastLogData(
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day'],
+      )!,
+    );
+  }
+
+  @override
+  $FastLogTable createAlias(String alias) {
+    return $FastLogTable(attachedDatabase, alias);
+  }
+}
+
+class FastLogData extends DataClass implements Insertable<FastLogData> {
+  final String day;
+  const FastLogData({required this.day});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['day'] = Variable<String>(day);
+    return map;
+  }
+
+  FastLogCompanion toCompanion(bool nullToAbsent) {
+    return FastLogCompanion(day: Value(day));
+  }
+
+  factory FastLogData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FastLogData(day: serializer.fromJson<String>(json['day']));
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{'day': serializer.toJson<String>(day)};
+  }
+
+  FastLogData copyWith({String? day}) => FastLogData(day: day ?? this.day);
+  FastLogData copyWithCompanion(FastLogCompanion data) {
+    return FastLogData(day: data.day.present ? data.day.value : this.day);
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FastLogData(')
+          ..write('day: $day')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => day.hashCode;
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || (other is FastLogData && other.day == this.day);
+}
+
+class FastLogCompanion extends UpdateCompanion<FastLogData> {
+  final Value<String> day;
+  final Value<int> rowid;
+  const FastLogCompanion({
+    this.day = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FastLogCompanion.insert({
+    required String day,
+    this.rowid = const Value.absent(),
+  }) : day = Value(day);
+  static Insertable<FastLogData> custom({
+    Expression<String>? day,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (day != null) 'day': day,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FastLogCompanion copyWith({Value<String>? day, Value<int>? rowid}) {
+    return FastLogCompanion(day: day ?? this.day, rowid: rowid ?? this.rowid);
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (day.present) {
+      map['day'] = Variable<String>(day.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FastLogCompanion(')
+          ..write('day: $day, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2724,6 +2876,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $BookmarksTable bookmarks = $BookmarksTable(this);
   late final $NotesTable notes = $NotesTable(this);
   late final $PrayerLogTable prayerLog = $PrayerLogTable(this);
+  late final $FastLogTable fastLog = $FastLogTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2736,6 +2889,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     bookmarks,
     notes,
     prayerLog,
+    fastLog,
   ];
 }
 
@@ -4863,6 +5017,126 @@ typedef $$PrayerLogTableProcessedTableManager =
       PrayerLogData,
       PrefetchHooks Function()
     >;
+typedef $$FastLogTableCreateCompanionBuilder = FastLogCompanion Function({
+  required String day,
+  Value<int> rowid,
+});
+typedef $$FastLogTableUpdateCompanionBuilder = FastLogCompanion Function({
+  Value<String> day,
+  Value<int> rowid,
+});
+
+class $$FastLogTableFilterComposer
+    extends Composer<_$AppDatabase, $FastLogTable> {
+  $$FastLogTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FastLogTableOrderingComposer
+    extends Composer<_$AppDatabase, $FastLogTable> {
+  $$FastLogTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FastLogTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FastLogTable> {
+  $$FastLogTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
+}
+
+class $$FastLogTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FastLogTable,
+          FastLogData,
+          $$FastLogTableFilterComposer,
+          $$FastLogTableOrderingComposer,
+          $$FastLogTableAnnotationComposer,
+          $$FastLogTableCreateCompanionBuilder,
+          $$FastLogTableUpdateCompanionBuilder,
+          (
+            FastLogData,
+            BaseReferences<_$AppDatabase, $FastLogTable, FastLogData>,
+          ),
+          FastLogData,
+          PrefetchHooks Function()
+        > {
+  $$FastLogTableTableManager(_$AppDatabase db, $FastLogTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FastLogTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FastLogTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FastLogTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> day = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => FastLogCompanion(day: day, rowid: rowid),
+          createCompanionCallback: ({
+            required String day,
+            Value<int> rowid = const Value.absent(),
+          }) => FastLogCompanion.insert(day: day, rowid: rowid),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FastLogTable, FastLogData>(table),
+                  BaseReferences<_$AppDatabase, $FastLogTable, FastLogData>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FastLogTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FastLogTable,
+      FastLogData,
+      $$FastLogTableFilterComposer,
+      $$FastLogTableOrderingComposer,
+      $$FastLogTableAnnotationComposer,
+      $$FastLogTableCreateCompanionBuilder,
+      $$FastLogTableUpdateCompanionBuilder,
+      (FastLogData, BaseReferences<_$AppDatabase, $FastLogTable, FastLogData>),
+      FastLogData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -4881,4 +5155,6 @@ class $AppDatabaseManager {
       $$NotesTableTableManager(_db, _db.notes);
   $$PrayerLogTableTableManager get prayerLog =>
       $$PrayerLogTableTableManager(_db, _db.prayerLog);
+  $$FastLogTableTableManager get fastLog =>
+      $$FastLogTableTableManager(_db, _db.fastLog);
 }

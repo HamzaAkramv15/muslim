@@ -49,6 +49,18 @@ class SceneHeader extends StatelessWidget {
                 alignment: alignment,
                 gaplessPlayback: true,
                 cacheWidth: 1080,
+                // A picture that is not decoded yet fades in instead of popping.
+                frameBuilder: (context, child, frame, sync) {
+                  if (sync || MediaQuery.of(context).disableAnimations) {
+                    return child;
+                  }
+                  return AnimatedOpacity(
+                    opacity: frame == null ? 0 : 1,
+                    duration: const Duration(milliseconds: 320),
+                    curve: Curves.easeOut,
+                    child: child,
+                  );
+                },
               ),
             ),
           ),

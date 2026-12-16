@@ -87,6 +87,13 @@ class PrayerLog extends Table {
   Set<Column> get primaryKey => {day, prayer};
 }
 
+/// Private fasting marks: a row exists only for a day the user marked.
+class FastLog extends Table {
+  TextColumn get day => text()(); // yyyy-mm-dd
+  @override
+  Set<Column> get primaryKey => {day};
+}
+
 @DriftDatabase(
   tables: [
     Sources,
@@ -96,13 +103,21 @@ class PrayerLog extends Table {
     Bookmarks,
     Notes,
     PrayerLog,
+    FastLog,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(fastLog);
+    },
+  );
 
   /// Evidence-grade links only: established AND with a source.
   Future<List<Relationship>> establishedRelationships() {

@@ -52,4 +52,23 @@ class PrayerTracker {
           );
     }
   }
+
+  /// How many of the five prayers are marked on each day of a month, keyed by
+  /// day of month. Days with nothing marked are absent: nothing is "missed".
+  Stream<Map<int, int>> watchMonth(int year, int month) {
+    final prefix =
+        '${year.toString().padLeft(4, '0')}-${month.toString().padLeft(2, '0')}-';
+    return (_db.select(_db.prayerLog)
+          ..where((r) => r.day.like('$prefix%') & r.state.equals('done')))
+        .watch()
+        .map((rows) {
+          final out = <int, int>{};
+          for (final r in rows) {
+            if (!tracked.any((p) => p.name == r.prayer)) continue;
+            final d = int.tryParse(r.day.substring(prefix.length));
+            if (d != null) out[d] = (out[d] ?? 0) + 1;
+          }
+          return out;
+        });
+  }
 }
