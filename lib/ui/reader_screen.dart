@@ -64,6 +64,9 @@ class _ReaderScreenState extends State<ReaderScreen> {
     _useCachedTranslations();
     _load();
     _player.addListener(_changed);
+    // Get the player and the verse timings ready now, so tapping play is instant.
+    _player.prepare(
+        reciter: _reciter, surah: widget.surah, downloader: widget.services.downloader);
     // Reading progress follows the first visible item.
     _positions.itemPositions.addListener(() {
       final pos = _positions.itemPositions.value;
@@ -348,9 +351,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
           child: ValueListenableBuilder<double>(
             valueListenable: _progress,
             builder: (_, v, _) => LinearProgressIndicator(
-              value: v,
+              // Moving bar while the recitation is being fetched.
+              value: _player.loading ? null : v,
               minHeight: 2,
-              color: c.primary,
+              color: _player.loading ? c.accent : c.primary,
               backgroundColor: c.line,
             ),
           ),

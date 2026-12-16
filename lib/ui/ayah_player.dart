@@ -16,6 +16,9 @@ import '../features/audio/reciters.dart';
 abstract class AyahPlayer extends ChangeNotifier {
   bool get supported;
   bool get playing;
+
+  /// True from the tap until sound starts, so the screen can show it is working.
+  bool get loading => false;
   int? get currentSurah;
   int? get currentAyah;
 
@@ -49,6 +52,7 @@ class JustAudioAyahPlayer extends AyahPlayer {
   int? _surah;
   int? _firstAyah;
   bool _playing = false;
+  bool _loading = false;
   List<AyahSpan>? _spans; // timings of the surah file being played
   int? _stopAtMs; // for "only this verse" on timed surah files
   int? _timedAyah;
@@ -65,6 +69,8 @@ class JustAudioAyahPlayer extends AyahPlayer {
 
   @override
   bool get playing => _playing;
+  @override
+  bool get loading => _loading;
   @override
   int? get currentSurah => _surah;
   @override
@@ -101,6 +107,7 @@ class JustAudioAyahPlayer extends AyahPlayer {
     }));
     _subs.add(player.playingStream.listen((p) {
       _playing = p;
+      if (p) _loading = false;
       notifyListeners();
     }));
     return player;
@@ -134,6 +141,19 @@ class JustAudioAyahPlayer extends AyahPlayer {
     AudioDownloader? downloader,
     bool onlyThis = false,
   }) async {
+    _loading = true;
+    notifyListeners();
+    try {
+      await _playFrom(reciter, counts, surah, ayah, downloader, onlyThis);
+    } catch (_) {
+      _loading = false;
+      notifyListeners();
+      rethrow;
+    }
+  }
+
+  Future<void> _playFrom(Reciter reciter, Map<int, int> counts, int surah, int ayah,
+      AudioDownloader? downloader, bool onlyThis) async {
     final player = _ensurePlayer();
     _surah = surah;
     _spans = null;
@@ -164,7 +184,19 @@ class JustAudioAyahPlayer extends AyahPlayer {
         : Future<List<AyahSpan>?>.value(null);
     await player.setAudioSource(
         _source(downloader?.fileFor(reciter, surah), surahUrl(reciter, surah)));
-    final spans = await timingsFuture.timeout(const Duration(seconds: 3), onTimeout: () => null);
+    if (ayah == 1 && !onlyThis) {
+      // Nothing to seek to: start the sound now and attach the verse timings
+      // (for highlighting) whenever they arrive.
+      unawaited(player.play());
+      unawaited(timingsFuture.then((s) {
+        if (s != null && _surah == surah) {
+          _spans = s;
+          notifyListeners();
+        }
+      }, onError: (_) {}));
+      return;
+    }
+    final spans = await timingsFuture.timeout(const Duration(seconds: 2), onTimeout: () => null);
     if (spans != null) {
       _spans = spans;
       final start = ayah > 1 ? startOf(spans, ayah) : null;
@@ -188,6 +220,7 @@ class JustAudioAyahPlayer extends AyahPlayer {
   Future<void> stop() async {
     await _player?.stop();
     _playing = false;
+    _loading = false;
     notifyListeners();
   }
 
