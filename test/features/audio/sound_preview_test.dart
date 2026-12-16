@@ -8,7 +8,6 @@ void main() {
     for (final s in [
       AlertStyle.fiveTick,
       AlertStyle.azan,
-      AlertStyle.azan2,
       AlertStyle.azanRefaat,
     ]) {
       expect(previewAssets[previewKeyFor(s)], isNotNull, reason: '$s');

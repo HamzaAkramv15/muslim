@@ -148,12 +148,12 @@ void main() {
       days: 2,
     );
 
-    test('azan 2 plans the main alert with its own style', () {
+    test('azan 2 (Refaat) plans the main alert with its own style', () {
       final out = plan(
-        const AlertSetting(enabled: true, style: AlertStyle.azan2),
+        const AlertSetting(enabled: true, style: AlertStyle.azanRefaat),
       );
       expect(out, isNotEmpty);
-      expect(out.every((a) => a.style == AlertStyle.azan2), isTrue);
+      expect(out.every((a) => a.style == AlertStyle.azanRefaat), isTrue);
     });
 
     test('five-tick add-on plays exactly one minute before the main sound', () {

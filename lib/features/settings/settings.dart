@@ -197,8 +197,10 @@ class Settings {
     (j['alerts'] as Map<String, Object?>? ?? {}).forEach((k, v) {
       final prayer = Prayer.values.where((e) => e.name == k).firstOrNull;
       final m = v as Map<String, Object?>;
+      // Azan 2 (Makkah) was removed: saved settings fall back to Azan 1.
+      final styleName = m['style'] == 'azan2' ? 'azan' : m['style'];
       final style = AlertStyle.values
-          .where((e) => e.name == m['style'])
+          .where((e) => e.name == styleName)
           .firstOrNull;
       if (prayer != null && style != null) {
         alerts[prayer] = AlertSetting(

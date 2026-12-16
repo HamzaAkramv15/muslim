@@ -33,7 +33,6 @@ String methodName(AppLocalizations l, String id) => switch (id) {
 String alertStyleLabel(AppLocalizations l, AlertStyle s) => switch (s) {
   AlertStyle.fiveTick => l.alertStyleFiveTick,
   AlertStyle.azan => l.alertStyleAzan,
-  AlertStyle.azan2 => l.alertStyleAzan2,
   AlertStyle.azanRefaat => l.alertStyleAzanRefaat,
   AlertStyle.standard => l.alertStyleStandard,
   AlertStyle.silent => l.alertStyleSilent,

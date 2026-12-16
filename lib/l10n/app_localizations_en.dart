@@ -467,7 +467,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get azanCredit =>
-      'Azan 1: \"The Adhan - Muslim Call to Prayer\" by Aaqib Azeez (uploaded by Atcovi), CC0, Wikimedia Commons. Azan 2: \"Adhan, Great Mosque of Mecca, 21 Jan 2013\" by Seyfula Islam, CC BY 3.0, Wikimedia Commons (audio extracted from the video). Azan 3: \"Azan by Mohamed Rifaat\" (Sheikh Muhammad Refaat, 1882-1950), supplied by the app owner; licence not confirmed.';
+      'Azan 1: \"The Adhan - Muslim Call to Prayer\" by Aaqib Azeez (uploaded by Atcovi), CC0, Wikimedia Commons. Azan 2: \"Azan by Mohamed Rifaat\" (Sheikh Muhammad Refaat, 1882-1950), supplied by the app owner; licence not confirmed.';
 
   @override
   String get hadithCredit =>
@@ -815,10 +815,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alertStyleAzan => 'Azan 1';
 
   @override
-  String get alertStyleAzan2 => 'Azan 2 (Makkah)';
-
-  @override
-  String get alertStyleAzanRefaat => 'Azan 3 (Muhammad Refaat)';
+  String get alertStyleAzanRefaat => 'Azan 2 (Muhammad Refaat)';
 
   @override
   String get alertFiveTickToggle => 'Five vibrations one minute before';

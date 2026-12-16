@@ -468,7 +468,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get azanCredit =>
-      'الأذان الأول: «الأذان - دعوة المسلمين للصلاة» لعاقب عزيز (رفعه Atcovi)، CC0، ويكيميديا كومنز. الأذان الثاني: «أذان المسجد الحرام بمكة، 21 يناير 2013» لـ Seyfula Islam، CC BY 3.0، ويكيميديا كومنز (الصوت مستخرج من الفيديو). الأذان الثالث: «أذان القارئ الشيخ محمد رفعت»، قدّمه مالك التطبيق؛ الترخيص غير مؤكد.';
+      'الأذان الأول: «الأذان - دعوة المسلمين للصلاة» لعاقب عزيز (رفعه Atcovi)، CC0، ويكيميديا كومنز. الأذان الثاني: «أذان القارئ الشيخ محمد رفعت»، قدّمه مالك التطبيق؛ الترخيص غير مؤكد.';
 
   @override
   String get hadithCredit =>
@@ -813,10 +813,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alertStyleAzan => 'الأذان الأول';
 
   @override
-  String get alertStyleAzan2 => 'الأذان الثاني (مكة)';
-
-  @override
-  String get alertStyleAzanRefaat => 'الأذان الثالث (الشيخ محمد رفعت)';
+  String get alertStyleAzanRefaat => 'الأذان الثاني (الشيخ محمد رفعت)';
 
   @override
   String get alertFiveTickToggle => 'خمس اهتزازات قبل الصلاة بدقيقة';

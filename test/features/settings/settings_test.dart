@@ -71,6 +71,16 @@ void main() {
       expect(s.value.localeCode, isNull);
     },
   );
+
+  test('a saved Azan 2 (Makkah) alert falls back to Azan 1', () {
+    final s = Settings.fromJson({
+      'alerts': {
+        'fajr': {'enabled': true, 'style': 'azan2'},
+      },
+    });
+    expect(s.alerts[Prayer.fajr]?.style, AlertStyle.azan);
+    expect(s.alerts[Prayer.fajr]?.enabled, isTrue);
+  });
 }
 
 void ramadanSettingTests() {

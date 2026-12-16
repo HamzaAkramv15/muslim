@@ -336,7 +336,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     });
   }
 
-  /// One card per prayer: on/off, which sound (Azan 1, Azan 2, standard or
+  /// One card per prayer: on/off, which sound (Azan 1, Azan 2 (Refaat), standard or
   /// silent) and the independent five-tick signal.
   Widget _alertCard(
     BuildContext context,
@@ -392,7 +392,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     for (final st in const [
                       AlertStyle.fiveTick,
                       AlertStyle.azan,
-                      AlertStyle.azan2,
                       AlertStyle.azanRefaat,
                       AlertStyle.standard,
                       AlertStyle.silent,

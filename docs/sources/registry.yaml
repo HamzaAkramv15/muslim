@@ -855,10 +855,10 @@ sources:
     url: "https://en.wikipedia.org/wiki/Muhammad_Rifat"
     licence: "unknown. The owner supplied the file on 2026-12-16; no licence text was found with it. Owner decision: use it (non-profit app)."
     retrieved: "2026-12-16"
-    provides: "Azan voice 3 for prayer alerts (tool/install_azan.sh <file> 3)."
+    provides: "Azan voice 2 for prayer alerts (tool/install_azan.sh <file> 2)."
     limitations: "Old recording, so the sound is dated. The builder cut the first 0.3 s (silence) and everything after 232.9 s: the recitation ends there with a natural decay and the remaining 26 s are a spoken outro (seen as a hard cut in the spectrogram). A 0.2 s fade-in and 0.6 s fade-out were added; nothing inside the call was changed. The builder cannot hear audio: the identity of the reciter rests on the file title and the owner's word. iOS and macOS use a 29 second cut. Not reviewed by a scholar."
     offline: true
-    update_policy: "Replace with tool/install_azan.sh <file> 3"
+    update_policy: "Replace with tool/install_azan.sh <file> 2"
     fallback: "Azan voice 1"
     redistribution_allowed: false
     owner_override: "Owner decision 2026-12-16: bundle this recording although its licence is unknown; the app is non-profit. Recorded so reviewers can see this was a decision, not an oversight."
@@ -927,22 +927,6 @@ sources:
     fallback: "Hide the Hadith section"
     redistribution_allowed: false
     owner_override: "Owner decision 2026-12-15: include these texts, translations and gradings regardless of unconfirmed rights; the app is non-profit. Recorded so reviewers can see this was a decision, not an oversight."
-    bundle_offline: true
-    review_status: "unreviewed"
-  - id: "azan-seyfula-mecca"
-    title: "Adhan, Great Mosque of Mecca, 21 Jan 2013 (Seyfula Islam)"
-    kind: "audio"
-    author: "Seyfula Islam (YouTube channel), via Wikimedia Commons"
-    edition: "webm video, audio extracted by tool/install_azan.sh as Azan voice 2"
-    url: "https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm"
-    licence: "CC BY 3.0 (read from the Commons file metadata 2026-12-15). Attribution is shown on the Sources and licences screen."
-    retrieved: "2026-12-15"
-    provides: "Azan voice 2 for prayer alerts. sha256 of the original file f4acc1bcc6e7919fce60b21162a3c794952c562a6df7b6aa7971f80d191eb5f0."
-    limitations: "Live recording from the mosque; may contain crowd noise. iOS and macOS use a 29 second cut. On 2026-12-16 the first 7.95 seconds were cut: they held a quiet stretch, a microphone being set up (loudness blip at 7.3 to 7.55 s) and silence, and the call starts at about 8.05 s (measured with ffmpeg loudness windows). The sound itself is unchanged apart from the cut and a 0.15 s fade-in. Not reviewed by a scholar."
-    offline: true
-    update_policy: "Replace with tool/install_azan.sh <file> 2"
-    fallback: "Azan voice 1"
-    redistribution_allowed: true
     bundle_offline: true
     review_status: "unreviewed"
   - id: "tafsir-api-dataset"
