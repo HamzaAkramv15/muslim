@@ -200,6 +200,14 @@ class PaperPageTransitions extends PageTransitionsBuilder {
   const PaperPageTransitions(this.inner);
   final PageTransitionsBuilder inner;
 
+  // A little slower than the platform's 300 ms so opening a page is seen, not
+  // just noticed afterwards. Same motion, only stretched.
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 460);
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 380);
+
   @override
   Widget buildTransitions<T>(
     PageRoute<T> route,
