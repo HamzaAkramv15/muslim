@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same palette as the app: cream paper, forest green, gold. -->
+    <color name="widget_bg">#F4EBDA</color>
+    <color name="widget_ink">#183523</color>
+    <color name="widget_quiet">#6B6A5C</color>
+    <color name="widget_accent">#9A7420</color>
+    <color name="widget_chip">#E9DDC4</color>
+</resources>

@@ -6,7 +6,13 @@ import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:flutter/services.dart';
 
+import 'core/time/timezones.dart';
 import 'data/app_database.dart';
+import 'features/calendar/hijri_date.dart';
+import 'features/widget/widget_data.dart';
+
+import 'package:timezone/timezone.dart' as tz;
+
 import 'features/audio/downloader.dart';
 import 'features/hadith/hadith_data.dart';
 import 'features/audio/reciters.dart';
@@ -99,6 +105,7 @@ class AppServices {
     final s = settings.value;
     final l = _l();
     final result = await _syncAlertsNow(s, l, requestPermission);
+    unawaited(syncWidget());
     final until = result.plannedUntilUtc;
     if (until != null && (result.report?.supported ?? false)) {
       try {
@@ -110,6 +117,42 @@ class AppServices {
     }
     return result;
   }
+
+  /// Writes the next-prayer widget data (Android home-screen widget). Never
+  /// throws: a missing place or a platform without the widget is simply skipped.
+  Future<void> syncWidget() async {
+    try {
+      final s = settings.value;
+      if (s.place == null || s.method == null) return;
+      final l = _l();
+      final nowLocal = tz.TZDateTime.from(
+        now().toUtc(),
+        locationFor(s.place!.timeZone),
+      );
+      final json = buildWidgetJson(
+        place: s.place!,
+        method: s.method!,
+        asr: s.asr,
+        localToday: DateTime(nowLocal.year, nowLocal.month, nowLocal.day),
+        names: {
+          'fajr': l.prayerFajr,
+          'dhuhr': l.prayerDhuhr,
+          'asr': l.prayerAsr,
+          'maghrib': l.prayerMaghrib,
+          'isha': l.prayerIsha,
+        },
+        nextLabel: l.nextPrayer,
+        isRamadan: isRamadanOn,
+      );
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getString(widgetPrefsKey) != json) {
+        await prefs.setString(widgetPrefsKey, json);
+        await _widgetChannel.invokeMethod<void>('refresh');
+      }
+    } catch (_) {}
+  }
+
+  static const _widgetChannel = MethodChannel('muslim/widget');
 
   static const _planKey = 'alerts.plan.v1';
 
@@ -165,7 +208,10 @@ class AppServices {
           if (initialDelay > Duration.zero) {
             await Future<void>.delayed(initialDelay);
           }
-          if (await _planIsFresh()) return;
+          if (await _planIsFresh()) {
+            unawaited(syncWidget());
+            return;
+          }
           await syncAlerts();
         })
         .then((_) {});

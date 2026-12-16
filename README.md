@@ -16,6 +16,7 @@ A private, offline-first Muslim companion for Android, iOS, web, Windows, macOS 
 - **Prayer times** calculated on the device (no network needed) with the common methods, Asr settings and high-latitude rules. Offline city list, last-known location kept.
 - **Alerts** per prayer with exact-time scheduling, two Azan recordings and a quiet five-vibration option. Rescheduled after reboot, time-zone and DST changes.
 - **Qibla** compass with calibration warnings, using the World Magnetic Model for declination.
+- **Android home-screen widget:** next prayer and today's five times, in the app's colours (light and dark), drawn natively from data the app saves, so it works offline. (iOS WidgetKit is not built yet.)
 - **Prayer tracking** with a month history view. Private, on the device, no streaks or pressure.
 - **Adhkar and duas** by time of day (morning and evening, sleep, home and travel, mosque, wudu, food, rain, Friday), each one a hadith with its gradings, a private star and a "said today" mark, and a count only where the hadith gives one. Ayat al-Kursi and the end of Surat al-Baqarah come from the unchanged Quran text.
 - **Wudu and voluntary prayers:** Duha, the night prayer, Witr and Istikhara, hadith only. Scholarly differences are stated as not yet sourced.
