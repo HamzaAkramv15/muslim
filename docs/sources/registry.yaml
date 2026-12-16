@@ -937,7 +937,7 @@ sources:
     licence: "CC BY 3.0 (read from the Commons file metadata 2026-12-15). Attribution is shown on the Sources and licences screen."
     retrieved: "2026-12-15"
     provides: "Azan voice 2 for prayer alerts. sha256 of the original file f4acc1bcc6e7919fce60b21162a3c794952c562a6df7b6aa7971f80d191eb5f0."
-    limitations: "Live recording from the mosque; may contain crowd noise. iOS and macOS use a 29 second cut. Not reviewed by a scholar."
+    limitations: "Live recording from the mosque; may contain crowd noise. iOS and macOS use a 29 second cut. On 2026-12-16 the first 7.95 seconds were cut: they held a quiet stretch, a microphone being set up (loudness blip at 7.3 to 7.55 s) and silence, and the call starts at about 8.05 s (measured with ffmpeg loudness windows). The sound itself is unchanged apart from the cut and a 0.15 s fade-in. Not reviewed by a scholar."
     offline: true
     update_policy: "Replace with tool/install_azan.sh <file> 2"
     fallback: "Azan voice 1"
