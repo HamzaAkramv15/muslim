@@ -1,3 +1,4 @@
+import '../features/audio/sound_preview.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_services.dart';
@@ -62,6 +63,12 @@ class _ReciterPickerScreenState extends State<ReciterPickerScreen> {
   bool _isAr(BuildContext c) => Localizations.localeOf(c).languageCode == 'ar';
 
   @override
+  void dispose() {
+    soundPreview.stop();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = context.colors;
@@ -112,8 +119,24 @@ class _ReciterPickerScreenState extends State<ReciterPickerScreen> {
                 return HairlineRow(
                   title: reciterLabel(context, r.englishName, r.arabicName),
                   subtitle: sub.isEmpty ? null : sub,
-                  trailing: Icon(r.id == currentId ? Icons.check : null,
-                      color: c.primary),
+                  trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                    if (soundPreview.supported)
+                      ListenableBuilder(
+                        listenable: soundPreview,
+                        builder: (context, _) {
+                          final on = soundPreview.playingKey == 'reciter_${r.id}';
+                          return IconButton(
+                            tooltip: l.reciterHear,
+                            icon: Icon(on ? Icons.stop_circle_outlined : Icons.play_circle_outline,
+                                color: c.primary),
+                            onPressed: () => soundPreview.playUrl('reciter_${r.id}', reciterSampleUrl(r)),
+                          );
+                        },
+                      ),
+                    SizedBox(
+                        width: 24,
+                        child: Icon(r.id == currentId ? Icons.check : null, color: c.primary)),
+                  ]),
                   onTap: () => svc.settings
                       .update(svc.settings.value.copyWith(reciterId: r.id)),
                 );

@@ -830,6 +830,24 @@ abstract class AppLocalizations {
   /// **'Alerts are on with the five-tick sound. Change it in Settings, Prayer alerts.'**
   String get alertsOfferDone;
 
+  /// No description provided for @soundHear.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear it'**
+  String get soundHear;
+
+  /// No description provided for @soundStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get soundStop;
+
+  /// No description provided for @reciterHear.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear a sample'**
+  String get reciterHear;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

@@ -448,6 +448,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'التنبيهات مفعّلة بنغمة النقرات الخمس. يمكنك تغييرها من الإعدادات ثم تنبيهات الصلاة.';
 
   @override
+  String get soundHear => 'استمع إليها';
+
+  @override
+  String get soundStop => 'إيقاف';
+
+  @override
+  String get reciterHear => 'استمع إلى مقطع';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

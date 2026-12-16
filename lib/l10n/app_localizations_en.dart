@@ -451,6 +451,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Alerts are on with the five-tick sound. Change it in Settings, Prayer alerts.';
 
   @override
+  String get soundHear => 'Hear it';
+
+  @override
+  String get soundStop => 'Stop';
+
+  @override
+  String get reciterHear => 'Hear a sample';
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override

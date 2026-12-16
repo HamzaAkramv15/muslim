@@ -11,6 +11,7 @@ import 'reciter_picker.dart';
 import '../features/notifications/alert_planner.dart';
 import '../features/prayer/methods.dart';
 import '../features/prayer/schedule_service.dart';
+import '../features/audio/sound_preview.dart';
 import '../features/settings/settings.dart';
 import '../l10n/app_localizations.dart';
 import 'labels.dart';
@@ -250,9 +251,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _alertCard(BuildContext context, AppLocalizations l, AppColors c,
       TextTheme t, Settings s, Prayer p) {
     final cur = s.alerts[p] ?? _defaultAlert;
-    // Old settings used the tick as the main sound: show it as the add-on.
-    final main = cur.style == AlertStyle.fiveTick ? AlertStyle.silent : cur.style;
-    final tick = cur.fiveTick || cur.style == AlertStyle.fiveTick;
+    final main = cur.style;
+    final tick = cur.fiveTick;
     AlertSetting make({bool? enabled, AlertStyle? style, bool? fiveTick}) => AlertSetting(
         enabled: enabled ?? cur.enabled,
         style: style ?? main,
@@ -273,6 +273,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           if (cur.enabled) ...[
             Wrap(spacing: Space.s, runSpacing: Space.s, children: [
               for (final st in const [
+                AlertStyle.fiveTick,
                 AlertStyle.azan,
                 AlertStyle.azan2,
                 AlertStyle.standard,
@@ -284,13 +285,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onSelected: (_) => _setAlert(s, p, make(style: st)),
                 ),
             ]),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              dense: true,
-              title: Text(l.alertFiveTickToggle, style: t.bodyMedium),
-              value: tick,
-              onChanged: (v) => _setAlert(s, p, make(fiveTick: v)),
-            ),
+            if (previewKeyFor(main) != null)
+              ListenableBuilder(
+                listenable: soundPreview,
+                builder: (context, _) {
+                  final key = previewKeyFor(main)!;
+                  final on = soundPreview.playingKey == key;
+                  return Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      onPressed: () => playPreviewFor(main),
+                      icon: Icon(on ? Icons.stop_circle_outlined : Icons.volume_up_outlined),
+                      label: Text(on ? l.soundStop : l.soundHear),
+                    ),
+                  );
+                },
+              ),
+            if (main != AlertStyle.fiveTick && main != AlertStyle.silent)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                title: Text(l.alertFiveTickToggle, style: t.bodyMedium),
+                value: tick,
+                onChanged: (v) => _setAlert(s, p, make(fiveTick: v)),
+              ),
           ],
         ]),
       ),
