@@ -94,4 +94,4 @@ Localisation files are in `lib/l10n` (`app_en.arb` is the template). Data is gen
 
 ## Licence and data
 
-There is no open-source licence yet. The bundled Quran text, translations and hadith data carry their own terms (several are non-commercial, verbatim-only or redistribution-restricted); see the registry before sharing or forking. This repository is kept private for that reason.
+There is no open-source licence for the app code yet. The bundled Quran text, translations and hadith data keep their own terms and are not covered by this repository: several are non-commercial, verbatim-only or restricted from redistribution. Every dataset, its source and its terms are listed in [`docs/sources/registry.yaml`](docs/sources/registry.yaml). Read the entry before reusing any data file. Quran text: Tanzil Project (tanzil.net), CC BY 3.0, verbatim copies only.
