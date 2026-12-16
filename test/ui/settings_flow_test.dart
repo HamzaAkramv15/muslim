@@ -129,7 +129,7 @@ void main() {
     await tester.tap(find.textContaining('Europe/Istanbul').first);
     await tester.pumpAndSettle();
     expect(find.text('Prayer alerts'), findsOneWidget);
-    expect(find.textContaining('five short ticks'), findsOneWidget);
+    expect(find.textContaining('five short vibrations'), findsOneWidget);
     expect(find.textContaining('Settings, then Prayer alerts'), findsOneWidget);
     await tester.tap(find.text('Turn on'));
     await tester.pumpAndSettle();
@@ -137,7 +137,7 @@ void main() {
     expect(a.length, 5);
     expect(a.values.every((x) => x.enabled && x.style == AlertStyle.fiveTick), isTrue);
     await tester.pump(const Duration(seconds: 1));
-    expect(find.textContaining('five-tick sound'), findsOneWidget);
+    expect(find.textContaining('five vibrations'), findsOneWidget);
   });
 
   testWidgets('denied GPS shows a message and does not set a place', (

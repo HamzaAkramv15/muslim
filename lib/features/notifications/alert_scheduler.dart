@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -44,6 +45,10 @@ abstract class AlertScheduler {
 /// flutter_local_notifications adapter (registry `flutter-local-notifications`).
 /// Needs device testing on Android and iOS: reboot, DST change, location
 /// change, denied exact-alarm permission. Not verifiable on this build host.
+/// Wait, buzz, pause, buzz ... five buzzes (milliseconds).
+final fiveVibrationPattern = Int64List.fromList(
+    [0, 300, 220, 300, 220, 300, 220, 300, 220, 300]);
+
 class LocalNotificationScheduler implements AlertScheduler {
   LocalNotificationScheduler([FlutterLocalNotificationsPlugin? plugin])
       : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
@@ -138,14 +143,18 @@ class LocalNotificationScheduler implements AlertScheduler {
   NotificationDetails _details(AlertStyle style) {
     switch (style) {
       case AlertStyle.fiveTick:
-        return const NotificationDetails(
+        // Android: five short vibrations and no sound. (Channel settings cannot
+        // be changed once created, so this is a new channel id.)
+        return NotificationDetails(
           android: AndroidNotificationDetails(
-            'prayer_five_tick',
-            'Prayer alerts (five-tick)',
-            channelDescription: 'Prayer time alerts with the five-tick sound',
+            'prayer_vibrate5',
+            'Prayer alerts (five vibrations)',
+            channelDescription: 'Prayer time alerts that vibrate five times, silently',
             importance: Importance.high,
             priority: Priority.high,
-            sound: RawResourceAndroidNotificationSound(_fiveTickSound),
+            playSound: false,
+            enableVibration: true,
+            vibrationPattern: fiveVibrationPattern,
           ),
           iOS: DarwinNotificationDetails(sound: '$_fiveTickSound.wav'),
           macOS: DarwinNotificationDetails(sound: '$_fiveTickSound.wav'),

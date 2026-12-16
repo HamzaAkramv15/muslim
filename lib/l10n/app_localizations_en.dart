@@ -438,7 +438,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertsOfferBody =>
-      'Turn on alerts for the five prayers? The default is a signature of five short ticks at each prayer time. To change it, open Settings, then Prayer alerts, and choose Azan, a standard notification or silent for each prayer, or add a reminder before it.';
+      'Turn on alerts for the five prayers? The default is five short vibrations at each prayer time, with no sound (iPhone cannot vibrate in a pattern, so it plays five short ticks instead). To change it, open Settings, then Prayer alerts, and choose Azan, a standard notification or silent for each prayer, or add a reminder before it.';
 
   @override
   String get alertsOfferYes => 'Turn on';
@@ -448,7 +448,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertsOfferDone =>
-      'Alerts are on with the five-tick sound. Change it in Settings, Prayer alerts.';
+      'Alerts are on with five vibrations. Change it in Settings, Prayer alerts.';
 
   @override
   String get soundHear => 'Hear it';
@@ -502,6 +502,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contentLanguageSame => 'Same as the menus';
+
+  @override
+  String get reciterNoSurah =>
+      'This reciter has not recorded this surah. Choose another reciter in Settings.';
 
   @override
   String get tasbihTitle => 'Tasbih counter';
@@ -626,7 +630,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alertsSetting => 'Prayer alerts';
 
   @override
-  String get alertStyleFiveTick => 'Five-tick signature';
+  String get alertStyleFiveTick => 'Five vibrations';
 
   @override
   String get alertStyleAzan => 'Azan 1';
@@ -635,7 +639,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alertStyleAzan2 => 'Azan 2 (Makkah)';
 
   @override
-  String get alertFiveTickToggle => 'Five-tick signal one minute before';
+  String get alertFiveTickToggle => 'Five vibrations one minute before';
 
   @override
   String alertOptionsFor(String prayer) {

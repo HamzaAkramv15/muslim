@@ -435,7 +435,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alertsOfferBody =>
-      'هل تريد تفعيل التنبيهات للصلوات الخمس؟ النغمة الافتراضية خمس نقرات قصيرة عند وقت كل صلاة. لتغييرها افتح الإعدادات ثم تنبيهات الصلاة، واختر الأذان أو إشعارًا عاديًا أو الصمت لكل صلاة، أو أضف تذكيرًا قبلها.';
+      'هل تريد تفعيل التنبيهات للصلوات الخمس؟ الافتراضي خمس اهتزازات قصيرة عند وقت كل صلاة دون صوت (الآيفون لا يهتز بنمط، فيُصدر خمس نقرات قصيرة بدلًا منها). لتغييره افتح الإعدادات ثم تنبيهات الصلاة، واختر الأذان أو إشعارًا عاديًا أو الصمت لكل صلاة، أو أضف تذكيرًا قبلها.';
 
   @override
   String get alertsOfferYes => 'تفعيل';
@@ -445,7 +445,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alertsOfferDone =>
-      'التنبيهات مفعّلة بنغمة النقرات الخمس. يمكنك تغييرها من الإعدادات ثم تنبيهات الصلاة.';
+      'التنبيهات مفعّلة بخمس اهتزازات. يمكنك تغييرها من الإعدادات ثم تنبيهات الصلاة.';
 
   @override
   String get soundHear => 'استمع إليها';
@@ -498,6 +498,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contentLanguageSame => 'مثل القوائم';
+
+  @override
+  String get reciterNoSurah =>
+      'لم يسجّل هذا القارئ هذه السورة. اختر قارئًا آخر من الإعدادات.';
 
   @override
   String get tasbihTitle => 'عدّاد التسبيح';
@@ -622,7 +626,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alertsSetting => 'تنبيهات الصلاة';
 
   @override
-  String get alertStyleFiveTick => 'نغمة الخمس نقرات';
+  String get alertStyleFiveTick => 'خمس اهتزازات';
 
   @override
   String get alertStyleAzan => 'الأذان الأول';
@@ -631,7 +635,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get alertStyleAzan2 => 'الأذان الثاني (مكة)';
 
   @override
-  String get alertFiveTickToggle => 'إشارة النقرات الخمس قبل الصلاة بدقيقة';
+  String get alertFiveTickToggle => 'خمس اهتزازات قبل الصلاة بدقيقة';
 
   @override
   String alertOptionsFor(String prayer) {

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app_services.dart';
-import '../core/design/paper.dart' show PaperVeil;
 import '../core/design/theme.dart';
 import '../l10n/app_localizations.dart';
 import 'home_screen.dart';
@@ -23,7 +22,7 @@ class Shell extends StatefulWidget {
   State<Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<Shell> {
+class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
   late int _index = widget.initialIndex;
 
   /// Tabs are built the first time they are opened and kept afterwards, so
@@ -73,10 +72,46 @@ class _ShellState extends State<Shell> {
     }
   }
 
-  void _open(int i) => setState(() {
-        _index = i;
-        _built.add(i);
-      });
+  late final AnimationController _slide = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 320), value: 1);
+  int _prev = 0;
+  double _goingForward = 1;
+
+  /// One tab in the stack. Only the tab opening and the one closing are
+  /// painted while the slide runs; the rest stay hidden.
+  Widget _tabSlot(int i, bool moving, Offset offset, Widget page) {
+    final visible = i == _index || (moving && i == _prev);
+    return Offstage(
+      offstage: !visible,
+      child: TickerMode(
+        enabled: i == _index,
+        child: IgnorePointer(
+          ignoring: i != _index,
+          child: Transform.translate(
+            offset: offset,
+            child: RepaintBoundary(child: page),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _slide.dispose();
+    super.dispose();
+  }
+
+  void _open(int i) {
+    if (i == _index) return;
+    setState(() {
+      _prev = _index;
+      _goingForward = i > _index ? 1 : -1;
+      _index = i;
+      _built.add(i);
+    });
+    _slide.forward(from: 0);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -92,10 +127,30 @@ class _ShellState extends State<Shell> {
     return Scaffold(
       body: SafeArea(
         top: false,
-        child: Stack(fit: StackFit.expand, children: [
-          for (var i = 0; i < pages.length; i++)
-            if (_built.contains(i)) _Tab(active: i == _index, child: pages[i]),
-        ]),
+        child: AnimatedBuilder(
+          animation: _slide,
+          builder: (context, _) {
+            final dir = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
+            final t = Curves.easeOutCubic.transform(_slide.value);
+            final w = MediaQuery.sizeOf(context).width;
+            final moving = _slide.isAnimating;
+            return Stack(fit: StackFit.expand, children: [
+              for (var i = 0; i < pages.length; i++)
+                if (_built.contains(i))
+                  _tabSlot(
+                    i,
+                    moving,
+                    // Coming in: from the side of the tab you came from.
+                    // Going out: away to the other side. Movement only, no
+                    // fading, so every frame is a cached layer being moved.
+                    i == _index
+                        ? Offset(_goingForward * dir * (1 - t) * w * 0.28, 0)
+                        : Offset(-_goingForward * dir * t * w * 0.28, 0),
+                    pages[i],
+                  ),
+            ]);
+          },
+        ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
@@ -118,50 +173,4 @@ class _ShellState extends State<Shell> {
             builder: (c) => NavIcon(g, color: c.colors.primary)),
         label: label,
       );
-}
-
-/// One tab. Hidden tabs keep their state but are not painted, not touched and
-/// have their animations paused. A tab that is opened melts in through a veil
-/// of paper colour (see [PaperVeil]); nothing is made see-through, so it costs
-/// one rectangle per frame.
-class _Tab extends StatefulWidget {
-  const _Tab({required this.active, required this.child});
-  final bool active;
-  final Widget child;
-  @override
-  State<_Tab> createState() => _TabState();
-}
-
-class _TabState extends State<_Tab> with SingleTickerProviderStateMixin {
-  late final AnimationController _c =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 300), value: 1);
-  late final Animation<double> _cover =
-      ReverseAnimation(CurvedAnimation(parent: _c, curve: Curves.easeOut));
-
-  @override
-  void didUpdateWidget(_Tab old) {
-    super.didUpdateWidget(old);
-    if (widget.active && !old.active) {
-      _c.forward(from: 0.0);
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // _c runs 0 -> 1 on opening, so the cover (1 - value) goes 1 -> 0, and a
-    // tab at rest (value 1) has no cover.
-    return Offstage(
-      offstage: !widget.active,
-      child: TickerMode(
-        enabled: widget.active,
-        child: PaperVeil(cover: _cover, child: widget.child),
-      ),
-    );
-  }
 }

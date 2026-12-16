@@ -209,42 +209,8 @@ class CalmPageTransitions extends PageTransitionsBuilder {
       position: Tween(begin: Offset.zero, end: Offset(-0.18 * dir, 0)).animate(under),
       child: SlideTransition(
         position: Tween(begin: Offset(1.0 * dir, 0), end: Offset.zero).animate(enter),
-        child: PaperVeil(
-          cover: Tween(begin: 0.55, end: 0.0).animate(
-              CurvedAnimation(parent: animation, curve: const Interval(0.0, 0.8, curve: Curves.easeOut))),
-          child: PaperBackdrop(child: child),
-        ),
+        child: RepaintBoundary(child: PaperBackdrop(child: child)),
       ),
     );
-  }
-}
-
-
-/// A cheap fade-in. Instead of making a whole screen see-through (which forces
-/// the phone to redraw it off-screen on every frame), this lays a rectangle of
-/// the paper colour over the already-drawn page and lets it melt away. The page
-/// underneath is drawn once and kept; each frame only paints one rectangle.
-/// [cover] is how much of the paper shows: 1 = fully covered, 0 = gone.
-class PaperVeil extends StatelessWidget {
-  const PaperVeil({super.key, required this.cover, required this.child});
-  final Animation<double> cover;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final paper = context.colors.background;
-    return Stack(fit: StackFit.passthrough, children: [
-      RepaintBoundary(child: child),
-      Positioned.fill(
-        child: IgnorePointer(
-          child: AnimatedBuilder(
-            animation: cover,
-            builder: (_, _) => cover.value <= 0.003
-                ? const SizedBox.shrink()
-                : ColoredBox(color: paper.withValues(alpha: cover.value.clamp(0.0, 1.0))),
-          ),
-        ),
-      ),
-    ]);
   }
 }

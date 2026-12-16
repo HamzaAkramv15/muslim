@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart' show DateFormat;
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -21,7 +22,8 @@ import 'method_picker.dart';
 
 Future<void> openSettings(BuildContext context, AppServices services) =>
     Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => SettingsScreen(services: services)));
+      MaterialPageRoute(builder: (_) => SettingsScreen(services: services)),
+    );
 
 /// All choices live here. Nothing religious is preselected: method and Asr
 /// are explicit, and the location is chosen by the user.
@@ -37,8 +39,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String? _alertNote;
   AppServices get _svc => widget.services;
 
-  static const _defaultAlert =
-      AlertSetting(enabled: false, style: AlertStyle.azan);
+  static const _defaultAlert = AlertSetting(
+    enabled: false,
+    style: AlertStyle.azan,
+  );
 
   @override
   void initState() {
@@ -58,11 +62,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Reciter _currentReciter(Settings s) => allReciters.firstWhere(
-      (r) => r.id == (s.reciterId ?? reciters.first.id),
-      orElse: () => reciters.first);
+    (r) => r.id == (s.reciterId ?? reciters.first.id),
+    orElse: () => reciters.first,
+  );
 
-  Widget _check(bool on) => Icon(on ? Icons.check : null,
-      color: context.colors.primary, size: 22);
+  Widget _check(bool on) =>
+      Icon(on ? Icons.check : null, color: context.colors.primary, size: 22);
 
   @override
   Widget build(BuildContext context) {
@@ -75,9 +80,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.only(bottom: Space.huge),
         children: [
           PageHeader(
-              title: l.settingsTitle,
-              back: true,
-              image: 'assets/images/scenes/village_street.webp'),
+            title: l.settingsTitle,
+            back: true,
+            image: 'assets/images/scenes/village_street.webp',
+          ),
           SectionTitle(l.languageLabel),
           for (final (code, label) in [
             (null, l.languageSystem),
@@ -91,7 +97,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           SectionTitle(l.contentLanguageLabel),
           Padding(
-            padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.s),
+            padding: const EdgeInsets.fromLTRB(
+              Space.page,
+              0,
+              Space.page,
+              Space.s,
+            ),
             child: Text(l.contentLanguageHint, style: t.labelMedium),
           ),
           for (final (code, label) in [
@@ -114,7 +125,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           SectionTitle(l.methodSetting),
           HairlineRow(
-            title: s.method == null ? l.chooseMethod : methodName(l, s.method!.id),
+            title: s.method == null
+                ? l.chooseMethod
+                : methodName(l, s.method!.id),
             subtitle: s.method == null ? l.chooseMethodHint : null,
             trailing: Icon(Icons.chevron_right, color: c.quiet),
             onTap: () => pickMethod(context, _svc),
@@ -131,26 +144,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
           SectionTitle(l.appearanceTitle),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.page),
-            child: Wrap(spacing: Space.s, runSpacing: Space.s, children: [
-              for (final (id, label, icon) in [
-                ('system', l.appearanceSystem, Icons.brightness_auto),
-                ('light', l.appearanceLight, Icons.light_mode_outlined),
-                ('dark', l.appearanceDark, Icons.dark_mode_outlined),
-              ])
-                ChoiceChip(
-                  avatar: Icon(icon, size: 18),
-                  label: Text(label),
-                  selected: s.themeMode == id,
-                  onSelected: (_) => _svc.settings.update(s.copyWith(themeMode: id)),
-                ),
-            ]),
+            child: Wrap(
+              spacing: Space.s,
+              runSpacing: Space.s,
+              children: [
+                for (final (id, label, icon) in [
+                  ('system', l.appearanceSystem, Icons.brightness_auto),
+                  ('light', l.appearanceLight, Icons.light_mode_outlined),
+                  ('dark', l.appearanceDark, Icons.dark_mode_outlined),
+                ])
+                  ChoiceChip(
+                    avatar: Icon(icon, size: 18),
+                    label: Text(label),
+                    selected: s.themeMode == id,
+                    onSelected: (_) =>
+                        _svc.settings.update(s.copyWith(themeMode: id)),
+                  ),
+              ],
+            ),
           ),
           SectionTitle(l.readerSettings),
           SwitchListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: Space.page),
             title: Text(l.showTranslations, style: t.titleMedium),
             value: s.showTranslations,
-            onChanged: (v) => _svc.settings.update(s.copyWith(showTranslations: v)),
+            onChanged: (v) =>
+                _svc.settings.update(s.copyWith(showTranslations: v)),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.page),
@@ -161,7 +180,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             max: 1.6,
             divisions: 8,
             value: s.arabicFontScale,
-            onChanged: (v) => _svc.settings.update(s.copyWith(arabicFontScale: v)),
+            onChanged: (v) =>
+                _svc.settings.update(s.copyWith(arabicFontScale: v)),
           ),
           SectionTitle(l.translationsSetting),
           for (final id in bundledTranslationIds)
@@ -170,10 +190,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
               builder: (_, snap) {
                 final meta = snap.data?.meta;
                 return CheckboxListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: Space.page),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: Space.page,
+                  ),
                   value: s.translationIds.contains(id),
                   title: Text(meta?.name.trim() ?? id, style: t.titleMedium),
-                  subtitle: meta == null ? null : Text(meta.translator.trim(), style: t.bodySmall),
+                  subtitle: meta == null
+                      ? null
+                      : Text(meta.translator.trim(), style: t.bodySmall),
                   onChanged: (v) {
                     final ids = [...s.translationIds];
                     v == true ? ids.add(id) : ids.remove(id);
@@ -184,37 +208,55 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           SectionTitle(l.reciterSetting),
           HairlineRow(
-            title: reciterLabel(context, _currentReciter(s).englishName,
-                _currentReciter(s).arabicName),
-            subtitle: (contentIsArabic(context)
+            title: reciterLabel(
+              context,
+              _currentReciter(s).englishName,
+              _currentReciter(s).arabicName,
+            ),
+            subtitle:
+                (contentIsArabic(context)
                     ? null
                     : _currentReciter(s).arabicName) ??
                 (_currentReciter(s).canHighlightAyah ? null : l.audioSurahOnly),
             trailing: Icon(Icons.chevron_right, color: c.quiet),
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                builder: (_) => ReciterPickerScreen(services: _svc))),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => ReciterPickerScreen(services: _svc),
+              ),
+            ),
           ),
           SectionTitle(l.alertsSetting),
           FutureBuilder<bool>(
             // Re-checked whenever the page rebuilds (e.g. coming back from the
             // system settings screen).
-            future: _svc.scheduler.exactAlarmsAllowed(),
+            future: _exactAllowed,
             builder: (context, snap) {
               if (snap.data != false) return const SizedBox.shrink();
               return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Space.l,
+                  vertical: 4,
+                ),
                 child: CreamCard(
                   radius: 16,
                   color: c.mist,
                   onTap: () async {
                     await _svc.scheduler.openExactAlarmSettings();
-                    if (mounted) setState(() {});
+                    if (mounted)
+                      setState(
+                        () =>
+                            _exactAllowed = _svc.scheduler.exactAlarmsAllowed(),
+                      );
                   },
-                  child: Row(children: [
-                    Icon(Icons.alarm_off, color: c.error),
-                    const SizedBox(width: Space.m),
-                    Expanded(child: Text(l.alertsExactOff, style: t.bodyMedium)),
-                  ]),
+                  child: Row(
+                    children: [
+                      Icon(Icons.alarm_off, color: c.error),
+                      const SizedBox(width: Space.m),
+                      Expanded(
+                        child: Text(l.alertsExactOff, style: t.bodyMedium),
+                      ),
+                    ],
+                  ),
                 ),
               );
             },
@@ -222,14 +264,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
           for (final p in obligatoryPrayers) _alertCard(context, l, c, t, s, p),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.page),
-            child: Text('${l.alertsAutoSaved} ${_alertNote ?? l.alertsReliability}', style: t.labelMedium),
+            child: Text(
+              '${l.alertsAutoSaved} ${_alertNote ?? l.alertsReliability}',
+              style: t.labelMedium,
+            ),
           ),
           const SizedBox(height: Space.xl),
           HairlineRow(
             title: l.licencesTitle,
             trailing: Icon(Icons.chevron_right, color: c.quiet),
-            onTap: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const LicencesScreen())),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const LicencesScreen())),
             last: true,
           ),
         ],
@@ -242,10 +288,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
     Prayer.dhuhr,
     Prayer.asr,
     Prayer.maghrib,
-    Prayer.isha
+    Prayer.isha,
   ];
 
   Timer? _saveTimer;
+
+  /// Asked once when the page opens and again after returning from the system
+  /// screen. (Asking on every rebuild meant a call to the phone's system each
+  /// time anything on this page changed.)
+  late Future<bool> _exactAllowed = _svc.scheduler.exactAlarmsAllowed();
 
   /// Every change is saved and the alerts re-planned automatically after a
   /// short pause (so several taps in a row do one update). There is no Save
@@ -263,69 +314,103 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   /// One card per prayer: on/off, which sound (Azan 1, Azan 2, standard or
   /// silent) and the independent five-tick signal.
-  Widget _alertCard(BuildContext context, AppLocalizations l, AppColors c,
-      TextTheme t, Settings s, Prayer p) {
+  Widget _alertCard(
+    BuildContext context,
+    AppLocalizations l,
+    AppColors c,
+    TextTheme t,
+    Settings s,
+    Prayer p,
+  ) {
     final cur = s.alerts[p] ?? _defaultAlert;
     final main = cur.style;
     final tick = cur.fiveTick;
-    AlertSetting make({bool? enabled, AlertStyle? style, bool? fiveTick}) => AlertSetting(
-        enabled: enabled ?? cur.enabled,
-        style: style ?? main,
-        reminderMinutes: cur.reminderMinutes,
-        fiveTick: fiveTick ?? tick);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 4),
-      child: CreamCard(
-        radius: 16,
-        padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, Space.m),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [
-            Expanded(child: Text(prayerLabel(contentL(context), p), style: t.titleMedium)),
-            Switch(
-                value: cur.enabled,
-                onChanged: (v) => _setAlert(s, p, make(enabled: v))),
-          ]),
-          if (cur.enabled) ...[
-            Wrap(spacing: Space.s, runSpacing: Space.s, children: [
-              for (final st in const [
-                AlertStyle.fiveTick,
-                AlertStyle.azan,
-                AlertStyle.azan2,
-                AlertStyle.standard,
-                AlertStyle.silent
-              ])
-                ChoiceChip(
-                  label: Text(alertStyleLabel(l, st)),
-                  selected: main == st,
-                  onSelected: (_) => _setAlert(s, p, make(style: st)),
-                ),
-            ]),
-            if (previewKeyFor(main) != null)
-              ListenableBuilder(
-                listenable: soundPreview,
-                builder: (context, _) {
-                  final key = previewKeyFor(main)!;
-                  final on = soundPreview.playingKey == key;
-                  return Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton.icon(
-                      onPressed: () => playPreviewFor(main),
-                      icon: Icon(on ? Icons.stop_circle_outlined : Icons.volume_up_outlined),
-                      label: Text(on ? l.soundStop : l.soundHear),
+    AlertSetting make({bool? enabled, AlertStyle? style, bool? fiveTick}) =>
+        AlertSetting(
+          enabled: enabled ?? cur.enabled,
+          style: style ?? main,
+          reminderMinutes: cur.reminderMinutes,
+          fiveTick: fiveTick ?? tick,
+        );
+    return RepaintBoundary(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 4),
+        child: CreamCard(
+          radius: 16,
+          padding: const EdgeInsets.fromLTRB(
+            Space.l,
+            Space.s,
+            Space.l,
+            Space.m,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      prayerLabel(contentL(context), p),
+                      style: t.titleMedium,
                     ),
-                  );
-                },
+                  ),
+                  Switch(
+                    value: cur.enabled,
+                    onChanged: (v) => _setAlert(s, p, make(enabled: v)),
+                  ),
+                ],
               ),
-            if (main != AlertStyle.fiveTick && main != AlertStyle.silent)
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(l.alertFiveTickToggle, style: t.bodyMedium),
-                value: tick,
-                onChanged: (v) => _setAlert(s, p, make(fiveTick: v)),
-              ),
-          ],
-        ]),
+              if (cur.enabled) ...[
+                Wrap(
+                  spacing: Space.s,
+                  runSpacing: Space.s,
+                  children: [
+                    for (final st in const [
+                      AlertStyle.fiveTick,
+                      AlertStyle.azan,
+                      AlertStyle.azan2,
+                      AlertStyle.standard,
+                      AlertStyle.silent,
+                    ])
+                      ChoiceChip(
+                        label: Text(alertStyleLabel(l, st)),
+                        selected: main == st,
+                        onSelected: (_) => _setAlert(s, p, make(style: st)),
+                      ),
+                  ],
+                ),
+                if (previewKeyFor(main) != null)
+                  ListenableBuilder(
+                    listenable: soundPreview,
+                    builder: (context, _) {
+                      final key = previewKeyFor(main)!;
+                      final on = soundPreview.playingKey == key;
+                      return Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton.icon(
+                          onPressed: () => playPreviewFor(main),
+                          icon: Icon(
+                            on
+                                ? Icons.stop_circle_outlined
+                                : Icons.volume_up_outlined,
+                          ),
+                          label: Text(on ? l.soundStop : l.soundHear),
+                        ),
+                      );
+                    },
+                  ),
+                if (main != AlertStyle.fiveTick && main != AlertStyle.silent)
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    title: Text(l.alertFiveTickToggle, style: t.bodyMedium),
+                    value: tick,
+                    onChanged: (v) => _setAlert(s, p, make(fiveTick: v)),
+                  ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -344,8 +429,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } else {
       final until = r.plannedUntilUtc == null
           ? ''
-          : latinDigits(DateFormat.yMMMd(locale).format(r.plannedUntilUtc!.toLocal()));
-      note = l.alertsPlannedUntil(r.scheduled, until) +
+          : latinDigits(
+              DateFormat.yMMMd(locale).format(r.plannedUntilUtc!.toLocal()),
+            );
+      note =
+          l.alertsPlannedUntil(r.scheduled, until) +
           (r.report?.note == null ? '' : '\n${r.report!.note}');
     }
     setState(() => _alertNote = note);

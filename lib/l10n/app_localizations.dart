@@ -809,7 +809,7 @@ abstract class AppLocalizations {
   /// No description provided for @alertsOfferBody.
   ///
   /// In en, this message translates to:
-  /// **'Turn on alerts for the five prayers? The default is a signature of five short ticks at each prayer time. To change it, open Settings, then Prayer alerts, and choose Azan, a standard notification or silent for each prayer, or add a reminder before it.'**
+  /// **'Turn on alerts for the five prayers? The default is five short vibrations at each prayer time, with no sound (iPhone cannot vibrate in a pattern, so it plays five short ticks instead). To change it, open Settings, then Prayer alerts, and choose Azan, a standard notification or silent for each prayer, or add a reminder before it.'**
   String get alertsOfferBody;
 
   /// No description provided for @alertsOfferYes.
@@ -827,7 +827,7 @@ abstract class AppLocalizations {
   /// No description provided for @alertsOfferDone.
   ///
   /// In en, this message translates to:
-  /// **'Alerts are on with the five-tick sound. Change it in Settings, Prayer alerts.'**
+  /// **'Alerts are on with five vibrations. Change it in Settings, Prayer alerts.'**
   String get alertsOfferDone;
 
   /// No description provided for @soundHear.
@@ -919,6 +919,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Same as the menus'**
   String get contentLanguageSame;
+
+  /// No description provided for @reciterNoSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'This reciter has not recorded this surah. Choose another reciter in Settings.'**
+  String get reciterNoSurah;
 
   /// No description provided for @tasbihTitle.
   ///
@@ -1139,7 +1145,7 @@ abstract class AppLocalizations {
   /// No description provided for @alertStyleFiveTick.
   ///
   /// In en, this message translates to:
-  /// **'Five-tick signature'**
+  /// **'Five vibrations'**
   String get alertStyleFiveTick;
 
   /// No description provided for @alertStyleAzan.
@@ -1157,7 +1163,7 @@ abstract class AppLocalizations {
   /// No description provided for @alertFiveTickToggle.
   ///
   /// In en, this message translates to:
-  /// **'Five-tick signal one minute before'**
+  /// **'Five vibrations one minute before'**
   String get alertFiveTickToggle;
 
   /// No description provided for @alertOptionsFor.

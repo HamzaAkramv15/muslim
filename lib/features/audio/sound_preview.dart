@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:just_audio/just_audio.dart';
 
 import '../notifications/alert_planner.dart';
@@ -31,7 +32,16 @@ String? previewKeyFor(AlertStyle s) => switch (s) {
       _ => null,
     };
 
-Future<void> playPreviewFor(AlertStyle s) {
+/// The five-vibration signal has no sound on Android, so "hear it" buzzes the
+/// phone five times instead (on iPhone it plays the five ticks).
+Future<void> playPreviewFor(AlertStyle s) async {
+  if (s == AlertStyle.fiveTick && defaultTargetPlatform == TargetPlatform.android) {
+    for (var i = 0; i < 5; i++) {
+      await HapticFeedback.vibrate();
+      await Future<void>.delayed(const Duration(milliseconds: 520));
+    }
+    return;
+  }
   final k = previewKeyFor(s);
   return k == null ? soundPreview.stop() : soundPreview.playAsset(k, previewAssets[k]!);
 }
