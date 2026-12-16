@@ -134,3 +134,49 @@ class DataErrorApp extends StatelessWidget {
     );
   }
 }
+
+
+/// The first frame: the app's own paper colour with the icon, shown while the
+/// data loads. When the app is ready it fades in over it, so starting the app
+/// is one soft change rather than white, then a jump.
+class BootGate extends StatefulWidget {
+  const BootGate({super.key, required this.boot});
+  final Future<Widget> boot;
+  @override
+  State<BootGate> createState() => _BootGateState();
+}
+
+class _BootGateState extends State<BootGate> {
+  Widget? _app;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.boot.then((w) {
+      if (mounted) setState(() => _app = w);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
+    final bg = dark ? const Color(0xFF14291F) : const Color(0xFFF4EBDA);
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: ColoredBox(
+        color: bg,
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 450),
+          switchInCurve: Curves.easeOut,
+          layoutBuilder: (current, previous) =>
+              Stack(fit: StackFit.expand, children: [...previous, if (current != null) current]),
+          child: _app ??
+              Center(
+                key: const ValueKey('splash'),
+                child: Image.asset('assets/icons/app_icon.png', width: 112, height: 112),
+              ),
+        ),
+      ),
+    );
+  }
+}

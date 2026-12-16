@@ -36,7 +36,9 @@ Future<void> main() async {
       yield LicenseEntryWithLineBreaks([pkg], await rootBundle.loadString(asset));
     }
   });
-  runApp(await _boot());
+  // Paint something calm straight away and fade into the app when it is ready,
+  // instead of a blank screen followed by a sudden jump.
+  runApp(BootGate(boot: _boot()));
 }
 
 Future<Widget> _boot() async {

@@ -35,6 +35,11 @@ class _ShellState extends State<Shell> {
     // Decode the pictures every tab uses once the first frame is out, so a
     // tab opens with its header already in memory.
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // Not during the opening fade: decoding four big pictures right then
+      // would make it stutter.
+      if (WidgetsBinding.instance is WidgetsFlutterBinding) {
+        await Future<void>.delayed(const Duration(milliseconds: 1800));
+      }
       if (!mounted) return;
       for (final path in const [
         'assets/images/scenes/watercolor_courtyard.webp',
@@ -59,7 +64,7 @@ class _ShellState extends State<Shell> {
   }
 
   Future<void> _warm() async {
-    await Future<void>.delayed(const Duration(milliseconds: 1200));
+    await Future<void>.delayed(const Duration(milliseconds: 2500));
     for (var i = 0; i < 5; i++) {
       if (!mounted) return;
       if (!_built.contains(i)) setState(() => _built.add(i));
