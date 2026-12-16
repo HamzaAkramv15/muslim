@@ -269,7 +269,9 @@ class DhikrTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           GuideHadithCard(dhikr.hadith),
-          Row(
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            alignment: WrapAlignment.start,
             children: [
               StreamBuilder<Set<String>>(
                 stream: tracker.watchFavourites(),
@@ -301,7 +303,6 @@ class DhikrTile extends StatelessWidget {
                   );
                 },
               ),
-              const Spacer(),
               if (count != null)
                 TextButton(
                   onPressed: () async {

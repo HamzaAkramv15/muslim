@@ -496,6 +496,13 @@ void main() {
       'Adhkar and duas',
       'Morning and evening',
     ),
+    (
+      '76-adhkar-home-ar-count',
+      'ar',
+      ThemeMode.light,
+      'الأذكار والأدعية',
+      'البيت والسفر',
+    ),
   ]) {
     testWidgets(name, (t) async {
       await scene(

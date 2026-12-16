@@ -95,6 +95,8 @@ class _QuranScreenState extends State<QuranScreen> {
     ];
     final count = _juz ? svc.juzs.length : svc.surahs.length;
     return ListView.builder(
+      // No automatic top inset: the header picture runs up under the status bar.
+      padding: const EdgeInsets.only(bottom: Space.huge),
       itemCount: head.length + count,
       itemBuilder: (context, i) {
         if (i < head.length) return head[i];
