@@ -256,7 +256,7 @@ class StatusBadge extends StatelessWidget {
   }
 }
 
-enum NavGlyph { home, quran, learn, prayer, worship, library }
+enum NavGlyph { home, quran, learn, prayer, library }
 
 /// Line icons drawn in code (crisp at any size), after the mockup's set.
 class NavIcon extends StatelessWidget {
@@ -344,18 +344,6 @@ class _NavPainter extends CustomPainter {
           ..lineTo(17.5, 11.5)
           ..moveTo(4, 21.5)
           ..lineTo(20, 21.5);
-      case NavGlyph.worship:
-        // A crescent with a small star: the day's worship in one place.
-        path = Path.combine(
-          PathOperation.difference,
-          Path()..addOval(const Rect.fromLTWH(3, 3, 17, 17)),
-          Path()..addOval(const Rect.fromLTWH(8, 1.5, 15, 15)),
-        );
-        path
-          ..moveTo(18.5, 15)
-          ..lineTo(18.5, 21)
-          ..moveTo(15.5, 18)
-          ..lineTo(21.5, 18);
       case NavGlyph.library:
         path
           ..addRRect(RRect.fromLTRBR(3, 14, 21, 20, const Radius.circular(1.5)))

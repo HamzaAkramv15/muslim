@@ -22,10 +22,7 @@ import '../core/design/season_scope.dart';
 import '../features/calendar/hijri_date.dart';
 import '../features/calendar/season.dart';
 import 'dhikr_day_card.dart';
-import 'adhkar_screen.dart';
-import 'hijri_calendar_screen.dart';
-import 'place_today.dart';
-import 'qibla_screen.dart';
+import 'khatm_screen.dart';
 import 'settings_screen.dart';
 import 'tasbih_screen.dart';
 
@@ -305,7 +302,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ].whereType<ScheduleEntry>().toList();
     return CreamCard(
       padding: EdgeInsets.zero,
-      onTap: () => widget.onOpenTab(2),
+      onTap: () => widget.onOpenTab(3),
       child: Column(
         children: [
           Padding(
@@ -635,45 +632,66 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// A short grid of shortcuts. Everything else lives in the Worship tab.
+  /// Subjects as a typographic index, not a menu of cards. What is not ready
+  /// is set in italic and says why.
   Widget _index(
     BuildContext context,
     AppLocalizations l,
     AppColors c,
     AppType type,
   ) {
-    final svc = widget.services;
-    final place = svc.settings.value.place;
-    final today = placeToday(svc);
-    void open(Widget page) =>
-        Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-    final tiles = <Widget>[
-      if (place != null)
-        _shortcut(
-          context,
-          Icons.explore_outlined,
-          l.qiblaTitle,
-          () => open(QiblaScreen(place: place, compass: svc.compass)),
+    Widget line(
+      String title,
+      String? note, {
+      VoidCallback? onTap,
+      bool ready = true,
+      bool last = false,
+    }) {
+      return InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Space.page,
+            vertical: Space.l,
+          ),
+          decoration: BoxDecoration(
+            border: Border(
+              top: BorderSide(color: c.line),
+              bottom: last ? BorderSide(color: c.line) : BorderSide.none,
+            ),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: type
+                          .editorialTitle(c, size: ready ? 30 : 22)
+                          .copyWith(
+                            color: ready ? c.ink : c.quiet,
+                            fontStyle: ready
+                                ? FontStyle.normal
+                                : FontStyle.italic,
+                          ),
+                    ),
+                    if (note != null) ...[
+                      const SizedBox(height: Space.xs),
+                      Text(note, style: type.margin(c)),
+                    ],
+                  ],
+                ),
+              ),
+              if (ready) Icon(Icons.arrow_outward, size: 20, color: c.primary),
+            ],
+          ),
         ),
-      _shortcut(
-        context,
-        Icons.wb_twilight_outlined,
-        l.adhkarTitle,
-        () => open(AdhkarScreen(services: svc, today: today)),
-      ),
-      _shortcut(
-        context,
-        Icons.touch_app_outlined,
-        l.tasbihTitle,
-        () => open(const TasbihScreen()),
-      ),
-      _shortcut(
-        context,
-        Icons.calendar_month_outlined,
-        l.calendarTitle,
-        () => open(HijriCalendarScreen(services: svc, today: today)),
-      ),
-    ];
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -682,67 +700,34 @@ class _HomeScreenState extends State<HomeScreen> {
             Space.page,
             0,
             Space.page,
-            Space.s,
+            Space.m,
           ),
-          child: Row(
-            children: [
-              Expanded(child: Text(l.shortcutsTitle, style: type.margin(c))),
-              TextButton(
-                onPressed: () => widget.onOpenTab(3),
-                child: Text(l.shortcutsAll),
-              ),
-            ],
+          child: Text(l.exploreTitle2, style: type.margin(c)),
+        ),
+        line(l.navQuran, l.learnTodayQuran, onTap: () => widget.onOpenTab(1)),
+        line(l.navPrayer, l.learnTodayPrayer, onTap: () => widget.onOpenTab(3)),
+        line(
+          l.khatmTitle,
+          l.khatmHint,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => KhatmScreen(services: widget.services),
+            ),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.l),
-          child: GridView.count(
-            crossAxisCount: 4,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: Space.s,
-            crossAxisSpacing: Space.s,
-            childAspectRatio: 0.82,
-            children: tiles,
-          ),
+        line(
+          l.tasbihTitle,
+          l.tasbihHint,
+          onTap: () => Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const TasbihScreen())),
+        ),
+        line(
+          '${l.learnSeerah}, ${l.learnHadith}, ${l.learnSunnah}',
+          l.learnPending,
+          ready: false,
+          last: true,
         ),
       ],
-    );
-  }
-
-  Widget _shortcut(
-    BuildContext context,
-    IconData icon,
-    String label,
-    VoidCallback onTap,
-  ) {
-    final c = context.colors;
-    final t = Theme.of(context).textTheme;
-    return InkWell(
-      borderRadius: BorderRadius.circular(16),
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(Space.s),
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: c.line),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: c.primary, size: 26),
-            const SizedBox(height: 6),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: t.labelMedium,
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

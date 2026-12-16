@@ -224,13 +224,13 @@ void main() {
     );
   });
   testWidgets('10 prayer', (t) async {
-    await scene(t, '10-prayer', base, tab: 2);
+    await scene(t, '10-prayer', base, tab: 3);
   });
   testWidgets('11 library', (t) async {
     await scene(t, '11-library', base, tab: 4, bookmarks: true);
   });
   testWidgets('12 learn', (t) async {
-    await scene(t, '12-worship', base, tab: 3);
+    await scene(t, '12-learn', base, tab: 2);
   });
   testWidgets('13 settings', (t) async {
     await scene(
@@ -265,7 +265,7 @@ void main() {
         methodId: 'mwl',
         translationIds: ['en.sahih'],
       ),
-      tab: 2,
+      tab: 3,
       after: (t) async {
         await t.scrollUntilVisible(
           find.text('Qibla'),
@@ -285,9 +285,9 @@ void main() {
       t,
       '16-story-surah-yusuf',
       base,
-      tab: 4,
+      tab: 2,
       after: (t) async {
-        await t.tap(find.text('Stories'));
+        await t.tap(find.text('Surah Yusuf'));
         await t.pumpAndSettle();
       },
     );
@@ -301,7 +301,7 @@ void main() {
         methodId: 'mwl',
         translationIds: ['en.sahih'],
       ),
-      tab: 2,
+      tab: 3,
       mode: ThemeMode.dark,
       after: (t) async {
         await t.scrollUntilVisible(
@@ -317,10 +317,10 @@ void main() {
     );
   });
   testWidgets('18 learn dark', (t) async {
-    await scene(t, '18-worship-dark', base, tab: 3, mode: ThemeMode.dark);
+    await scene(t, '18-learn-dark', base, tab: 2, mode: ThemeMode.dark);
   });
   testWidgets('19 prayer dark', (t) async {
-    await scene(t, '19-prayer-dark', base, tab: 2, mode: ThemeMode.dark);
+    await scene(t, '19-prayer-dark', base, tab: 3, mode: ThemeMode.dark);
   });
   testWidgets('20 quran arabic', (t) async {
     await scene(t, '20-quran-arabic-rtl', base, locale: 'ar', tab: 1);
@@ -402,7 +402,7 @@ void main() {
       t,
       '25-prayer-marked',
       base,
-      tab: 2,
+      tab: 3,
       after: (t) async {
         await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
         await t.pumpAndSettle();
@@ -421,7 +421,7 @@ void main() {
       t,
       '55-prayer-history',
       base,
-      tab: 2,
+      tab: 3,
       prayerLog: true,
       after: (t) async {
         await t.scrollUntilVisible(
@@ -639,26 +639,6 @@ void main() {
     });
   }
 
-  testWidgets('73 calendar events tab', (t) async {
-    await scene(
-      t,
-      '73-calendar-events-tab',
-      base,
-      tab: 3,
-      at: DateTime.utc(2027, 5, 10, 9),
-      after: (t) async {
-        await t.tap(find.text('Hijri calendar'));
-        await t.pump(const Duration(seconds: 1));
-        await t.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 200)),
-        );
-        await t.pump(const Duration(seconds: 1));
-        await t.tap(find.text('Events'));
-        await t.pump(const Duration(seconds: 1));
-      },
-    );
-  });
-
   testWidgets('74 dhikr of the day opens the dhikr itself', (t) async {
     await scene(
       t,
@@ -669,10 +649,6 @@ void main() {
         await t.runAsync(() async {
           await rootBundle.loadString('assets/data/adhkar.json');
         });
-        await t.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 300)),
-        );
-        await t.pump(const Duration(seconds: 1));
         await t.drag(find.byType(Scrollable).first, const Offset(0, -900));
         await t.pump(const Duration(seconds: 1));
         await t.runAsync(
@@ -687,27 +663,6 @@ void main() {
     );
   });
 
-  testWidgets('75 home shortcuts', (t) async {
-    await scene(
-      t,
-      '75-home-shortcuts',
-      base,
-      after: (t) async {
-        await t.runAsync(
-          () => rootBundle.loadString('assets/data/adhkar.json'),
-        );
-        await t.drag(find.byType(Scrollable).first, const Offset(0, -1500));
-        await t.pump(const Duration(seconds: 1));
-        await t.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 300)),
-        );
-        await t.pump(const Duration(seconds: 1));
-        await t.drag(find.byType(Scrollable).first, const Offset(0, -1500));
-        await t.pump(const Duration(seconds: 1));
-      },
-    );
-  });
-
   for (final (name, loc, mode) in [
     ('56-ramadan-card', 'en', ThemeMode.light),
     ('57-ramadan-card-ar-dark', 'ar', ThemeMode.dark),
@@ -717,7 +672,7 @@ void main() {
         t,
         name,
         base,
-        tab: 2,
+        tab: 3,
         locale: loc,
         mode: mode,
         at: DateTime.utc(2027, 2, 14, 9, 0),
@@ -780,7 +735,6 @@ void main() {
       t,
       '26-khatm-setup',
       base,
-      tab: 1,
       after: (t) async {
         await t.scrollUntilVisible(
           find.text('Quran khatma plan'),
@@ -798,7 +752,6 @@ void main() {
       t,
       '27-khatm-plan',
       base,
-      tab: 1,
       after: (t) async {
         await t.scrollUntilVisible(
           find.text('Quran khatma plan'),
@@ -845,7 +798,6 @@ void main() {
       t,
       '60-khatm-by-time',
       base,
-      tab: 1,
       after: (t) async {
         await openPlan(t);
         await t.tap(find.text('By daily time'));
@@ -863,7 +815,6 @@ void main() {
       t,
       '61-khatm-sittings',
       base,
-      tab: 1,
       after: (t) async {
         await openPlan(t);
         await t.tap(find.text('After each prayer (app times)'));
@@ -955,7 +906,6 @@ void main() {
       t,
       '31-khatm-arabic-dark',
       base,
-      tab: 1,
       locale: 'ar',
       mode: ThemeMode.dark,
       after: (t) async {
@@ -1000,7 +950,7 @@ void main() {
       t,
       '33-prayer-marked-dark',
       base,
-      tab: 2,
+      tab: 3,
       mode: ThemeMode.dark,
       after: (t) async {
         await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
@@ -1030,7 +980,7 @@ void main() {
       t,
       '35-hadith-library',
       base,
-      tab: 4,
+      tab: 2,
       after: (t) async {
         await t.scrollUntilVisible(
           find.text('Hadith'),
@@ -1048,7 +998,7 @@ void main() {
       t,
       '36-hadith-detail-nawawi',
       base,
-      tab: 4,
+      tab: 2,
       after: (t) async {
         await t.scrollUntilVisible(
           find.text('Hadith'),
@@ -1070,7 +1020,7 @@ void main() {
       t,
       '37-hadith-detail-arabic-dark',
       base,
-      tab: 4,
+      tab: 2,
       locale: 'ar',
       mode: ThemeMode.dark,
       after: (t) async {
@@ -1191,7 +1141,7 @@ void main() {
         t,
         name,
         base,
-        tab: 2,
+        tab: 3,
         locale: loc,
         mode: mode,
         after: (t) async {
@@ -1239,14 +1189,14 @@ void main() {
   }
 
   testWidgets('52 hadith topics', (t) async {
-    await scene(t, '52-hadith-topics', base, tab: 4, after: toTopics);
+    await scene(t, '52-hadith-topics', base, tab: 2, after: toTopics);
   });
   testWidgets('53 hadith topic results', (t) async {
     await scene(
       t,
       '53-hadith-topic-generosity-dark',
       base,
-      tab: 4,
+      tab: 2,
       mode: ThemeMode.dark,
       after: (t) async {
         await toTopics(t);
@@ -1261,7 +1211,7 @@ void main() {
       t,
       '54-hadith-topics-arabic',
       base,
-      tab: 4,
+      tab: 2,
       locale: 'ar',
       after: (t) async {
         await t.scrollUntilVisible(

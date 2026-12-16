@@ -30,9 +30,7 @@ class _QuranScreenState extends State<QuranScreen> {
     final nf = NumberFormat.decimalPattern(
       Localizations.localeOf(context).toString(),
     );
-    final stop = svc.settings.value.stop;
-    final lastRead = svc.settings.value.lastRead;
-    // Everything scrolls together: the header, the reading shortcuts and the
+    // Everything scrolls together: the header, the reading rows and the
     // tabs move away with the list, so the whole screen is for the surahs.
     final head = <Widget>[
       PageHeader(
@@ -46,7 +44,7 @@ class _QuranScreenState extends State<QuranScreen> {
           ),
         ],
       ),
-      if (stop case (final ss, final sa))
+      if (svc.settings.value.stop case (final ss, final sa))
         HairlineRow(
           leading: Icon(Icons.front_hand, color: c.accentText),
           title: l.stopMarkRowTitle,
@@ -59,40 +57,30 @@ class _QuranScreenState extends State<QuranScreen> {
             ),
           ),
         ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, 0),
-        child: Row(
-          children: [
-            Expanded(
-              child: _shortcut(
-                Icons.auto_stories_outlined,
-                l.fullQuranTitle,
-                lastRead == null ? null : l.fullQuranContinue,
-                () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => FullQuranScreen(services: svc),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: Space.m),
-            Expanded(
-              child: _shortcut(
-                Icons.event_repeat_outlined,
-                l.khatmTitle,
-                null,
-                () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => KhatmScreen(services: svc)),
-                ),
-              ),
-            ),
-          ],
+      HairlineRow(
+        leading: Icon(Icons.auto_stories_outlined, color: c.primary),
+        title: l.fullQuranTitle,
+        subtitle: svc.settings.value.lastRead == null
+            ? l.fullQuranHint
+            : l.fullQuranContinue,
+        trailing: Icon(Icons.chevron_right, color: c.quiet),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => FullQuranScreen(services: svc)),
         ),
+      ),
+      HairlineRow(
+        leading: Icon(Icons.event_repeat_outlined, color: c.primary),
+        title: l.khatmTitle,
+        subtitle: l.khatmHint,
+        trailing: Icon(Icons.chevron_right, color: c.quiet),
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => KhatmScreen(services: svc))),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(
           Space.page,
-          Space.m,
+          Space.xs,
           Space.page,
           Space.s,
         ),
@@ -165,47 +153,6 @@ class _QuranScreenState extends State<QuranScreen> {
           ),
         );
       },
-    );
-  }
-
-  Widget _shortcut(
-    IconData icon,
-    String title,
-    String? sub,
-    VoidCallback onTap,
-  ) {
-    final c = context.colors;
-    final t = Theme.of(context).textTheme;
-    return CreamCard(
-      onTap: onTap,
-      radius: 16,
-      padding: const EdgeInsets.all(Space.m),
-      child: Row(
-        children: [
-          Icon(icon, color: c.primary),
-          const SizedBox(width: Space.s),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: t.titleSmall!.copyWith(fontWeight: FontWeight.w600),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                if (sub != null)
-                  Text(
-                    sub,
-                    style: t.labelSmall!.copyWith(color: c.quiet),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 

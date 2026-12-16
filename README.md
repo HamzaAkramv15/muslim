@@ -10,18 +10,6 @@ A private, offline-first Muslim companion for Android, iOS, web, Windows, macOS 
   <img src="docs/screenshots/mockup-design/04-home-dark.png" width="230" alt="Home in dark mode">
 </p>
 
-## How the app is organised
-
-Five tabs, each with one job:
-
-| Tab | What lives there |
-|---|---|
-| **Home** | Today: next prayer, verse of the day, continue reading, dhikr of the day, four shortcuts |
-| **Quran** | Surahs and juz, Full Quran, the khatma plan, search. Everything scrolls together |
-| **Prayer** | Prayer times, tracking, history, Qibla, alert/method/location settings |
-| **Worship** | Adhkar and duas, tasbih, wudu and voluntary prayers, Hijri calendar and events, fasting days, khatma |
-| **Library** | Bookmarks, where you stopped, hadith, stories, what is waiting for review |
-
 ## What it does
 
 ### Prayer
@@ -64,12 +52,6 @@ Cream paper, forest green and gold, with illustrated scene headers, following th
   <img src="docs/screenshots/mockup-design/50-prayer-guide-isha-ar-dark.png" width="190" alt="Prayer guide, Arabic dark">
   <img src="docs/screenshots/mockup-design/51-full-quran-continuous.png" width="190" alt="Full Quran reading">
   <img src="docs/screenshots/mockup-design/15-qibla-london.png" width="190" alt="Qibla compass">
-</p>
-<p align="center">
-  <img src="docs/screenshots/mockup-design/12-worship.png" width="190" alt="Worship tab">
-  <img src="docs/screenshots/mockup-design/05-quran-surahs.png" width="190" alt="Quran tab">
-  <img src="docs/screenshots/mockup-design/75-home-shortcuts.png" width="190" alt="Home">
-  <img src="docs/screenshots/mockup-design/73-calendar-events-tab.png" width="190" alt="Calendar, events tab">
 </p>
 <p align="center">
   <img src="docs/screenshots/mockup-design/62-hijri-calendar.png" width="190" alt="Hijri calendar">
