@@ -18,7 +18,7 @@ A private, offline-first Muslim companion for Android, iOS, web, Windows, macOS 
 - **Qibla** compass with calibration warnings, using the World Magnetic Model for declination.
 - **Prayer tracking** with a month history view. Private, on the device, no streaks or pressure.
 - **Prayer guides** for each prayer, with the Sunnah prayers shown around the matching obligatory prayer.
-- **Hijri date** (Umm al-Qura, clearly labelled as calculated) and seasonal context for Ramadan, Eid and Hajj.
+- **Hijri calendar** (Umm al-Qura, clearly labelled as calculated) with the Gregorian date under each day, Ramadan, the Eids and the hadith-named fasting days, plus seasonal context for Ramadan, Eid and Hajj.
 
 ### Ramadan and fasting
 - **Ramadan card** with suhoor and iftar times from your chosen method, and a private "I fasted this day" mark.
@@ -48,6 +48,10 @@ Cream paper, forest green and gold, with illustrated scene headers, following th
   <img src="docs/screenshots/mockup-design/50-prayer-guide-isha-ar-dark.png" width="190" alt="Prayer guide, Arabic dark">
   <img src="docs/screenshots/mockup-design/51-full-quran-continuous.png" width="190" alt="Full Quran reading">
   <img src="docs/screenshots/mockup-design/15-qibla-london.png" width="190" alt="Qibla compass">
+</p>
+<p align="center">
+  <img src="docs/screenshots/mockup-design/62-hijri-calendar.png" width="190" alt="Hijri calendar">
+  <img src="docs/screenshots/mockup-design/63-hijri-calendar-ramadan-ar-dark.png" width="190" alt="Hijri calendar in Ramadan, Arabic dark">
 </p>
 <p align="center">
   <img src="docs/screenshots/mockup-design/10-prayer.png" width="190" alt="Prayer times">
@@ -94,6 +98,6 @@ Localisation files are in `lib/l10n` (`app_en.arb` is the template). Data is gen
 
 ## Licence and data
 
-The app code is open source under the [MIT License](LICENSE). Contributions are welcome.
+The app code is open source dedicated to the public domain under the [Unlicense](LICENSE). Contributions are welcome.
 
-The MIT licence covers the code only. The bundled Quran text, translations, hadith data, audio and images keep their own terms and are not relicensed by this repository: several are non-commercial, verbatim-only or restricted from redistribution. Every dataset, its source and its terms are listed in [`docs/sources/registry.yaml`](docs/sources/registry.yaml). Read the entry before reusing any data file. Quran text: Tanzil Project (tanzil.net), CC BY 3.0, verbatim copies only.
+The Unlicense covers the code only. The bundled Quran text, translations, hadith data, audio and images keep their own terms and are not relicensed by this repository: several are non-commercial, verbatim-only or restricted from redistribution. Every dataset, its source and its terms are listed in [`docs/sources/registry.yaml`](docs/sources/registry.yaml). Read the entry before reusing any data file. Quran text: Tanzil Project (tanzil.net), CC BY 3.0, verbatim copies only.
