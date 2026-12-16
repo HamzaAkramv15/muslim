@@ -15,6 +15,7 @@ import 'location_picker.dart';
 import 'method_picker.dart';
 import 'prayer_guide_screen.dart';
 import 'fasting_days_screen.dart';
+import 'hijri_calendar_screen.dart';
 import 'prayer_history_screen.dart';
 import 'ramadan_card.dart';
 import '../features/prayer/fast_tracker.dart';
@@ -263,6 +264,19 @@ class _PrayerScreenState extends State<PrayerScreen> {
               );
             }
           },
+        ),
+        HairlineRow(
+          title: l.calendarTitle,
+          subtitle: l.calendarRowHint,
+          trailing: Icon(Icons.chevron_right, color: c.quiet),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => HijriCalendarScreen(
+                services: svc,
+                today: DateTime(base.year, base.month, base.day),
+              ),
+            ),
+          ),
         ),
         HairlineRow(
           title: l.fastingDaysTitle,

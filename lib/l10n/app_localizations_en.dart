@@ -155,6 +155,47 @@ class AppLocalizationsEn extends AppLocalizations {
       'No compass on this device. Use the bearing above with a map or a physical compass.';
 
   @override
+  String get calendarTitle => 'Hijri calendar';
+
+  @override
+  String get calendarRowHint => 'Months, Ramadan, Eid and fasting days';
+
+  @override
+  String get calendarToday => 'Today';
+
+  @override
+  String get calendarThisMonth => 'In this month';
+
+  @override
+  String get calendarNothing => 'Nothing marked on this day.';
+
+  @override
+  String get calendarFriday => 'Friday';
+
+  @override
+  String get calendarNewYear => 'First day of the Hijri year';
+
+  @override
+  String get calendarRamadan => 'Ramadan';
+
+  @override
+  String get calendarEidFitr => 'Eid al-Fitr';
+
+  @override
+  String get calendarEidAdha => 'Eid al-Adha';
+
+  @override
+  String get calendarFastingMonday =>
+      'Mondays: a voluntary fast the hadith names';
+
+  @override
+  String get calendarFastingLink => 'Fasting days and their hadith';
+
+  @override
+  String get calendarNote =>
+      'Dates follow the calculated Umm al-Qura calendar. Where the moon is sighted, a day can differ by one day. Fasting days are the ones a hadith names; see the Fasting days page for the hadith. The days of Ramadan and the Eids come from the calendar months, not from a separate source.';
+
+  @override
   String get hijriCalculated => 'calculated, Umm al-Qura';
 
   @override

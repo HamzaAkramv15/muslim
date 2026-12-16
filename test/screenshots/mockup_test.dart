@@ -437,6 +437,40 @@ void main() {
     );
   });
 
+
+  for (final (name, loc, mode, row, at) in [
+    ('62-hijri-calendar', 'en', ThemeMode.light, 'Hijri calendar', null),
+    (
+      '63-hijri-calendar-ramadan-ar-dark',
+      'ar',
+      ThemeMode.dark,
+      'التقويم الهجري',
+      DateTime.utc(2027, 2, 14, 9, 0),
+    ),
+  ]) {
+    testWidgets(name, (t) async {
+      await scene(
+        t,
+        name,
+        base,
+        tab: 3,
+        locale: loc,
+        mode: mode,
+        at: at,
+        after: (t) async {
+          await t.scrollUntilVisible(
+            find.text(row),
+            300,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await t.pumpAndSettle();
+          await t.tap(find.text(row));
+          await t.pumpAndSettle();
+        },
+      );
+    });
+  }
+
   for (final (name, loc, mode) in [
     ('56-ramadan-card', 'en', ThemeMode.light),
     ('57-ramadan-card-ar-dark', 'ar', ThemeMode.dark),

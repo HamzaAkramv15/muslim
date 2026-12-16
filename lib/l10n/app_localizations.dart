@@ -332,6 +332,84 @@ abstract class AppLocalizations {
   /// **'No compass on this device. Use the bearing above with a map or a physical compass.'**
   String get qiblaNoCompass;
 
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Months, Ramadan, Eid and fasting days'**
+  String get calendarRowHint;
+
+  /// No description provided for @calendarToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calendarToday;
+
+  /// No description provided for @calendarThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'In this month'**
+  String get calendarThisMonth;
+
+  /// No description provided for @calendarNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing marked on this day.'**
+  String get calendarNothing;
+
+  /// No description provided for @calendarFriday.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get calendarFriday;
+
+  /// No description provided for @calendarNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of the Hijri year'**
+  String get calendarNewYear;
+
+  /// No description provided for @calendarRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get calendarRamadan;
+
+  /// No description provided for @calendarEidFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Fitr'**
+  String get calendarEidFitr;
+
+  /// No description provided for @calendarEidAdha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Adha'**
+  String get calendarEidAdha;
+
+  /// No description provided for @calendarFastingMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Mondays: a voluntary fast the hadith names'**
+  String get calendarFastingMonday;
+
+  /// No description provided for @calendarFastingLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting days and their hadith'**
+  String get calendarFastingLink;
+
+  /// No description provided for @calendarNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates follow the calculated Umm al-Qura calendar. Where the moon is sighted, a day can differ by one day. Fasting days are the ones a hadith names; see the Fasting days page for the hadith. The days of Ramadan and the Eids come from the calendar months, not from a separate source.'**
+  String get calendarNote;
+
   /// No description provided for @hijriCalculated.
   ///
   /// In en, this message translates to:

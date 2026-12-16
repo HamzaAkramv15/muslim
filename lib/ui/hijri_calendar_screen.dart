@@ -1,0 +1,429 @@
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:hijri/hijri_calendar.dart';
+import 'package:intl/intl.dart' show DateFormat;
+import 'package:material_ui/material_ui.dart';
+
+import '../app_services.dart';
+import '../core/design/components.dart';
+import '../core/design/theme.dart';
+import '../features/calendar/hijri_date.dart';
+import '../features/calendar/season.dart';
+import '../features/prayer/fasting_days.dart';
+import '../l10n/app_localizations.dart';
+import 'fasting_days_screen.dart';
+import 'labels.dart';
+
+enum _Mark { period, eid, fast, special }
+
+class _Event {
+  const _Event(this.mark, this.title);
+  final _Mark mark;
+  final String title;
+}
+
+/// A month of the calculated (Umm al-Qura) Hijri calendar with the Gregorian
+/// date under each day. Marks are only what the app can stand behind: the
+/// month of Ramadan, the Eids, and the fasting days a hadith names (read from
+/// the pinned dataset). It never shows a made-up date.
+class HijriCalendarScreen extends StatefulWidget {
+  const HijriCalendarScreen({
+    super.key,
+    required this.services,
+    required this.today,
+  });
+  final AppServices services;
+
+  /// The user's current date at their place.
+  final DateTime today;
+
+  @override
+  State<HijriCalendarScreen> createState() => _HijriCalendarScreenState();
+}
+
+class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
+  static const _minYear = 1360, _maxYear = 1500;
+  late int _year, _month;
+  late DateTime _selected;
+  final _fasting = loadFastingDays(rootBundle);
+  List<FastingDay> _days = const [];
+
+  DateTime get _today =>
+      DateTime(widget.today.year, widget.today.month, widget.today.day);
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = _today;
+    final h = hijriFor(_today);
+    _year = h?.year ?? 1448;
+    _month = h?.month ?? 1;
+    _fasting.then((d) {
+      if (mounted) setState(() => _days = d);
+    }, onError: (_) {});
+  }
+
+  bool get _isCurrent {
+    final h = hijriFor(_today);
+    return h != null && h.year == _year && h.month == _month;
+  }
+
+  bool _canMove(int by) {
+    final m = _year * 12 + (_month - 1) + by;
+    final y = m ~/ 12;
+    return y >= _minYear && y <= _maxYear;
+  }
+
+  void _move(int by) {
+    if (!_canMove(by)) return;
+    final m = _year * 12 + (_month - 1) + by;
+    setState(() {
+      _year = m ~/ 12;
+      _month = m % 12 + 1;
+    });
+  }
+
+  void _goToday() {
+    final h = hijriFor(_today);
+    if (h == null) return;
+    setState(() {
+      _year = h.year;
+      _month = h.month;
+      _selected = _today;
+    });
+  }
+
+  DateTime _gregorian(int day) {
+    final g = HijriCalendar().hijriToGregorian(_year, _month, day);
+    return DateTime(g.year, g.month, g.day);
+  }
+
+  List<_Event> _events(AppLocalizations l, DateTime date, bool ar) {
+    final h = hijriFor(date);
+    if (h == null) return const [];
+    final out = <_Event>[];
+    if (h.month == 9) out.add(_Event(_Mark.period, l.calendarRamadan));
+    if (h.month == 1 && h.day == 1) {
+      out.add(_Event(_Mark.special, l.calendarNewYear));
+    }
+    final s = seasonFor(date);
+    if (s == Season.eidFitr) out.add(_Event(_Mark.eid, l.calendarEidFitr));
+    if (s == Season.eidAdha && h.day == 10) {
+      out.add(_Event(_Mark.eid, l.calendarEidAdha));
+    }
+    for (final d in _days) {
+      final title = ar ? d.titleAr : d.titleEn;
+      if (d.kind == FastingKind.hijri &&
+          d.hijriMonth == h.month &&
+          d.hijriDay == h.day) {
+        out.add(_Event(_Mark.fast, title));
+      }
+    }
+    return out;
+  }
+
+  /// Month-wide fasting items (the six days of Shawwal).
+  List<String> _monthItems(bool ar) => [
+    for (final d in _days)
+      if (d.kind == FastingKind.hijri &&
+          d.hijriDay == null &&
+          d.hijriMonth == _month)
+        ar ? d.titleAr : d.titleEn,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = context.colors;
+    final t = Theme.of(context).textTheme;
+    final ar = contentIsArabic(context);
+    final locale = Localizations.localeOf(context).toString();
+    final mat = MaterialLocalizations.of(context);
+    final first = mat.firstDayOfWeekIndex; // 0 = Sunday
+    final length = HijriCalendar().getDaysInMonth(_year, _month);
+    final start = _gregorian(1);
+    final lead = (start.weekday % 7 - first + 7) % 7;
+    final end = _gregorian(length);
+    final names = ar ? hijriMonthsAr : hijriMonthsEn;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final range = latinDigits(
+      start.month == end.month
+          ? DateFormat.yMMMM(locale).format(start)
+          : '${DateFormat.yMMM(locale).format(start)} – '
+                '${DateFormat.yMMM(locale).format(end)}',
+    );
+    final rows = ((lead + length) / 7).ceil();
+    final selEvents = _events(l, _selected, ar);
+    final selHijri = hijriFor(_selected);
+    final monthItems = _monthItems(ar);
+    return Scaffold(
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: Space.huge),
+        children: [
+          PageHeader(
+            title: l.calendarTitle,
+            back: true,
+            image: dark
+                ? 'assets/images/scenes/night_arch_crescent.webp'
+                : 'assets/images/scenes/arch_sunset_plaza.webp',
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.s),
+            child: Row(
+              children: [
+                IconButton(
+                  tooltip: mat.previousPageTooltip,
+                  icon: const Icon(Icons.chevron_left),
+                  onPressed: _canMove(-1) ? () => _move(-1) : null,
+                ),
+                Expanded(
+                  child: Column(
+                    children: [
+                      Text(
+                        '${names[_month - 1]} ${latinDigits('$_year')}',
+                        textAlign: TextAlign.center,
+                        style: t.titleMedium,
+                      ),
+                      Text(
+                        range,
+                        textAlign: TextAlign.center,
+                        style: t.labelMedium!.copyWith(color: c.quiet),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  tooltip: mat.nextPageTooltip,
+                  icon: const Icon(Icons.chevron_right),
+                  onPressed: _canMove(1) ? () => _move(1) : null,
+                ),
+              ],
+            ),
+          ),
+          if (!_isCurrent)
+            Center(
+              child: TextButton(
+                onPressed: _goToday,
+                child: Text(l.calendarToday),
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.page),
+            child: Row(
+              children: [
+                for (var i = 0; i < 7; i++)
+                  Expanded(
+                    child: Center(
+                      child: Text(
+                        mat.narrowWeekdays[(first + i) % 7],
+                        style: t.labelMedium!.copyWith(
+                          color: (first + i) % 7 == 5 ? c.accentText : null,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: Space.s),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.page),
+            child: Column(
+              children: [
+                for (var r = 0; r < rows; r++)
+                  Row(
+                    children: [
+                      for (var col = 0; col < 7; col++)
+                        Expanded(
+                          child: _cell(
+                            context,
+                            l,
+                            r * 7 + col - lead + 1,
+                            length,
+                            ar,
+                            (first + col) % 7 == 5,
+                          ),
+                        ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: Space.l),
+          SectionTitle(
+            latinDigits(DateFormat.yMMMMEEEEd(locale).format(_selected)),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              Space.page,
+              0,
+              Space.page,
+              Space.s,
+            ),
+            child: Text(
+              selHijri == null
+                  ? ''
+                  : '${hijriLabel(selHijri, ar ? 'ar' : 'en').replaceAllMapped(RegExp(r'\d+'), (m) => latinDigits(m[0]!))} · ${l.hijriCalculated}',
+              style: t.labelMedium!.copyWith(color: c.quiet),
+            ),
+          ),
+          if (_selected.weekday == DateTime.friday)
+            _line(context, Icons.mosque_outlined, l.calendarFriday),
+          if (_selected.weekday == DateTime.monday)
+            _line(context, Icons.nights_stay_outlined, l.calendarFastingMonday),
+          for (final e in selEvents) _line(context, _icon(e.mark), e.title),
+          if (selEvents.isEmpty &&
+              _selected.weekday != DateTime.friday &&
+              _selected.weekday != DateTime.monday)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.page),
+              child: Text(l.calendarNothing, style: t.bodyMedium),
+            ),
+          if (monthItems.isNotEmpty) ...[
+            SectionTitle(l.calendarThisMonth),
+            for (final m in monthItems)
+              _line(context, Icons.event_available_outlined, m),
+          ],
+          HairlineRow(
+            title: l.calendarFastingLink,
+            trailing: Icon(Icons.chevron_right, color: c.quiet),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) =>
+                    FastingDaysScreen(services: widget.services, today: _today),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              Space.page,
+              Space.l,
+              Space.page,
+              0,
+            ),
+            child: Text(
+              l.calendarNote,
+              textAlign: TextAlign.center,
+              style: t.labelMedium!.copyWith(color: c.quiet),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  IconData _icon(_Mark m) => switch (m) {
+    _Mark.period => Icons.nightlight_outlined,
+    _Mark.eid => Icons.celebration_outlined,
+    _Mark.fast => Icons.event_available_outlined,
+    _Mark.special => Icons.flag_outlined,
+  };
+
+  Widget _line(BuildContext context, IconData icon, String text) {
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.page,
+        vertical: Space.xs,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: c.accentText),
+          const SizedBox(width: Space.s),
+          Expanded(
+            child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _cell(
+    BuildContext context,
+    AppLocalizations l,
+    int day,
+    int length,
+    bool ar,
+    bool friday,
+  ) {
+    if (day < 1 || day > length) return const SizedBox(height: 60);
+    final c = context.colors;
+    final t = Theme.of(context).textTheme;
+    final locale = Localizations.localeOf(context).toString();
+    final date = _gregorian(day);
+    final isToday = date == _today;
+    final sel = date == _selected;
+    final ev = _events(l, date, ar);
+    final marks = {for (final e in ev) e.mark};
+    final onFill = sel ? c.onPrimary : null;
+    return Semantics(
+      button: true,
+      selected: sel,
+      label:
+          '${latinDigits(DateFormat.MMMMEEEEd(locale).format(date))}, '
+          '${latinDigits('$day')} ${(ar ? hijriMonthsAr : hijriMonthsEn)[_month - 1]}'
+          '${ev.isEmpty ? '' : ', ${ev.map((e) => e.title).join(', ')}'}',
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => setState(() => _selected = date),
+        child: Container(
+          height: 60,
+          margin: const EdgeInsets.all(2),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: sel
+                ? c.primary
+                : marks.contains(_Mark.eid)
+                ? c.accent.withValues(alpha: 0.22)
+                : friday
+                ? c.mist.withValues(alpha: 0.6)
+                : null,
+            border: isToday && !sel ? Border.all(color: c.accent) : null,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                latinDigits('$day'),
+                style: t.titleSmall!.copyWith(color: onFill),
+              ),
+              Text(
+                latinDigits('${date.day}'),
+                style: t.labelSmall!.copyWith(
+                  color: sel ? c.onPrimary.withValues(alpha: 0.8) : c.quiet,
+                ),
+              ),
+              const SizedBox(height: 3),
+              SizedBox(
+                height: 5,
+                child: marks.isEmpty
+                    ? null
+                    : Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (marks.contains(_Mark.period) &&
+                              !marks.contains(_Mark.fast))
+                            _dot(sel ? c.onPrimary : c.primary),
+                          if (marks.contains(_Mark.fast))
+                            _dot(sel ? c.onPrimary : c.accent),
+                          if (marks.contains(_Mark.special) ||
+                              marks.contains(_Mark.eid))
+                            _dot(sel ? c.onPrimary : c.accentText),
+                        ],
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _dot(Color color) => Container(
+    width: 5,
+    height: 5,
+    margin: const EdgeInsets.symmetric(horizontal: 1),
+    decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+  );
+}

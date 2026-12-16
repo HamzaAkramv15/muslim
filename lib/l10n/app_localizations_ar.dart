@@ -154,6 +154,46 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا توجد بوصلة في هذا الجهاز. استعمل الزاوية أعلاه مع خريطة أو بوصلة.';
 
   @override
+  String get calendarTitle => 'التقويم الهجري';
+
+  @override
+  String get calendarRowHint => 'الأشهر ورمضان والعيد وأيام الصيام';
+
+  @override
+  String get calendarToday => 'اليوم';
+
+  @override
+  String get calendarThisMonth => 'في هذا الشهر';
+
+  @override
+  String get calendarNothing => 'لا شيء مُعلَّم في هذا اليوم.';
+
+  @override
+  String get calendarFriday => 'الجمعة';
+
+  @override
+  String get calendarNewYear => 'أول يوم من السنة الهجرية';
+
+  @override
+  String get calendarRamadan => 'رمضان';
+
+  @override
+  String get calendarEidFitr => 'عيد الفطر';
+
+  @override
+  String get calendarEidAdha => 'عيد الأضحى';
+
+  @override
+  String get calendarFastingMonday => 'الاثنين: صيام تطوع ذكره الحديث';
+
+  @override
+  String get calendarFastingLink => 'أيام الصيام وأحاديثها';
+
+  @override
+  String get calendarNote =>
+      'التواريخ من تقويم أم القرى الحسابي. وحيث يُعتمد على رؤية الهلال قد يختلف اليوم بيوم واحد. أيام الصيام هي ما ذكره حديث؛ انظر صفحة أيام الصيام للأحاديث. أيام رمضان والعيدين مأخوذة من أشهر التقويم لا من مصدر مستقل.';
+
+  @override
   String get hijriCalculated => 'حساب أم القرى';
 
   @override
