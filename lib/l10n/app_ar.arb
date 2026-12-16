@@ -192,6 +192,7 @@
   "audioWholeSurahAsk": "هل تريد الاستماع إلى سورة {surah} كاملة؟",
   "@audioWholeSurahAsk": {"placeholders": {"surah": {"type": "String"}}},
   "cancel": "إلغاء",
+  "alertsExactOff": "التنبيهات الدقيقة متوقفة، فقد تتأخر تنبيهات الصلاة حتى ساعة. اضغط هنا وفعّلها.",
   "tasbihTitle": "عدّاد التسبيح",
   "tasbihHint": "عدّاد بسيط. أنت تختار العدد المطلوب.",
   "tasbihTap": "اضغط للعد",

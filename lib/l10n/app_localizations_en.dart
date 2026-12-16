@@ -430,6 +430,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancel => 'Cancel';
 
   @override
+  String get alertsExactOff =>
+      'Exact alarms are off, so prayer alerts can arrive up to an hour late. Tap here and allow them.';
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override

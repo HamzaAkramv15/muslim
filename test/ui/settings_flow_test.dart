@@ -179,8 +179,8 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     await tester.pumpAndSettle();
-    expect(sched.last.length, 60);
-    expect(find.textContaining('60 alerts scheduled until'), findsOneWidget);
+    expect(sched.last.length, 200);
+    expect(find.textContaining('200 alerts scheduled until'), findsOneWidget);
     expect(find.textContaining('Alerts depend on the phone'), findsNothing);
     await tester.binding.setSurfaceSize(null);
   });

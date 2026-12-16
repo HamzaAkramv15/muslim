@@ -3,7 +3,12 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <!-- User-granted exact alarms for prayer alerts (see docs/architecture/D). USE_EXACT_ALARM is
          deliberately not used: it needs store approval as an alarm/calendar app. -->
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>
+    <!-- Android 13+: exact alarms for prayer reminders without the user having to find a
+         system switch. Google Play only grants USE_EXACT_ALARM to apps whose main job is
+         alarms or calendar reminders; if the listing is refused for it, remove this line and
+         keep the in-app prompt that sends the user to the system setting. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <application
         android:label="muslim"

@@ -20,6 +20,11 @@ class FakeScheduler implements AlertScheduler {
   int calls = 0;
   bool enabled = true;
   bool grantsOnRequest = true;
+  bool exact = true;
+  @override
+  Future<bool> exactAlarmsAllowed() async => exact;
+  @override
+  Future<void> openExactAlarmSettings() async {}
   @override
   Future<bool> notificationsEnabled() async => enabled;
   @override

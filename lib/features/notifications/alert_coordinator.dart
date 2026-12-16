@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
+
 import '../calendar/hijri_date.dart';
 import '../settings/settings.dart';
 import 'alert_planner.dart';
@@ -62,6 +64,11 @@ class AlertCoordinator {
       settings: settings.alerts,
       asr: settings.asr,
       isRamadan: isRamadanOn,
+      // Android can hold about 500 alarms; plan up to 300 (about a month) so a
+      // missed background refresh still leaves weeks of alerts. iOS keeps
+      // only 64, so it stays at the default.
+      days: defaultTargetPlatform == TargetPlatform.android ? 40 : 14,
+      cap: defaultTargetPlatform == TargetPlatform.android ? 300 : maxPlannedAlerts,
     );
     final report = await scheduler.replaceAll(plan, title: title, body: body);
     return ReplanResult(

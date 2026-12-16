@@ -29,6 +29,11 @@ import 'ui/qibla_screen.dart';
 /// (no saved data is touched). Used to capture real screenshots.
 class _NoopScheduler implements AlertScheduler {
   @override
+  Future<bool> exactAlarmsAllowed() async => true;
+  @override
+  Future<void> openExactAlarmSettings() async {}
+
+  @override
   Future<bool> notificationsEnabled() async => false;
   @override
   Future<bool> requestPermissionIfNeeded() async => false;

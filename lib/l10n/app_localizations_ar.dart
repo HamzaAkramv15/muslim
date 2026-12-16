@@ -427,6 +427,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancel => 'إلغاء';
 
   @override
+  String get alertsExactOff =>
+      'التنبيهات الدقيقة متوقفة، فقد تتأخر تنبيهات الصلاة حتى ساعة. اضغط هنا وفعّلها.';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

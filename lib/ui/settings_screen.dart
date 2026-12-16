@@ -179,6 +179,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 builder: (_) => ReciterPickerScreen(services: _svc))),
           ),
           SectionTitle(l.alertsSetting),
+          FutureBuilder<bool>(
+            // Re-checked whenever the page rebuilds (e.g. coming back from the
+            // system settings screen).
+            future: _svc.scheduler.exactAlarmsAllowed(),
+            builder: (context, snap) {
+              if (snap.data != false) return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 4),
+                child: CreamCard(
+                  radius: 16,
+                  color: c.mist,
+                  onTap: () async {
+                    await _svc.scheduler.openExactAlarmSettings();
+                    if (mounted) setState(() {});
+                  },
+                  child: Row(children: [
+                    Icon(Icons.alarm_off, color: c.error),
+                    const SizedBox(width: Space.m),
+                    Expanded(child: Text(l.alertsExactOff, style: t.bodyMedium)),
+                  ]),
+                ),
+              );
+            },
+          ),
           for (final p in obligatoryPrayers) _alertCard(context, l, c, t, s, p),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.page),

@@ -192,6 +192,7 @@
   "audioWholeSurahAsk": "Listen to all of {surah}?",
   "@audioWholeSurahAsk": {"placeholders": {"surah": {"type": "String"}}},
   "cancel": "Cancel",
+  "alertsExactOff": "Exact alarms are off, so prayer alerts can arrive up to an hour late. Tap here and allow them.",
   "tasbihTitle": "Tasbih counter",
   "tasbihHint": "A simple counter. You choose the target.",
   "tasbihTap": "Tap to count",

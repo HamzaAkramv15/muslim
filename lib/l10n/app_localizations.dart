@@ -794,6 +794,12 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get cancel;
 
+  /// No description provided for @alertsExactOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarms are off, so prayer alerts can arrive up to an hour late. Tap here and allow them.'**
+  String get alertsExactOff;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

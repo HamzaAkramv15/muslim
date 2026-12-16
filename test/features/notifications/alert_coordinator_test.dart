@@ -28,8 +28,8 @@ void main() {
     final sched = FakeScheduler();
     final s = await testServices(settings: withAlerts, scheduler: sched);
     final r = await s.syncAlerts();
-    expect(r.scheduled, 60);
-    expect(sched.last.length, 60);
+    expect(r.scheduled, 200);
+    expect(sched.last.length, 200);
     expect(r.plannedUntilUtc, sched.last.last.utc);
     expect(r.permissionDenied, isFalse);
   });

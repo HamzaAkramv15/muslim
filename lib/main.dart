@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart'
@@ -16,6 +17,7 @@ import 'dev_scene_stub.dart' if (dart.library.io) 'dev_scene.dart';
 import 'data/app_database.dart';
 import 'features/audio/downloader.dart';
 import 'features/notifications/alert_scheduler.dart';
+import 'features/notifications/background_refresh.dart';
 import 'features/quran/quran_importer.dart';
 
 Future<void> main() async {
@@ -60,6 +62,7 @@ Future<Widget> _boot() async {
         db: db, scheduler: LocalNotificationScheduler(), downloader: downloader);
     services.startAlertSync();
     services.prewarmTranslations();
+    unawaited(registerAlertRefresh());
     return MuslimApp(services: services);
   } on QuranImportError catch (e) {
     return DataErrorApp(message: e.message);

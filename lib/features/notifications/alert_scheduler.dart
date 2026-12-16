@@ -32,6 +32,13 @@ abstract class AlertScheduler {
     required String Function(PlannedAlert) title,
     required String Function(PlannedAlert) body,
   });
+
+  /// Android: whether alerts are allowed to fire at the exact minute. When
+  /// false the system may delay them by up to an hour.
+  Future<bool> exactAlarmsAllowed() async => true;
+
+  /// Opens the system screen where the user allows exact alarms.
+  Future<void> openExactAlarmSettings() async {}
 }
 
 /// flutter_local_notifications adapter (registry `flutter-local-notifications`).
@@ -90,6 +97,23 @@ class LocalNotificationScheduler implements AlertScheduler {
         MacOSFlutterLocalNotificationsPlugin>();
     if (mac != null) return (await mac.checkPermissions())?.isEnabled ?? false;
     return false;
+  }
+
+  @override
+  Future<bool> exactAlarmsAllowed() async {
+    if (!_platformSupported) return true;
+    await init();
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    return android == null ? true : (await android.canScheduleExactNotifications() ?? false);
+  }
+
+  @override
+  Future<void> openExactAlarmSettings() async {
+    await init();
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    await android?.requestExactAlarmsPermission();
   }
 
   @override
