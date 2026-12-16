@@ -98,12 +98,11 @@ class _ShellState extends State<Shell> {
     return Scaffold(
       body: SafeArea(
         top: false,
-        child: Stack(
-          fit: StackFit.expand,
+        child: IndexedStack(
+          index: _index,
           children: [
             for (var i = 0; i < pages.length; i++)
-              if (_built.contains(i))
-                _TabFade(active: i == _index, child: pages[i]),
+              _built.contains(i) ? pages[i] : const SizedBox.shrink(),
           ],
         ),
       ),
@@ -129,66 +128,4 @@ class _ShellState extends State<Shell> {
         ),
         label: label,
       );
-}
-
-/// Shows a tab with a soft cross-fade. Inactive tabs keep their state but are
-/// not painted, not hit-tested and have their animations paused.
-class _TabFade extends StatefulWidget {
-  const _TabFade({required this.active, required this.child});
-  final bool active;
-  final Widget child;
-  @override
-  State<_TabFade> createState() => _TabFadeState();
-}
-
-class _TabFadeState extends State<_TabFade>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 320),
-    reverseDuration: const Duration(milliseconds: 200),
-    value: widget.active ? 1 : 0,
-  );
-
-  @override
-  void didUpdateWidget(_TabFade old) {
-    super.didUpdateWidget(old);
-    if (widget.active != old.active) {
-      widget.active ? _c.forward() : _c.reverse();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _c,
-      child: widget.child,
-      builder: (context, child) {
-        final hidden = _c.isDismissed;
-        final t = Curves.easeOutCubic.transform(_c.value);
-        return Offstage(
-          offstage: hidden,
-          child: TickerMode(
-            enabled: !hidden,
-            child: IgnorePointer(
-              ignoring: !widget.active,
-              child: Opacity(
-                opacity: t,
-                child: Transform.translate(
-                  offset: Offset(0, (1 - t) * 10),
-                  child: child,
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
 }

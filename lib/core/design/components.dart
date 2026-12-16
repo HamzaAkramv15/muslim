@@ -432,13 +432,6 @@ Future<T?> showAppSheet<T>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    // Slightly slower and softer than the default so sheets glide, not pop.
-    sheetAnimationStyle: const AnimationStyle(
-      duration: Duration(milliseconds: 300),
-      reverseDuration: Duration(milliseconds: 220),
-      curve: Curves.easeOutCubic,
-      reverseCurve: Curves.easeInCubic,
-    ),
     builder: (ctx) => Column(
       mainAxisSize: MainAxisSize.min,
       children: [

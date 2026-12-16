@@ -203,27 +203,18 @@ class _BootGateState extends State<BootGate> {
         WidgetsBinding.instance.platformDispatcher.platformBrightness ==
         Brightness.dark;
     final bg = dark ? const Color(0xFF14291F) : const Color(0xFFF4EBDA);
+    final app = _app;
+    if (app != null) return app;
     return Directionality(
       textDirection: TextDirection.ltr,
       child: ColoredBox(
         color: bg,
-        child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 450),
-          switchInCurve: Curves.easeOut,
-          layoutBuilder: (current, previous) => Stack(
-            fit: StackFit.expand,
-            children: [...previous, if (current != null) current],
+        child: Center(
+          child: Image.asset(
+            'assets/icons/app_icon.png',
+            width: 112,
+            height: 112,
           ),
-          child:
-              _app ??
-              Center(
-                key: const ValueKey('splash'),
-                child: Image.asset(
-                  'assets/icons/app_icon.png',
-                  width: 112,
-                  height: 112,
-                ),
-              ),
         ),
       ),
     );

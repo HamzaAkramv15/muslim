@@ -45,16 +45,24 @@ ThemeData buildTheme({
     splashFactory: InkRipple.splashFactory,
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
-        TargetPlatform.android: CalmPageTransitions(),
+        TargetPlatform.android: PaperPageTransitions(
+          ZoomPageTransitionsBuilder(),
+        ),
         TargetPlatform.iOS: PaperPageTransitions(
           CupertinoPageTransitionsBuilder(),
         ),
         TargetPlatform.macOS: PaperPageTransitions(
           CupertinoPageTransitionsBuilder(),
         ),
-        TargetPlatform.linux: CalmPageTransitions(),
-        TargetPlatform.windows: CalmPageTransitions(),
-        TargetPlatform.fuchsia: CalmPageTransitions(),
+        TargetPlatform.linux: PaperPageTransitions(
+          ZoomPageTransitionsBuilder(),
+        ),
+        TargetPlatform.windows: PaperPageTransitions(
+          ZoomPageTransitionsBuilder(),
+        ),
+        TargetPlatform.fuchsia: PaperPageTransitions(
+          ZoomPageTransitionsBuilder(),
+        ),
       },
     ),
     dividerColor: c.line,
