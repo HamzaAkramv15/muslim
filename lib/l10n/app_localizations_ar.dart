@@ -490,6 +490,16 @@ class AppLocalizationsAr extends AppLocalizations {
       'شرح هذا الحديث غير متوفر بعد. سنضيف الشروح فقط من مصدر علمي يعتمده مراجعونا، فلا شيء هنا من كتابة التطبيق. اقرأ النص ودرجته الآن واسأل عالمًا موثوقًا.';
 
   @override
+  String get contentLanguageLabel => 'لغة القرآن والصلوات والأسماء';
+
+  @override
+  String get contentLanguageHint =>
+      'اختر لغة مختلفة هنا إن شئت، مثلًا قوائم بالإنجليزية وأسماء السور والصلوات والقرّاء بالعربية. التنبيهات تستخدم هذه اللغة أيضًا.';
+
+  @override
+  String get contentLanguageSame => 'مثل القوائم';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

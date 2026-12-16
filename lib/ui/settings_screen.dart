@@ -89,6 +89,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
               trailing: _check(s.localeCode == code),
               onTap: () => _svc.settings.update(s.withLocale(code)),
             ),
+          SectionTitle(l.contentLanguageLabel),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.s),
+            child: Text(l.contentLanguageHint, style: t.labelMedium),
+          ),
+          for (final (code, label) in [
+            (null, l.contentLanguageSame),
+            ('en', 'English'),
+            ('ar', 'العربية'),
+          ])
+            HairlineRow(
+              title: label,
+              trailing: _check(s.contentLocaleCode == code),
+              onTap: () => _svc.settings.update(s.withContentLocale(code)),
+            ),
           SectionTitle(l.locationLabel),
           HairlineRow(
             title: s.place?.name ?? l.chooseLocation,
@@ -171,7 +186,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           HairlineRow(
             title: reciterLabel(context, _currentReciter(s).englishName,
                 _currentReciter(s).arabicName),
-            subtitle: (Localizations.localeOf(context).languageCode == 'ar'
+            subtitle: (contentIsArabic(context)
                     ? null
                     : _currentReciter(s).arabicName) ??
                 (_currentReciter(s).canHighlightAyah ? null : l.audioSurahOnly),
@@ -265,7 +280,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, Space.m),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Expanded(child: Text(prayerLabel(l, p), style: t.titleMedium)),
+            Expanded(child: Text(prayerLabel(contentL(context), p), style: t.titleMedium)),
             Switch(
                 value: cur.enabled,
                 onChanged: (v) => _setAlert(s, p, make(enabled: v))),

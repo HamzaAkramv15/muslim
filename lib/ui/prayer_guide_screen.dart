@@ -36,7 +36,7 @@ class PrayerGuideScreen extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: Space.huge),
             children: [
               PageHeader(
-                  title: prayerLabel(l, prayer),
+                  title: prayerLabel(contentL(context), prayer),
                   back: true,
                   image: _scenes[id] ?? _scenes['dhuhr']!),
               if (snap.hasError)
@@ -92,7 +92,7 @@ class _GuideCardState extends State<_GuideCard> {
     final l = AppLocalizations.of(context);
     final c = context.colors;
     final t = Theme.of(context).textTheme;
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final ar = contentIsArabic(context);
     final h = widget.h;
     final book = ar ? h.bookNameAr : h.bookName;
     final claim = ar ? h.claimAr : h.claimEn;

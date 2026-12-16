@@ -5,6 +5,7 @@ import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../l10n/app_localizations.dart';
+import 'labels.dart';
 import 'full_quran_screen.dart';
 import 'reader_screen.dart';
 import 'search_screen.dart';
@@ -83,7 +84,7 @@ class _QuranScreenState extends State<QuranScreen> {
                     return cascade(i, HairlineRow(
                       leading: StarBadge(nf.format(s.number)),
                       title: s.transliteration,
-                      subtitle: Localizations.localeOf(context).languageCode == 'ar'
+                      subtitle: contentIsArabic(context)
                           ? '${l.ayatCount(s.ayat)}، ${s.meccan ? l.meccan : l.medinan}'
                           : '${s.englishName}, ${l.ayatCount(s.ayat)}, ${s.meccan ? l.meccan : l.medinan}',
                       trailing: Text(s.arabicName,

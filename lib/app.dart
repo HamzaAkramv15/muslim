@@ -8,6 +8,7 @@ import 'core/design/season_scope.dart';
 import 'features/calendar/season.dart';
 import 'core/design/theme.dart';
 import 'l10n/app_localizations.dart';
+import 'ui/labels.dart' show ContentLanguage;
 import 'ui/shell.dart';
 
 /// Root widget. Language follows the user's setting, or the device when unset.
@@ -53,7 +54,9 @@ class MuslimApp extends StatelessWidget {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
-          builder: (context, child) => SeasonScope(
+          builder: (context, child) => ContentLanguage(
+            code: services.settings.value.contentLocaleCode,
+            child: SeasonScope(
             season: seasonOverride ?? seasonFor(services.now()),
             // On a phone every page already carries its own paper, so no second
             // full-screen layer is drawn. On wide windows (tablet, desktop,
@@ -69,6 +72,7 @@ class MuslimApp extends StatelessWidget {
                       ),
                     ),
                   ),
+            ),
           ),
           theme: buildTheme(brightness: Brightness.light, languageCode: lang),
           darkTheme:

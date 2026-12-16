@@ -5,9 +5,10 @@ import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../features/hadith/topics.dart';
 import '../l10n/app_localizations.dart';
+import 'labels.dart';
 import 'hadith_screens.dart';
 
-bool _isAr(BuildContext c) => Localizations.localeOf(c).languageCode == 'ar';
+bool _isAr(BuildContext c) => contentIsArabic(c);
 
 /// "What are you looking for?": pick a feeling or subject (sad, generosity,
 /// knowledge, cleanliness...) or type your own words. Searches every book that

@@ -457,7 +457,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
                 Text(info.transliteration, style: t.headlineMedium),
                 const SizedBox(height: Space.xs),
                 Text(
-                    Localizations.localeOf(context).languageCode == 'ar'
+                    contentIsArabic(context)
                         ? '${l.ayatCount(info.ayat)}، ${info.meccan ? l.meccan : l.medinan}'
                         : '${info.englishName}, ${l.ayatCount(info.ayat)}, ${info.meccan ? l.meccan : l.medinan}',
                     textAlign: TextAlign.center,

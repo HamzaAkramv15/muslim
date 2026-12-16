@@ -5,9 +5,10 @@ import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../features/hadith/hadith_data.dart';
 import '../l10n/app_localizations.dart';
+import 'labels.dart';
 import 'hadith_topics_screen.dart';
 
-bool _ar(BuildContext c) => Localizations.localeOf(c).languageCode == 'ar';
+bool _ar(BuildContext c) => contentIsArabic(c);
 
 String _bookName(BuildContext c, String name, String nameAr) => _ar(c) ? nameAr : name;
 

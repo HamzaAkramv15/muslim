@@ -302,7 +302,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Text(l.nextPrayer, style: type.metadata(c)),
                       Text(
-                        prayerLabel(l, next.prayer),
+                        prayerLabel(contentL(context), next.prayer),
                         style: type.editorialTitle(c, size: 28),
                       ),
                       Text(
@@ -334,7 +334,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Column(
                       children: [
                         Text(
-                          prayerLabel(l, e.prayer),
+                          prayerLabel(contentL(context), e.prayer),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: type

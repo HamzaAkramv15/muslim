@@ -58,7 +58,7 @@ class PrayerPanel extends StatelessWidget {
     final marks = [
       for (final e in entries)
         DayMark(
-          name: prayerLabel(l, e.prayer),
+          name: prayerLabel(contentL(context), e.prayer),
           timeLabel: _hm(context, e.local),
           minutes: e.local.hour * 60.0 + e.local.minute,
           isNext: e.prayer == next.prayer && e.utc == next.utc,
@@ -106,7 +106,7 @@ class PrayerPanel extends StatelessWidget {
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: AlignmentDirectional.centerStart,
-                            child: Text(prayerLabel(l, next.prayer),
+                            child: Text(prayerLabel(contentL(context), next.prayer),
                                 style: type.editorialTitle(c, color: c.onPanel, size: 46)),
                           ),
                         ),
@@ -269,7 +269,7 @@ class PrayerDayList extends StatelessWidget {
                         borderRadius: BorderRadius.circular(2)),
                   ),
                   Expanded(
-                    child: Text(prayerLabel(l, p),
+                    child: Text(prayerLabel(contentL(context), p),
                         style: t.titleMedium!.copyWith(
                             fontSize: 17,
                             color: p == Prayer.sunrise ? c.quiet : c.ink,
@@ -300,7 +300,7 @@ class PrayerDayList extends StatelessWidget {
                       padding: const EdgeInsetsDirectional.only(start: Space.m),
                       child: _MarkButton(
                           done: done.contains(p),
-                          label: l.prayerMarkLabel(prayerLabel(l, p)),
+                          label: l.prayerMarkLabel(prayerLabel(contentL(context), p)),
                           onTap: () => onToggle!(p)),
                     ),
                 ],

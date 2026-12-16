@@ -60,7 +60,7 @@ class _ReciterPickerScreenState extends State<ReciterPickerScreen> {
     return sk.length >= 3 && skeleton(r.englishName).contains(sk);
   }
 
-  bool _isAr(BuildContext c) => Localizations.localeOf(c).languageCode == 'ar';
+  bool _isAr(BuildContext c) => contentIsArabic(c);
 
   @override
   void dispose() {

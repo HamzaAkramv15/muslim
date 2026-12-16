@@ -494,6 +494,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'An explanation of this hadith is not available yet. Explanations will be added only from a scholarly source that our reviewers have approved, so nothing here is written by the app. For now, read the text and its grading, and ask a trusted scholar.';
 
   @override
+  String get contentLanguageLabel => 'Language of Quran, prayers and names';
+
+  @override
+  String get contentLanguageHint =>
+      'Choose a different language here if you want, for example, English menus but Arabic names for the surahs, prayers and reciters. Alerts use this language too.';
+
+  @override
+  String get contentLanguageSame => 'Same as the menus';
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override

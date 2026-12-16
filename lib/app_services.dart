@@ -80,7 +80,7 @@ class AppServices {
   Future<void> _syncQueue = Future.value();
 
   AppLocalizations _l() => lookupAppLocalizations(Locale(
-      settings.value.localeCode ?? PlatformDispatcher.instance.locale.languageCode));
+      settings.value.contentLocaleCode ?? settings.value.localeCode ?? PlatformDispatcher.instance.locale.languageCode));
 
   /// Plans prayer alerts from the current settings. The permission prompt is
   /// shown only when [requestPermission] is true (the user pressed Save).

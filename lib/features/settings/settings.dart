@@ -14,6 +14,7 @@ import '../prayer/schedule_service.dart';
 class Settings {
   const Settings({
     this.localeCode,
+    this.contentLocaleCode,
     this.methodId,
     this.asr = AsrMethod.standard,
     this.place,
@@ -29,6 +30,10 @@ class Settings {
   });
 
   final String? localeCode; // null = follow device
+
+  /// Language for the Quran, prayers and names (surah, reciter, hadith book).
+  /// null = same as the menus.
+  final String? contentLocaleCode;
   final String? methodId; // null = not chosen yet
   final AsrMethod asr;
   final Place? place;
@@ -57,8 +62,9 @@ class Settings {
       : methods.where((m) => m.id == methodId).firstOrNull;
 
   /// copyWith cannot clear a value; language follow-device needs null.
-  Settings withLocale(String? code) => Settings(
-        localeCode: code,
+  Settings _withLanguages(String? menu, String? content) => Settings(
+        localeCode: menu,
+        contentLocaleCode: content,
         methodId: methodId,
         asr: asr,
         place: place,
@@ -73,8 +79,12 @@ class Settings {
         themeMode: themeMode,
       );
 
+  Settings withLocale(String? code) => _withLanguages(code, contentLocaleCode);
+  Settings withContentLocale(String? code) => _withLanguages(localeCode, code);
+
   Settings copyWith({
     String? localeCode,
+    String? contentLocaleCode,
     String? methodId,
     AsrMethod? asr,
     Place? place,
@@ -90,6 +100,7 @@ class Settings {
   }) =>
       Settings(
         localeCode: localeCode ?? this.localeCode,
+        contentLocaleCode: contentLocaleCode ?? this.contentLocaleCode,
         methodId: methodId ?? this.methodId,
         asr: asr ?? this.asr,
         place: place ?? this.place,
@@ -106,6 +117,7 @@ class Settings {
 
   Map<String, Object?> toJson() => {
         'localeCode': localeCode,
+        'contentLocaleCode': contentLocaleCode,
         'methodId': methodId,
         'asr': asr.name,
         'place': place == null
@@ -156,6 +168,7 @@ class Settings {
     });
     return Settings(
       localeCode: j['localeCode'] as String?,
+      contentLocaleCode: j['contentLocaleCode'] as String?,
       methodId: known ? methodId : null,
       asr: AsrMethod.values.where((e) => e.name == j['asr']).firstOrNull ??
           AsrMethod.standard,

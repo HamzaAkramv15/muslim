@@ -902,6 +902,24 @@ abstract class AppLocalizations {
   /// **'An explanation of this hadith is not available yet. Explanations will be added only from a scholarly source that our reviewers have approved, so nothing here is written by the app. For now, read the text and its grading, and ask a trusted scholar.'**
   String get hadithExplainGap;
 
+  /// No description provided for @contentLanguageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language of Quran, prayers and names'**
+  String get contentLanguageLabel;
+
+  /// No description provided for @contentLanguageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a different language here if you want, for example, English menus but Arabic names for the surahs, prayers and reciters. Alerts use this language too.'**
+  String get contentLanguageHint;
+
+  /// No description provided for @contentLanguageSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the menus'**
+  String get contentLanguageSame;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:
