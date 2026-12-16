@@ -94,6 +94,22 @@ class FastLog extends Table {
   Set<Column> get primaryKey => {day};
 }
 
+/// Adhkar the user starred. Local only.
+class AdhkarFavourites extends Table {
+  TextColumn get itemId => text()(); // e.g. bukhari:6324
+  @override
+  Set<Column> get primaryKey => {itemId};
+}
+
+/// "I said this today": one row per item per day. A day starts fresh, nothing
+/// is counted as missed and no streak is kept.
+class AdhkarDone extends Table {
+  TextColumn get itemId => text()();
+  TextColumn get day => text()(); // yyyy-mm-dd
+  @override
+  Set<Column> get primaryKey => {itemId, day};
+}
+
 @DriftDatabase(
   tables: [
     Sources,
@@ -104,18 +120,24 @@ class FastLog extends Table {
     Notes,
     PrayerLog,
     FastLog,
+    AdhkarFavourites,
+    AdhkarDone,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.createTable(fastLog);
+      if (from < 3) {
+        await m.createTable(adhkarFavourites);
+        await m.createTable(adhkarDone);
+      }
     },
   );
 

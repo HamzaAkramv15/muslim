@@ -134,7 +134,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'لدى هذا القارئ ملفات سور كاملة فقط، لذلك لا تُميَّز الآيات.';
 
   @override
-  String get worshipTitle => 'مواقيت الصلاة';
+  String get worshipTitle => 'الوضوء والصلوات النافلة';
 
   @override
   String get qiblaTitle => 'القبلة';
@@ -157,7 +157,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get calendarTitle => 'التقويم الهجري';
 
   @override
-  String get calendarRowHint => 'الأشهر ورمضان والعيد وأيام الصيام';
+  String get calendarRowHint => 'الأشهر ورمضان وأيام الصيام';
 
   @override
   String get calendarToday => 'اليوم';
@@ -172,16 +172,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get calendarFriday => 'الجمعة';
 
   @override
-  String get calendarNewYear => 'أول يوم من السنة الهجرية';
-
-  @override
   String get calendarRamadan => 'رمضان';
-
-  @override
-  String get calendarEidFitr => 'عيد الفطر';
-
-  @override
-  String get calendarEidAdha => 'عيد الأضحى';
 
   @override
   String get calendarFastingMonday => 'الاثنين: صيام تطوع ذكره الحديث';
@@ -191,7 +182,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get calendarNote =>
-      'التواريخ من تقويم أم القرى الحسابي. وحيث يُعتمد على رؤية الهلال قد يختلف اليوم بيوم واحد. أيام الصيام هي ما ذكره حديث؛ انظر صفحة أيام الصيام للأحاديث. أيام رمضان والعيدين مأخوذة من أشهر التقويم لا من مصدر مستقل.';
+      'التواريخ من تقويم أم القرى الحسابي. وحيث يُعتمد على رؤية الهلال قد يختلف اليوم بيوم واحد. أيام الصيام هي ما ذكره حديث؛ انظر صفحة أيام الصيام للأحاديث. رمضان مُعلَّم بوصفه الشهر التاسع في هذا التقويم. لا تُعرض تواريخ العيدين وغيرها من المناسبات لأنه لم يُراجَع لها مصدر بعد.';
+
+  @override
+  String get adhkarTitle => 'الأذكار والأدعية';
+
+  @override
+  String get adhkarRowHint => 'أدعية من الحديث حسب أوقات اليوم';
+
+  @override
+  String get adhkarFavourites => 'المفضّلة';
+
+  @override
+  String get adhkarNoFavourites => 'ضع نجمة على ذكر ليظهر هنا.';
+
+  @override
+  String get adhkarDoneToday => 'قلته اليوم';
+
+  @override
+  String get adhkarMarkDone => 'علّمه بأنك قلته اليوم';
+
+  @override
+  String get adhkarStar => 'نجمة';
+
+  @override
+  String adhkarCountLine(String n) {
+    return 'العدد كما في الحديث: $n';
+  }
+
+  @override
+  String get adhkarOpenCounter => 'افتح العدّاد';
+
+  @override
+  String get adhkarQuranRead => 'من القرآن الكريم (نص تنزيل دون تغيير)';
+
+  @override
+  String get adhkarQuranHadith => 'الحديث الذي يأمر بقراءتها:';
+
+  @override
+  String get adhkarNote =>
+      'كل ذكر هنا حديث من كتب الحديث مع الدرجات التي في المجموعة. الأحاديث التي ضعّفتها كل الدرجات المذكورة محذوفة. الملخصات القصيرة من عندنا ولم تُراجَع. لا يظهر العدد إلا إذا ذكره الحديث. نجومك وعلاماتك تبقى في هذا الجهاز، ويبدأ كل يوم من جديد.';
+
+  @override
+  String get sunnahOfDayTitle => 'ذكر اليوم';
+
+  @override
+  String get sunnahOfDayNote =>
+      'يُختار حسب اليوم من الأذكار الموثّقة. لم يُراجَع هذا الاختيار بعد.';
+
+  @override
+  String get sunnahFridayTitle => 'يوم الجمعة';
+
+  @override
+  String get sunnahFridayNote =>
+      'حديثان عن يوم الجمعة. لم تُراجَع هذه الملخصات بعد.';
+
+  @override
+  String get worshipRowHint => 'الوضوء والضحى وقيام الليل والوتر والاستخارة';
+
+  @override
+  String get worshipDifferences =>
+      'مواضع اختلاف العلماء (مثل عدد الركعات أو وجوب الصلاة): لا تُذكر هنا لأنه لم يُفتح ويُقرأ مصدر لها بعد.';
+
+  @override
+  String get worshipNote =>
+      'كل نقطة حديث من كتب الحديث مع الدرجات التي في المجموعة. الملخصات القصيرة من عندنا ولم تُراجَع.';
 
   @override
   String get hijriCalculated => 'حساب أم القرى';

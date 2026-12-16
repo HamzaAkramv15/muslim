@@ -135,7 +135,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This reciter has whole-surah files only, so verses are not highlighted.';
 
   @override
-  String get worshipTitle => 'Prayer times';
+  String get worshipTitle => 'Wudu and voluntary prayers';
 
   @override
   String get qiblaTitle => 'Qibla';
@@ -158,7 +158,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarTitle => 'Hijri calendar';
 
   @override
-  String get calendarRowHint => 'Months, Ramadan, Eid and fasting days';
+  String get calendarRowHint => 'Months, Ramadan and fasting days';
 
   @override
   String get calendarToday => 'Today';
@@ -173,16 +173,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarFriday => 'Friday';
 
   @override
-  String get calendarNewYear => 'First day of the Hijri year';
-
-  @override
   String get calendarRamadan => 'Ramadan';
-
-  @override
-  String get calendarEidFitr => 'Eid al-Fitr';
-
-  @override
-  String get calendarEidAdha => 'Eid al-Adha';
 
   @override
   String get calendarFastingMonday =>
@@ -193,7 +184,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarNote =>
-      'Dates follow the calculated Umm al-Qura calendar. Where the moon is sighted, a day can differ by one day. Fasting days are the ones a hadith names; see the Fasting days page for the hadith. The days of Ramadan and the Eids come from the calendar months, not from a separate source.';
+      'Dates follow the calculated Umm al-Qura calendar. Where the moon is sighted, a day can differ by one day. Fasting days are the ones a hadith names; see the Fasting days page for the hadith. Ramadan is marked as the ninth month of this calendar. The dates of the Eids and other events are not shown because no source for them has been checked yet.';
+
+  @override
+  String get adhkarTitle => 'Adhkar and duas';
+
+  @override
+  String get adhkarRowHint => 'Supplications from the hadith, by time of day';
+
+  @override
+  String get adhkarFavourites => 'Starred';
+
+  @override
+  String get adhkarNoFavourites => 'Star a dhikr to find it here.';
+
+  @override
+  String get adhkarDoneToday => 'Said today';
+
+  @override
+  String get adhkarMarkDone => 'Mark as said today';
+
+  @override
+  String get adhkarStar => 'Star';
+
+  @override
+  String adhkarCountLine(String n) {
+    return 'The hadith gives a count: $n';
+  }
+
+  @override
+  String get adhkarOpenCounter => 'Open the counter';
+
+  @override
+  String get adhkarQuranRead => 'From the Quran (unchanged Tanzil text)';
+
+  @override
+  String get adhkarQuranHadith => 'The hadith that says to recite it:';
+
+  @override
+  String get adhkarNote =>
+      'Every entry is a hadith from the hadith books, shown with the gradings the dataset gives. Entries that every grading calls weak are left out. The one-line summaries are ours and have not been reviewed. A count is shown only where the hadith states it. Your stars and marks stay on this device; a new day starts fresh.';
+
+  @override
+  String get sunnahOfDayTitle => 'Dhikr of the day';
+
+  @override
+  String get sunnahOfDayNote =>
+      'Chosen by day from the sourced adhkar. This selection has not been reviewed yet.';
+
+  @override
+  String get sunnahFridayTitle => 'On Fridays';
+
+  @override
+  String get sunnahFridayNote =>
+      'Two hadith about Friday. These summaries have not been reviewed yet.';
+
+  @override
+  String get worshipRowHint => 'Wudu, Duha, night prayer, Witr and Istikhara';
+
+  @override
+  String get worshipDifferences =>
+      'Where scholars differ (for example on the number of rak\'ahs or whether a prayer is required): not stated here, because no source for those differences has been opened and read yet.';
+
+  @override
+  String get worshipNote =>
+      'Each point is a hadith from the hadith books with the gradings the dataset gives. The one-line summaries are ours and have not been reviewed.';
 
   @override
   String get hijriCalculated => 'calculated, Umm al-Qura';

@@ -7,13 +7,12 @@ import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../features/calendar/hijri_date.dart';
-import '../features/calendar/season.dart';
 import '../features/prayer/fasting_days.dart';
 import '../l10n/app_localizations.dart';
 import 'fasting_days_screen.dart';
 import 'labels.dart';
 
-enum _Mark { period, eid, fast, special }
+enum _Mark { period, fast }
 
 class _Event {
   const _Event(this.mark, this.title);
@@ -23,7 +22,7 @@ class _Event {
 
 /// A month of the calculated (Umm al-Qura) Hijri calendar with the Gregorian
 /// date under each day. Marks are only what the app can stand behind: the
-/// month of Ramadan, the Eids, and the fasting days a hadith names (read from
+/// month of Ramadan and the fasting days a hadith names (read from
 /// the pinned dataset). It never shows a made-up date.
 class HijriCalendarScreen extends StatefulWidget {
   const HijriCalendarScreen({
@@ -102,14 +101,6 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
     if (h == null) return const [];
     final out = <_Event>[];
     if (h.month == 9) out.add(_Event(_Mark.period, l.calendarRamadan));
-    if (h.month == 1 && h.day == 1) {
-      out.add(_Event(_Mark.special, l.calendarNewYear));
-    }
-    final s = seasonFor(date);
-    if (s == Season.eidFitr) out.add(_Event(_Mark.eid, l.calendarEidFitr));
-    if (s == Season.eidAdha && h.day == 10) {
-      out.add(_Event(_Mark.eid, l.calendarEidAdha));
-    }
     for (final d in _days) {
       final title = ar ? d.titleAr : d.titleEn;
       if (d.kind == FastingKind.hijri &&
@@ -313,9 +304,7 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
 
   IconData _icon(_Mark m) => switch (m) {
     _Mark.period => Icons.nightlight_outlined,
-    _Mark.eid => Icons.celebration_outlined,
     _Mark.fast => Icons.event_available_outlined,
-    _Mark.special => Icons.flag_outlined,
   };
 
   Widget _line(BuildContext context, IconData icon, String text) {
@@ -374,8 +363,6 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
             borderRadius: BorderRadius.circular(12),
             color: sel
                 ? c.primary
-                : marks.contains(_Mark.eid)
-                ? c.accent.withValues(alpha: 0.22)
                 : friday
                 ? c.mist.withValues(alpha: 0.6)
                 : null,
@@ -407,9 +394,6 @@ class _HijriCalendarScreenState extends State<HijriCalendarScreen> {
                             _dot(sel ? c.onPrimary : c.primary),
                           if (marks.contains(_Mark.fast))
                             _dot(sel ? c.onPrimary : c.accent),
-                          if (marks.contains(_Mark.special) ||
-                              marks.contains(_Mark.eid))
-                            _dot(sel ? c.onPrimary : c.accentText),
                         ],
                       ),
               ),

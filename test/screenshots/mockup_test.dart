@@ -437,7 +437,6 @@ void main() {
     );
   });
 
-
   for (final (name, loc, mode, row, at) in [
     ('62-hijri-calendar', 'en', ThemeMode.light, 'Hijri calendar', null),
     (
@@ -458,6 +457,11 @@ void main() {
         mode: mode,
         at: at,
         after: (t) async {
+          // Real-time read first: the asset bundle keeps the first read.
+          await t.runAsync(() async {
+            await rootBundle.loadString('assets/data/fasting_days.json');
+            await rootBundle.loadString('assets/data/fasting_days.sha256');
+          });
           await t.scrollUntilVisible(
             find.text(row),
             300,
@@ -466,6 +470,116 @@ void main() {
           await t.pumpAndSettle();
           await t.tap(find.text(row));
           await t.pumpAndSettle();
+        },
+      );
+    });
+  }
+
+  Future<void> preloadAdhkar(WidgetTester t) => t.runAsync(() async {
+    await rootBundle.loadString('assets/data/adhkar.json');
+    await rootBundle.loadString('assets/data/adhkar.sha256');
+  });
+
+  for (final (name, loc, mode, row, cat) in [
+    ('64-adhkar', 'en', ThemeMode.light, 'Adhkar and duas', null),
+    (
+      '65-adhkar-sleep-ar-dark',
+      'ar',
+      ThemeMode.dark,
+      'الأذكار والأدعية',
+      'النوم والاستيقاظ',
+    ),
+    (
+      '66-adhkar-morning',
+      'en',
+      ThemeMode.light,
+      'Adhkar and duas',
+      'Morning and evening',
+    ),
+  ]) {
+    testWidgets(name, (t) async {
+      await scene(
+        t,
+        name,
+        base,
+        tab: 3,
+        locale: loc,
+        mode: mode,
+        after: (t) async {
+          await preloadAdhkar(t);
+          await t.scrollUntilVisible(
+            find.text(row),
+            300,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await t.pumpAndSettle();
+          await t.tap(find.text(row));
+          await t.pump(const Duration(seconds: 1));
+          await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 200)),
+          );
+          await t.pump(const Duration(seconds: 1));
+          if (cat != null) {
+            await t.tap(find.text(cat));
+            await t.pump(const Duration(seconds: 1));
+            await t.pump(const Duration(seconds: 1));
+          }
+        },
+      );
+    });
+  }
+
+  testWidgets('67 home dhikr of the day on a Friday', (t) async {
+    await scene(
+      t,
+      '67-home-dhikr-friday',
+      base,
+      tab: 0,
+      mode: ThemeMode.dark,
+      at: DateTime.utc(2026, 12, 18, 9, 0),
+      after: (t) async {
+        await preloadAdhkar(t);
+        await t.pumpAndSettle(const Duration(seconds: 1));
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -900));
+        await t.pumpAndSettle();
+      },
+    );
+  });
+
+  for (final (name, loc, mode, row) in [
+    ('68-worship-guides', 'en', ThemeMode.light, 'Wudu and voluntary prayers'),
+    (
+      '69-worship-guides-ar-dark',
+      'ar',
+      ThemeMode.dark,
+      'الوضوء والصلوات النافلة',
+    ),
+  ]) {
+    testWidgets(name, (t) async {
+      await scene(
+        t,
+        name,
+        base,
+        tab: 3,
+        locale: loc,
+        mode: mode,
+        after: (t) async {
+          await t.runAsync(() async {
+            await rootBundle.loadString('assets/data/worship_guides.json');
+            await rootBundle.loadString('assets/data/worship_guides.sha256');
+          });
+          await t.scrollUntilVisible(
+            find.text(row),
+            300,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await t.pumpAndSettle();
+          await t.tap(find.text(row));
+          await t.pump(const Duration(seconds: 1));
+          await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 200)),
+          );
+          await t.pump(const Duration(seconds: 1));
         },
       );
     });

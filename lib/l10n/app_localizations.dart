@@ -305,7 +305,7 @@ abstract class AppLocalizations {
   /// No description provided for @worshipTitle.
   ///
   /// In en, this message translates to:
-  /// **'Prayer times'**
+  /// **'Wudu and voluntary prayers'**
   String get worshipTitle;
 
   /// No description provided for @qiblaTitle.
@@ -341,7 +341,7 @@ abstract class AppLocalizations {
   /// No description provided for @calendarRowHint.
   ///
   /// In en, this message translates to:
-  /// **'Months, Ramadan, Eid and fasting days'**
+  /// **'Months, Ramadan and fasting days'**
   String get calendarRowHint;
 
   /// No description provided for @calendarToday.
@@ -368,29 +368,11 @@ abstract class AppLocalizations {
   /// **'Friday'**
   String get calendarFriday;
 
-  /// No description provided for @calendarNewYear.
-  ///
-  /// In en, this message translates to:
-  /// **'First day of the Hijri year'**
-  String get calendarNewYear;
-
   /// No description provided for @calendarRamadan.
   ///
   /// In en, this message translates to:
   /// **'Ramadan'**
   String get calendarRamadan;
-
-  /// No description provided for @calendarEidFitr.
-  ///
-  /// In en, this message translates to:
-  /// **'Eid al-Fitr'**
-  String get calendarEidFitr;
-
-  /// No description provided for @calendarEidAdha.
-  ///
-  /// In en, this message translates to:
-  /// **'Eid al-Adha'**
-  String get calendarEidAdha;
 
   /// No description provided for @calendarFastingMonday.
   ///
@@ -407,8 +389,122 @@ abstract class AppLocalizations {
   /// No description provided for @calendarNote.
   ///
   /// In en, this message translates to:
-  /// **'Dates follow the calculated Umm al-Qura calendar. Where the moon is sighted, a day can differ by one day. Fasting days are the ones a hadith names; see the Fasting days page for the hadith. The days of Ramadan and the Eids come from the calendar months, not from a separate source.'**
+  /// **'Dates follow the calculated Umm al-Qura calendar. Where the moon is sighted, a day can differ by one day. Fasting days are the ones a hadith names; see the Fasting days page for the hadith. Ramadan is marked as the ninth month of this calendar. The dates of the Eids and other events are not shown because no source for them has been checked yet.'**
   String get calendarNote;
+
+  /// No description provided for @adhkarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar and duas'**
+  String get adhkarTitle;
+
+  /// No description provided for @adhkarRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplications from the hadith, by time of day'**
+  String get adhkarRowHint;
+
+  /// No description provided for @adhkarFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Starred'**
+  String get adhkarFavourites;
+
+  /// No description provided for @adhkarNoFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Star a dhikr to find it here.'**
+  String get adhkarNoFavourites;
+
+  /// No description provided for @adhkarDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Said today'**
+  String get adhkarDoneToday;
+
+  /// No description provided for @adhkarMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as said today'**
+  String get adhkarMarkDone;
+
+  /// No description provided for @adhkarStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get adhkarStar;
+
+  /// No description provided for @adhkarCountLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith gives a count: {n}'**
+  String adhkarCountLine(String n);
+
+  /// No description provided for @adhkarOpenCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the counter'**
+  String get adhkarOpenCounter;
+
+  /// No description provided for @adhkarQuranRead.
+  ///
+  /// In en, this message translates to:
+  /// **'From the Quran (unchanged Tanzil text)'**
+  String get adhkarQuranRead;
+
+  /// No description provided for @adhkarQuranHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith that says to recite it:'**
+  String get adhkarQuranHadith;
+
+  /// No description provided for @adhkarNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every entry is a hadith from the hadith books, shown with the gradings the dataset gives. Entries that every grading calls weak are left out. The one-line summaries are ours and have not been reviewed. A count is shown only where the hadith states it. Your stars and marks stay on this device; a new day starts fresh.'**
+  String get adhkarNote;
+
+  /// No description provided for @sunnahOfDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr of the day'**
+  String get sunnahOfDayTitle;
+
+  /// No description provided for @sunnahOfDayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen by day from the sourced adhkar. This selection has not been reviewed yet.'**
+  String get sunnahOfDayNote;
+
+  /// No description provided for @sunnahFridayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On Fridays'**
+  String get sunnahFridayTitle;
+
+  /// No description provided for @sunnahFridayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Two hadith about Friday. These summaries have not been reviewed yet.'**
+  String get sunnahFridayNote;
+
+  /// No description provided for @worshipRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wudu, Duha, night prayer, Witr and Istikhara'**
+  String get worshipRowHint;
+
+  /// No description provided for @worshipDifferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Where scholars differ (for example on the number of rak\'ahs or whether a prayer is required): not stated here, because no source for those differences has been opened and read yet.'**
+  String get worshipDifferences;
+
+  /// No description provided for @worshipNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each point is a hadith from the hadith books with the gradings the dataset gives. The one-line summaries are ours and have not been reviewed.'**
+  String get worshipNote;
 
   /// No description provided for @hijriCalculated.
   ///

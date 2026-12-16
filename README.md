@@ -17,8 +17,11 @@ A private, offline-first Muslim companion for Android, iOS, web, Windows, macOS 
 - **Alerts** per prayer with exact-time scheduling, two Azan recordings and a quiet five-vibration option. Rescheduled after reboot, time-zone and DST changes.
 - **Qibla** compass with calibration warnings, using the World Magnetic Model for declination.
 - **Prayer tracking** with a month history view. Private, on the device, no streaks or pressure.
+- **Adhkar and duas** by time of day (morning and evening, sleep, home and travel, mosque, wudu, food, rain, Friday), each one a hadith with its gradings, a private star and a "said today" mark, and a count only where the hadith gives one. Ayat al-Kursi and the end of Surat al-Baqarah come from the unchanged Quran text.
+- **Wudu and voluntary prayers:** Duha, the night prayer, Witr and Istikhara, hadith only. Scholarly differences are stated as not yet sourced.
+- **Dhikr of the day** on Home (and a Friday card on Fridays), marked as not yet reviewed.
 - **Prayer guides** for each prayer, with the Sunnah prayers shown around the matching obligatory prayer.
-- **Hijri calendar** (Umm al-Qura, clearly labelled as calculated) with the Gregorian date under each day, Ramadan, the Eids and the hadith-named fasting days, plus seasonal context for Ramadan, Eid and Hajj.
+- **Hijri calendar** (Umm al-Qura, clearly labelled as calculated) with the Gregorian date under each day, Ramadan and the hadith-named fasting days, plus seasonal context for Ramadan, Eid and Hajj.
 
 ### Ramadan and fasting
 - **Ramadan card** with suhoor and iftar times from your chosen method, and a private "I fasted this day" mark.
@@ -52,6 +55,16 @@ Cream paper, forest green and gold, with illustrated scene headers, following th
 <p align="center">
   <img src="docs/screenshots/mockup-design/62-hijri-calendar.png" width="190" alt="Hijri calendar">
   <img src="docs/screenshots/mockup-design/63-hijri-calendar-ramadan-ar-dark.png" width="190" alt="Hijri calendar in Ramadan, Arabic dark">
+</p>
+<p align="center">
+  <img src="docs/screenshots/mockup-design/64-adhkar.png" width="190" alt="Adhkar and duas">
+  <img src="docs/screenshots/mockup-design/66-adhkar-morning.png" width="190" alt="Morning and evening adhkar">
+  <img src="docs/screenshots/mockup-design/65-adhkar-sleep-ar-dark.png" width="190" alt="Sleep adhkar with Ayat al-Kursi, Arabic dark">
+  <img src="docs/screenshots/mockup-design/67-home-dhikr-friday.png" width="190" alt="Home: dhikr of the day and Friday card, dark">
+</p>
+<p align="center">
+  <img src="docs/screenshots/mockup-design/68-worship-guides.png" width="190" alt="Wudu and voluntary prayers">
+  <img src="docs/screenshots/mockup-design/69-worship-guides-ar-dark.png" width="190" alt="Wudu and voluntary prayers, Arabic dark">
 </p>
 <p align="center">
   <img src="docs/screenshots/mockup-design/10-prayer.png" width="190" alt="Prayer times">

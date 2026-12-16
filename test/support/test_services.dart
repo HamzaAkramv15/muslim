@@ -83,6 +83,18 @@ Future<AppServices> testServices({
 }
 
 Future<void> loadFonts() async {
+  // Data files that screens read lazily. The asset bundle keeps the FIRST
+  // read of a file, so make it here in real time, never inside a test's fake
+  // clock (a read started there never completes and the screen spins forever).
+  for (final f in [
+    'adhkar',
+    'worship_guides',
+    'fasting_days',
+    'prayer_guides',
+  ]) {
+    await rootBundle.loadString('assets/data/$f.json');
+    await rootBundle.loadString('assets/data/$f.sha256');
+  }
   // Flutter tests ship only the Ahem test font; load the real ones so text
   // renders (needed for screenshots).
   Future<void> load(String family, String asset) async {

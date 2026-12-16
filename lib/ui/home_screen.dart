@@ -21,6 +21,7 @@ import 'search_screen.dart';
 import '../core/design/season_scope.dart';
 import '../features/calendar/hijri_date.dart';
 import '../features/calendar/season.dart';
+import 'dhikr_day_card.dart';
 import 'khatm_screen.dart';
 import 'settings_screen.dart';
 import 'tasbih_screen.dart';
@@ -259,6 +260,14 @@ class _HomeScreenState extends State<HomeScreen> {
         Reveal(
           delay: const Duration(milliseconds: 440),
           child: _continue(context, l, c, type),
+        ),
+        const SizedBox(height: Space.m),
+        Reveal(
+          delay: const Duration(milliseconds: 500),
+          child: DhikrDayCard(
+            services: widget.services,
+            today: DateTime(localNow.year, localNow.month, localNow.day),
+          ),
         ),
         const SizedBox(height: Space.xl),
         Reveal(

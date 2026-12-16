@@ -2866,6 +2866,377 @@ class FastLogCompanion extends UpdateCompanion<FastLogData> {
   }
 }
 
+class $AdhkarFavouritesTable extends AdhkarFavourites
+    with TableInfo<$AdhkarFavouritesTable, AdhkarFavourite> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AdhkarFavouritesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [itemId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'adhkar_favourites';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AdhkarFavourite> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {itemId};
+  @override
+  AdhkarFavourite map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AdhkarFavourite(
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+    );
+  }
+
+  @override
+  $AdhkarFavouritesTable createAlias(String alias) {
+    return $AdhkarFavouritesTable(attachedDatabase, alias);
+  }
+}
+
+class AdhkarFavourite extends DataClass implements Insertable<AdhkarFavourite> {
+  final String itemId;
+  const AdhkarFavourite({required this.itemId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['item_id'] = Variable<String>(itemId);
+    return map;
+  }
+
+  AdhkarFavouritesCompanion toCompanion(bool nullToAbsent) {
+    return AdhkarFavouritesCompanion(itemId: Value(itemId));
+  }
+
+  factory AdhkarFavourite.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AdhkarFavourite(itemId: serializer.fromJson<String>(json['itemId']));
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{'itemId': serializer.toJson<String>(itemId)};
+  }
+
+  AdhkarFavourite copyWith({String? itemId}) =>
+      AdhkarFavourite(itemId: itemId ?? this.itemId);
+  AdhkarFavourite copyWithCompanion(AdhkarFavouritesCompanion data) {
+    return AdhkarFavourite(
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AdhkarFavourite(')
+          ..write('itemId: $itemId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => itemId.hashCode;
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AdhkarFavourite && other.itemId == this.itemId);
+}
+
+class AdhkarFavouritesCompanion extends UpdateCompanion<AdhkarFavourite> {
+  final Value<String> itemId;
+  final Value<int> rowid;
+  const AdhkarFavouritesCompanion({
+    this.itemId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AdhkarFavouritesCompanion.insert({
+    required String itemId,
+    this.rowid = const Value.absent(),
+  }) : itemId = Value(itemId);
+  static Insertable<AdhkarFavourite> custom({
+    Expression<String>? itemId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (itemId != null) 'item_id': itemId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AdhkarFavouritesCompanion copyWith({
+    Value<String>? itemId,
+    Value<int>? rowid,
+  }) {
+    return AdhkarFavouritesCompanion(
+      itemId: itemId ?? this.itemId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AdhkarFavouritesCompanion(')
+          ..write('itemId: $itemId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AdhkarDoneTable extends AdhkarDone
+    with TableInfo<$AdhkarDoneTable, AdhkarDoneData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AdhkarDoneTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<String> day = GeneratedColumn<String>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [itemId, day];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'adhkar_done';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AdhkarDoneData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {itemId, day};
+  @override
+  AdhkarDoneData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AdhkarDoneData(
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day'],
+      )!,
+    );
+  }
+
+  @override
+  $AdhkarDoneTable createAlias(String alias) {
+    return $AdhkarDoneTable(attachedDatabase, alias);
+  }
+}
+
+class AdhkarDoneData extends DataClass implements Insertable<AdhkarDoneData> {
+  final String itemId;
+  final String day;
+  const AdhkarDoneData({required this.itemId, required this.day});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['item_id'] = Variable<String>(itemId);
+    map['day'] = Variable<String>(day);
+    return map;
+  }
+
+  AdhkarDoneCompanion toCompanion(bool nullToAbsent) {
+    return AdhkarDoneCompanion(itemId: Value(itemId), day: Value(day));
+  }
+
+  factory AdhkarDoneData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AdhkarDoneData(
+      itemId: serializer.fromJson<String>(json['itemId']),
+      day: serializer.fromJson<String>(json['day']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'itemId': serializer.toJson<String>(itemId),
+      'day': serializer.toJson<String>(day),
+    };
+  }
+
+  AdhkarDoneData copyWith({String? itemId, String? day}) =>
+      AdhkarDoneData(itemId: itemId ?? this.itemId, day: day ?? this.day);
+  AdhkarDoneData copyWithCompanion(AdhkarDoneCompanion data) {
+    return AdhkarDoneData(
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      day: data.day.present ? data.day.value : this.day,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AdhkarDoneData(')
+          ..write('itemId: $itemId, ')
+          ..write('day: $day')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(itemId, day);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AdhkarDoneData &&
+          other.itemId == this.itemId &&
+          other.day == this.day);
+}
+
+class AdhkarDoneCompanion extends UpdateCompanion<AdhkarDoneData> {
+  final Value<String> itemId;
+  final Value<String> day;
+  final Value<int> rowid;
+  const AdhkarDoneCompanion({
+    this.itemId = const Value.absent(),
+    this.day = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AdhkarDoneCompanion.insert({
+    required String itemId,
+    required String day,
+    this.rowid = const Value.absent(),
+  }) : itemId = Value(itemId),
+       day = Value(day);
+  static Insertable<AdhkarDoneData> custom({
+    Expression<String>? itemId,
+    Expression<String>? day,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (itemId != null) 'item_id': itemId,
+      if (day != null) 'day': day,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AdhkarDoneCompanion copyWith({
+    Value<String>? itemId,
+    Value<String>? day,
+    Value<int>? rowid,
+  }) {
+    return AdhkarDoneCompanion(
+      itemId: itemId ?? this.itemId,
+      day: day ?? this.day,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (day.present) {
+      map['day'] = Variable<String>(day.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AdhkarDoneCompanion(')
+          ..write('itemId: $itemId, ')
+          ..write('day: $day, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2877,6 +3248,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $NotesTable notes = $NotesTable(this);
   late final $PrayerLogTable prayerLog = $PrayerLogTable(this);
   late final $FastLogTable fastLog = $FastLogTable(this);
+  late final $AdhkarFavouritesTable adhkarFavourites = $AdhkarFavouritesTable(
+    this,
+  );
+  late final $AdhkarDoneTable adhkarDone = $AdhkarDoneTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2890,6 +3265,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     notes,
     prayerLog,
     fastLog,
+    adhkarFavourites,
+    adhkarDone,
   ];
 }
 
@@ -5137,6 +5514,282 @@ typedef $$FastLogTableProcessedTableManager =
       FastLogData,
       PrefetchHooks Function()
     >;
+typedef $$AdhkarFavouritesTableCreateCompanionBuilder =
+    AdhkarFavouritesCompanion Function({
+      required String itemId,
+      Value<int> rowid,
+    });
+typedef $$AdhkarFavouritesTableUpdateCompanionBuilder =
+    AdhkarFavouritesCompanion Function({
+      Value<String> itemId,
+      Value<int> rowid,
+    });
+
+class $$AdhkarFavouritesTableFilterComposer
+    extends Composer<_$AppDatabase, $AdhkarFavouritesTable> {
+  $$AdhkarFavouritesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AdhkarFavouritesTableOrderingComposer
+    extends Composer<_$AppDatabase, $AdhkarFavouritesTable> {
+  $$AdhkarFavouritesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AdhkarFavouritesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AdhkarFavouritesTable> {
+  $$AdhkarFavouritesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+}
+
+class $$AdhkarFavouritesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AdhkarFavouritesTable,
+          AdhkarFavourite,
+          $$AdhkarFavouritesTableFilterComposer,
+          $$AdhkarFavouritesTableOrderingComposer,
+          $$AdhkarFavouritesTableAnnotationComposer,
+          $$AdhkarFavouritesTableCreateCompanionBuilder,
+          $$AdhkarFavouritesTableUpdateCompanionBuilder,
+          (
+            AdhkarFavourite,
+            BaseReferences<
+              _$AppDatabase,
+              $AdhkarFavouritesTable,
+              AdhkarFavourite
+            >,
+          ),
+          AdhkarFavourite,
+          PrefetchHooks Function()
+        > {
+  $$AdhkarFavouritesTableTableManager(
+    _$AppDatabase db,
+    $AdhkarFavouritesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AdhkarFavouritesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AdhkarFavouritesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AdhkarFavouritesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> itemId = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => AdhkarFavouritesCompanion(itemId: itemId, rowid: rowid),
+          createCompanionCallback: ({
+            required String itemId,
+            Value<int> rowid = const Value.absent(),
+          }) => AdhkarFavouritesCompanion.insert(itemId: itemId, rowid: rowid),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AdhkarFavouritesTable, AdhkarFavourite>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AdhkarFavouritesTable,
+                    AdhkarFavourite
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AdhkarFavouritesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AdhkarFavouritesTable,
+      AdhkarFavourite,
+      $$AdhkarFavouritesTableFilterComposer,
+      $$AdhkarFavouritesTableOrderingComposer,
+      $$AdhkarFavouritesTableAnnotationComposer,
+      $$AdhkarFavouritesTableCreateCompanionBuilder,
+      $$AdhkarFavouritesTableUpdateCompanionBuilder,
+      (
+        AdhkarFavourite,
+        BaseReferences<_$AppDatabase, $AdhkarFavouritesTable, AdhkarFavourite>,
+      ),
+      AdhkarFavourite,
+      PrefetchHooks Function()
+    >;
+typedef $$AdhkarDoneTableCreateCompanionBuilder = AdhkarDoneCompanion Function({
+  required String itemId,
+  required String day,
+  Value<int> rowid,
+});
+typedef $$AdhkarDoneTableUpdateCompanionBuilder = AdhkarDoneCompanion Function({
+  Value<String> itemId,
+  Value<String> day,
+  Value<int> rowid,
+});
+
+class $$AdhkarDoneTableFilterComposer
+    extends Composer<_$AppDatabase, $AdhkarDoneTable> {
+  $$AdhkarDoneTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AdhkarDoneTableOrderingComposer
+    extends Composer<_$AppDatabase, $AdhkarDoneTable> {
+  $$AdhkarDoneTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AdhkarDoneTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AdhkarDoneTable> {
+  $$AdhkarDoneTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+
+  GeneratedColumn<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
+}
+
+class $$AdhkarDoneTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AdhkarDoneTable,
+          AdhkarDoneData,
+          $$AdhkarDoneTableFilterComposer,
+          $$AdhkarDoneTableOrderingComposer,
+          $$AdhkarDoneTableAnnotationComposer,
+          $$AdhkarDoneTableCreateCompanionBuilder,
+          $$AdhkarDoneTableUpdateCompanionBuilder,
+          (
+            AdhkarDoneData,
+            BaseReferences<_$AppDatabase, $AdhkarDoneTable, AdhkarDoneData>,
+          ),
+          AdhkarDoneData,
+          PrefetchHooks Function()
+        > {
+  $$AdhkarDoneTableTableManager(_$AppDatabase db, $AdhkarDoneTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AdhkarDoneTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AdhkarDoneTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AdhkarDoneTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> itemId = const Value.absent(),
+            Value<String> day = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => AdhkarDoneCompanion(itemId: itemId, day: day, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String itemId,
+                required String day,
+                Value<int> rowid = const Value.absent(),
+              }) => AdhkarDoneCompanion.insert(
+                itemId: itemId,
+                day: day,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AdhkarDoneTable, AdhkarDoneData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AdhkarDoneTable,
+                    AdhkarDoneData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AdhkarDoneTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AdhkarDoneTable,
+      AdhkarDoneData,
+      $$AdhkarDoneTableFilterComposer,
+      $$AdhkarDoneTableOrderingComposer,
+      $$AdhkarDoneTableAnnotationComposer,
+      $$AdhkarDoneTableCreateCompanionBuilder,
+      $$AdhkarDoneTableUpdateCompanionBuilder,
+      (
+        AdhkarDoneData,
+        BaseReferences<_$AppDatabase, $AdhkarDoneTable, AdhkarDoneData>,
+      ),
+      AdhkarDoneData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5157,4 +5810,8 @@ class $AppDatabaseManager {
       $$PrayerLogTableTableManager(_db, _db.prayerLog);
   $$FastLogTableTableManager get fastLog =>
       $$FastLogTableTableManager(_db, _db.fastLog);
+  $$AdhkarFavouritesTableTableManager get adhkarFavourites =>
+      $$AdhkarFavouritesTableTableManager(_db, _db.adhkarFavourites);
+  $$AdhkarDoneTableTableManager get adhkarDone =>
+      $$AdhkarDoneTableTableManager(_db, _db.adhkarDone);
 }
