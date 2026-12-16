@@ -86,28 +86,46 @@ void main() {
     expect(methods.any((m) => m.id == 'mwl'), isTrue);
   });
 
-  testWidgets('English menus with Arabic content: nav stays English, prayers and surahs are Arabic', (tester) async {
-    unmountOnTearDown(tester);
-    final s = await tester.runAsync(() => testServices(
-        settings: const Settings(
-            place: ankaraPlace, methodId: 'mwl', contentLocaleCode: 'ar')));
-    await tester.pumpWidget(MuslimApp(services: s!, locale: const Locale('en')));
-    await tester.pumpAndSettle();
-    final ctx = tester.element(find.byType(Scaffold).first);
-    expect(Directionality.of(ctx), TextDirection.ltr, reason: 'menus stay left-to-right');
-    expect(find.text('Quran'), findsWidgets); // navigation in English
-    expect(find.text('الفجر'), findsWidgets); // prayer names in Arabic
-    expect(find.text('Fajr'), findsNothing);
-    await tester.tap(find.text('Quran').last);
-    await tester.pumpAndSettle();
-    expect(find.text('الفاتحة'), findsWidgets);
-    expect(find.text('Al-Fatiha'), findsNothing);
-  });
+  testWidgets(
+    'English menus with Arabic content: nav stays English, prayers and surahs are Arabic',
+    (tester) async {
+      unmountOnTearDown(tester);
+      final s = await tester.runAsync(
+        () => testServices(
+          settings: const Settings(
+            place: ankaraPlace,
+            methodId: 'mwl',
+            contentLocaleCode: 'ar',
+          ),
+        ),
+      );
+      await tester.pumpWidget(
+        MuslimApp(services: s!, locale: const Locale('en')),
+      );
+      await tester.pumpAndSettle();
+      final ctx = tester.element(find.byType(Scaffold).first);
+      expect(
+        Directionality.of(ctx),
+        TextDirection.ltr,
+        reason: 'menus stay left-to-right',
+      );
+      expect(find.text('Quran'), findsWidgets); // navigation in English
+      expect(find.text('الفجر'), findsWidgets); // prayer names in Arabic
+      expect(find.text('Fajr'), findsNothing);
+      await tester.tap(find.text('Quran').last);
+      await tester.pumpAndSettle();
+      expect(find.text('الفاتحة'), findsWidgets);
+      expect(find.text('Al-Fatiha'), findsNothing);
+    },
+  );
 
-  test('content language survives save and load, and null means same as menus', () {
-    const a = Settings(contentLocaleCode: 'ar');
-    expect(Settings.fromJson(a.toJson()).contentLocaleCode, 'ar');
-    expect(a.withLocale('en').contentLocaleCode, 'ar');
-    expect(a.withContentLocale(null).contentLocaleCode, isNull);
-  });
+  test(
+    'content language survives save and load, and null means same as menus',
+    () {
+      const a = Settings(contentLocaleCode: 'ar');
+      expect(Settings.fromJson(a.toJson()).contentLocaleCode, 'ar');
+      expect(a.withLocale('en').contentLocaleCode, 'ar');
+      expect(a.withContentLocale(null).contentLocaleCode, isNull);
+    },
+  );
 }

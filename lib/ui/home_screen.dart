@@ -130,13 +130,16 @@ class _HomeScreenState extends State<HomeScreen> {
           clipBehavior: Clip.none,
           children: [
             SceneHeader(
-              image: season.scene ??
+              image:
+                  season.scene ??
                   (Theme.of(context).brightness == Brightness.dark
                       ? 'assets/images/scenes/night_arch_crescent.webp'
                       : 'assets/images/scenes/arch_sunset_plaza.webp'),
               height: 330 + top,
               scrim: season == Season.none ? 0 : 0.34,
-              alignment: season == Season.none ? const Alignment(0, -0.3) : const Alignment(0, 0.1),
+              alignment: season == Season.none
+                  ? const Alignment(0, -0.3)
+                  : const Alignment(0, 0.1),
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(
                   Space.page,
@@ -166,29 +169,36 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const Spacer(),
                     if (season != Season.none)
-                      Row(children: [
-                        Flexible(child: Text(
-                        switch (season) {
-                          Season.ramadan => l.seasonRamadan,
-                          Season.hajj => l.seasonHajj,
-                          _ => l.seasonEid,
-                        },
-                        style: type.arabic
-                            ? TextStyle(
-                                fontFamily: AppType.arabicDisplay,
-                                fontSize: 42,
-                                height: 1.4,
-                                color: const Color(0xFFF7F0DF))
-                            : type.editorialTitle(c,
-                                size: season == Season.hajj ? 30 : 38,
-                                color: const Color(0xFFF7F0DF)),
-                      )),
-                        // A small lantern and crescent, Ramadan only.
-                        if (season == Season.ramadan) ...[
-                          const SizedBox(width: Space.m),
-                          const RamadanMark(height: 34),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              switch (season) {
+                                Season.ramadan => l.seasonRamadan,
+                                Season.hajj => l.seasonHajj,
+                                _ => l.seasonEid,
+                              },
+                              style: type.arabic
+                                  ? TextStyle(
+                                      fontFamily: AppType.arabicDisplay,
+                                      fontSize: 42,
+                                      height: 1.4,
+                                      color: const Color(0xFFF7F0DF),
+                                    )
+                                  : type.editorialTitle(
+                                      c,
+                                      size: season == Season.hajj ? 30 : 38,
+                                      color: const Color(0xFFF7F0DF),
+                                    ),
+                            ),
+                          ),
+                          // A small lantern and crescent, Ramadan only.
+                          if (season == Season.ramadan) ...[
+                            const SizedBox(width: Space.m),
+                            const RamadanMark(height: 34),
+                          ],
                         ],
-                      ])
+                      )
                     else ...[
                       Text(
                         'السلام عليكم',
@@ -210,14 +220,16 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       style: type.metadata(c),
                     ),
-                    Builder(builder: (_) {
-                      final hd = hijriFor(localNow);
-                      if (hd == null) return const SizedBox.shrink();
-                      return Text(
-                        '${latinDigits(hijriLabel(hd, locale.languageCode))}, ${l.hijriCalculated}',
-                        style: type.metadata(c),
-                      );
-                    }),
+                    Builder(
+                      builder: (_) {
+                        final hd = hijriFor(localNow);
+                        if (hd == null) return const SizedBox.shrink();
+                        return Text(
+                          '${latinDigits(hijriLabel(hd, locale.languageCode))}, ${l.hijriCalculated}',
+                          style: type.metadata(c),
+                        );
+                      },
+                    ),
                     const SizedBox(height: Space.xxl),
                   ],
                 ),
@@ -681,12 +693,21 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         line(l.navQuran, l.learnTodayQuran, onTap: () => widget.onOpenTab(1)),
         line(l.navPrayer, l.learnTodayPrayer, onTap: () => widget.onOpenTab(3)),
-        line(l.khatmTitle, l.khatmHint,
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                builder: (_) => KhatmScreen(services: widget.services)))),
-        line(l.tasbihTitle, l.tasbihHint,
-            onTap: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const TasbihScreen()))),
+        line(
+          l.khatmTitle,
+          l.khatmHint,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => KhatmScreen(services: widget.services),
+            ),
+          ),
+        ),
+        line(
+          l.tasbihTitle,
+          l.tasbihHint,
+          onTap: () => Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const TasbihScreen())),
+        ),
         line(
           '${l.learnSeerah}, ${l.learnHadith}, ${l.learnSunnah}',
           l.learnPending,

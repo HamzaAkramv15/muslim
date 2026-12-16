@@ -34,26 +34,32 @@ class PrayerGuide {
 
 const guidePrayers = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
-Map<String, PrayerGuide> parsePrayerGuides(String raw, {required String expectedSha256}) {
+Map<String, PrayerGuide> parsePrayerGuides(
+  String raw, {
+  required String expectedSha256,
+}) {
   if (sha256Hex(utf8.encode(raw)) != expectedSha256.trim()) {
     throw HadithDataError('Prayer guide data failed its integrity check.');
   }
   GuideHadith h(Map<String, dynamic> j) => GuideHadith(
-        bookName: j['bookName'] as String,
-        bookNameAr: j['bookNameAr'] as String,
-        number: (j['n'] as num).toInt(),
-        arabic: j['ar'] as String,
-        english: j['en'] as String,
-        claimEn: j['claimEn'] as String,
-        claimAr: j['claimAr'] as String,
-        grades: [
-          for (final g in (j['grades'] as List).cast<Map<String, dynamic>>())
-            HadithGrade(g['by'] as String, g['grade'] as String)
-        ],
-      );
-  List<GuideHadith> list(Object? x) =>
-      [for (final e in (x as List).cast<Map<String, dynamic>>()) h(e)];
-  final prayers = (jsonDecode(raw) as Map<String, dynamic>)['prayers'] as Map<String, dynamic>;
+    bookName: j['bookName'] as String,
+    bookNameAr: j['bookNameAr'] as String,
+    number: (j['n'] as num).toInt(),
+    arabic: j['ar'] as String,
+    english: j['en'] as String,
+    claimEn: j['claimEn'] as String,
+    claimAr: j['claimAr'] as String,
+    grades: [
+      for (final g in (j['grades'] as List).cast<Map<String, dynamic>>())
+        HadithGrade(g['by'] as String, g['grade'] as String),
+    ],
+  );
+  List<GuideHadith> list(Object? x) => [
+    for (final e in (x as List).cast<Map<String, dynamic>>()) h(e),
+  ];
+  final prayers =
+      (jsonDecode(raw) as Map<String, dynamic>)['prayers']
+          as Map<String, dynamic>;
   return {
     for (final e in prayers.entries)
       e.key: PrayerGuide(
@@ -61,7 +67,7 @@ Map<String, PrayerGuide> parsePrayerGuides(String raw, {required String expected
         recited: list(e.value['recited']),
         reminders: list(e.value['reminder']),
         after: list(e.value['after']),
-      )
+      ),
   };
 }
 
@@ -70,6 +76,10 @@ Future<Map<String, PrayerGuide>>? _cachedGuides;
 /// Loaded once and kept: the second guide you open appears instantly.
 Future<Map<String, PrayerGuide>> loadPrayerGuides(AssetBundle bundle) =>
     _cachedGuides ??= () async {
-      return parsePrayerGuides(await bundle.loadString('assets/data/prayer_guides.json'),
-          expectedSha256: await bundle.loadString('assets/data/prayer_guides.sha256'));
+      return parsePrayerGuides(
+        await bundle.loadString('assets/data/prayer_guides.json'),
+        expectedSha256: await bundle.loadString(
+          'assets/data/prayer_guides.sha256',
+        ),
+      );
     }();

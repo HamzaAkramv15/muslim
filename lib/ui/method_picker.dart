@@ -18,9 +18,11 @@ Future<void> pickMethod(BuildContext context, AppServices services) async {
         for (final m in methods)
           ListTile(
             title: Text(methodName(l, m.id)),
-            subtitle: Text(m.ishaAngle != null
-                ? '${m.fajrAngle}° / ${m.ishaAngle}°'
-                : '${m.fajrAngle}° / +${m.ishaMinutesAfterMaghrib} min'),
+            subtitle: Text(
+              m.ishaAngle != null
+                  ? '${m.fajrAngle}° / ${m.ishaAngle}°'
+                  : '${m.fajrAngle}° / +${m.ishaMinutesAfterMaghrib} min',
+            ),
             trailing: m.id == current ? const Icon(Icons.check) : null,
             onTap: () => Navigator.of(ctx).pop(m.id),
           ),
@@ -28,7 +30,8 @@ Future<void> pickMethod(BuildContext context, AppServices services) async {
     ),
   );
   if (chosen != null) {
-    await services.settings
-        .update(services.settings.value.copyWith(methodId: chosen));
+    await services.settings.update(
+      services.settings.value.copyWith(methodId: chosen),
+    );
   }
 }

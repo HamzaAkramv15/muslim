@@ -216,6 +216,8 @@
   "contentLanguageHint": "Choose a different language here if you want, for example, English menus but Arabic names for the surahs, prayers and reciters. Alerts use this language too.",
   "contentLanguageSame": "Same as the menus",
   "reciterNoSurah": "This reciter has not recorded this surah. Choose another reciter in Settings.",
+  "audioToEndOfJuz": "Play from this verse to the end of juz {n}",
+  "@audioToEndOfJuz": {"placeholders": {"n": {"type": "int"}}},
   "tasbihTitle": "Tasbih counter",
   "tasbihHint": "A simple counter. You choose the target.",
   "tasbihTap": "Tap to count",

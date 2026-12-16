@@ -26,55 +26,95 @@ class LibraryScreen extends StatelessWidget {
     final db = services.db;
     final last = services.settings.value.lastRead;
     return StreamBuilder<List<Bookmark>>(
-      stream: (db.select(db.bookmarks)
-            ..orderBy([(b) => OrderingTerm(expression: b.createdAt, mode: OrderingMode.desc)]))
-          .watch(),
+      stream:
+          (db.select(db.bookmarks)..orderBy([
+                (b) => OrderingTerm(
+                  expression: b.createdAt,
+                  mode: OrderingMode.desc,
+                ),
+              ]))
+              .watch(),
       builder: (context, snap) {
         final marks = snap.data ?? const <Bookmark>[];
         return ListView(
           padding: const EdgeInsets.only(bottom: Space.huge),
           children: [
             PageHeader(
-                title: l.libraryTitle,
-                image: 'assets/images/scenes/library_interior.webp',
-                actions: [
-              IconButton(
+              title: l.libraryTitle,
+              image: 'assets/images/scenes/library_interior.webp',
+              actions: [
+                IconButton(
                   tooltip: l.searchTitle,
                   icon: const Icon(Icons.search),
-                  onPressed: () => openSearch(context, services)),
-            ]),
+                  onPressed: () => openSearch(context, services),
+                ),
+              ],
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Space.l),
-              child: Reveal(child: GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: Space.m,
-                crossAxisSpacing: Space.m,
-                childAspectRatio: 1.45,
-                children: [
-                  _tile(c, t, Icons.bookmark_border, l.libraryBookmarks,
-                      '${marks.length}', true),
-                  _tile(
+              child: Reveal(
+                child: GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: Space.m,
+                  crossAxisSpacing: Space.m,
+                  childAspectRatio: 1.45,
+                  children: [
+                    _tile(
+                      c,
+                      t,
+                      Icons.bookmark_border,
+                      l.libraryBookmarks,
+                      '${marks.length}',
+                      true,
+                    ),
+                    _tile(
                       c,
                       t,
                       Icons.menu_book_outlined,
                       l.libraryLastRead,
-                      last == null ? '–' : surahLabel(context, services.surahs[last.$1 - 1]),
+                      last == null
+                          ? '–'
+                          : surahLabel(context, services.surahs[last.$1 - 1]),
                       last != null,
                       onTap: last == null
                           ? null
-                          : () => Navigator.of(context).push(MaterialPageRoute(
-                              builder: (_) => ReaderScreen(
+                          : () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => ReaderScreen(
                                   services: services,
                                   surah: last.$1,
-                                  initialAyah: last.$2)))),
-                  _tile(c, t, Icons.format_quote, l.hadithTitle, '', true,
-                      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                          builder: (_) => HadithLibraryScreen(services: services)))),
-                  _tile(c, t, Icons.back_hand_outlined, l.learnDuas, l.learnPending, false),
-                ],
-              )),
+                                  initialAyah: last.$2,
+                                ),
+                              ),
+                            ),
+                    ),
+                    _tile(
+                      c,
+                      t,
+                      Icons.format_quote,
+                      l.hadithTitle,
+                      '',
+                      true,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              HadithLibraryScreen(services: services),
+                        ),
+                      ),
+                    ),
+                    _tile(
+                      c,
+                      t,
+                      Icons.back_hand_outlined,
+                      l.learnDuas,
+                      l.learnPending,
+                      false,
+                    ),
+                  ],
+                ),
+              ),
             ),
             SectionTitle(l.libraryBookmarks),
             if (marks.isEmpty)
@@ -88,8 +128,15 @@ class LibraryScreen extends StatelessWidget {
     );
   }
 
-  Widget _tile(AppColors c, TextTheme t, IconData icon, String title, String sub,
-      bool active, {VoidCallback? onTap}) {
+  Widget _tile(
+    AppColors c,
+    TextTheme t,
+    IconData icon,
+    String title,
+    String sub,
+    bool active, {
+    VoidCallback? onTap,
+  }) {
     return Opacity(
       opacity: active ? 1 : 0.65,
       child: CreamCard(
@@ -100,8 +147,20 @@ class LibraryScreen extends StatelessWidget {
           children: [
             Icon(icon, color: c.primary, size: 28),
             const SizedBox(height: Space.xs),
-            Text(title, style: t.titleSmall, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
-            Text(sub, style: t.labelMedium, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
+            Text(
+              title,
+              style: t.titleSmall,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              sub,
+              style: t.labelMedium,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ],
         ),
       ),
@@ -109,7 +168,12 @@ class LibraryScreen extends StatelessWidget {
   }
 
   Widget _bookmarkRow(
-      BuildContext context, Bookmark b, AppColors c, TextTheme t, bool last) {
+    BuildContext context,
+    Bookmark b,
+    AppColors c,
+    TextTheme t,
+    bool last,
+  ) {
     final parts = b.itemId.split(':'); // quran:S:A
     final s = int.parse(parts[1]), a = int.parse(parts[2]);
     final surah = services.surahs[s - 1];
@@ -118,19 +182,31 @@ class LibraryScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 4),
       child: CreamCard(
         radius: 16,
-        padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m),
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.l,
+          vertical: Space.m,
+        ),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
             builder: (_) =>
-                ReaderScreen(services: services, surah: s, initialAyah: a))),
+                ReaderScreen(services: services, surah: s, initialAyah: a),
+          ),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(splitBasmala(ayah, services.basmala).rest,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textDirection: TextDirection.rtl,
-                style: TextStyle(
-                    fontFamily: AppType.quran, fontSize: 24, height: 1.9, color: c.ink)),
+            Text(
+              splitBasmala(ayah, services.basmala).rest,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textDirection: TextDirection.rtl,
+              style: TextStyle(
+                fontFamily: AppType.quran,
+                fontSize: 24,
+                height: 1.9,
+                color: c.ink,
+              ),
+            ),
             const SizedBox(height: Space.xs),
             Text(verseRef(context, surah, a), style: t.labelMedium),
           ],

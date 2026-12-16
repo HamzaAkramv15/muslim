@@ -21,7 +21,11 @@ class QiblaScreen extends StatelessWidget {
     final bearing = qiblaBearing(place.latitude, place.longitude);
     final stream = compass.headings;
     final km = distanceToKaabaKm(place.latitude, place.longitude);
-    final decl = magneticDeclination(place.latitude, place.longitude, DateTime.now());
+    final decl = magneticDeclination(
+      place.latitude,
+      place.longitude,
+      DateTime.now(),
+    );
     return Scaffold(
       appBar: AppBar(title: Text(l.qiblaTitle), centerTitle: true),
       extendBodyBehindAppBar: true,
@@ -31,16 +35,22 @@ class QiblaScreen extends StatelessWidget {
           Positioned.fill(
             child: ExcludeSemantics(
               child: Image.asset(
-                  Theme.of(context).brightness == Brightness.dark
-                      ? 'assets/images/scenes/kaaba_night.webp'
-                      : 'assets/images/scenes/kaaba_cream_page.webp',
-                  fit: BoxFit.cover,
-                  alignment: Alignment.bottomCenter),
+                Theme.of(context).brightness == Brightness.dark
+                    ? 'assets/images/scenes/kaaba_night.webp'
+                    : 'assets/images/scenes/kaaba_cream_page.webp',
+                fit: BoxFit.cover,
+                alignment: Alignment.bottomCenter,
+              ),
             ),
           ),
           SafeArea(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(Space.page, Space.xl + Space.s, Space.page, Space.xl),
+              padding: const EdgeInsets.fromLTRB(
+                Space.page,
+                Space.xl + Space.s,
+                Space.page,
+                Space.xl,
+              ),
               children: [
                 Center(
                   child: stream == null
@@ -48,33 +58,38 @@ class QiblaScreen extends StatelessWidget {
                       : StreamBuilder<double?>(
                           stream: stream,
                           builder: (_, snap) => CompassDial(
-                              bearing: bearing,
-                              heading: snap.data == null
-                                  ? 0
-                                  : (trueHeading(magnetic: snap.data!, declination: decl) ??
-                                      snap.data!)),
+                            bearing: bearing,
+                            heading: snap.data == null
+                                ? 0
+                                : (trueHeading(
+                                        magnetic: snap.data!,
+                                        declination: decl,
+                                      ) ??
+                                      snap.data!),
+                          ),
                         ),
                 ),
                 const SizedBox(height: Space.l),
                 if (bearing != null)
                   Center(
-                    child: Text(l.qiblaBearing(bearing.toStringAsFixed(1)),
-                        style: Theme.of(context).textTheme.titleLarge),
+                    child: Text(
+                      l.qiblaBearing(bearing.toStringAsFixed(1)),
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
                   ),
                 const SizedBox(height: Space.xs),
                 Center(child: Text(l.qiblaDistance(km.toStringAsFixed(0)))),
                 const SizedBox(height: Space.m),
                 Text(
-                    stream == null
-                        ? l.qiblaNoCompass
-                        : decl == null
-                            ? l.qiblaMagneticWarning
-                            : l.qiblaDeclinationNote(decl.toStringAsFixed(1)),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall!
-                        .copyWith(color: c.quiet)),
+                  stream == null
+                      ? l.qiblaNoCompass
+                      : decl == null
+                      ? l.qiblaMagneticWarning
+                      : l.qiblaDeclinationNote(decl.toStringAsFixed(1)),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall!
+                      .copyWith(color: c.quiet),
+                ),
               ],
             ),
           ),
@@ -112,7 +127,9 @@ class _CompassDialState extends State<CompassDial> {
     final c = context.colors;
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return Semantics(
-      label: widget.bearing == null ? null : 'Qibla ${widget.bearing!.toStringAsFixed(0)}°',
+      label: widget.bearing == null
+          ? null
+          : 'Qibla ${widget.bearing!.toStringAsFixed(0)}°',
       child: SizedBox(
         width: 300,
         height: 300,
@@ -124,15 +141,21 @@ class _CompassDialState extends State<CompassDial> {
           curve: Curves.easeOutCubic,
           builder: (_, sweep, __) => TweenAnimationBuilder<double>(
             tween: Tween(end: _h),
-            duration: reduce ? Duration.zero : const Duration(milliseconds: 220),
+            duration: reduce
+                ? Duration.zero
+                : const Duration(milliseconds: 220),
             builder: (_, h, __) => CustomPaint(
-                painter: _DialPainter(
-                    bearing: widget.bearing == null ? null : widget.bearing! * sweep,
-                    heading: h,
-                    gold: c.accent,
-                    green: c.primary,
-                    ink: c.ink,
-                    face: c.surface)),
+              painter: _DialPainter(
+                bearing: widget.bearing == null
+                    ? null
+                    : widget.bearing! * sweep,
+                heading: h,
+                gold: c.accent,
+                green: c.primary,
+                ink: c.ink,
+                face: c.surface,
+              ),
+            ),
           ),
         ),
       ),
@@ -141,25 +164,39 @@ class _CompassDialState extends State<CompassDial> {
 }
 
 class _DialPainter extends CustomPainter {
-  _DialPainter(
-      {required this.bearing,
-      required this.heading,
-      required this.gold,
-      required this.green,
-      required this.ink,
-      required this.face});
+  _DialPainter({
+    required this.bearing,
+    required this.heading,
+    required this.gold,
+    required this.green,
+    required this.ink,
+    required this.face,
+  });
   final double? bearing;
   final double heading;
   final Color gold, green, ink, face;
 
-  void _text(Canvas canvas, String t, Offset at, double size, Color color,
-      {FontWeight w = FontWeight.w500, double rotate = 0}) {
+  void _text(
+    Canvas canvas,
+    String t,
+    Offset at,
+    double size,
+    Color color, {
+    FontWeight w = FontWeight.w500,
+    double rotate = 0,
+  }) {
     final tp = TextPainter(
-        text: TextSpan(
-            text: t,
-            style: TextStyle(fontFamily: AppType.ui, fontSize: size, color: color, fontWeight: w)),
-        textDirection: TextDirection.ltr)
-      ..layout();
+      text: TextSpan(
+        text: t,
+        style: TextStyle(
+          fontFamily: AppType.ui,
+          fontSize: size,
+          color: color,
+          fontWeight: w,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
     canvas.save();
     canvas.translate(at.dx, at.dy);
     canvas.rotate(rotate);
@@ -184,20 +221,31 @@ class _DialPainter extends CustomPainter {
     canvas.drawCircle(c, r, ring);
     canvas.drawCircle(c, r - 52, ring..strokeWidth = 1);
     canvas.drawCircle(c, r - 58, ring..color = gold.withValues(alpha: 0.5));
-    final tick = Paint()..color = gold..strokeWidth = 1;
+    final tick = Paint()
+      ..color = gold
+      ..strokeWidth = 1;
     for (var d = 0; d < 360; d += 5) {
       final long = d % 30 == 0;
-      canvas.drawLine(at(d.toDouble(), r - (long ? 14 : 7)), at(d.toDouble(), r), tick);
+      canvas.drawLine(
+        at(d.toDouble(), r - (long ? 14 : 7)),
+        at(d.toDouble(), r),
+        tick,
+      );
     }
     for (var d = 30; d < 360; d += 30) {
       if (d % 90 == 0) continue;
-      _text(canvas, '$d', at(d.toDouble(), r - 30), 12, ink,
-          rotate: (d - heading) * math.pi / 180);
+      _text(
+        canvas,
+        '$d',
+        at(d.toDouble(), r - 30),
+        12,
+        ink,
+        rotate: (d - heading) * math.pi / 180,
+      );
     }
     const names = {0: 'N', 90: 'E', 180: 'S', 270: 'W'};
     names.forEach((d, n) {
-      _text(canvas, n, at(d.toDouble(), r - 30), 19, ink,
-          w: FontWeight.w700);
+      _text(canvas, n, at(d.toDouble(), r - 30), 19, ink, w: FontWeight.w700);
     });
     // Compass star points between the letters.
     for (final d in [0.0, 90.0, 180.0, 270.0]) {
@@ -206,7 +254,10 @@ class _DialPainter extends CustomPainter {
         ..lineTo(at(d + 90, 10).dx, at(d + 90, 10).dy)
         ..lineTo(at(d - 90, 10).dx, at(d - 90, 10).dy)
         ..close();
-      canvas.drawPath(tipPath, Paint()..color = gold.withValues(alpha: d == 0 ? 0.9 : 0.5));
+      canvas.drawPath(
+        tipPath,
+        Paint()..color = gold.withValues(alpha: d == 0 ? 0.9 : 0.5),
+      );
     }
     if (bearing != null) {
       // Qibla arrow: a long green shaft from the hub to the ring, with the
@@ -222,30 +273,37 @@ class _DialPainter extends CustomPainter {
       final hl = head + (at(bearing! - 90, 13) - c);
       final hr = head + (at(bearing! + 90, 13) - c);
       canvas.drawPath(
-          Path()
-            ..moveTo(tipPos.dx, tipPos.dy)
-            ..lineTo(hl.dx, hl.dy)
-            ..lineTo(hr.dx, hr.dy)
-            ..close(),
-          Paint()..color = green);
+        Path()
+          ..moveTo(tipPos.dx, tipPos.dy)
+          ..lineTo(hl.dx, hl.dy)
+          ..lineTo(hr.dx, hr.dy)
+          ..close(),
+        Paint()..color = green,
+      );
       canvas.drawCircle(base, 0, Paint());
       // Kaaba mark at the tip (drawn upright, outside the arrow head).
       final kc = at(bearing!, r - 44);
       final k = Rect.fromCenter(center: kc, width: 34, height: 34);
       canvas.drawRRect(
-          RRect.fromRectAndRadius(k, const Radius.circular(4)),
-          Paint()..color = face);
+        RRect.fromRectAndRadius(k, const Radius.circular(4)),
+        Paint()..color = face,
+      );
       canvas.drawRRect(
-          RRect.fromRectAndRadius(k, const Radius.circular(4)),
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..color = gold
-            ..strokeWidth = 1.5);
+        RRect.fromRectAndRadius(k, const Radius.circular(4)),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..color = gold
+          ..strokeWidth = 1.5,
+      );
       final cube = Rect.fromCenter(center: kc, width: 22, height: 22);
-      canvas.drawRRect(RRect.fromRectAndRadius(cube, const Radius.circular(2)),
-          Paint()..color = const Color(0xFF14211A));
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(cube, const Radius.circular(2)),
+        Paint()..color = const Color(0xFF14211A),
+      );
       canvas.drawRect(
-          Rect.fromLTWH(cube.left, cube.top + 6, cube.width, 3.5), Paint()..color = gold);
+        Rect.fromLTWH(cube.left, cube.top + 6, cube.width, 3.5),
+        Paint()..color = gold,
+      );
     }
     // Hub.
     canvas.drawCircle(c, 9, Paint()..color = green);

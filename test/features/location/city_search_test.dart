@@ -51,13 +51,17 @@ void main() {
 
 void nearestTests() {
   test('nearest city names a GPS fix', () {
-    final index = CityIndex.parse(File('assets/data/cities.tsv').readAsStringSync());
+    final index = CityIndex.parse(
+      File('assets/data/cities.tsv').readAsStringSync(),
+    );
     expect(index.nearest(51.51, -0.13, withinKm: 50)?.place.name, 'London');
     expect(index.nearest(21.43, 39.83, withinKm: 50)?.place.name, 'Makkah');
   });
 
   test('a fix in the middle of the ocean has no nearby city', () {
-    final index = CityIndex.parse(File('assets/data/cities.tsv').readAsStringSync());
+    final index = CityIndex.parse(
+      File('assets/data/cities.tsv').readAsStringSync(),
+    );
     expect(index.nearest(0.0, -30.0, withinKm: 50), isNull);
   });
 }

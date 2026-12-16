@@ -13,7 +13,8 @@ class Sources extends Table {
   TextColumn get edition => text()();
   TextColumn get retrieved => text()();
   TextColumn get reviewStatus => text().customConstraint(
-      "NOT NULL CHECK (review_status IN ('unreviewed','gap'))")();
+    "NOT NULL CHECK (review_status IN ('unreviewed','gap'))",
+  )();
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -51,11 +52,13 @@ class Relationships extends Table {
   TextColumn get toId => text()();
   TextColumn get type => text()();
   TextColumn get provenanceClass => text().customConstraint(
-      "NOT NULL CHECK (provenance_class IN "
-      "('established','historical','interpretation','thematic','suggested'))")();
+    "NOT NULL CHECK (provenance_class IN "
+    "('established','historical','interpretation','thematic','suggested'))",
+  )();
   TextColumn get sourceId => text().nullable().references(Sources, #id)();
   TextColumn get reviewStatus => text().customConstraint(
-      "NOT NULL CHECK (review_status IN ('unreviewed','gap'))")();
+    "NOT NULL CHECK (review_status IN ('unreviewed','gap'))",
+  )();
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -84,15 +87,17 @@ class PrayerLog extends Table {
   Set<Column> get primaryKey => {day, prayer};
 }
 
-@DriftDatabase(tables: [
-  Sources,
-  ContentItems,
-  Translations,
-  Relationships,
-  Bookmarks,
-  Notes,
-  PrayerLog,
-])
+@DriftDatabase(
+  tables: [
+    Sources,
+    ContentItems,
+    Translations,
+    Relationships,
+    Bookmarks,
+    Notes,
+    PrayerLog,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
@@ -101,9 +106,10 @@ class AppDatabase extends _$AppDatabase {
 
   /// Evidence-grade links only: established AND with a source.
   Future<List<Relationship>> establishedRelationships() {
-    return (select(relationships)
-          ..where((r) =>
-              r.provenanceClass.equals('established') & r.sourceId.isNotNull()))
+    return (select(relationships)..where(
+          (r) =>
+              r.provenanceClass.equals('established') & r.sourceId.isNotNull(),
+        ))
         .get();
   }
 }

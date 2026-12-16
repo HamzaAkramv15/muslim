@@ -23,6 +23,7 @@ class HadithEntry {
     required this.section,
     required this.numberInSection,
   });
+
   /// The collection's own numbering. Some books number sub-hadith like 3.1,
   /// so this is a num; show it with [numberLabel].
   final num number;
@@ -32,7 +33,8 @@ class HadithEntry {
   final int section; // book/chapter number inside the collection
   final num numberInSection;
 
-  String get numberLabel => number == number.truncate() ? '${number.toInt()}' : '$number';
+  String get numberLabel =>
+      number == number.truncate() ? '${number.toInt()}' : '$number';
 }
 
 class HadithBook {
@@ -47,10 +49,14 @@ class HadithBook {
   final Map<int, String> sections;
   final List<HadithEntry> entries;
 
-  List<HadithEntry> inSection(int s) => [for (final e in entries) if (e.section == s) e];
+  List<HadithEntry> inSection(int s) => [
+    for (final e in entries)
+      if (e.section == s) e,
+  ];
 
   /// Section numbers that actually contain hadith, in order.
-  List<int> get usedSections => ({for (final e in entries) e.section}.toList()..sort());
+  List<int> get usedSections =>
+      ({for (final e in entries) e.section}.toList()..sort());
 }
 
 class HadithDataError implements Exception {
@@ -63,9 +69,9 @@ class HadithDataError implements Exception {
 String sha256Hex(List<int> bytes) => sha256.convert(bytes).toString();
 
 Map<int, String> _sections(Object? raw) => {
-      for (final e in (raw as Map? ?? const {}).entries)
-        if (int.tryParse('${e.key}') != null) int.parse('${e.key}'): '${e.value}',
-    };
+  for (final e in (raw as Map? ?? const {}).entries)
+    if (int.tryParse('${e.key}') != null) int.parse('${e.key}'): '${e.value}',
+};
 
 /// Bundled (small) collection: one merged file plus its checksum. A checksum
 /// or shape mismatch is an error, never partial data.
@@ -82,21 +88,22 @@ HadithBook parseMergedBook(String raw, {required String expectedSha256}) {
         english: (h['en'] as String?) ?? '',
         grades: [
           for (final g in (h['grades'] as List).cast<Map<String, dynamic>>())
-            HadithGrade(g['by'] as String, g['grade'] as String)
+            HadithGrade(g['by'] as String, g['grade'] as String),
         ],
         section: (h['book'] as num).toInt(),
         numberInSection: h['no'] as num,
-      )
+      ),
   ];
   if (entries.isEmpty || entries.any((e) => e.arabic.trim().isEmpty)) {
     throw HadithDataError('Hadith data is incomplete.');
   }
   return HadithBook(
-      id: d['id'] as String,
-      name: d['name'] as String,
-      nameAr: d['nameAr'] as String,
-      sections: _sections(d['sections']),
-      entries: entries);
+    id: d['id'] as String,
+    name: d['name'] as String,
+    nameAr: d['nameAr'] as String,
+    sections: _sections(d['sections']),
+    entries: entries,
+  );
 }
 
 /// Downloaded (large) collection: the Arabic and English editions as served,
@@ -109,38 +116,60 @@ HadithBook parseEditions({
   required String arabicJson,
   required String englishJson,
 }) {
-  final ar = (jsonDecode(arabicJson) as Map<String, dynamic>)['hadiths'] as List;
-  final en = (jsonDecode(englishJson) as Map<String, dynamic>)['hadiths'] as List;
-  final enBy = {for (final h in en.cast<Map<String, dynamic>>()) (h['hadithnumber'] as num): h};
+  final ar =
+      (jsonDecode(arabicJson) as Map<String, dynamic>)['hadiths'] as List;
+  final en =
+      (jsonDecode(englishJson) as Map<String, dynamic>)['hadiths'] as List;
+  final enBy = {
+    for (final h in en.cast<Map<String, dynamic>>())
+      (h['hadithnumber'] as num): h,
+  };
   final entries = <HadithEntry>[];
   for (final h in ar.cast<Map<String, dynamic>>()) {
     final n = h['hadithnumber'] as num;
     if (n < 1) continue;
     final e = enBy[n];
-    final grades = (h['grades'] as List?)?.isNotEmpty == true ? h['grades'] as List : (e?['grades'] as List? ?? const []);
+    final grades = (h['grades'] as List?)?.isNotEmpty == true
+        ? h['grades'] as List
+        : (e?['grades'] as List? ?? const []);
     final ref = h['reference'] as Map<String, dynamic>;
     final arabicText = (h['text'] as String).trim();
     final englishText = ((e?['text'] as String?) ?? '').trim();
     // Some hadith have no Arabic in the dataset; keep them if they have English.
     if (arabicText.isEmpty && englishText.isEmpty) continue;
-    entries.add(HadithEntry(
-      number: n,
-      arabic: arabicText,
-      english: englishText,
-      grades: [
-        for (final g in grades.cast<Map<String, dynamic>>())
-          HadithGrade(g['name'] as String, g['grade'] as String)
-      ],
-      section: (ref['book'] as num).toInt(),
-      numberInSection: ref['hadith'] as num,
-    ));
+    entries.add(
+      HadithEntry(
+        number: n,
+        arabic: arabicText,
+        english: englishText,
+        grades: [
+          for (final g in grades.cast<Map<String, dynamic>>())
+            HadithGrade(g['name'] as String, g['grade'] as String),
+        ],
+        section: (ref['book'] as num).toInt(),
+        numberInSection: ref['hadith'] as num,
+      ),
+    );
   }
   if (entries.isEmpty) throw HadithDataError('Hadith data is incomplete.');
-  return HadithBook(id: id, name: name, nameAr: nameAr, sections: sections, entries: entries);
+  return HadithBook(
+    id: id,
+    name: name,
+    nameAr: nameAr,
+    sections: sections,
+    entries: entries,
+  );
 }
 
 class DownloadableBook {
-  DownloadableBook(this.id, this.name, this.nameAr, this.sections, this.arabic, this.english);
+  DownloadableBook(
+    this.id,
+    this.name,
+    this.nameAr,
+    this.sections,
+    this.arabic,
+    this.english,
+  );
   final String id, name, nameAr;
   final Map<int, String> sections;
   final PackFile arabic, english;
@@ -148,8 +177,14 @@ class DownloadableBook {
 
   static DownloadableBook fromJson(Map<String, dynamic> j) {
     final f = j['files'] as Map<String, dynamic>;
-    return DownloadableBook(j['id'] as String, j['name'] as String, j['nameAr'] as String,
-        _sections(j['sections']), PackFile.fromJson(f['ara']), PackFile.fromJson(f['eng']));
+    return DownloadableBook(
+      j['id'] as String,
+      j['name'] as String,
+      j['nameAr'] as String,
+      _sections(j['sections']),
+      PackFile.fromJson(f['ara']),
+      PackFile.fromJson(f['eng']),
+    );
   }
 }
 
@@ -162,18 +197,22 @@ class PackFile {
 }
 
 HadithBook _parseOnIsolate(Map<String, Object?> a) => parseEditions(
-      id: a['id'] as String,
-      name: a['name'] as String,
-      nameAr: a['nameAr'] as String,
-      sections: (a['sections'] as Map).cast<int, String>(),
-      arabicJson: a['ar'] as String,
-      englishJson: a['en'] as String,
-    );
+  id: a['id'] as String,
+  name: a['name'] as String,
+  nameAr: a['nameAr'] as String,
+  sections: (a['sections'] as Map).cast<int, String>(),
+  arabicJson: a['ar'] as String,
+  englishJson: a['en'] as String,
+);
 
 /// The hadith library: bundled small collections plus on-demand large ones.
 class HadithLibrary {
-  HadithLibrary({required this.bundled, required this.downloadable, this.root, http.Client? client})
-      : _client = client ?? http.Client();
+  HadithLibrary({
+    required this.bundled,
+    required this.downloadable,
+    this.root,
+    http.Client? client,
+  }) : _client = client ?? http.Client();
 
   final List<HadithBook> bundled;
   final List<DownloadableBook> downloadable;
@@ -181,33 +220,58 @@ class HadithLibrary {
   final http.Client _client;
   final _loaded = <String, HadithBook>{};
 
-  static Future<HadithLibrary> load(AssetBundle bundle, {Directory? root, http.Client? client}) async {
+  static Future<HadithLibrary> load(
+    AssetBundle bundle, {
+    Directory? root,
+    http.Client? client,
+  }) async {
     final books = <HadithBook>[];
     for (final id in const ['nawawi', 'qudsi', 'dehlawi']) {
-      books.add(parseMergedBook(await bundle.loadString('assets/data/hadith/$id.json'),
-          expectedSha256: await bundle.loadString('assets/data/hadith/$id.sha256')));
+      books.add(
+        parseMergedBook(
+          await bundle.loadString('assets/data/hadith/$id.json'),
+          expectedSha256: await bundle.loadString(
+            'assets/data/hadith/$id.sha256',
+          ),
+        ),
+      );
     }
-    final m = jsonDecode(await bundle.loadString('assets/data/hadith_manifest.json')) as Map<String, dynamic>;
+    final m = jsonDecode(
+      await bundle.loadString('assets/data/hadith_manifest.json'),
+    ) as Map<String, dynamic>;
     return HadithLibrary(
-        bundled: books,
-        downloadable: [for (final b in (m['books'] as List).cast<Map<String, dynamic>>()) DownloadableBook.fromJson(b)],
-        root: root,
-        client: client);
+      bundled: books,
+      downloadable: [
+        for (final b in (m['books'] as List).cast<Map<String, dynamic>>())
+          DownloadableBook.fromJson(b),
+      ],
+      root: root,
+      client: client,
+    );
   }
 
-  File _file(DownloadableBook b, String lang) => File(p.join(root!.path, 'hadith', '${b.id}-$lang.json'));
+  File _file(DownloadableBook b, String lang) =>
+      File(p.join(root!.path, 'hadith', '${b.id}-$lang.json'));
 
   bool isDownloaded(DownloadableBook b) =>
-      root != null && _file(b, 'ara').existsSync() && _file(b, 'eng').existsSync();
+      root != null &&
+      _file(b, 'ara').existsSync() &&
+      _file(b, 'eng').existsSync();
 
   /// Downloads both editions, refusing any file whose sha256 differs from the
   /// pinned one. A failed or corrupt download leaves nothing behind.
-  Future<void> download(DownloadableBook b, {void Function(double)? onProgress}) async {
-    if (root == null) throw HadithDataError('Downloads are not available on this platform.');
+  Future<void> download(
+    DownloadableBook b, {
+    void Function(double)? onProgress,
+  }) async {
+    if (root == null)
+      throw HadithDataError('Downloads are not available on this platform.');
     final files = [(b.arabic, 'ara'), (b.english, 'eng')];
     var done = 0;
     for (final (pf, lang) in files) {
-      final res = await _client.get(Uri.parse(pf.url)).timeout(const Duration(minutes: 3));
+      final res = await _client
+          .get(Uri.parse(pf.url))
+          .timeout(const Duration(minutes: 3));
       if (res.statusCode != 200 || sha256Hex(res.bodyBytes) != pf.sha256) {
         throw HadithDataError('Download failed its integrity check.');
       }
@@ -230,14 +294,21 @@ class HadithLibrary {
   Future<HadithBook> open(DownloadableBook b) async {
     final cached = _loaded[b.id];
     if (cached != null) return cached;
-    final ar = _file(b, 'ara').readAsBytesSync(), en = _file(b, 'eng').readAsBytesSync();
+    final ar = _file(b, 'ara').readAsBytesSync(),
+        en = _file(b, 'eng').readAsBytesSync();
     if (sha256Hex(ar) != b.arabic.sha256 || sha256Hex(en) != b.english.sha256) {
       await delete(b);
-      throw HadithDataError('Stored hadith data failed its integrity check and was removed.');
+      throw HadithDataError(
+        'Stored hadith data failed its integrity check and was removed.',
+      );
     }
     final book = await compute(_parseOnIsolate, {
-      'id': b.id, 'name': b.name, 'nameAr': b.nameAr, 'sections': b.sections,
-      'ar': utf8.decode(ar), 'en': utf8.decode(en),
+      'id': b.id,
+      'name': b.name,
+      'nameAr': b.nameAr,
+      'sections': b.sections,
+      'ar': utf8.decode(ar),
+      'en': utf8.decode(en),
     });
     return _loaded[b.id] = book;
   }

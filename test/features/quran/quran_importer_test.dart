@@ -8,12 +8,14 @@ String _read(String p) => File(p).readAsStringSync();
 void main() {
   final text = _read('assets/data/quran-uthmani.txt');
   final sha = _read('assets/data/quran-uthmani.sha256').trim();
-  final counts =
-      ayahCountsFromMetadataXml(_read('assets/data/quran-data.xml'));
+  final counts = ayahCountsFromMetadataXml(_read('assets/data/quran-data.xml'));
 
   test('imports real file with 114 surahs and 6236 ayat', () {
     final ayat = importQuran(
-        text: text, expectedSha256: sha, ayahCountsBySurah: counts);
+      text: text,
+      expectedSha256: sha,
+      ayahCountsBySurah: counts,
+    );
     expect(ayat.length, 6236);
     expect(ayat.map((a) => a.surah).toSet().length, 114);
     expect(ayat.first.surah, 1);
@@ -22,7 +24,10 @@ void main() {
 
   test('ayah counts equal metadata XML counts for every surah', () {
     final ayat = importQuran(
-        text: text, expectedSha256: sha, ayahCountsBySurah: counts);
+      text: text,
+      expectedSha256: sha,
+      ayahCountsBySurah: counts,
+    );
     final bySurah = <int, int>{};
     for (final a in ayat) {
       bySurah[a.surah] = (bySurah[a.surah] ?? 0) + 1;
@@ -32,9 +37,13 @@ void main() {
 
   test('checksum mismatch throws QuranImportError', () {
     expect(
-        () => importQuran(
-            text: '${text}x', expectedSha256: sha, ayahCountsBySurah: counts),
-        throwsA(isA<QuranImportError>()));
+      () => importQuran(
+        text: '${text}x',
+        expectedSha256: sha,
+        ayahCountsBySurah: counts,
+      ),
+      throwsA(isA<QuranImportError>()),
+    );
   });
 
   test('removed ayah throws QuranImportError naming the surah', () {
@@ -43,11 +52,18 @@ void main() {
     final broken = [...lines]..removeAt(i);
     final brokenText = broken.join('\n');
     expect(
-        () => importQuran(
-            text: brokenText,
-            expectedSha256: sha256Of(brokenText),
-            ayahCountsBySurah: counts),
-        throwsA(isA<QuranImportError>()
-            .having((e) => e.message, 'message', contains('surah 2'))));
+      () => importQuran(
+        text: brokenText,
+        expectedSha256: sha256Of(brokenText),
+        ayahCountsBySurah: counts,
+      ),
+      throwsA(
+        isA<QuranImportError>().having(
+          (e) => e.message,
+          'message',
+          contains('surah 2'),
+        ),
+      ),
+    );
   });
 }

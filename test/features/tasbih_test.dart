@@ -25,17 +25,19 @@ void main() {
     expect(again.target, 3);
   });
 
-  test('reset clears the count but keeps the target; no target never completes',
-      () async {
-    final c = await TasbihCounter.load();
-    await c.setTarget(0);
-    for (var i = 0; i < 200; i++) {
-      expect(await c.tap(), isFalse);
-    }
-    expect(c.progress, 0);
-    await c.setTarget(100);
-    await c.reset();
-    expect(c.count, 0);
-    expect(c.target, 100);
-  });
+  test(
+    'reset clears the count but keeps the target; no target never completes',
+    () async {
+      final c = await TasbihCounter.load();
+      await c.setTarget(0);
+      for (var i = 0; i < 200; i++) {
+        expect(await c.tap(), isFalse);
+      }
+      expect(c.progress, 0);
+      await c.setTarget(100);
+      await c.reset();
+      expect(c.count, 0);
+      expect(c.target, 100);
+    },
+  );
 }

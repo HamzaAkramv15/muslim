@@ -22,14 +22,16 @@ List<SurahInfo> surahsFromMetadataXml(String xml) {
   final out = <SurahInfo>[];
   for (final m in re.allMatches(xml)) {
     final a = m.group(1)!;
-    out.add(SurahInfo(
-      number: int.parse(attr(a, 'index')),
-      ayat: int.parse(attr(a, 'ayas')),
-      arabicName: attr(a, 'name'),
-      transliteration: attr(a, 'tname'),
-      englishName: attr(a, 'ename'),
-      meccan: attr(a, 'type') == 'Meccan',
-    ));
+    out.add(
+      SurahInfo(
+        number: int.parse(attr(a, 'index')),
+        ayat: int.parse(attr(a, 'ayas')),
+        arabicName: attr(a, 'name'),
+        transliteration: attr(a, 'tname'),
+        englishName: attr(a, 'ename'),
+        meccan: attr(a, 'type') == 'Meccan',
+      ),
+    );
   }
   return out;
 }
@@ -43,7 +45,9 @@ class AyahDisplay {
 /// Removes Arabic combining marks so spelling variants of the same letters
 /// compare equal (used only for matching, never for display).
 String _skeleton(String s) => s.replaceAll(
-    RegExp('[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]'), '');
+  RegExp('[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]'),
+  '',
+);
 
 /// The Tanzil file puts the basmala at the start of ayah 1 of every surah
 /// except 1 and 9, and spells it slightly differently in some surahs (for
@@ -74,12 +78,30 @@ List<JuzInfo> juzsFromMetadataXml(String xml) {
   final re = RegExp(r'<juz\s+index="(\d+)"\s+sura="(\d+)"\s+aya="(\d+)"');
   return [
     for (final m in re.allMatches(xml))
-      JuzInfo(int.parse(m.group(1)!), int.parse(m.group(2)!),
-          int.parse(m.group(3)!))
+      JuzInfo(
+        int.parse(m.group(1)!),
+        int.parse(m.group(2)!),
+        int.parse(m.group(3)!),
+      ),
   ];
 }
 
 /// The juz (1..30) containing a verse: the last juz that starts at or before it.
+/// The last verse of the juz that contains [surah]:[ayah]. A juz often ends in
+/// the middle of a surah, or runs across several surahs.
+(int, int) juzEndOf(
+  List<JuzInfo> juzs,
+  Map<int, int> counts,
+  int surah,
+  int ayah,
+) {
+  final n = juzOf(juzs, surah, ayah);
+  final next = juzs.where((j) => j.number == n + 1).firstOrNull;
+  if (next == null) return (114, counts[114]!);
+  if (next.ayah > 1) return (next.surah, next.ayah - 1);
+  return (next.surah - 1, counts[next.surah - 1]!);
+}
+
 int juzOf(List<JuzInfo> juzs, int surah, int ayah) {
   var found = 1;
   for (final j in juzs) {

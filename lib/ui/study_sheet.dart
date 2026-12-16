@@ -60,7 +60,11 @@ class _StudyBodyState extends State<_StudyBody> {
     final type = AppType(lang);
     final surah = widget.services.surahs[widget.ayah.surah - 1];
     final parts = splitBasmala(widget.ayah, widget.services.basmala);
-    final juz = juzOf(widget.services.juzs, widget.ayah.surah, widget.ayah.ayah);
+    final juz = juzOf(
+      widget.services.juzs,
+      widget.ayah.surah,
+      widget.ayah.ayah,
+    );
     if (_edition == null) {
       // First build only: choose the default book for the app language.
       _edition = editionsFor(lang).first;
@@ -71,64 +75,102 @@ class _StudyBodyState extends State<_StudyBody> {
       height: height,
       child: DefaultTabController(
         length: 2,
-        child: Column(children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(Space.page, Space.s, Space.page, 0),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text(verseRef(context, surah, widget.ayah.ayah),
-                  style: type.editorialTitle(c, size: 26)),
-              Text(l.studyPosition(widget.ayah.ayah, surah.ayat, l.juzLabel(juz)),
-                  style: type.metadata(c)),
-              const SizedBox(height: Space.m),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxHeight: 150),
-                child: SingleChildScrollView(
-                  child: Text(parts.rest,
-                      textDirection: TextDirection.rtl,
-                      textAlign: TextAlign.center,
-                      style: type.quranText(c, 1.0)),
-                ),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                Space.page,
+                Space.s,
+                Space.page,
+                0,
               ),
-            ]),
-          ),
-          const SizedBox(height: Space.s),
-          TabBar(
-            labelColor: c.primary,
-            unselectedLabelColor: c.quiet,
-            indicatorColor: c.accent,
-            tabs: [Tab(text: l.studyTabExplanation), Tab(text: l.studyTabTranslations)],
-          ),
-          Expanded(
-            child: TabBarView(children: [
-              _explanation(context, l, c, type, lang),
-              _translations(context, l, c, type),
-            ]),
-          ),
-        ]),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    verseRef(context, surah, widget.ayah.ayah),
+                    style: type.editorialTitle(c, size: 26),
+                  ),
+                  Text(
+                    l.studyPosition(
+                      widget.ayah.ayah,
+                      surah.ayat,
+                      l.juzLabel(juz),
+                    ),
+                    style: type.metadata(c),
+                  ),
+                  const SizedBox(height: Space.m),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 150),
+                    child: SingleChildScrollView(
+                      child: Text(
+                        parts.rest,
+                        textDirection: TextDirection.rtl,
+                        textAlign: TextAlign.center,
+                        style: type.quranText(c, 1.0),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: Space.s),
+            TabBar(
+              labelColor: c.primary,
+              unselectedLabelColor: c.quiet,
+              indicatorColor: c.accent,
+              tabs: [
+                Tab(text: l.studyTabExplanation),
+                Tab(text: l.studyTabTranslations),
+              ],
+            ),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  _explanation(context, l, c, type, lang),
+                  _translations(context, l, c, type),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _explanation(BuildContext context, AppLocalizations l, AppColors c, AppType type, String lang) {
+  Widget _explanation(
+    BuildContext context,
+    AppLocalizations l,
+    AppColors c,
+    AppType type,
+    String lang,
+  ) {
     final e = _edition!;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(Space.page, Space.m, Space.page, Space.huge),
+      padding: const EdgeInsets.fromLTRB(
+        Space.page,
+        Space.m,
+        Space.page,
+        Space.huge,
+      ),
       children: [
         Text(l.tafsirBooks, style: type.margin(c)),
         const SizedBox(height: Space.s),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: Row(children: [
-            for (final b in editionsFor(lang))
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: Space.s),
-                child: ChoiceChip(
-                  label: Text(lang == 'ar' ? b.nameAr : b.name),
-                  selected: b.slug == e.slug,
-                  onSelected: (_) => _pick(b),
+          child: Row(
+            children: [
+              for (final b in editionsFor(lang))
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: Space.s),
+                  child: ChoiceChip(
+                    label: Text(lang == 'ar' ? b.nameAr : b.name),
+                    selected: b.slug == e.slug,
+                    onSelected: (_) => _pick(b),
+                  ),
                 ),
-              ),
-          ]),
+            ],
+          ),
         ),
         const SizedBox(height: Space.l),
         FutureBuilder<String?>(
@@ -142,38 +184,67 @@ class _StudyBodyState extends State<_StudyBody> {
               );
             }
             if (snap.hasError) {
-              return Text(l.tafsirLoadFailed, style: type.body(c).copyWith(color: c.error));
+              return Text(
+                l.tafsirLoadFailed,
+                style: type.body(c).copyWith(color: c.error),
+              );
             }
             final text = snap.data;
             if (text == null) return Text(l.tafsirNone, style: type.body(c));
             final arabic = e.lang == 'ar';
-            return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Directionality(
-                textDirection: arabic ? TextDirection.rtl : TextDirection.ltr,
-                child: SelectableText(text,
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Directionality(
+                  textDirection: arabic ? TextDirection.rtl : TextDirection.ltr,
+                  child: SelectableText(
+                    text,
                     style: arabic
-                        ? TextStyle(fontFamily: AppType.arabicDisplay, fontSize: 22, height: 2.0, color: c.ink)
-                        : type.reading(c, lang: 'en')),
-              ),
-              const SizedBox(height: Space.l),
-              Text(
-                  l.tafsirSource(isolate(lang == 'ar' ? e.nameAr : e.name), isolate(e.author)),
-                  style: type.margin(c)),
-            ]);
+                        ? TextStyle(
+                            fontFamily: AppType.arabicDisplay,
+                            fontSize: 22,
+                            height: 2.0,
+                            color: c.ink,
+                          )
+                        : type.reading(c, lang: 'en'),
+                  ),
+                ),
+                const SizedBox(height: Space.l),
+                Text(
+                  l.tafsirSource(
+                    isolate(lang == 'ar' ? e.nameAr : e.name),
+                    isolate(e.author),
+                  ),
+                  style: type.margin(c),
+                ),
+              ],
+            );
           },
         ),
       ],
     );
   }
 
-  Widget _translations(BuildContext context, AppLocalizations l, AppColors c, AppType type) {
+  Widget _translations(
+    BuildContext context,
+    AppLocalizations l,
+    AppColors c,
+    AppType type,
+  ) {
     final ayah = widget.ayah;
     return FutureBuilder<List<Translation>>(
-      future: Future.wait([for (final id in bundledTranslationIds) widget.services.translation(id)]),
+      future: Future.wait([
+        for (final id in bundledTranslationIds) widget.services.translation(id),
+      ]),
       builder: (context, snap) {
         final translations = snap.data ?? const <Translation>[];
         return ListView(
-          padding: const EdgeInsets.fromLTRB(Space.page, Space.m, Space.page, Space.huge),
+          padding: const EdgeInsets.fromLTRB(
+            Space.page,
+            Space.m,
+            Space.page,
+            Space.huge,
+          ),
           children: [
             for (final t in translations)
               Padding(
@@ -186,16 +257,24 @@ class _StudyBodyState extends State<_StudyBody> {
                         textDirection: isRtlLanguage(t.meta.id.split('.').first)
                             ? TextDirection.rtl
                             : TextDirection.ltr,
-                        child: Text(t.verses['${ayah.surah}:${ayah.ayah}']!,
-                            style: type.reading(c, lang: t.meta.id.split('.').first)),
+                        child: Text(
+                          t.verses['${ayah.surah}:${ayah.ayah}']!,
+                          style: type.reading(
+                            c,
+                            lang: t.meta.id.split('.').first,
+                          ),
+                        ),
                       ),
                       const SizedBox(height: Space.s),
                       Text(
-                          t.meta.name.trim() == t.meta.translator.trim()
-                              ? l.translationLabel(isolate(t.meta.name.trim()))
-                              : l.translatorBy(isolate(t.meta.name.trim()),
-                                  isolate(t.meta.translator.trim())),
-                          style: type.margin(c)),
+                        t.meta.name.trim() == t.meta.translator.trim()
+                            ? l.translationLabel(isolate(t.meta.name.trim()))
+                            : l.translatorBy(
+                                isolate(t.meta.name.trim()),
+                                isolate(t.meta.translator.trim()),
+                              ),
+                        style: type.margin(c),
+                      ),
                     ],
                   ),
                 ),

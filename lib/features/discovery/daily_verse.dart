@@ -80,8 +80,10 @@ const dailyVerseRefs = <VerseRef>[
 
 /// Same verse all day, a different one tomorrow, cycling through the list.
 VerseRef dailyVerseFor(DateTime day) {
-  final n = DateTime.utc(day.year, day.month, day.day)
-      .difference(DateTime.utc(2000, 1, 1))
-      .inDays;
+  final n = DateTime.utc(
+    day.year,
+    day.month,
+    day.day,
+  ).difference(DateTime.utc(2000, 1, 1)).inDays;
   return dailyVerseRefs[n % dailyVerseRefs.length];
 }

@@ -10,11 +10,11 @@ abstract class CompassSource {
 class DeviceCompass implements CompassSource {
   @override
   Stream<double?>? get headings {
-    final mobile = !kIsWeb &&
+    final mobile =
+        !kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.android ||
             defaultTargetPlatform == TargetPlatform.iOS);
     if (!mobile) return null;
     return FlutterCompass.events?.map((e) => e.heading);
   }
 }
-

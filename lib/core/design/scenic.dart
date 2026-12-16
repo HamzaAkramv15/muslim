@@ -390,16 +390,25 @@ class SurahCartouche extends StatelessWidget {
           child: CustomPaint(
             painter: _CartouchePainter(c.accent),
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: Space.xl, horizontal: Space.xl),
-              child: Stack(children: [
-                SizedBox(width: double.infinity, child: child),
-                if (onTap != null)
-                  PositionedDirectional(
-                    top: 0,
-                    end: 0,
-                    child: Icon(Icons.play_circle_outline, size: 22, color: c.accent),
-                  ),
-              ]),
+              padding: const EdgeInsets.symmetric(
+                vertical: Space.xl,
+                horizontal: Space.xl,
+              ),
+              child: Stack(
+                children: [
+                  SizedBox(width: double.infinity, child: child),
+                  if (onTap != null)
+                    PositionedDirectional(
+                      top: 0,
+                      end: 0,
+                      child: Icon(
+                        Icons.play_circle_outline,
+                        size: 22,
+                        color: c.accent,
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),
@@ -483,7 +492,12 @@ class _CartouchePainter extends CustomPainter {
 /// switching tabs. Calm motion lives in page transitions and in feedback to
 /// the user's own taps.
 class Reveal extends StatelessWidget {
-  const Reveal({super.key, required this.child, this.delay = Duration.zero, this.dy = 0});
+  const Reveal({
+    super.key,
+    required this.child,
+    this.delay = Duration.zero,
+    this.dy = 0,
+  });
   final Widget child;
   final Duration delay;
   final double dy;
@@ -502,7 +516,6 @@ class _SettleZoom extends StatelessWidget {
   Widget build(BuildContext context) => child;
 }
 
-
 /// The owner's lantern and crescent artwork (assets/images/season), shown
 /// next to the Ramadan greeting only.
 class RamadanMark extends StatelessWidget {
@@ -511,12 +524,21 @@ class RamadanMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Image.asset('assets/images/season/lantern.png',
-              height: height, filterQuality: FilterQuality.medium),
-          SizedBox(width: height * 0.12),
-          Image.asset('assets/images/season/crescent.png',
-              height: height * 0.9, filterQuality: FilterQuality.medium),
-        ]),
-      );
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Image.asset(
+          'assets/images/season/lantern.png',
+          height: height,
+          filterQuality: FilterQuality.medium,
+        ),
+        SizedBox(width: height * 0.12),
+        Image.asset(
+          'assets/images/season/crescent.png',
+          height: height * 0.9,
+          filterQuality: FilterQuality.medium,
+        ),
+      ],
+    ),
+  );
 }

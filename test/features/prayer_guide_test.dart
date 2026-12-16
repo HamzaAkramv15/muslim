@@ -26,11 +26,32 @@ void main() {
 
   test('key facts are backed by the right hadith text', () {
     final fajr = guides['fajr']!;
-    expect(fajr.sunnah.any((h) => h.english.contains('better than this world')), isTrue);
-    expect(fajr.recited.any((h) => h.english.contains('unbelievers') && h.english.contains('Allah is one')), isTrue);
-    expect(guides['maghrib']!.recited.any((h) => h.english.contains('at-Tur')), isTrue);
-    expect(guides['isha']!.recited.any((h) => h.english.contains('Fig and the Olive')), isTrue);
-    expect(guides['asr']!.sunnah.any((h) => h.english.contains('four')), isTrue);
+    expect(
+      fajr.sunnah.any((h) => h.english.contains('better than this world')),
+      isTrue,
+    );
+    expect(
+      fajr.recited.any(
+        (h) =>
+            h.english.contains('unbelievers') &&
+            h.english.contains('Allah is one'),
+      ),
+      isTrue,
+    );
+    expect(
+      guides['maghrib']!.recited.any((h) => h.english.contains('at-Tur')),
+      isTrue,
+    );
+    expect(
+      guides['isha']!.recited.any(
+        (h) => h.english.contains('Fig and the Olive'),
+      ),
+      isTrue,
+    );
+    expect(
+      guides['asr']!.sunnah.any((h) => h.english.contains('four')),
+      isTrue,
+    );
   });
 
   test('gradings carry the name of the authority', () {
@@ -40,8 +61,13 @@ void main() {
   });
 
   test('a changed file is refused', () {
-    expect(() => parsePrayerGuides(raw.replaceFirst('fajr', 'fajx'), expectedSha256: sha),
-        throwsA(isA<HadithDataError>()));
+    expect(
+      () => parsePrayerGuides(
+        raw.replaceFirst('fajr', 'fajx'),
+        expectedSha256: sha,
+      ),
+      throwsA(isA<HadithDataError>()),
+    );
   });
 
   test('every point has a plain statement in English and Arabic, then its hadith', () {
@@ -50,7 +76,11 @@ void main() {
       final g = guides[p]!;
       for (final h in [...g.sunnah, ...g.recited, ...g.reminders, ...g.after]) {
         expect(h.claimEn.length, greaterThan(15), reason: '$p ${h.number}');
-        expect(arabic.hasMatch(h.claimAr), isTrue, reason: '$p ${h.number} Arabic statement');
+        expect(
+          arabic.hasMatch(h.claimAr),
+          isTrue,
+          reason: '$p ${h.number} Arabic statement',
+        );
         // The English statement must not say more than the hadith: any digit it
         // mentions has to appear in the hadith text or be a surah number.
       }

@@ -9,8 +9,17 @@ import 'package:flutter/services.dart' show AssetBundle;
 enum ReciterMode { verseByVerse, surahOnly }
 
 class Reciter {
-  const Reciter(this.id, this.englishName, this.mode, this.bitrate,
-      {this.server, this.arabicName, this.recitation, this.surahs, this.timingId});
+  const Reciter(
+    this.id,
+    this.englishName,
+    this.mode,
+    this.bitrate, {
+    this.server,
+    this.arabicName,
+    this.recitation,
+    this.surahs,
+    this.timingId,
+  });
 
   /// alquran.cloud edition identifier, or `mq.<id>` for mp3quran.net.
   final String id;
@@ -37,7 +46,8 @@ class Reciter {
 
   bool hasSurah(int surah) => surahs == null || surahs!.contains(surah);
 
-  String get sourceId => server == null ? 'alquran-cloud-audio' : 'mp3quran-audio';
+  String get sourceId =>
+      server == null ? 'alquran-cloud-audio' : 'mp3quran-audio';
 
   /// Only verse-by-verse files let us highlight the verse being recited
   /// without separate timing data.
@@ -46,28 +56,146 @@ class Reciter {
 
 /// Arabic names on the built-in reciters are the builder's, unreviewed.
 const reciters = <Reciter>[
-  Reciter('ar.alafasy', 'Mishary Alafasy', ReciterMode.verseByVerse, 128, arabicName: 'مشاري راشد العفاسي'),
-  Reciter('ar.abdurrahmaansudais', 'Abdurrahmaan As-Sudais',
-      ReciterMode.verseByVerse, 192, arabicName: 'عبد الرحمن السديس'),
-  Reciter('ar.saoodshuraym', 'Saood bin Ibraaheem Ash-Shuraym',
-      ReciterMode.verseByVerse, 64, arabicName: 'سعود الشريم'),
-  Reciter('ar.husary', 'Husary', ReciterMode.verseByVerse, 128, arabicName: 'محمود خليل الحصري'),
-  Reciter('ar.husarymujawwad', 'Husary (Mujawwad)', ReciterMode.verseByVerse, 128, arabicName: 'محمود خليل الحصري (المجوّد)'),
-  Reciter('ar.mahermuaiqly', 'Maher Al Muaiqly', ReciterMode.verseByVerse, 128, arabicName: 'ماهر المعيقلي'),
-  Reciter('ar.hudhaify', 'Hudhaify', ReciterMode.verseByVerse, 128, arabicName: 'علي الحذيفي'),
-  Reciter('ar.shaatree', 'Abu Bakr Ash-Shaatree', ReciterMode.verseByVerse, 128, arabicName: 'أبو بكر الشاطري'),
-  Reciter('ar.ahmedajamy', 'Ahmed ibn Ali al-Ajamy', ReciterMode.verseByVerse, 128, arabicName: 'أحمد بن علي العجمي'),
-  Reciter('ar.hanirifai', 'Hani Rifai', ReciterMode.verseByVerse, 192, arabicName: 'هاني الرفاعي'),
-  Reciter('ar.abdullahbasfar', 'Abdullah Basfar', ReciterMode.verseByVerse, 192, arabicName: 'عبد الله بصفر'),
-  Reciter('ar.aymanswoaid', 'Ayman Sowaid', ReciterMode.verseByVerse, 64, arabicName: 'أيمن سويد'),
-  Reciter('ar.muhammadayyoub', 'Muhammad Ayyoub', ReciterMode.verseByVerse, 128, arabicName: 'محمد أيوب'),
-  Reciter('ar.muhammadjibreel', 'Muhammad Jibreel', ReciterMode.verseByVerse, 128, arabicName: 'محمد جبريل'),
-  Reciter('ar.abdulsamad', 'Abdul Samad', ReciterMode.verseByVerse, 64, arabicName: 'عبد الباسط عبد الصمد'),
-  Reciter('ar.abdulbasitmurattal', 'Abdul Basit', ReciterMode.verseByVerse, 192, arabicName: 'عبد الباسط عبد الصمد (مرتّل)'),
-  Reciter('ar.minshawi', 'Minshawi', ReciterMode.verseByVerse, 128, arabicName: 'محمد صديق المنشاوي'),
-  Reciter('ar.yasseraldossari', 'Yasser ad-Dossari', ReciterMode.surahOnly, 128, arabicName: 'ياسر الدوسري'),
-  Reciter('ar.adilkalbani', 'Adil al-Kalbani', ReciterMode.surahOnly, 128, arabicName: 'عادل الكلباني'),
-  Reciter('ar.mohamedtablawi', 'Mohamed at-Tablawi', ReciterMode.surahOnly, 128, arabicName: 'محمد الطبلاوي'),
+  Reciter(
+    'ar.alafasy',
+    'Mishary Alafasy',
+    ReciterMode.verseByVerse,
+    128,
+    arabicName: 'مشاري راشد العفاسي',
+  ),
+  Reciter(
+    'ar.abdurrahmaansudais',
+    'Abdurrahmaan As-Sudais',
+    ReciterMode.verseByVerse,
+    192,
+    arabicName: 'عبد الرحمن السديس',
+  ),
+  Reciter(
+    'ar.saoodshuraym',
+    'Saood bin Ibraaheem Ash-Shuraym',
+    ReciterMode.verseByVerse,
+    64,
+    arabicName: 'سعود الشريم',
+  ),
+  Reciter(
+    'ar.husary',
+    'Husary',
+    ReciterMode.verseByVerse,
+    128,
+    arabicName: 'محمود خليل الحصري',
+  ),
+  Reciter(
+    'ar.husarymujawwad',
+    'Husary (Mujawwad)',
+    ReciterMode.verseByVerse,
+    128,
+    arabicName: 'محمود خليل الحصري (المجوّد)',
+  ),
+  Reciter(
+    'ar.mahermuaiqly',
+    'Maher Al Muaiqly',
+    ReciterMode.verseByVerse,
+    128,
+    arabicName: 'ماهر المعيقلي',
+  ),
+  Reciter(
+    'ar.hudhaify',
+    'Hudhaify',
+    ReciterMode.verseByVerse,
+    128,
+    arabicName: 'علي الحذيفي',
+  ),
+  Reciter(
+    'ar.shaatree',
+    'Abu Bakr Ash-Shaatree',
+    ReciterMode.verseByVerse,
+    128,
+    arabicName: 'أبو بكر الشاطري',
+  ),
+  Reciter(
+    'ar.ahmedajamy',
+    'Ahmed ibn Ali al-Ajamy',
+    ReciterMode.verseByVerse,
+    128,
+    arabicName: 'أحمد بن علي العجمي',
+  ),
+  Reciter(
+    'ar.hanirifai',
+    'Hani Rifai',
+    ReciterMode.verseByVerse,
+    192,
+    arabicName: 'هاني الرفاعي',
+  ),
+  Reciter(
+    'ar.abdullahbasfar',
+    'Abdullah Basfar',
+    ReciterMode.verseByVerse,
+    192,
+    arabicName: 'عبد الله بصفر',
+  ),
+  Reciter(
+    'ar.aymanswoaid',
+    'Ayman Sowaid',
+    ReciterMode.verseByVerse,
+    64,
+    arabicName: 'أيمن سويد',
+  ),
+  Reciter(
+    'ar.muhammadayyoub',
+    'Muhammad Ayyoub',
+    ReciterMode.verseByVerse,
+    128,
+    arabicName: 'محمد أيوب',
+  ),
+  Reciter(
+    'ar.muhammadjibreel',
+    'Muhammad Jibreel',
+    ReciterMode.verseByVerse,
+    128,
+    arabicName: 'محمد جبريل',
+  ),
+  Reciter(
+    'ar.abdulsamad',
+    'Abdul Samad',
+    ReciterMode.verseByVerse,
+    64,
+    arabicName: 'عبد الباسط عبد الصمد',
+  ),
+  Reciter(
+    'ar.abdulbasitmurattal',
+    'Abdul Basit',
+    ReciterMode.verseByVerse,
+    192,
+    arabicName: 'عبد الباسط عبد الصمد (مرتّل)',
+  ),
+  Reciter(
+    'ar.minshawi',
+    'Minshawi',
+    ReciterMode.verseByVerse,
+    128,
+    arabicName: 'محمد صديق المنشاوي',
+  ),
+  Reciter(
+    'ar.yasseraldossari',
+    'Yasser ad-Dossari',
+    ReciterMode.surahOnly,
+    128,
+    arabicName: 'ياسر الدوسري',
+  ),
+  Reciter(
+    'ar.adilkalbani',
+    'Adil al-Kalbani',
+    ReciterMode.surahOnly,
+    128,
+    arabicName: 'عادل الكلباني',
+  ),
+  Reciter(
+    'ar.mohamedtablawi',
+    'Mohamed at-Tablawi',
+    ReciterMode.surahOnly,
+    128,
+    arabicName: 'محمد الطبلاوي',
+  ),
 ];
 
 /// 1-based position of an ayah in the whole Quran (1..6236), computed from the
@@ -102,17 +230,21 @@ List<Reciter> parseReciterCatalogue(String json) {
     if (server == null || !server.startsWith('https://')) continue;
     final surahs = (e['surahs'] as List?)?.cast<int>();
     final rec = (e['recitation'] as String?) ?? '';
-    out.add(Reciter(
-      e['id'] as String,
-      (e['reciter'] as String).replaceAll(RegExp(r'\s+'), ' '),
-      ReciterMode.surahOnly,
-      0,
-      server: server.endsWith('/') ? server : '$server/',
-      arabicName: (e['reciterAr'] as String?)?.isEmpty ?? true ? null : e['reciterAr'] as String,
-      recitation: rec.isEmpty ? null : rec,
-      surahs: surahs == null ? null : Set.unmodifiable(surahs),
-      timingId: e['timingId'] as int?,
-    ));
+    out.add(
+      Reciter(
+        e['id'] as String,
+        (e['reciter'] as String).replaceAll(RegExp(r'\s+'), ' '),
+        ReciterMode.surahOnly,
+        0,
+        server: server.endsWith('/') ? server : '$server/',
+        arabicName: (e['reciterAr'] as String?)?.isEmpty ?? true
+            ? null
+            : e['reciterAr'] as String,
+        recitation: rec.isEmpty ? null : rec,
+        surahs: surahs == null ? null : Set.unmodifiable(surahs),
+        timingId: e['timingId'] as int?,
+      ),
+    );
   }
   return out;
 }
@@ -124,7 +256,8 @@ Uri ayahUrl(Reciter r, Map<int, int> counts, int surah, int ayah) {
     throw StateError('${r.englishName} has surah files only');
   }
   return Uri.parse(
-      '$_cdn/audio/${r.bitrate}/${r.id}/${globalAyahNumber(counts, surah, ayah)}.mp3');
+    '$_cdn/audio/${r.bitrate}/${r.id}/${globalAyahNumber(counts, surah, ayah)}.mp3',
+  );
 }
 
 Uri surahUrl(Reciter r, int surah) {
@@ -138,7 +271,6 @@ Uri surahUrl(Reciter r, int surah) {
   return Uri.parse('$_cdn/audio-surah/${r.bitrate}/${r.id}/$surah.mp3');
 }
 
-
 String _nameKey(String s) =>
     s.toLowerCase().replaceAll(RegExp(r"[\s\-'’`.()]|\b(al|el|ad|as)\b"), '');
 
@@ -149,7 +281,8 @@ List<Reciter> alternativesFor(Reciter r, int surah, {int limit = 5}) {
   final key = _nameKey(r.englishName);
   final out = <Reciter>[];
   bool add(Reciter c) {
-    if (c.id == r.id || !c.hasSurah(surah) || out.any((o) => o.id == c.id)) return false;
+    if (c.id == r.id || !c.hasSurah(surah) || out.any((o) => o.id == c.id))
+      return false;
     out.add(c);
     return true;
   }

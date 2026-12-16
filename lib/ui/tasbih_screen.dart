@@ -63,14 +63,17 @@ class _TasbihScreenState extends State<TasbihScreen> {
               padding: const EdgeInsets.only(bottom: Space.huge),
               children: [
                 PageHeader(
-                    title: l.tasbihTitle,
-                    back: true,
-                    image: 'assets/images/scenes/night_arch_crescent.webp'),
+                  title: l.tasbihTitle,
+                  back: true,
+                  image: 'assets/images/scenes/night_arch_crescent.webp',
+                ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Space.page),
-                  child: Text(l.tasbihHint,
-                      textAlign: TextAlign.center,
-                      style: t.bodyMedium!.copyWith(color: c.quiet)),
+                  child: Text(
+                    l.tasbihHint,
+                    textAlign: TextAlign.center,
+                    style: t.bodyMedium!.copyWith(color: c.quiet),
+                  ),
                 ),
                 const SizedBox(height: Space.xl),
                 Center(
@@ -84,27 +87,36 @@ class _TasbihScreenState extends State<TasbihScreen> {
                         height: 270,
                         child: TweenAnimationBuilder<double>(
                           tween: Tween(end: counter.progress),
-                          duration: motion(context, const Duration(milliseconds: 260)),
+                          duration: motion(
+                            context,
+                            const Duration(milliseconds: 260),
+                          ),
                           curve: Curves.easeOutCubic,
                           builder: (_, p, __) => CustomPaint(
                             painter: _RingPainter(
-                                progress: p,
-                                done: counter.reached,
-                                gold: c.accent,
-                                green: c.primary,
-                                track: c.line,
-                                face: c.surface),
+                              progress: p,
+                              done: counter.reached,
+                              gold: c.accent,
+                              green: c.primary,
+                              track: c.line,
+                              face: c.surface,
+                            ),
                             child: Center(
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Text(nf.format(counter.count),
-                                      style: AppType('en')
-                                          .editorialTitle(c, size: 76)),
+                                  Text(
+                                    nf.format(counter.count),
+                                    style: AppType('en')
+                                        .editorialTitle(c, size: 76),
+                                  ),
                                   if (counter.target > 0)
-                                    Text(l.tasbihOf(counter.target),
-                                        style: t.labelLarge!
-                                            .copyWith(color: c.quiet)),
+                                    Text(
+                                      l.tasbihOf(counter.target),
+                                      style: t.labelLarge!.copyWith(
+                                        color: c.quiet,
+                                      ),
+                                    ),
                                 ],
                               ),
                             ),
@@ -121,8 +133,10 @@ class _TasbihScreenState extends State<TasbihScreen> {
                     child: AnimatedOpacity(
                       opacity: counter.reached ? 1 : 0,
                       duration: motion(context),
-                      child: Text(l.tasbihReached,
-                          style: t.titleMedium!.copyWith(color: c.accentText)),
+                      child: Text(
+                        l.tasbihReached,
+                        style: t.titleMedium!.copyWith(color: c.accentText),
+                      ),
                     ),
                   ),
                 ),
@@ -135,17 +149,21 @@ class _TasbihScreenState extends State<TasbihScreen> {
                       children: [
                         Text(l.tasbihTarget, style: t.titleSmall),
                         const SizedBox(height: Space.s),
-                        Wrap(spacing: Space.s, runSpacing: Space.s, children: [
-                          for (final v in [...TasbihCounter.presets, 0])
-                            ChoiceChip(
-                              label: Text(v == 0 ? l.tasbihNoTarget : '$v'),
-                              selected: counter.target == v,
-                              onSelected: (_) async {
-                                await counter.setTarget(v);
-                                if (mounted) setState(() {});
-                              },
-                            ),
-                        ]),
+                        Wrap(
+                          spacing: Space.s,
+                          runSpacing: Space.s,
+                          children: [
+                            for (final v in [...TasbihCounter.presets, 0])
+                              ChoiceChip(
+                                label: Text(v == 0 ? l.tasbihNoTarget : '$v'),
+                                selected: counter.target == v,
+                                onSelected: (_) async {
+                                  await counter.setTarget(v);
+                                  if (mounted) setState(() {});
+                                },
+                              ),
+                          ],
+                        ),
                       ],
                     ),
                   ),
@@ -168,13 +186,14 @@ class _TasbihScreenState extends State<TasbihScreen> {
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter(
-      {required this.progress,
-      required this.done,
-      required this.gold,
-      required this.green,
-      required this.track,
-      required this.face});
+  _RingPainter({
+    required this.progress,
+    required this.done,
+    required this.gold,
+    required this.green,
+    required this.track,
+    required this.face,
+  });
   final double progress;
   final bool done;
   final Color gold, green, track, face;
@@ -185,20 +204,26 @@ class _RingPainter extends CustomPainter {
     final r = size.width / 2 - 10;
     canvas.drawCircle(c, r - 14, Paint()..color = face);
     canvas.drawCircle(
-        c,
-        r - 14,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1
-          ..color = gold.withValues(alpha: 0.5));
+      c,
+      r - 14,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = gold.withValues(alpha: 0.5),
+    );
     final ring = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 10
       ..strokeCap = StrokeCap.round;
     canvas.drawCircle(c, r, ring..color = track);
     if (progress > 0) {
-      canvas.drawArc(Rect.fromCircle(center: c, radius: r), -math.pi / 2,
-          2 * math.pi * progress, false, ring..color = done ? green : gold);
+      canvas.drawArc(
+        Rect.fromCircle(center: c, radius: r),
+        -math.pi / 2,
+        2 * math.pi * progress,
+        false,
+        ring..color = done ? green : gold,
+      );
     }
     // Small star at the top of the ring.
     final top = c + Offset(0, -r);

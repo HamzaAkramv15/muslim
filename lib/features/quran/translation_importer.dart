@@ -34,7 +34,9 @@ Translation importTranslation({
 }) {
   final verses = <String, String>{};
   final meta = <String, String>{};
-  final metaRe = RegExp(r'^#\s+(Name|Translator|Language|ID|Last Update|Source):\s*(.*)$');
+  final metaRe = RegExp(
+    r'^#\s+(Name|Translator|Language|ID|Last Update|Source):\s*(.*)$',
+  );
   for (final line in text.split('\n')) {
     final m = metaRe.firstMatch(line);
     if (m != null) {

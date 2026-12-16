@@ -1,4 +1,5 @@
-import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
 
 import 'paper.dart';
@@ -11,8 +12,10 @@ export 'tokens.dart';
 export 'typography.dart';
 
 /// Single place where the app's look is assembled from tokens.
-ThemeData buildTheme(
-    {required Brightness brightness, required String languageCode}) {
+ThemeData buildTheme({
+  required Brightness brightness,
+  required String languageCode,
+}) {
   final c = brightness == Brightness.dark ? AppColors.dark : AppColors.light;
   final type = AppType(languageCode);
   final text = type.textTheme(c);
@@ -40,14 +43,20 @@ ThemeData buildTheme(
     fontFamily: AppType.ui,
     fontFamilyFallback: type.fallback,
     splashFactory: InkRipple.splashFactory,
-    pageTransitionsTheme: const PageTransitionsTheme(builders: {
-      TargetPlatform.android: CalmPageTransitions(),
-      TargetPlatform.iOS: PaperPageTransitions(CupertinoPageTransitionsBuilder()),
-      TargetPlatform.macOS: PaperPageTransitions(CupertinoPageTransitionsBuilder()),
-      TargetPlatform.linux: CalmPageTransitions(),
-      TargetPlatform.windows: CalmPageTransitions(),
-      TargetPlatform.fuchsia: CalmPageTransitions(),
-    }),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: CalmPageTransitions(),
+        TargetPlatform.iOS: PaperPageTransitions(
+          CupertinoPageTransitionsBuilder(),
+        ),
+        TargetPlatform.macOS: PaperPageTransitions(
+          CupertinoPageTransitionsBuilder(),
+        ),
+        TargetPlatform.linux: CalmPageTransitions(),
+        TargetPlatform.windows: CalmPageTransitions(),
+        TargetPlatform.fuchsia: CalmPageTransitions(),
+      },
+    ),
     dividerColor: c.line,
     dividerTheme: DividerThemeData(color: c.line, thickness: 1, space: 1),
     appBarTheme: AppBarThemeData(
@@ -57,7 +66,9 @@ ThemeData buildTheme(
       scrolledUnderElevation: 0,
       centerTitle: false,
       titleTextStyle: type.title(c),
-      shape: Border(bottom: BorderSide(color: c.accent.withValues(alpha: 0.45))),
+      shape: Border(
+        bottom: BorderSide(color: c.accent.withValues(alpha: 0.45)),
+      ),
     ),
     navigationBarTheme: NavigationBarThemeData(
       height: 68,
@@ -65,56 +76,73 @@ ThemeData buildTheme(
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       indicatorColor: c.mist,
-      labelTextStyle: WidgetStateProperty.resolveWith((s) => type
-          .caption(c)
-          .copyWith(
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (s) => type
+            .caption(c)
+            .copyWith(
               color: s.contains(WidgetState.selected) ? c.primary : c.quiet,
               fontWeight: s.contains(WidgetState.selected)
                   ? FontWeight.w600
-                  : FontWeight.w400)),
-      iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(
-          size: 24, color: s.contains(WidgetState.selected) ? c.primary : c.quiet)),
+                  : FontWeight.w400,
+            ),
+      ),
+      iconTheme: WidgetStateProperty.resolveWith(
+        (s) => IconThemeData(
+          size: 24,
+          color: s.contains(WidgetState.selected) ? c.primary : c.quiet,
+        ),
+      ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: c.surface,
       surfaceTintColor: Colors.transparent,
       showDragHandle: false,
       shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.panel))),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.panel)),
+      ),
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: c.surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.card)),
+        borderRadius: BorderRadius.circular(Radii.card),
+      ),
     ),
     inputDecorationTheme: InputDecorationThemeData(
       filled: true,
       fillColor: c.mist,
       hintStyle: type.body(c).copyWith(color: c.quiet),
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m),
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: Space.l,
+        vertical: Space.m,
+      ),
       border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(Radii.field),
-          borderSide: BorderSide.none),
+        borderRadius: BorderRadius.circular(Radii.field),
+        borderSide: BorderSide.none,
+      ),
       focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(Radii.field),
-          borderSide: BorderSide(color: c.primary, width: 1.5)),
+        borderRadius: BorderRadius.circular(Radii.field),
+        borderSide: BorderSide(color: c.primary, width: 1.5),
+      ),
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? c.onPrimary : c.quiet),
-      trackColor: WidgetStateProperty.resolveWith((s) =>
-          s.contains(WidgetState.selected) ? c.primary : c.mist),
+        (s) => s.contains(WidgetState.selected) ? c.onPrimary : c.quiet,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? c.primary : c.mist,
+      ),
       trackOutlineColor: WidgetStateProperty.all(c.line),
     ),
     sliderTheme: SliderThemeData(
-        activeTrackColor: c.primary,
-        inactiveTrackColor: c.line,
-        thumbColor: c.primary),
+      activeTrackColor: c.primary,
+      inactiveTrackColor: c.line,
+      thumbColor: c.primary,
+    ),
     checkboxTheme: CheckboxThemeData(
       fillColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? c.primary : null),
+        (s) => s.contains(WidgetState.selected) ? c.primary : null,
+      ),
       checkColor: WidgetStateProperty.all(c.onPrimary),
       side: BorderSide(color: c.quiet, width: 1.5),
     ),
@@ -126,7 +154,8 @@ ThemeData buildTheme(
         padding: const EdgeInsets.symmetric(horizontal: Space.xl),
         textStyle: type.label(c),
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(Radii.pill)),
+          borderRadius: BorderRadius.circular(Radii.pill),
+        ),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
@@ -138,14 +167,17 @@ ThemeData buildTheme(
     ),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(
-          foregroundColor: c.ink, minimumSize: const Size(48, 48)),
+        foregroundColor: c.ink,
+        minimumSize: const Size(48, 48),
+      ),
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: c.ink,
       contentTextStyle: type.body(c).copyWith(color: c.background),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.field)),
+        borderRadius: BorderRadius.circular(Radii.field),
+      ),
     ),
     extensions: [c],
   );

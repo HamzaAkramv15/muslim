@@ -53,9 +53,8 @@ class Settings {
   final String themeMode;
 
   /// (surah, ayah) where the user last read or played, if any.
-  (int, int)? get lastRead => lastReadSurah == null
-      ? null
-      : (lastReadSurah!, lastReadAyah ?? 1);
+  (int, int)? get lastRead =>
+      lastReadSurah == null ? null : (lastReadSurah!, lastReadAyah ?? 1);
 
   CalculationMethod? get method => methodId == null
       ? null
@@ -63,21 +62,21 @@ class Settings {
 
   /// copyWith cannot clear a value; language follow-device needs null.
   Settings _withLanguages(String? menu, String? content) => Settings(
-        localeCode: menu,
-        contentLocaleCode: content,
-        methodId: methodId,
-        asr: asr,
-        place: place,
-        translationIds: translationIds,
-        alerts: alerts,
-        arabicFontScale: arabicFontScale,
-        reciterId: reciterId,
-        lastReadSurah: lastReadSurah,
-        lastReadAyah: lastReadAyah,
-        ramadan: ramadan,
-        showTranslations: showTranslations,
-        themeMode: themeMode,
-      );
+    localeCode: menu,
+    contentLocaleCode: content,
+    methodId: methodId,
+    asr: asr,
+    place: place,
+    translationIds: translationIds,
+    alerts: alerts,
+    arabicFontScale: arabicFontScale,
+    reciterId: reciterId,
+    lastReadSurah: lastReadSurah,
+    lastReadAyah: lastReadAyah,
+    ramadan: ramadan,
+    showTranslations: showTranslations,
+    themeMode: themeMode,
+  );
 
   Settings withLocale(String? code) => _withLanguages(code, contentLocaleCode);
   Settings withContentLocale(String? code) => _withLanguages(localeCode, code);
@@ -97,55 +96,54 @@ class Settings {
     bool? ramadan,
     bool? showTranslations,
     String? themeMode,
-  }) =>
-      Settings(
-        localeCode: localeCode ?? this.localeCode,
-        contentLocaleCode: contentLocaleCode ?? this.contentLocaleCode,
-        methodId: methodId ?? this.methodId,
-        asr: asr ?? this.asr,
-        place: place ?? this.place,
-        translationIds: translationIds ?? this.translationIds,
-        alerts: alerts ?? this.alerts,
-        arabicFontScale: arabicFontScale ?? this.arabicFontScale,
-        reciterId: reciterId ?? this.reciterId,
-        lastReadSurah: lastReadSurah ?? this.lastReadSurah,
-        lastReadAyah: lastReadAyah ?? this.lastReadAyah,
-        ramadan: ramadan ?? this.ramadan,
-        showTranslations: showTranslations ?? this.showTranslations,
-        themeMode: themeMode ?? this.themeMode,
-      );
+  }) => Settings(
+    localeCode: localeCode ?? this.localeCode,
+    contentLocaleCode: contentLocaleCode ?? this.contentLocaleCode,
+    methodId: methodId ?? this.methodId,
+    asr: asr ?? this.asr,
+    place: place ?? this.place,
+    translationIds: translationIds ?? this.translationIds,
+    alerts: alerts ?? this.alerts,
+    arabicFontScale: arabicFontScale ?? this.arabicFontScale,
+    reciterId: reciterId ?? this.reciterId,
+    lastReadSurah: lastReadSurah ?? this.lastReadSurah,
+    lastReadAyah: lastReadAyah ?? this.lastReadAyah,
+    ramadan: ramadan ?? this.ramadan,
+    showTranslations: showTranslations ?? this.showTranslations,
+    themeMode: themeMode ?? this.themeMode,
+  );
 
   Map<String, Object?> toJson() => {
-        'localeCode': localeCode,
-        'contentLocaleCode': contentLocaleCode,
-        'methodId': methodId,
-        'asr': asr.name,
-        'place': place == null
-            ? null
-            : {
-                'name': place!.name,
-                'lat': place!.latitude,
-                'lon': place!.longitude,
-                'tz': place!.timeZone,
-              },
-        'translationIds': translationIds,
-        'alerts': {
-          for (final e in alerts.entries)
-            e.key.name: {
-              'enabled': e.value.enabled,
-              'style': e.value.style.name,
-              'reminder': e.value.reminderMinutes,
-              'fiveTick': e.value.fiveTick,
-            }
+    'localeCode': localeCode,
+    'contentLocaleCode': contentLocaleCode,
+    'methodId': methodId,
+    'asr': asr.name,
+    'place': place == null
+        ? null
+        : {
+            'name': place!.name,
+            'lat': place!.latitude,
+            'lon': place!.longitude,
+            'tz': place!.timeZone,
+          },
+    'translationIds': translationIds,
+    'alerts': {
+      for (final e in alerts.entries)
+        e.key.name: {
+          'enabled': e.value.enabled,
+          'style': e.value.style.name,
+          'reminder': e.value.reminderMinutes,
+          'fiveTick': e.value.fiveTick,
         },
-        'arabicFontScale': arabicFontScale,
-        'reciterId': reciterId,
-        'lastReadSurah': lastReadSurah,
-        'lastReadAyah': lastReadAyah,
-        'ramadan': ramadan,
-        'showTranslations': showTranslations,
-        'themeMode': themeMode,
-      };
+    },
+    'arabicFontScale': arabicFontScale,
+    'reciterId': reciterId,
+    'lastReadSurah': lastReadSurah,
+    'lastReadAyah': lastReadAyah,
+    'ramadan': ramadan,
+    'showTranslations': showTranslations,
+    'themeMode': themeMode,
+  };
 
   static Settings fromJson(Map<String, Object?> j) {
     final methodId = j['methodId'] as String?;
@@ -160,17 +158,19 @@ class Settings {
           .firstOrNull;
       if (prayer != null && style != null) {
         alerts[prayer] = AlertSetting(
-            enabled: m['enabled'] == true,
-            style: style,
-            reminderMinutes: m['reminder'] as int?,
-            fiveTick: m['fiveTick'] == true);
+          enabled: m['enabled'] == true,
+          style: style,
+          reminderMinutes: m['reminder'] as int?,
+          fiveTick: m['fiveTick'] == true,
+        );
       }
     });
     return Settings(
       localeCode: j['localeCode'] as String?,
       contentLocaleCode: j['contentLocaleCode'] as String?,
       methodId: known ? methodId : null,
-      asr: AsrMethod.values.where((e) => e.name == j['asr']).firstOrNull ??
+      asr:
+          AsrMethod.values.where((e) => e.name == j['asr']).firstOrNull ??
           AsrMethod.standard,
       place: p == null
           ? null
@@ -178,7 +178,8 @@ class Settings {
               name: p['name'] as String,
               latitude: (p['lat'] as num).toDouble(),
               longitude: (p['lon'] as num).toDouble(),
-              timeZone: p['tz'] as String),
+              timeZone: p['tz'] as String,
+            ),
       translationIds:
           (j['translationIds'] as List?)?.cast<String>() ?? const ['en.sahih'],
       alerts: alerts,
@@ -188,7 +189,9 @@ class Settings {
       lastReadAyah: j['lastReadAyah'] as int?,
       ramadan: j['ramadan'] == true,
       showTranslations: j['showTranslations'] != false,
-      themeMode: const {'light', 'dark'}.contains(j['themeMode']) ? j['themeMode'] as String : 'system',
+      themeMode: const {'light', 'dark'}.contains(j['themeMode'])
+          ? j['themeMode'] as String
+          : 'system',
     );
   }
 }

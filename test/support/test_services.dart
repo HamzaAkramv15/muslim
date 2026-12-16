@@ -32,14 +32,20 @@ class FakeScheduler implements AlertScheduler {
     if (grantsOnRequest) enabled = true;
     return enabled;
   }
+
   @override
-  Future<SchedulingReport> replaceAll(List<PlannedAlert> plan,
-      {required String Function(PlannedAlert) title,
-      required String Function(PlannedAlert) body}) async {
+  Future<SchedulingReport> replaceAll(
+    List<PlannedAlert> plan, {
+    required String Function(PlannedAlert) title,
+    required String Function(PlannedAlert) body,
+  }) async {
     last = plan;
     calls++;
     return SchedulingReport(
-        scheduled: plan.length, exact: true, supported: true);
+      scheduled: plan.length,
+      exact: true,
+      supported: true,
+    );
   }
 }
 
@@ -49,10 +55,11 @@ class NoCompass implements CompassSource {
 }
 
 const ankaraPlace = Place(
-    name: 'Ankara',
-    latitude: 39.93,
-    longitude: 32.86,
-    timeZone: 'Europe/Istanbul');
+  name: 'Ankara',
+  latitude: 39.93,
+  longitude: 32.86,
+  timeZone: 'Europe/Istanbul',
+);
 
 /// Real bundled data, in-memory database, fake scheduler, fixed clock.
 Future<AppServices> testServices({
@@ -103,7 +110,9 @@ Future<void> loadFonts() async {
     'assets/fonts/ibmplexsansarabic_IBMPlexSansArabic-Medium.ttf',
     'assets/fonts/ibmplexsansarabic_IBMPlexSansArabic-SemiBold.ttf',
   ]);
-  final icons = File('/home/h/development/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  final icons = File(
+    '/home/h/development/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  );
   if (icons.existsSync()) {
     final l = FontLoader('MaterialIcons')
       ..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));

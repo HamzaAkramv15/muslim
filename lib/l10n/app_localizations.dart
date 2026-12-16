@@ -926,6 +926,12 @@ abstract class AppLocalizations {
   /// **'This reciter has not recorded this surah. Choose another reciter in Settings.'**
   String get reciterNoSurah;
 
+  /// No description provided for @audioToEndOfJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Play from this verse to the end of juz {n}'**
+  String audioToEndOfJuz(int n);
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

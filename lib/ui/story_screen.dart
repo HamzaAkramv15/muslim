@@ -156,13 +156,18 @@ class _StoryScreenState extends State<StoryScreen> {
         children: [
           Positioned.fill(
             child: ExcludeSemantics(
-              child: Image.asset('assets/images/scenes/desert_city_dusk.webp',
-                  fit: BoxFit.cover, alignment: const Alignment(0, 0.3)),
+              child: Image.asset(
+                'assets/images/scenes/desert_city_dusk.webp',
+                fit: BoxFit.cover,
+                alignment: const Alignment(0, 0.3),
+              ),
             ),
           ),
           Positioned.fill(
-              child: ColoredBox(
-                  color: const Color(0xFF10231A).withValues(alpha: 0.72))),
+            child: ColoredBox(
+              color: const Color(0xFF10231A).withValues(alpha: 0.72),
+            ),
+          ),
           PositionedDirectional(
             start: -10,
             bottom: -64,

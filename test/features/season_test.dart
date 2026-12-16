@@ -9,8 +9,14 @@ void main() {
     for (final d in [1, 10, 29]) {
       expect(seasonFor(g(1448, 9, d)), Season.ramadan, reason: 'day $d');
     }
-    expect(seasonFor(g(1448, 9, 1).subtract(const Duration(days: 1))), Season.none);
-    expect(seasonFor(g(1448, 10, 1).subtract(const Duration(days: 1))), Season.ramadan);
+    expect(
+      seasonFor(g(1448, 9, 1).subtract(const Duration(days: 1))),
+      Season.none,
+    );
+    expect(
+      seasonFor(g(1448, 10, 1).subtract(const Duration(days: 1))),
+      Season.ramadan,
+    );
   });
 
   test('Eid al-Fitr is 1 to 3 Shawwal only', () {
@@ -33,13 +39,21 @@ void main() {
     }
   });
 
-  test('every season has a scene, and only the pilgrims have a light background', () {
-    for (final s in [Season.ramadan, Season.eidFitr, Season.eidAdha, Season.hajj]) {
-      expect(s.scene, isNotNull);
-      expect(s.background(dark: true), isNotNull);
-    }
-    expect(Season.hajj.background(dark: false), isNotNull);
-    expect(Season.ramadan.background(dark: false), isNull);
-    expect(Season.none.scene, isNull);
-  });
+  test(
+    'every season has a scene, and only the pilgrims have a light background',
+    () {
+      for (final s in [
+        Season.ramadan,
+        Season.eidFitr,
+        Season.eidAdha,
+        Season.hajj,
+      ]) {
+        expect(s.scene, isNotNull);
+        expect(s.background(dark: true), isNotNull);
+      }
+      expect(Season.hajj.background(dark: false), isNotNull);
+      expect(Season.ramadan.background(dark: false), isNull);
+      expect(Season.none.scene, isNull);
+    },
+  );
 }

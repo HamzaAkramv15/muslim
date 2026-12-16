@@ -51,9 +51,13 @@ void main() {
 
   test('days are within one ayah of equal length', () {
     final lens = [
-      for (var d = 0; d < 30; d++) ayatIn(KhatmPlan.rangeFor(d, 30, counts))
+      for (var d = 0; d < 30; d++) ayatIn(KhatmPlan.rangeFor(d, 30, counts)),
     ];
-    expect(lens.reduce((a, b) => a > b ? a : b) - lens.reduce((a, b) => a < b ? a : b), lessThanOrEqualTo(1));
+    expect(
+      lens.reduce((a, b) => a > b ? a : b) -
+          lens.reduce((a, b) => a < b ? a : b),
+      lessThanOrEqualTo(1),
+    );
   });
 
   test('day index follows the calendar and clamps to the plan', () {
@@ -70,7 +74,9 @@ void main() {
     final back = (await KhatmPlan.load())!;
     expect(back.days, 30);
     expect(back.done, {0, 1, 5});
-    SharedPreferences.setMockInitialValues({'khatm.plan.v1': '{"start":"x","days":0}'});
+    SharedPreferences.setMockInitialValues({
+      'khatm.plan.v1': '{"start":"x","days":0}',
+    });
     expect(await KhatmPlan.load(), isNull);
     await KhatmPlan.clear();
     expect(await KhatmPlan.load(), isNull);

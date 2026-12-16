@@ -13,7 +13,11 @@ abstract class SoundPreview extends ChangeNotifier {
   String? get playingKey;
   bool get supported;
   Future<void> playAsset(String key, String assetPath);
-  Future<void> playUrl(String key, Uri url, {Duration limit = const Duration(seconds: 20)});
+  Future<void> playUrl(
+    String key,
+    Uri url, {
+    Duration limit = const Duration(seconds: 20),
+  });
   Future<void> stop();
 }
 
@@ -26,16 +30,17 @@ const previewAssets = {
 
 /// Which sample belongs to an alert style (null: nothing to hear).
 String? previewKeyFor(AlertStyle s) => switch (s) {
-      AlertStyle.fiveTick => 'five_tick',
-      AlertStyle.azan => 'azan_1',
-      AlertStyle.azan2 => 'azan_2',
-      _ => null,
-    };
+  AlertStyle.fiveTick => 'five_tick',
+  AlertStyle.azan => 'azan_1',
+  AlertStyle.azan2 => 'azan_2',
+  _ => null,
+};
 
 /// The five-vibration signal has no sound on Android, so "hear it" buzzes the
 /// phone five times instead (on iPhone it plays the five ticks).
 Future<void> playPreviewFor(AlertStyle s) async {
-  if (s == AlertStyle.fiveTick && defaultTargetPlatform == TargetPlatform.android) {
+  if (s == AlertStyle.fiveTick &&
+      defaultTargetPlatform == TargetPlatform.android) {
     for (var i = 0; i < 5; i++) {
       await HapticFeedback.vibrate();
       await Future<void>.delayed(const Duration(milliseconds: 520));
@@ -43,7 +48,9 @@ Future<void> playPreviewFor(AlertStyle s) async {
     return;
   }
   final k = previewKeyFor(s);
-  return k == null ? soundPreview.stop() : soundPreview.playAsset(k, previewAssets[k]!);
+  return k == null
+      ? soundPreview.stop()
+      : soundPreview.playAsset(k, previewAssets[k]!);
 }
 
 /// Al-Fatiha is the sample for a reciter (or the first surah they recorded).
@@ -60,16 +67,22 @@ class JustAudioSoundPreview extends SoundPreview {
   @override
   bool get supported =>
       kIsWeb ||
-      const {TargetPlatform.android, TargetPlatform.iOS, TargetPlatform.macOS, TargetPlatform.linux, TargetPlatform.windows}
-          .contains(defaultTargetPlatform);
+      const {
+        TargetPlatform.android,
+        TargetPlatform.iOS,
+        TargetPlatform.macOS,
+        TargetPlatform.linux,
+        TargetPlatform.windows,
+      }.contains(defaultTargetPlatform);
 
   @override
   String? get playingKey => _key;
 
-  AudioPlayer _ensure() => _player ??= (AudioPlayer()
-    ..processingStateStream.listen((s) {
-      if (s == ProcessingState.completed) _finish();
-    }));
+  AudioPlayer _ensure() =>
+      _player ??= (AudioPlayer()
+        ..processingStateStream.listen((s) {
+          if (s == ProcessingState.completed) _finish();
+        }));
 
   void _finish() {
     _limit?.cancel();
@@ -79,7 +92,11 @@ class JustAudioSoundPreview extends SoundPreview {
     }
   }
 
-  Future<void> _start(String key, Future<void> Function(AudioPlayer p) load, Duration? limit) async {
+  Future<void> _start(
+    String key,
+    Future<void> Function(AudioPlayer p) load,
+    Duration? limit,
+  ) async {
     if (_key == key) return stop();
     _limit?.cancel();
     _key = key;
@@ -105,8 +122,11 @@ class JustAudioSoundPreview extends SoundPreview {
       _start(key, (p) => p.setAsset(assetPath), null);
 
   @override
-  Future<void> playUrl(String key, Uri url, {Duration limit = const Duration(seconds: 20)}) =>
-      _start(key, (p) => p.setUrl(url.toString()), limit);
+  Future<void> playUrl(
+    String key,
+    Uri url, {
+    Duration limit = const Duration(seconds: 20),
+  }) => _start(key, (p) => p.setUrl(url.toString()), limit);
 
   @override
   Future<void> stop() async {

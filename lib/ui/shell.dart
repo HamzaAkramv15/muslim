@@ -12,8 +12,12 @@ import 'quran_screen.dart';
 /// Five destinations: Home, Quran, Learn, Prayer, Library. Search and
 /// settings are reachable from the headers, not from the bar.
 class Shell extends StatefulWidget {
-  const Shell(
-      {super.key, required this.services, this.initialIndex = 0, this.onStart});
+  const Shell({
+    super.key,
+    required this.services,
+    this.initialIndex = 0,
+    this.onStart,
+  });
   final AppServices services;
   final int initialIndex;
   final Future<void> Function(BuildContext)? onStart;
@@ -22,7 +26,7 @@ class Shell extends StatefulWidget {
   State<Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
+class _ShellState extends State<Shell> {
   late int _index = widget.initialIndex;
 
   /// Tabs are built the first time they are opened and kept afterwards, so
@@ -48,7 +52,10 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
         'assets/images/scenes/courtyard_arch_mosque.webp',
       ]) {
         if (!mounted) return;
-        await precacheImage(ResizeImage(AssetImage(path), width: 1080), context);
+        await precacheImage(
+          ResizeImage(AssetImage(path), width: 1080),
+          context,
+        );
       }
     });
     // Quietly build the other tabs one by one while the first is on screen, so
@@ -72,46 +79,10 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
     }
   }
 
-  late final AnimationController _slide = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 320), value: 1);
-  int _prev = 0;
-  double _goingForward = 1;
-
-  /// One tab in the stack. Only the tab opening and the one closing are
-  /// painted while the slide runs; the rest stay hidden.
-  Widget _tabSlot(int i, bool moving, Offset offset, Widget page) {
-    final visible = i == _index || (moving && i == _prev);
-    return Offstage(
-      offstage: !visible,
-      child: TickerMode(
-        enabled: i == _index,
-        child: IgnorePointer(
-          ignoring: i != _index,
-          child: Transform.translate(
-            offset: offset,
-            child: RepaintBoundary(child: page),
-          ),
-        ),
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    _slide.dispose();
-    super.dispose();
-  }
-
-  void _open(int i) {
-    if (i == _index) return;
-    setState(() {
-      _prev = _index;
-      _goingForward = i > _index ? 1 : -1;
-      _index = i;
-      _built.add(i);
-    });
-    _slide.forward(from: 0);
-  }
+  void _open(int i) => setState(() {
+    _index = i;
+    _built.add(i);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -127,29 +98,13 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
     return Scaffold(
       body: SafeArea(
         top: false,
-        child: AnimatedBuilder(
-          animation: _slide,
-          builder: (context, _) {
-            final dir = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
-            final t = Curves.easeOutCubic.transform(_slide.value);
-            final w = MediaQuery.sizeOf(context).width;
-            final moving = _slide.isAnimating;
-            return Stack(fit: StackFit.expand, children: [
-              for (var i = 0; i < pages.length; i++)
-                if (_built.contains(i))
-                  _tabSlot(
-                    i,
-                    moving,
-                    // Coming in: from the side of the tab you came from.
-                    // Going out: away to the other side. Movement only, no
-                    // fading, so every frame is a cached layer being moved.
-                    i == _index
-                        ? Offset(_goingForward * dir * (1 - t) * w * 0.28, 0)
-                        : Offset(-_goingForward * dir * t * w * 0.28, 0),
-                    pages[i],
-                  ),
-            ]);
-          },
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            for (var i = 0; i < pages.length; i++)
+              if (_built.contains(i))
+                _TabFade(active: i == _index, child: pages[i]),
+          ],
         ),
       ),
       bottomNavigationBar: NavigationBar(
@@ -166,11 +121,74 @@ class _ShellState extends State<Shell> with SingleTickerProviderStateMixin {
     );
   }
 
-  NavigationDestination _dest(NavGlyph g, String label) => NavigationDestination(
-        icon: Builder(
-            builder: (c) => NavIcon(g, color: c.colors.quiet)),
+  NavigationDestination _dest(NavGlyph g, String label) =>
+      NavigationDestination(
+        icon: Builder(builder: (c) => NavIcon(g, color: c.colors.quiet)),
         selectedIcon: Builder(
-            builder: (c) => NavIcon(g, color: c.colors.primary)),
+          builder: (c) => NavIcon(g, color: c.colors.primary),
+        ),
         label: label,
       );
+}
+
+/// Shows a tab with a soft cross-fade. Inactive tabs keep their state but are
+/// not painted, not hit-tested and have their animations paused.
+class _TabFade extends StatefulWidget {
+  const _TabFade({required this.active, required this.child});
+  final bool active;
+  final Widget child;
+  @override
+  State<_TabFade> createState() => _TabFadeState();
+}
+
+class _TabFadeState extends State<_TabFade>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 320),
+    reverseDuration: const Duration(milliseconds: 200),
+    value: widget.active ? 1 : 0,
+  );
+
+  @override
+  void didUpdateWidget(_TabFade old) {
+    super.didUpdateWidget(old);
+    if (widget.active != old.active) {
+      widget.active ? _c.forward() : _c.reverse();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _c,
+      child: widget.child,
+      builder: (context, child) {
+        final hidden = _c.isDismissed;
+        final t = Curves.easeOutCubic.transform(_c.value);
+        return Offstage(
+          offstage: hidden,
+          child: TickerMode(
+            enabled: !hidden,
+            child: IgnorePointer(
+              ignoring: !widget.active,
+              child: Opacity(
+                opacity: t,
+                child: Transform.translate(
+                  offset: Offset(0, (1 - t) * 10),
+                  child: child,
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
 }

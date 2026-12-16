@@ -20,7 +20,9 @@ Future<ReplanResult> refreshAlertsFromStorage({
 }) async {
   initTimeZones();
   final s = (await SettingsStore.load()).value;
-  final l = lookupAppLocalizations(Locale(s.contentLocaleCode ?? s.localeCode ?? 'en'));
+  final l = lookupAppLocalizations(
+    Locale(s.contentLocaleCode ?? s.localeCode ?? 'en'),
+  );
   return AlertCoordinator(scheduler ?? LocalNotificationScheduler()).replan(
     settings: s,
     nowUtc: (now ?? DateTime.now()).toUtc(),

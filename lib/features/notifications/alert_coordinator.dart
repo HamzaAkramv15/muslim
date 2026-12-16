@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
 
 import '../calendar/hijri_date.dart';
 import '../settings/settings.dart';
@@ -32,14 +33,14 @@ class AlertCoordinator {
   /// Only the fields that change which alerts exist. Reading position,
   /// text size and similar never trigger a re-plan.
   static String fingerprint(Settings s) => [
-        s.place == null
-            ? ''
-            : '${s.place!.latitude},${s.place!.longitude},${s.place!.timeZone}',
-        s.methodId ?? '',
-        s.asr.name,
-        for (final e in s.alerts.entries)
-          '${e.key.name}:${e.value.enabled}:${e.value.style.name}:${e.value.reminderMinutes}',
-      ].join('|');
+    s.place == null
+        ? ''
+        : '${s.place!.latitude},${s.place!.longitude},${s.place!.timeZone}',
+    s.methodId ?? '',
+    s.asr.name,
+    for (final e in s.alerts.entries)
+      '${e.key.name}:${e.value.enabled}:${e.value.style.name}:${e.value.reminderMinutes}',
+  ].join('|');
 
   Future<ReplanResult> replan({
     required Settings settings,
@@ -68,7 +69,9 @@ class AlertCoordinator {
       // missed background refresh still leaves weeks of alerts. iOS keeps
       // only 64, so it stays at the default.
       days: defaultTargetPlatform == TargetPlatform.android ? 40 : 14,
-      cap: defaultTargetPlatform == TargetPlatform.android ? 300 : maxPlannedAlerts,
+      cap: defaultTargetPlatform == TargetPlatform.android
+          ? 300
+          : maxPlannedAlerts,
     );
     final report = await scheduler.replaceAll(plan, title: title, body: body);
     return ReplanResult(

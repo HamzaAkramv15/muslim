@@ -60,16 +60,19 @@ class SearchResults {
 /// Results always say where the text came from.
 class QuranSearch {
   QuranSearch({required this.quran, required this.surahs})
-      : _arabicIndex = [for (final a in quran) _loose(a.text)],
-        _surahArabic = [for (final s in surahs) _loose(s.arabicName)];
+    : _arabicIndex = [for (final a in quran) _loose(a.text)],
+      _surahArabic = [for (final s in surahs) _loose(s.arabicName)];
 
   final List<Ayah> quran;
   final List<SurahInfo> surahs;
   final List<String> _arabicIndex;
   final List<String> _surahArabic;
 
-  SearchResults search(String query,
-      {required List<Translation> translations, int limit = 40}) {
+  SearchResults search(
+    String query, {
+    required List<Translation> translations,
+    int limit = 40,
+  }) {
     final q = query.trim();
     if (q.isEmpty) return const SearchResults([], []);
 
@@ -91,18 +94,22 @@ class QuranSearch {
       }
       for (var i = 0; i < quran.length && verses.length < limit; i++) {
         if (_arabicIndex[i].contains(nq)) {
-          verses.add(VerseHit(quran[i].surah, quran[i].ayah, 'ar', quran[i].text));
+          verses.add(
+            VerseHit(quran[i].surah, quran[i].ayah, 'ar', quran[i].text),
+          );
         }
       }
     } else {
       final lq = q.toLowerCase();
       for (final s in surahs) {
-        final names =
-            '${s.transliteration} ${s.englishName}'.toLowerCase().replaceAll(RegExp(r"[-'’]"), ' ');
+        final names = '${s.transliteration} ${s.englishName}'
+            .toLowerCase()
+            .replaceAll(RegExp(r"[-'’]"), ' ');
         final forms = {
           lq.replaceAll(RegExp(r"[-'’]"), ' '),
           // Transliterations differ (Baqara / Baqarah): also try without a final h.
-          if (lq.endsWith('h')) lq.substring(0, lq.length - 1).replaceAll(RegExp(r"[-'’]"), ' '),
+          if (lq.endsWith('h'))
+            lq.substring(0, lq.length - 1).replaceAll(RegExp(r"[-'’]"), ' '),
         };
         if (forms.any(names.contains) || s.number.toString() == lq) {
           foundSurahs.add(s);
@@ -113,11 +120,16 @@ class QuranSearch {
           if (verses.length >= limit) break;
           if (e.value.toLowerCase().contains(lq)) {
             final p = e.key.split(':');
-            verses.add(VerseHit(int.parse(p[0]), int.parse(p[1]), t.meta.id, e.value));
+            verses.add(
+              VerseHit(int.parse(p[0]), int.parse(p[1]), t.meta.id, e.value),
+            );
           }
         }
       }
     }
-    return SearchResults(foundSurahs.take(10).toList(), verses.take(limit).toList());
+    return SearchResults(
+      foundSurahs.take(10).toList(),
+      verses.take(limit).toList(),
+    );
   }
 }

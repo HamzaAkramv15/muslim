@@ -26,34 +26,48 @@ class _QuranScreenState extends State<QuranScreen> {
     final l = AppLocalizations.of(context);
     final c = context.colors;
     final svc = widget.services;
-    final nf = NumberFormat.decimalPattern(Localizations.localeOf(context).toString());
+    final nf = NumberFormat.decimalPattern(
+      Localizations.localeOf(context).toString(),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         PageHeader(
-            title: l.navQuran,
-            image: 'assets/images/scenes/watercolor_courtyard.webp',
-            actions: [
-          IconButton(
+          title: l.navQuran,
+          image: 'assets/images/scenes/watercolor_courtyard.webp',
+          actions: [
+            IconButton(
               tooltip: l.searchTitle,
               icon: const Icon(Icons.search),
-              onPressed: () => openSearch(context, svc)),
-        ]),
+              onPressed: () => openSearch(context, svc),
+            ),
+          ],
+        ),
         HairlineRow(
           leading: Icon(Icons.auto_stories_outlined, color: c.primary),
           title: l.fullQuranTitle,
-          subtitle: svc.settings.value.lastRead == null ? l.fullQuranHint : l.fullQuranContinue,
+          subtitle: svc.settings.value.lastRead == null
+              ? l.fullQuranHint
+              : l.fullQuranContinue,
           trailing: Icon(Icons.chevron_right, color: c.quiet),
           onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => FullQuranScreen(services: svc))),
+            MaterialPageRoute(builder: (_) => FullQuranScreen(services: svc)),
+          ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(Space.page, Space.xs, Space.page, Space.s),
-          child: Row(children: [
-            _tab(l.tabSurahs, !_juz, () => setState(() => _juz = false)),
-            const SizedBox(width: Space.s),
-            _tab(l.tabJuz, _juz, () => setState(() => _juz = true)),
-          ]),
+          padding: const EdgeInsets.fromLTRB(
+            Space.page,
+            Space.xs,
+            Space.page,
+            Space.s,
+          ),
+          child: Row(
+            children: [
+              _tab(l.tabSurahs, !_juz, () => setState(() => _juz = false)),
+              const SizedBox(width: Space.s),
+              _tab(l.tabJuz, _juz, () => setState(() => _juz = true)),
+            ],
+          ),
         ),
         Expanded(
           child: _juz
@@ -62,38 +76,61 @@ class _QuranScreenState extends State<QuranScreen> {
                   itemBuilder: (_, i) {
                     final j = svc.juzs[i];
                     final s = svc.surahs[j.surah - 1];
-                    return cascade(i, HairlineRow(
-                      leading: StarBadge(nf.format(j.number)),
-                      title: l.juzLabel(j.number),
-                      subtitle: l.juzStarts(s.transliteration, j.ayah),
-                      trailing: Text(s.arabicName,
+                    return cascade(
+                      i,
+                      HairlineRow(
+                        leading: StarBadge(nf.format(j.number)),
+                        title: l.juzLabel(j.number),
+                        subtitle: l.juzStarts(s.transliteration, j.ayah),
+                        trailing: Text(
+                          s.arabicName,
                           style: TextStyle(
-                              fontFamily: AppType.quran, fontSize: 24, color: c.primary)),
-                      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                          builder: (_) => ReaderScreen(
+                            fontFamily: AppType.quran,
+                            fontSize: 24,
+                            color: c.primary,
+                          ),
+                        ),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => ReaderScreen(
                               services: svc,
                               surah: j.surah,
-                              initialAyah: j.ayah))),
-                    ));
+                              initialAyah: j.ayah,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
                   },
                 )
               : ListView.builder(
                   itemCount: svc.surahs.length,
                   itemBuilder: (_, i) {
                     final s = svc.surahs[i];
-                    return cascade(i, HairlineRow(
-                      leading: StarBadge(nf.format(s.number)),
-                      title: s.transliteration,
-                      subtitle: contentIsArabic(context)
-                          ? '${l.ayatCount(s.ayat)}، ${s.meccan ? l.meccan : l.medinan}'
-                          : '${s.englishName}, ${l.ayatCount(s.ayat)}, ${s.meccan ? l.meccan : l.medinan}',
-                      trailing: Text(s.arabicName,
+                    return cascade(
+                      i,
+                      HairlineRow(
+                        leading: StarBadge(nf.format(s.number)),
+                        title: s.transliteration,
+                        subtitle: contentIsArabic(context)
+                            ? '${l.ayatCount(s.ayat)}، ${s.meccan ? l.meccan : l.medinan}'
+                            : '${s.englishName}, ${l.ayatCount(s.ayat)}, ${s.meccan ? l.meccan : l.medinan}',
+                        trailing: Text(
+                          s.arabicName,
                           style: TextStyle(
-                              fontFamily: AppType.quran, fontSize: 26, color: c.primary)),
-                      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                          builder: (_) =>
-                              ReaderScreen(services: svc, surah: s.number))),
-                    ));
+                            fontFamily: AppType.quran,
+                            fontSize: 26,
+                            color: c.primary,
+                          ),
+                        ),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                ReaderScreen(services: svc, surah: s.number),
+                          ),
+                        ),
+                      ),
+                    );
                   },
                 ),
         ),
@@ -110,10 +147,17 @@ class _QuranScreenState extends State<QuranScreen> {
         customBorder: const StadiumBorder(),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.xl, vertical: Space.s + 2),
-          child: Text(label,
-              style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                  fontSize: 14, color: selected ? c.onPrimary : c.primary)),
+          padding: const EdgeInsets.symmetric(
+            horizontal: Space.xl,
+            vertical: Space.s + 2,
+          ),
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.labelLarge!.copyWith(
+              fontSize: 14,
+              color: selected ? c.onPrimary : c.primary,
+            ),
+          ),
         ),
       ),
     );

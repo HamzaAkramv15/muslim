@@ -6,7 +6,8 @@ import 'package:muslim/features/quran/quran_importer.dart';
 
 void main() {
   final counts = ayahCountsFromMetadataXml(
-      File('assets/data/quran-data.xml').readAsStringSync());
+    File('assets/data/quran-data.xml').readAsStringSync(),
+  );
 
   test('global ayah numbers run 1..6236', () {
     expect(globalAyahNumber(counts, 1, 1), 1);
@@ -21,16 +22,20 @@ void main() {
 
   test('ayah URL uses the reciter bitrate and global number', () {
     final r = reciters.firstWhere((e) => e.id == 'ar.alafasy');
-    expect(ayahUrl(r, counts, 2, 1).toString(),
-        'https://cdn.islamic.network/quran/audio/128/ar.alafasy/8.mp3');
+    expect(
+      ayahUrl(r, counts, 2, 1).toString(),
+      'https://cdn.islamic.network/quran/audio/128/ar.alafasy/8.mp3',
+    );
   });
 
   test('surah URL for a surah-only reciter', () {
     final r = reciters.firstWhere((e) => e.id == 'ar.yasseraldossari');
     expect(r.mode, ReciterMode.surahOnly);
     expect(r.canHighlightAyah, isFalse);
-    expect(surahUrl(r, 36).toString(),
-        'https://cdn.islamic.network/quran/audio-surah/128/ar.yasseraldossari/36.mp3');
+    expect(
+      surahUrl(r, 36).toString(),
+      'https://cdn.islamic.network/quran/audio-surah/128/ar.yasseraldossari/36.mp3',
+    );
   });
 
   test('verse-ayah URL for a surah-only reciter is refused', () {
@@ -40,8 +45,16 @@ void main() {
 
   test('requested reciters are present and Refaat is explicitly absent', () {
     final names = reciters.map((e) => e.englishName).join('|');
-    for (final n in ['Yasser', 'Alafasy', 'Sudais', 'Shuraym', 'Husary',
-        'Maher', 'Minshawi', 'Abdul Basit']) {
+    for (final n in [
+      'Yasser',
+      'Alafasy',
+      'Sudais',
+      'Shuraym',
+      'Husary',
+      'Maher',
+      'Minshawi',
+      'Abdul Basit',
+    ]) {
       expect(names, contains(n));
     }
     expect(names.toLowerCase().contains('refaat'), isFalse);

@@ -213,6 +213,7 @@ class _FullQuranScreenState extends State<FullQuranScreen> {
     AppLocalizations l,
     Ayah a, {
     bool onlyThis = false,
+    bool untilJuzEnd = false,
   }) async {
     if (!_player.supported) {
       ScaffoldMessenger.of(context)
@@ -237,6 +238,22 @@ class _FullQuranScreenState extends State<FullQuranScreen> {
       ayah: a.ayah,
       downloader: widget.services.downloader,
       onlyThis: onlyThis,
+      endSurah: untilJuzEnd
+          ? juzEndOf(
+              widget.services.juzs,
+              widget.services.counts,
+              a.surah,
+              a.ayah,
+            ).$1
+          : null,
+      endAyah: untilJuzEnd
+          ? juzEndOf(
+              widget.services.juzs,
+              widget.services.counts,
+              a.surah,
+              a.ayah,
+            ).$2
+          : null,
     );
   }
 
@@ -346,6 +363,17 @@ class _FullQuranScreenState extends State<FullQuranScreen> {
                     _play(l, a);
                   },
                 ),
+                if (_player.canPlayOnlyThis(_reciter))
+                  HairlineRow(
+                    title: l.audioToEndOfJuz(
+                      juzOf(widget.services.juzs, a.surah, a.ayah),
+                    ),
+                    leading: Icon(Icons.queue_music, color: c.primary),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      _play(l, a, untilJuzEnd: true);
+                    },
+                  ),
               ],
               HairlineRow(
                 title: marked ? l.bookmarkRemove : l.bookmarkAdd,

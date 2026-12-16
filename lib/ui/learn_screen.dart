@@ -116,8 +116,17 @@ class LearnScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: Space.m),
-        _tile(c, t, Icons.format_quote, l.hadithTitle, () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => HadithLibraryScreen(services: services)))),
+        _tile(
+          c,
+          t,
+          Icons.format_quote,
+          l.hadithTitle,
+          () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => HadithLibraryScreen(services: services),
+            ),
+          ),
+        ),
         for (final m in more)
           Padding(
             padding: const EdgeInsets.symmetric(

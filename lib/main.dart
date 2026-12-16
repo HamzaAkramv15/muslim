@@ -33,7 +33,9 @@ Future<void> main() async {
       ('IBM Plex Serif', 'assets/fonts/ibmplexserif_OFL.txt'),
       ('IBM Plex Sans Arabic', 'assets/fonts/ibmplexsansarabic_OFL.txt'),
     ]) {
-      yield LicenseEntryWithLineBreaks([pkg], await rootBundle.loadString(asset));
+      yield LicenseEntryWithLineBreaks([
+        pkg,
+      ], await rootBundle.loadString(asset));
     }
   });
   // Paint something calm straight away and fade into the app when it is ready,
@@ -45,23 +47,32 @@ Future<Widget> _boot() async {
   final scene = await devSceneApp();
   if (scene != null) return scene;
   try {
-    final db = AppDatabase(driftDatabase(
+    final db = AppDatabase(
+      driftDatabase(
         name: 'muslim',
         // Web needs these two files in web/ (see docs/sources/registry.yaml,
         // ids drift-web-sqlite3-wasm and drift-web-worker).
         web: DriftWebOptions(
-            sqlite3Wasm: Uri.parse('sqlite3.wasm'),
-            driftWorker: Uri.parse('drift_worker.js'))));
+          sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+          driftWorker: Uri.parse('drift_worker.js'),
+        ),
+      ),
+    );
     AudioDownloader? downloader;
     try {
       final dir = await getApplicationDocumentsDirectory();
       downloader = AudioDownloader(
-          client: http.Client(), root: Directory('${dir.path}/audio'));
+        client: http.Client(),
+        root: Directory('${dir.path}/audio'),
+      );
     } catch (_) {
       downloader = null; // web has no documents directory
     }
     final services = await AppServices.load(
-        db: db, scheduler: LocalNotificationScheduler(), downloader: downloader);
+      db: db,
+      scheduler: LocalNotificationScheduler(),
+      downloader: downloader,
+    );
     services.startAlertSync();
     services.prewarmTranslations();
     unawaited(registerAlertRefresh());

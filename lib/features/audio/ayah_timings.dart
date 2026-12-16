@@ -65,14 +65,20 @@ class TimingStore {
     final key = '$readId-$surah';
     final hit = _memory[key];
     if (hit != null) return hit;
-    final file = cacheDir == null ? null : File(p.join(cacheDir!.path, '$key.json'));
+    final file = cacheDir == null
+        ? null
+        : File(p.join(cacheDir!.path, '$key.json'));
     try {
       if (file != null && file.existsSync()) {
         final spans = parseTimings(file.readAsStringSync());
         if (spans.isNotEmpty) return _memory[key] = spans;
       }
       final res = await client
-          .get(Uri.parse('https://mp3quran.net/api/v3/ayat_timing?surah=$surah&read=$readId'))
+          .get(
+            Uri.parse(
+              'https://mp3quran.net/api/v3/ayat_timing?surah=$surah&read=$readId',
+            ),
+          )
           .timeout(const Duration(seconds: 12));
       if (res.statusCode != 200) return null;
       final spans = parseTimings(res.body);

@@ -34,8 +34,9 @@ const methods = <CalculationMethod>[
   CalculationMethod(id: 'singapore', fajrAngle: 20, ishaAngle: 18),
   CalculationMethod(id: 'russia', fajrAngle: 16, ishaAngle: 15),
   CalculationMethod(
-      id: 'makkah',
-      fajrAngle: 18.5,
-      ishaMinutesAfterMaghrib: 90,
-      ramadanIshaExtraMinutes: 30),
+    id: 'makkah',
+    fajrAngle: 18.5,
+    ishaMinutesAfterMaghrib: 90,
+    ramadanIshaExtraMinutes: 30,
+  ),
 ];

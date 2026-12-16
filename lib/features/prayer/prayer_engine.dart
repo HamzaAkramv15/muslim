@@ -47,11 +47,14 @@ double _julian(int y, int m, int d) {
   final d = jd - 2451545.0;
   final g = _fixAngle(357.529 + 0.98560028 * d);
   final q = _fixAngle(280.459 + 0.98564736 * d);
-  final l = _fixAngle(q + 1.915 * math.sin(_rad(g)) + 0.020 * math.sin(_rad(2 * g)));
+  final l = _fixAngle(
+    q + 1.915 * math.sin(_rad(g)) + 0.020 * math.sin(_rad(2 * g)),
+  );
   final e = 23.439 - 0.00000036 * d;
   final ra = _fixHour(
-      _deg(math.atan2(math.cos(_rad(e)) * math.sin(_rad(l)), math.cos(_rad(l)))) /
-          15);
+    _deg(math.atan2(math.cos(_rad(e)) * math.sin(_rad(l)), math.cos(_rad(l)))) /
+        15,
+  );
   final eqt = q / 15 - ra;
   final decl = _deg(math.asin(math.sin(_rad(e)) * math.sin(_rad(l))));
   return (decl, eqt);
@@ -77,7 +80,8 @@ PrayerTimes computePrayerTimes({
 
   double? hourAngleTime(double angle, double approx, {bool ccw = false}) {
     final decl = sunAt(approx).$1;
-    final v = (-math.sin(_rad(angle)) -
+    final v =
+        (-math.sin(_rad(angle)) -
             math.sin(_rad(decl)) * math.sin(_rad(latitude))) /
         (math.cos(_rad(decl)) * math.cos(_rad(latitude)));
     final h = _acosDeg(v);
@@ -89,8 +93,8 @@ PrayerTimes computePrayerTimes({
     final decl = sunAt(approx).$1;
     final x = factor + math.tan(_rad((latitude - decl).abs()));
     final a = _deg(math.atan(1 / x)); // arccot
-    final v = (math.sin(_rad(a)) -
-            math.sin(_rad(decl)) * math.sin(_rad(latitude))) /
+    final v =
+        (math.sin(_rad(a)) - math.sin(_rad(decl)) * math.sin(_rad(latitude))) /
         (math.cos(_rad(decl)) * math.cos(_rad(latitude)));
     final h = _acosDeg(v);
     return h == null ? null : dhuhrSolar + h / 15;
@@ -103,11 +107,11 @@ PrayerTimes computePrayerTimes({
   var isha = method.ishaAngle != null
       ? hourAngleTime(method.ishaAngle!, 18)
       : null;
-  final asrT =
-      asrTime(asr == AsrMethod.hanafi ? 2 : 1, 13);
+  final asrT = asrTime(asr == AsrMethod.hanafi ? 2 : 1, 13);
 
   if (method.ishaMinutesAfterMaghrib != null && sunset != null) {
-    isha = sunset +
+    isha =
+        sunset +
         (method.ishaMinutesAfterMaghrib! +
                 (isRamadan ? method.ramadanIshaExtraMinutes : 0)) /
             60;
@@ -119,10 +123,10 @@ PrayerTimes computePrayerTimes({
   if (sunrise != null && sunset != null) {
     final night = _fixHour(sunrise - sunset);
     double portion(double angle) => switch (highLatitude) {
-          HighLatitudeRule.middleOfNight => 0.5,
-          HighLatitudeRule.oneSeventh => 1 / 7,
-          HighLatitudeRule.angleBased => angle / 60,
-        };
+      HighLatitudeRule.middleOfNight => 0.5,
+      HighLatitudeRule.oneSeventh => 1 / 7,
+      HighLatitudeRule.angleBased => angle / 60,
+    };
     if (fajr == null || (sunrise - fajr) > portion(method.fajrAngle) * night) {
       fajr = sunrise - portion(method.fajrAngle) * night;
       estimated['fajr'] = highLatitude;
@@ -138,9 +142,11 @@ PrayerTimes computePrayerTimes({
   final base = DateTime.utc(date.year, date.month, date.day);
   DateTime? toUtc(double? solarHours) => solarHours == null
       ? null
-      : base.add(Duration(
-          microseconds:
-              ((solarHours - longitude / 15) * 3600 * 1e6).round()));
+      : base.add(
+          Duration(
+            microseconds: ((solarHours - longitude / 15) * 3600 * 1e6).round(),
+          ),
+        );
 
   return PrayerTimes(
     fajr: toUtc(fajr),

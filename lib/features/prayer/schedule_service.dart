@@ -8,8 +8,13 @@ import 'prayer_engine.dart';
 enum Prayer { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
 class ScheduleEntry {
-  const ScheduleEntry(this.prayer, this.utc, this.local,
-      {required this.exactUtc, this.estimatedBy});
+  const ScheduleEntry(
+    this.prayer,
+    this.utc,
+    this.local, {
+    required this.exactUtc,
+    this.estimatedBy,
+  });
   final Prayer prayer;
 
   /// The time shown and used for alerts: whole minutes, rounded so a start
@@ -79,8 +84,15 @@ DaySchedule scheduleFor({
       missing.add(p);
     } else {
       final shown = _roundedForDisplay(utc, p);
-      entries.add(ScheduleEntry(p, shown, tz.TZDateTime.from(shown, loc),
-          exactUtc: utc, estimatedBy: t.estimated[p.name]));
+      entries.add(
+        ScheduleEntry(
+          p,
+          shown,
+          tz.TZDateTime.from(shown, loc),
+          exactUtc: utc,
+          estimatedBy: t.estimated[p.name],
+        ),
+      );
     }
   });
   return DaySchedule(entries, missing);
@@ -100,17 +112,19 @@ ScheduleEntry nextPrayer({
   for (var offset = 0; offset <= 2; offset++) {
     final d = DateTime(localNow.year, localNow.month, localNow.day + offset);
     final sched = scheduleFor(
-        place: place,
-        year: d.year,
-        month: d.month,
-        day: d.day,
-        method: method,
-        asr: asr,
-        isRamadan: isRamadan);
-    final upcoming = sched.entries
-        .where((e) => e.prayer != Prayer.sunrise && e.utc.isAfter(nowUtc))
-        .toList()
-      ..sort((a, b) => a.utc.compareTo(b.utc));
+      place: place,
+      year: d.year,
+      month: d.month,
+      day: d.day,
+      method: method,
+      asr: asr,
+      isRamadan: isRamadan,
+    );
+    final upcoming =
+        sched.entries
+            .where((e) => e.prayer != Prayer.sunrise && e.utc.isAfter(nowUtc))
+            .toList()
+          ..sort((a, b) => a.utc.compareTo(b.utc));
     if (upcoming.isNotEmpty) return upcoming.first;
   }
   throw StateError('no prayer time found in the next two days');

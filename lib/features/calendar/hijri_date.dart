@@ -14,8 +14,11 @@ class HijriDay {
 /// Null outside the range of the bundled table or on any conversion error.
 HijriDay? hijriFor(DateTime gregorian) {
   try {
-    final h = HijriCalendar.fromDate(DateTime(gregorian.year, gregorian.month, gregorian.day));
-    if (h.hYear < 1300 || h.hMonth < 1 || h.hMonth > 12 || h.hDay < 1) return null;
+    final h = HijriCalendar.fromDate(
+      DateTime(gregorian.year, gregorian.month, gregorian.day),
+    );
+    if (h.hYear < 1300 || h.hMonth < 1 || h.hMonth > 12 || h.hDay < 1)
+      return null;
     return HijriDay(h.hYear, h.hMonth, h.hDay);
   } catch (_) {
     return null;
@@ -23,21 +26,39 @@ HijriDay? hijriFor(DateTime gregorian) {
 }
 
 const hijriMonthsEn = [
-  'Muharram', 'Safar', "Rabi' al-awwal", "Rabi' al-thani", 'Jumada al-ula',
-  'Jumada al-akhira', 'Rajab', "Sha'ban", 'Ramadan', 'Shawwal',
-  "Dhu al-Qi'dah", 'Dhu al-Hijjah',
+  'Muharram',
+  'Safar',
+  "Rabi' al-awwal",
+  "Rabi' al-thani",
+  'Jumada al-ula',
+  'Jumada al-akhira',
+  'Rajab',
+  "Sha'ban",
+  'Ramadan',
+  'Shawwal',
+  "Dhu al-Qi'dah",
+  'Dhu al-Hijjah',
 ];
 
 const hijriMonthsAr = [
-  'محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة',
-  'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة',
+  'محرم',
+  'صفر',
+  'ربيع الأول',
+  'ربيع الآخر',
+  'جمادى الأولى',
+  'جمادى الآخرة',
+  'رجب',
+  'شعبان',
+  'رمضان',
+  'شوال',
+  'ذو القعدة',
+  'ذو الحجة',
 ];
 
 String hijriLabel(HijriDay d, String languageCode) {
   final names = languageCode == 'ar' ? hijriMonthsAr : hijriMonthsEn;
   return '${d.day} ${names[d.month - 1]} ${d.year}';
 }
-
 
 /// Ramadan is read from the calculated Hijri calendar (Umm al-Qura): the 9th
 /// month. It only changes the Isha rule of methods that have one (Umm al-Qura),

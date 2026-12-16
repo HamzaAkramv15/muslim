@@ -22,29 +22,34 @@ class PrayerTracker {
       '${year.toString().padLeft(4, '0')}-${month.toString().padLeft(2, '0')}-${day.toString().padLeft(2, '0')}';
 
   Stream<Set<Prayer>> watchDay(String day) {
-    return (_db.select(_db.prayerLog)
-          ..where((r) => r.day.equals(day) & r.state.equals('done')))
-        .watch()
-        .map((rows) => {
-              for (final r in rows)
-                for (final p in tracked)
-                  if (p.name == r.prayer) p,
-            });
+    return (_db.select(
+      _db.prayerLog,
+    )..where((r) => r.day.equals(day) & r.state.equals('done'))).watch().map(
+      (rows) => {
+        for (final r in rows)
+          for (final p in tracked)
+            if (p.name == r.prayer) p,
+      },
+    );
   }
 
   /// Marks the prayer if it is not marked, otherwise clears the mark.
   Future<void> toggle(String day, Prayer prayer) async {
     if (!tracked.contains(prayer)) return;
-    final existing = await (_db.select(_db.prayerLog)
-          ..where((r) => r.day.equals(day) & r.prayer.equals(prayer.name)))
-        .getSingleOrNull();
+    final existing =
+        await (_db.select(_db.prayerLog)
+              ..where((r) => r.day.equals(day) & r.prayer.equals(prayer.name)))
+            .getSingleOrNull();
     if (existing != null && existing.state == 'done') {
-      await (_db.delete(_db.prayerLog)
-            ..where((r) => r.day.equals(day) & r.prayer.equals(prayer.name)))
-          .go();
+      await (_db.delete(
+        _db.prayerLog,
+      )..where((r) => r.day.equals(day) & r.prayer.equals(prayer.name))).go();
     } else {
-      await _db.into(_db.prayerLog).insertOnConflictUpdate(PrayerLogData(
-          day: day, prayer: prayer.name, state: 'done'));
+      await _db
+          .into(_db.prayerLog)
+          .insertOnConflictUpdate(
+            PrayerLogData(day: day, prayer: prayer.name, state: 'done'),
+          );
     }
   }
 }

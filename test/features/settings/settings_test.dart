@@ -10,32 +10,39 @@ void main() {
   ramadanSettingTests();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('defaults never pick a calculation method or a place for the user',
-      () async {
-    final s = await SettingsStore.load();
-    expect(s.value.methodId, isNull);
-    expect(s.value.place, isNull);
-    expect(s.value.asr, AsrMethod.standard);
-    expect(s.value.translationIds, ['en.sahih']);
-  });
+  test(
+    'defaults never pick a calculation method or a place for the user',
+    () async {
+      final s = await SettingsStore.load();
+      expect(s.value.methodId, isNull);
+      expect(s.value.place, isNull);
+      expect(s.value.asr, AsrMethod.standard);
+      expect(s.value.translationIds, ['en.sahih']);
+    },
+  );
 
   test('settings survive a save and reload', () async {
     final store = await SettingsStore.load();
-    await store.update(store.value.copyWith(
-      localeCode: 'ar',
-      methodId: 'mwl',
-      asr: AsrMethod.hanafi,
-      place: const Place(
+    await store.update(
+      store.value.copyWith(
+        localeCode: 'ar',
+        methodId: 'mwl',
+        asr: AsrMethod.hanafi,
+        place: const Place(
           name: 'Makkah',
           latitude: 21.42664,
           longitude: 39.82563,
-          timeZone: 'Asia/Riyadh'),
-      translationIds: const ['en.sahih', 'tr.diyanet'],
-      alerts: {
-        Prayer.fajr:
-            const AlertSetting(enabled: true, style: AlertStyle.fiveTick)
-      },
-    ));
+          timeZone: 'Asia/Riyadh',
+        ),
+        translationIds: const ['en.sahih', 'tr.diyanet'],
+        alerts: {
+          Prayer.fajr: const AlertSetting(
+            enabled: true,
+            style: AlertStyle.fiveTick,
+          ),
+        },
+      ),
+    );
     final again = await SettingsStore.load();
     expect(again.value.localeCode, 'ar');
     expect(again.value.methodId, 'mwl');
@@ -45,20 +52,25 @@ void main() {
     expect(again.value.alerts[Prayer.fajr]!.style, AlertStyle.fiveTick);
   });
 
-  test('an unknown saved method id is dropped, not replaced silently',
-      () async {
-    SharedPreferences.setMockInitialValues(
-        {'settings.v1': '{"methodId":"made-up"}'});
-    final s = await SettingsStore.load();
-    expect(s.value.methodId, isNull);
-  });
+  test(
+    'an unknown saved method id is dropped, not replaced silently',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'settings.v1': '{"methodId":"made-up"}',
+      });
+      final s = await SettingsStore.load();
+      expect(s.value.methodId, isNull);
+    },
+  );
 
-  test('corrupt stored settings fall back to defaults without crashing',
-      () async {
-    SharedPreferences.setMockInitialValues({'settings.v1': '{not json'});
-    final s = await SettingsStore.load();
-    expect(s.value.localeCode, isNull);
-  });
+  test(
+    'corrupt stored settings fall back to defaults without crashing',
+    () async {
+      SharedPreferences.setMockInitialValues({'settings.v1': '{not json'});
+      final s = await SettingsStore.load();
+      expect(s.value.localeCode, isNull);
+    },
+  );
 }
 
 void ramadanSettingTests() {

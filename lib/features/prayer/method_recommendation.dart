@@ -14,9 +14,36 @@ import '../location/place.dart';
 /// League everywhere else (Europe, Turkey, the rest of Asia and Africa).
 /// This is a convention, not a ruling, and has not been reviewed.
 const _makkah = {'Saudi Arabia', 'Yemen', 'Oman', 'Bahrain', 'Qatar'};
-const _egyptian = {'Egypt', 'Sudan', 'South Sudan', 'Libya', 'Syria', 'Lebanon', 'Palestinian Territory', 'Iraq'};
-const _karachi = {'Pakistan', 'India', 'Bangladesh', 'Afghanistan', 'Nepal', 'Sri Lanka', 'Bhutan', 'Maldives', 'United Arab Emirates', 'Jordan'};
-const _isna = {'United States', 'Canada', 'Mexico', 'Puerto Rico', 'U.S. Virgin Islands', 'Bermuda'};
+const _egyptian = {
+  'Egypt',
+  'Sudan',
+  'South Sudan',
+  'Libya',
+  'Syria',
+  'Lebanon',
+  'Palestinian Territory',
+  'Iraq',
+};
+const _karachi = {
+  'Pakistan',
+  'India',
+  'Bangladesh',
+  'Afghanistan',
+  'Nepal',
+  'Sri Lanka',
+  'Bhutan',
+  'Maldives',
+  'United Arab Emirates',
+  'Jordan',
+};
+const _isna = {
+  'United States',
+  'Canada',
+  'Mexico',
+  'Puerto Rico',
+  'U.S. Virgin Islands',
+  'Bermuda',
+};
 const _singapore = {'Singapore', 'Malaysia', 'Indonesia', 'Brunei'};
 const _russia = {'Russia'};
 
@@ -32,8 +59,11 @@ String recommendedMethodId(String country) {
 
 double _km(double la1, double lo1, double la2, double lo2) {
   double r(double d) => d * math.pi / 180;
-  final a = math.pow(math.sin(r(la2 - la1) / 2), 2) +
-      math.cos(r(la1)) * math.cos(r(la2)) * math.pow(math.sin(r(lo2 - lo1) / 2), 2);
+  final a =
+      math.pow(math.sin(r(la2 - la1) / 2), 2) +
+      math.cos(r(la1)) *
+          math.cos(r(la2)) *
+          math.pow(math.sin(r(lo2 - lo1) / 2), 2);
   return 6371 * 2 * math.asin(math.sqrt(a.toDouble()));
 }
 

@@ -25,15 +25,19 @@ class LicencesScreen extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         children: [
           PageHeader(
-              title: l.licencesTitle,
-              back: true,
-              image: 'assets/images/scenes/village_street.webp'),
+            title: l.licencesTitle,
+            back: true,
+            image: 'assets/images/scenes/village_street.webp',
+          ),
           Text(l.licencesIntro),
           const SizedBox(height: 12),
           for (final line in lines)
             Card(
-                child: Padding(
-                    padding: const EdgeInsets.all(14), child: Text(line))),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Text(line),
+              ),
+            ),
           const SizedBox(height: 8),
           Chip(label: Text(l.statusUnreviewed)),
           const SizedBox(height: 16),
@@ -42,8 +46,8 @@ class LicencesScreen extends StatelessWidget {
           Text(l.reportErrorHint),
           const SizedBox(height: 16),
           TextButton(
-            onPressed: () => showLicensePage(
-                context: context, applicationName: l.appTitle),
+            onPressed: () =>
+                showLicensePage(context: context, applicationName: l.appTitle),
             child: Text(l.openSourceLicences),
           ),
         ],

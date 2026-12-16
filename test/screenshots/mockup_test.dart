@@ -314,18 +314,26 @@ void main() {
   });
 
   testWidgets('22 tasbih', (t) async {
-    await scene(t, '23-tasbih', base, after: (t) async {
-      await t.scrollUntilVisible(find.text('Tasbih counter'), 300,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('Tasbih counter'));
-      await t.pumpAndSettle();
-      for (var i = 0; i < 21; i++) {
-        await t.tapAt(const Offset(215, 330));
-        await t.pump(const Duration(milliseconds: 20));
-      }
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '23-tasbih',
+      base,
+      after: (t) async {
+        await t.scrollUntilVisible(
+          find.text('Tasbih counter'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('Tasbih counter'));
+        await t.pumpAndSettle();
+        for (var i = 0; i < 21; i++) {
+          await t.tapAt(const Offset(215, 330));
+          await t.pump(const Duration(milliseconds: 20));
+        }
+        await t.pumpAndSettle();
+      },
+    );
   });
 
   testWidgets('24 wide window', (t) async {
@@ -337,17 +345,23 @@ void main() {
     });
     final key = GlobalKey();
     await t.binding.setSurfaceSize(const Size(1280, 800));
-    await t.pumpWidget(Directionality(
+    await t.pumpWidget(
+      Directionality(
         textDirection: TextDirection.ltr,
         child: RepaintBoundary(
-            key: key,
-            child: SizedBox(
-                width: 1280,
-                height: 800,
-                child: MuslimApp(
-                    services: s!,
-                    locale: const Locale('en'),
-                    themeMode: ThemeMode.light)))));
+          key: key,
+          child: SizedBox(
+            width: 1280,
+            height: 800,
+            child: MuslimApp(
+              services: s!,
+              locale: const Locale('en'),
+              themeMode: ThemeMode.light,
+            ),
+          ),
+        ),
+      ),
+    );
     await t.pumpAndSettle();
     await t.runAsync(() async {
       final ctx = t.element(find.byType(Scaffold).first);
@@ -360,201 +374,345 @@ void main() {
   });
 
   testWidgets('25 prayer marks', (t) async {
-    await scene(t, '25-prayer-marked', base, tab: 3, after: (t) async {
-      await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
-      await t.pumpAndSettle();
-      final marks = find.byType(InkResponse);
-      await t.tap(marks.at(0));
-      await t.pump(const Duration(milliseconds: 100));
-      await t.tap(marks.at(1));
-      await t.pumpAndSettle();
-      expect(find.textContaining('2 of 5 marked'), findsOneWidget);
-    });
+    await scene(
+      t,
+      '25-prayer-marked',
+      base,
+      tab: 3,
+      after: (t) async {
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
+        await t.pumpAndSettle();
+        final marks = find.byType(InkResponse);
+        await t.tap(marks.at(0));
+        await t.pump(const Duration(milliseconds: 100));
+        await t.tap(marks.at(1));
+        await t.pumpAndSettle();
+        expect(find.textContaining('2 of 5 marked'), findsOneWidget);
+      },
+    );
   });
 
   testWidgets('26 khatm setup and plan', (t) async {
-    await scene(t, '26-khatm-setup', base, after: (t) async {
-      await t.scrollUntilVisible(find.text('Reading plan'), 300,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('Reading plan'));
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '26-khatm-setup',
+      base,
+      after: (t) async {
+        await t.scrollUntilVisible(
+          find.text('Reading plan'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('Reading plan'));
+        await t.pumpAndSettle();
+      },
+    );
   });
   testWidgets('27 khatm in progress', (t) async {
-    await scene(t, '27-khatm-plan', base, after: (t) async {
-      await t.scrollUntilVisible(find.text('Reading plan'), 300,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('Reading plan'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('Start plan'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('Mark as read'));
-      await t.pumpAndSettle();
-      expect(find.text('Read'), findsOneWidget);
-    });
+    await scene(
+      t,
+      '27-khatm-plan',
+      base,
+      after: (t) async {
+        await t.scrollUntilVisible(
+          find.text('Reading plan'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('Reading plan'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Start plan'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Mark as read'));
+        await t.pumpAndSettle();
+        expect(find.text('Read'), findsOneWidget);
+      },
+    );
   });
 
   testWidgets('28 reciter picker', (t) async {
-    await scene(t, '28-reciter-picker', base, after: (t) async {
-      await t.tap(find.byIcon(Icons.tune));
-      await t.pumpAndSettle();
-      await t.scrollUntilVisible(find.text('Reciter'), 400,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('Mishary Alafasy').first);
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '28-reciter-picker',
+      base,
+      after: (t) async {
+        await t.tap(find.byIcon(Icons.tune));
+        await t.pumpAndSettle();
+        await t.scrollUntilVisible(
+          find.text('Reciter'),
+          400,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('Mishary Alafasy').first);
+        await t.pumpAndSettle();
+      },
+    );
   });
   testWidgets('29 reciter search minshawi', (t) async {
-    await scene(t, '29-reciter-search-minshawi', base, after: (t) async {
-      await t.tap(find.byIcon(Icons.tune));
-      await t.pumpAndSettle();
-      await t.scrollUntilVisible(find.text('Reciter'), 400,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('Mishary Alafasy').first);
-      await t.pumpAndSettle();
-      await t.enterText(find.byType(TextField), 'minshawi');
-      await t.pumpAndSettle();
-      expect(find.textContaining('Minshawi'), findsWidgets);
-    });
+    await scene(
+      t,
+      '29-reciter-search-minshawi',
+      base,
+      after: (t) async {
+        await t.tap(find.byIcon(Icons.tune));
+        await t.pumpAndSettle();
+        await t.scrollUntilVisible(
+          find.text('Reciter'),
+          400,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('Mishary Alafasy').first);
+        await t.pumpAndSettle();
+        await t.enterText(find.byType(TextField), 'minshawi');
+        await t.pumpAndSettle();
+        expect(find.textContaining('Minshawi'), findsWidgets);
+      },
+    );
   });
 
   testWidgets('30 tasbih arabic dark', (t) async {
-    await scene(t, '30-tasbih-arabic-dark', base, locale: 'ar', mode: ThemeMode.dark,
-        after: (t) async {
-      await t.scrollUntilVisible(find.text('عدّاد التسبيح'), 300,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('عدّاد التسبيح'));
-      await t.pumpAndSettle();
-      for (var i = 0; i < 12; i++) {
-        await t.tapAt(const Offset(215, 330));
-        await t.pump(const Duration(milliseconds: 20));
-      }
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '30-tasbih-arabic-dark',
+      base,
+      locale: 'ar',
+      mode: ThemeMode.dark,
+      after: (t) async {
+        await t.scrollUntilVisible(
+          find.text('عدّاد التسبيح'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('عدّاد التسبيح'));
+        await t.pumpAndSettle();
+        for (var i = 0; i < 12; i++) {
+          await t.tapAt(const Offset(215, 330));
+          await t.pump(const Duration(milliseconds: 20));
+        }
+        await t.pumpAndSettle();
+      },
+    );
   });
   testWidgets('31 khatm arabic dark', (t) async {
-    await scene(t, '31-khatm-arabic-dark', base, locale: 'ar', mode: ThemeMode.dark,
-        after: (t) async {
-      await t.scrollUntilVisible(find.text('خطة القراءة'), 300,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('خطة القراءة'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('ابدأ الخطة'));
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '31-khatm-arabic-dark',
+      base,
+      locale: 'ar',
+      mode: ThemeMode.dark,
+      after: (t) async {
+        await t.scrollUntilVisible(
+          find.text('خطة القراءة'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('خطة القراءة'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('ابدأ الخطة'));
+        await t.pumpAndSettle();
+      },
+    );
   });
   testWidgets('32 reciter search arabic dark', (t) async {
-    await scene(t, '32-reciter-search-arabic-dark', base, locale: 'ar', mode: ThemeMode.dark,
-        after: (t) async {
-      await t.tap(find.byIcon(Icons.tune));
-      await t.pumpAndSettle();
-      await t.scrollUntilVisible(find.text('مشاري راشد العفاسي'), 400,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('مشاري راشد العفاسي').first);
-      await t.pumpAndSettle();
-      await t.enterText(find.byType(TextField), 'منشاوي');
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '32-reciter-search-arabic-dark',
+      base,
+      locale: 'ar',
+      mode: ThemeMode.dark,
+      after: (t) async {
+        await t.tap(find.byIcon(Icons.tune));
+        await t.pumpAndSettle();
+        await t.scrollUntilVisible(
+          find.text('مشاري راشد العفاسي'),
+          400,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('مشاري راشد العفاسي').first);
+        await t.pumpAndSettle();
+        await t.enterText(find.byType(TextField), 'منشاوي');
+        await t.pumpAndSettle();
+      },
+    );
   });
   testWidgets('33 prayer marks dark', (t) async {
-    await scene(t, '33-prayer-marked-dark', base, tab: 3, mode: ThemeMode.dark,
-        after: (t) async {
-      await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
-      await t.pumpAndSettle();
-      final marks = find.byType(InkResponse);
-      await t.tap(marks.at(0));
-      await t.pump(const Duration(milliseconds: 100));
-      await t.tap(marks.at(2));
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '33-prayer-marked-dark',
+      base,
+      tab: 3,
+      mode: ThemeMode.dark,
+      after: (t) async {
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
+        await t.pumpAndSettle();
+        final marks = find.byType(InkResponse);
+        await t.tap(marks.at(0));
+        await t.pump(const Duration(milliseconds: 100));
+        await t.tap(marks.at(2));
+        await t.pumpAndSettle();
+      },
+    );
   });
   testWidgets('34 library arabic dark', (t) async {
-    await scene(t, '34-library-arabic-dark', base, tab: 4, locale: 'ar',
-        mode: ThemeMode.dark, bookmarks: true);
+    await scene(
+      t,
+      '34-library-arabic-dark',
+      base,
+      tab: 4,
+      locale: 'ar',
+      mode: ThemeMode.dark,
+      bookmarks: true,
+    );
   });
 
   testWidgets('35 hadith library', (t) async {
-    await scene(t, '35-hadith-library', base, tab: 2, after: (t) async {
-      await t.scrollUntilVisible(find.text('Hadith'), 300,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('Hadith'));
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '35-hadith-library',
+      base,
+      tab: 2,
+      after: (t) async {
+        await t.scrollUntilVisible(
+          find.text('Hadith'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('Hadith'));
+        await t.pumpAndSettle();
+      },
+    );
   });
   testWidgets('36 hadith detail', (t) async {
-    await scene(t, '36-hadith-detail-nawawi', base, tab: 2, after: (t) async {
-      await t.scrollUntilVisible(find.text('Hadith'), 300,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('Hadith'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('Forty Hadith of an-Nawawi'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('#1'));
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '36-hadith-detail-nawawi',
+      base,
+      tab: 2,
+      after: (t) async {
+        await t.scrollUntilVisible(
+          find.text('Hadith'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('Hadith'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Forty Hadith of an-Nawawi'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('#1'));
+        await t.pumpAndSettle();
+      },
+    );
   });
   testWidgets('37 hadith detail arabic dark', (t) async {
-    await scene(t, '37-hadith-detail-arabic-dark', base, tab: 2, locale: 'ar',
-        mode: ThemeMode.dark, after: (t) async {
-      await t.scrollUntilVisible(find.text('الحديث'), 300,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('الحديث').last);
-      await t.pumpAndSettle();
-      await t.tap(find.text('الأربعون النووية'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('#1'));
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '37-hadith-detail-arabic-dark',
+      base,
+      tab: 2,
+      locale: 'ar',
+      mode: ThemeMode.dark,
+      after: (t) async {
+        await t.scrollUntilVisible(
+          find.text('الحديث'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('الحديث').last);
+        await t.pumpAndSettle();
+        await t.tap(find.text('الأربعون النووية'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('#1'));
+        await t.pumpAndSettle();
+      },
+    );
   });
 
-  Future<void> studyScene(WidgetTester t, String name, {String locale = 'en', ThemeMode mode = ThemeMode.light, bool translationsTab = false}) async {
+  Future<void> studyScene(
+    WidgetTester t,
+    String name, {
+    String locale = 'en',
+    ThemeMode mode = ThemeMode.light,
+    bool translationsTab = false,
+  }) async {
     tafsirClientFactory = () => MockClient((req) async {
-          final f = req.url.path.contains('/ar-')
-              ? 'test/fixtures/tafsir_ar_muyassar_2_255.json'
-              : 'test/fixtures/tafsir_en_jalalayn_2_255.json';
-          return http.Response.bytes(File(f).readAsBytesSync(), 200,
-              headers: {'content-type': 'application/json; charset=utf-8'});
-        });
-    await scene(t, name, base, locale: locale, mode: mode, tab: 1, after: (t) async {
-      final ctx = t.element(find.byType(Scaffold).first);
-      final svc = (t.widget(find.byType(MuslimApp)) as MuslimApp).services;
-      final ayah = svc.quran.firstWhere((a) => a.surah == 2 && a.ayah == 255);
-      showStudy(ctx, svc, ayah);
-      await t.pumpAndSettle();
-      if (translationsTab) {
-        await t.tap(find.text(locale == 'ar' ? 'الترجمات' : 'Translations'));
-        await t.pumpAndSettle();
-      }
+      final f = req.url.path.contains('/ar-')
+          ? 'test/fixtures/tafsir_ar_muyassar_2_255.json'
+          : 'test/fixtures/tafsir_en_jalalayn_2_255.json';
+      return http.Response.bytes(
+        File(f).readAsBytesSync(),
+        200,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
     });
+    await scene(
+      t,
+      name,
+      base,
+      locale: locale,
+      mode: mode,
+      tab: 1,
+      after: (t) async {
+        final ctx = t.element(find.byType(Scaffold).first);
+        final svc = (t.widget(find.byType(MuslimApp)) as MuslimApp).services;
+        final ayah = svc.quran.firstWhere((a) => a.surah == 2 && a.ayah == 255);
+        showStudy(ctx, svc, ayah);
+        await t.pumpAndSettle();
+        if (translationsTab) {
+          await t.tap(find.text(locale == 'ar' ? 'الترجمات' : 'Translations'));
+          await t.pumpAndSettle();
+        }
+      },
+    );
   }
 
-  testWidgets('38 study explanation', (t) async => studyScene(t, '38-study-explanation', locale: 'en'));
-  testWidgets('39 study translations', (t) async => studyScene(t, '39-study-translations', translationsTab: true));
-  testWidgets('40 study explanation arabic dark', (t) async =>
-      studyScene(t, '40-study-explanation-arabic-dark', locale: 'ar', mode: ThemeMode.dark));
+  testWidgets(
+    '38 study explanation',
+    (t) async => studyScene(t, '38-study-explanation', locale: 'en'),
+  );
+  testWidgets(
+    '39 study translations',
+    (t) async => studyScene(t, '39-study-translations', translationsTab: true),
+  );
+  testWidgets(
+    '40 study explanation arabic dark',
+    (t) async => studyScene(
+      t,
+      '40-study-explanation-arabic-dark',
+      locale: 'ar',
+      mode: ThemeMode.dark,
+    ),
+  );
 
   testWidgets('41 alert settings', (t) async {
-    await scene(t, '41-alert-settings', base, after: (t) async {
-      await t.tap(find.byIcon(Icons.tune));
-      await t.pumpAndSettle();
-      await t.scrollUntilVisible(find.text('Fajr'), 500,
-          scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.byType(Switch).first);
-      await t.pumpAndSettle();
-      await t.drag(find.byType(Scrollable).first, const Offset(0, -200));
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '41-alert-settings',
+      base,
+      after: (t) async {
+        await t.tap(find.byIcon(Icons.tune));
+        await t.pumpAndSettle();
+        await t.scrollUntilVisible(
+          find.text('Fajr'),
+          500,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.byType(Switch).first);
+        await t.pumpAndSettle();
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -200));
+        await t.pumpAndSettle();
+      },
+    );
   });
 
   for (final (name, season, locale, mode) in [
@@ -576,32 +734,50 @@ void main() {
     ('50-prayer-guide-isha-ar-dark', 'ar', ThemeMode.dark, 'العشاء'),
   ]) {
     testWidgets(name, (t) async {
-      await scene(t, name, base, tab: 3, locale: loc, mode: mode, after: (t) async {
-        await t.runAsync(() => loadPrayerGuides(rootBundle));
-        await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
-        await t.pumpAndSettle();
-        await t.tap(find.text(row).last);
-        // Step through the page transition instead of waiting for "settled".
-        for (var i = 0; i < 6; i++) {
-          await t.pump(const Duration(milliseconds: 250));
-        }
-      });
+      await scene(
+        t,
+        name,
+        base,
+        tab: 3,
+        locale: loc,
+        mode: mode,
+        after: (t) async {
+          await t.runAsync(() => loadPrayerGuides(rootBundle));
+          await t.drag(find.byType(Scrollable).first, const Offset(0, -320));
+          await t.pumpAndSettle();
+          await t.tap(find.text(row).last);
+          // Step through the page transition instead of waiting for "settled".
+          for (var i = 0; i < 6; i++) {
+            await t.pump(const Duration(milliseconds: 250));
+          }
+        },
+      );
     });
   }
 
   testWidgets('51 full quran', (t) async {
-    await scene(t, '51-full-quran-continuous', base, tab: 1, after: (t) async {
-      await t.tap(find.text('Full Quran'));
-      for (var i = 0; i < 6; i++) {
-        await t.pump(const Duration(milliseconds: 250));
-      }
-      await t.drag(find.byType(Scrollable).first, const Offset(0, -900));
-      await t.pump(const Duration(milliseconds: 400));
-    });
+    await scene(
+      t,
+      '51-full-quran-continuous',
+      base,
+      tab: 1,
+      after: (t) async {
+        await t.tap(find.text('Full Quran'));
+        for (var i = 0; i < 6; i++) {
+          await t.pump(const Duration(milliseconds: 250));
+        }
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -900));
+        await t.pump(const Duration(milliseconds: 400));
+      },
+    );
   });
 
   Future<void> toTopics(WidgetTester t) async {
-    await t.scrollUntilVisible(find.text('Hadith'), 300, scrollable: find.byType(Scrollable).first);
+    await t.scrollUntilVisible(
+      find.text('Hadith'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await t.pumpAndSettle();
     await t.tap(find.text('Hadith'));
     await t.pumpAndSettle();
@@ -613,24 +789,41 @@ void main() {
     await scene(t, '52-hadith-topics', base, tab: 2, after: toTopics);
   });
   testWidgets('53 hadith topic results', (t) async {
-    await scene(t, '53-hadith-topic-generosity-dark', base, tab: 2, mode: ThemeMode.dark,
-        after: (t) async {
-      await toTopics(t);
-      await t.tap(find.text('Generosity and charity'));
-      await t.pumpAndSettle();
-      expect(find.textContaining('hadith found in'), findsOneWidget);
-    });
+    await scene(
+      t,
+      '53-hadith-topic-generosity-dark',
+      base,
+      tab: 2,
+      mode: ThemeMode.dark,
+      after: (t) async {
+        await toTopics(t);
+        await t.tap(find.text('Generosity and charity'));
+        await t.pumpAndSettle();
+        expect(find.textContaining('hadith found in'), findsOneWidget);
+      },
+    );
   });
   testWidgets('54 hadith topics arabic', (t) async {
-    await scene(t, '54-hadith-topics-arabic', base, tab: 2, locale: 'ar', after: (t) async {
-      await t.scrollUntilVisible(find.text('الحديث'), 300, scrollable: find.byType(Scrollable).first);
-      await t.pumpAndSettle();
-      await t.tap(find.text('الحديث').last);
-      await t.pumpAndSettle();
-      await t.tap(find.text('ابحث بالموضوع أو الشعور'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('أشعر بالحزن أو القلق'));
-      await t.pumpAndSettle();
-    });
+    await scene(
+      t,
+      '54-hadith-topics-arabic',
+      base,
+      tab: 2,
+      locale: 'ar',
+      after: (t) async {
+        await t.scrollUntilVisible(
+          find.text('الحديث'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text('الحديث').last);
+        await t.pumpAndSettle();
+        await t.tap(find.text('ابحث بالموضوع أو الشعور'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('أشعر بالحزن أو القلق'));
+        await t.pumpAndSettle();
+      },
+    );
   });
 }

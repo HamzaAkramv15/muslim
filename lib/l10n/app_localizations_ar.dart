@@ -504,6 +504,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم يسجّل هذا القارئ هذه السورة. اختر قارئًا آخر من الإعدادات.';
 
   @override
+  String audioToEndOfJuz(int n) {
+    return 'استمع من هذه الآية إلى نهاية الجزء $n';
+  }
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

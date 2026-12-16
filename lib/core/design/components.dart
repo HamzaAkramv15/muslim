@@ -138,12 +138,13 @@ class _StarOutline extends CustomPainter {
 /// Page title shared by the tab screens: a compact illustrated scene with the
 /// title set over it and the actions at the top corner.
 class PageHeader extends StatelessWidget {
-  const PageHeader(
-      {super.key,
-      required this.title,
-      this.actions = const [],
-      this.image = 'assets/images/scenes/watercolor_courtyard.webp',
-      this.back = false});
+  const PageHeader({
+    super.key,
+    required this.title,
+    this.actions = const [],
+    this.image = 'assets/images/scenes/watercolor_courtyard.webp',
+    this.back = false,
+  });
   final String title;
   final List<Widget> actions;
   final String image;
@@ -159,9 +160,13 @@ class PageHeader extends StatelessWidget {
     final theme = Theme.of(context);
     return Theme(
       data: theme.copyWith(
-          iconButtonTheme: IconButtonThemeData(
-              style: IconButton.styleFrom(
-                  foregroundColor: cream, minimumSize: const Size(48, 48)))),
+        iconButtonTheme: IconButtonThemeData(
+          style: IconButton.styleFrom(
+            foregroundColor: cream,
+            minimumSize: const Size(48, 48),
+          ),
+        ),
+      ),
       child: SceneHeader(
         image: image,
         height: 168 + top,
@@ -169,23 +174,31 @@ class PageHeader extends StatelessWidget {
         fadeStart: 0.82,
         child: Padding(
           padding: EdgeInsetsDirectional.fromSTEB(
-              back ? Space.xs : Space.page, top + Space.xs, Space.s, 0),
+            back ? Space.xs : Space.page,
+            top + Space.xs,
+            Space.s,
+            0,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(children: [
-                if (back) const BackButton(),
-                const Spacer(),
-                ...actions,
-              ]),
+              Row(
+                children: [
+                  if (back) const BackButton(),
+                  const Spacer(),
+                  ...actions,
+                ],
+              ),
               const Spacer(),
               Padding(
                 padding: EdgeInsetsDirectional.only(start: back ? Space.l : 0),
                 child: Semantics(
-                    header: true,
-                    child: Text(title,
-                        style: theme.textTheme.displayLarge!
-                            .copyWith(color: cream))),
+                  header: true,
+                  child: Text(
+                    title,
+                    style: theme.textTheme.displayLarge!.copyWith(color: cream),
+                  ),
+                ),
               ),
               const SizedBox(height: Space.l),
             ],
@@ -290,8 +303,9 @@ class HairlineRow extends StatelessWidget {
           child: Material(
             color: c.surface,
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-                side: BorderSide(color: c.line)),
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(color: c.line),
+            ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(onTap: enabled ? onTap : null, child: row),
           ),

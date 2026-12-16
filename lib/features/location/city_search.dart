@@ -3,12 +3,19 @@ import 'dart:math' as math;
 import 'place.dart';
 
 class City {
-  City(this.place, this.country, this.arabic, this.population, this.ascii,
-      this.alternates)
-      : folded = [place.name, ascii, arabic, ...alternates]
-            .map(_fold)
-            .where((n) => n.isNotEmpty)
-            .toList();
+  City(
+    this.place,
+    this.country,
+    this.arabic,
+    this.population,
+    this.ascii,
+    this.alternates,
+  ) : folded = [
+        place.name,
+        ascii,
+        arabic,
+        ...alternates,
+      ].map(_fold).where((n) => n.isNotEmpty).toList();
   final Place place;
   final String country;
   final String arabic;
@@ -38,14 +45,16 @@ class CityIndex {
       final lat = double.tryParse(f[4]);
       final lon = double.tryParse(f[5]);
       if (lat == null || lon == null || f[6].isEmpty) continue;
-      out.add(City(
-        Place(name: f[0], latitude: lat, longitude: lon, timeZone: f[6]),
-        f[3],
-        f[2],
-        int.tryParse(f[7]) ?? 0,
-        f[1],
-        f.length > 8 && f[8].isNotEmpty ? f[8].split(';') : const [],
-      ));
+      out.add(
+        City(
+          Place(name: f[0], latitude: lat, longitude: lon, timeZone: f[6]),
+          f[3],
+          f[2],
+          int.tryParse(f[7]) ?? 0,
+          f[1],
+          f.length > 8 && f[8].isNotEmpty ? f[8].split(';') : const [],
+        ),
+      );
     }
     return CityIndex._(out);
   }
@@ -73,7 +82,11 @@ class CityIndex {
     var bestKm = withinKm;
     for (final c in all) {
       final km = _haversineKm(
-          latitude, longitude, c.place.latitude, c.place.longitude);
+        latitude,
+        longitude,
+        c.place.latitude,
+        c.place.longitude,
+      );
       if (km < bestKm) {
         bestKm = km;
         best = c;
@@ -86,7 +99,10 @@ class CityIndex {
 double _haversineKm(double lat1, double lon1, double lat2, double lon2) {
   double rad(double d) => d * math.pi / 180;
   final dLat = rad(lat2 - lat1), dLon = rad(lon2 - lon1);
-  final a = math.pow(math.sin(dLat / 2), 2) +
-      math.cos(rad(lat1)) * math.cos(rad(lat2)) * math.pow(math.sin(dLon / 2), 2);
+  final a =
+      math.pow(math.sin(dLat / 2), 2) +
+      math.cos(rad(lat1)) *
+          math.cos(rad(lat2)) *
+          math.pow(math.sin(dLon / 2), 2);
   return 6371.0088 * 2 * math.asin(math.sqrt(a.toDouble()));
 }

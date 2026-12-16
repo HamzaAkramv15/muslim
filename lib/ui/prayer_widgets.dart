@@ -81,22 +81,31 @@ class PrayerPanel extends StatelessWidget {
               Positioned.fill(
                 child: ExcludeSemantics(
                   child: Image.asset(
-                      'assets/images/scenes/arch_night_lanterns.webp',
-                      fit: BoxFit.cover,
-                      alignment: const Alignment(0, 0.2)),
+                    'assets/images/scenes/arch_night_lanterns.webp',
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0, 0.2),
+                  ),
                 ),
               ),
               Positioned.fill(
-                  child: ColoredBox(
-                      color: const Color(0xFF10231A).withValues(alpha: 0.80))),
+                child: ColoredBox(
+                  color: const Color(0xFF10231A).withValues(alpha: 0.80),
+                ),
+              ),
               Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(
-                    Space.page, Space.xl, Space.xl, Space.l),
+                  Space.page,
+                  Space.xl,
+                  Space.xl,
+                  Space.l,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(l.nextPrayer,
-                        style: type.margin(c, color: c.onPanelQuiet)),
+                    Text(
+                      l.nextPrayer,
+                      style: type.margin(c, color: c.onPanelQuiet),
+                    ),
                     const SizedBox(height: Space.xs),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -106,8 +115,14 @@ class PrayerPanel extends StatelessWidget {
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: AlignmentDirectional.centerStart,
-                            child: Text(prayerLabel(contentL(context), next.prayer),
-                                style: type.editorialTitle(c, color: c.onPanel, size: 46)),
+                            child: Text(
+                              prayerLabel(contentL(context), next.prayer),
+                              style: type.editorialTitle(
+                                c,
+                                color: c.onPanel,
+                                size: 46,
+                              ),
+                            ),
                           ),
                         ),
                         const SizedBox(width: Space.m),
@@ -116,18 +131,21 @@ class PrayerPanel extends StatelessWidget {
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: AlignmentDirectional.centerEnd,
-                            child: Text(_hm(context, next.local),
-                                textDirection: ui.TextDirection.ltr,
-                                style: type.numeralLarge(c, c.onPanel)),
+                            child: Text(
+                              _hm(context, next.local),
+                              textDirection: ui.TextDirection.ltr,
+                              style: type.numeralLarge(c, c.onPanel),
+                            ),
                           ),
                         ),
                       ],
                     ),
                     Text(
-                        h == 0
-                            ? l.timeRemainingMinutes(m)
-                            : l.timeRemaining(h, m),
-                        style: type.editorialDeck(c, color: c.onPanelQuiet)),
+                      h == 0
+                          ? l.timeRemainingMinutes(m)
+                          : l.timeRemaining(h, m),
+                      style: type.editorialDeck(c, color: c.onPanelQuiet),
+                    ),
                     const SizedBox(height: Space.l),
                     DayLine(
                       marks: marks,
@@ -137,8 +155,10 @@ class PrayerPanel extends StatelessWidget {
                       accent: c.accent,
                     ),
                     const SizedBox(height: Space.s),
-                    Text('$placeName, ${l.methodLabel(methodName)}',
-                        style: type.margin(c, color: c.onPanelQuiet)),
+                    Text(
+                      '$placeName, ${l.methodLabel(methodName)}',
+                      style: type.margin(c, color: c.onPanelQuiet),
+                    ),
                   ],
                 ),
               ),
@@ -181,28 +201,46 @@ class SetupPanel extends StatelessWidget {
           child: Stack(
             children: [
               Positioned.fill(
-                  child: StarField(
-                      color: c.panelPattern.withValues(alpha: 0.55),
-                      cell: 78,
-                      radius: 0.5)),
+                child: StarField(
+                  color: c.panelPattern.withValues(alpha: 0.55),
+                  cell: 78,
+                  radius: 0.5,
+                ),
+              ),
               Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(
-                    Space.page, Space.xl, Space.xl, Space.xl),
+                  Space.page,
+                  Space.xl,
+                  Space.xl,
+                  Space.xl,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: type.editorialTitle(c, color: c.onPanel, size: 32)),
+                    Text(
+                      title,
+                      style: type.editorialTitle(c, color: c.onPanel, size: 32),
+                    ),
                     const SizedBox(height: Space.s),
-                    Text(body, style: type.editorialDeck(c, color: c.onPanelQuiet)),
+                    Text(
+                      body,
+                      style: type.editorialDeck(c, color: c.onPanelQuiet),
+                    ),
                     const SizedBox(height: Space.xl),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: Space.xl, vertical: Space.m),
+                        horizontal: Space.xl,
+                        vertical: Space.m,
+                      ),
                       decoration: BoxDecoration(
-                          color: c.onPanel,
-                          borderRadius: BorderRadius.circular(Radii.pill)),
-                      child: Text(l.chooseAction,
-                          style: Theme.of(context).textTheme.labelLarge!.copyWith(color: c.panel)),
+                        color: c.onPanel,
+                        borderRadius: BorderRadius.circular(Radii.pill),
+                      ),
+                      child: Text(
+                        l.chooseAction,
+                        style: Theme.of(context).textTheme.labelLarge!
+                            .copyWith(color: c.panel),
+                      ),
                     ),
                   ],
                 ),
@@ -218,13 +256,14 @@ class SetupPanel extends StatelessWidget {
 /// The day's six times as a quiet list. The next prayer is marked with the
 /// accent tick and a soft background.
 class PrayerDayList extends StatelessWidget {
-  const PrayerDayList(
-      {super.key,
-      required this.schedule,
-      this.highlight,
-      this.done = const {},
-      this.onToggle,
-      this.onOpen});
+  const PrayerDayList({
+    super.key,
+    required this.schedule,
+    this.highlight,
+    this.done = const {},
+    this.onToggle,
+    this.onOpen,
+  });
   final DaySchedule schedule;
   final Prayer? highlight;
 
@@ -243,80 +282,128 @@ class PrayerDayList extends StatelessWidget {
     return Column(
       children: [
         for (final (i, p) in Prayer.values.indexed)
-          Builder(builder: (context) {
-            final e = schedule.entries.where((e) => e.prayer == p).firstOrNull;
-            final hi = p == highlight;
-            return cascade(i, Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 3),
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: onOpen == null || p == Prayer.sunrise ? null : () => onOpen!(p),
-                child: Container(
-              decoration: BoxDecoration(
-                  color: hi ? c.mist : c.surface,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: hi ? c.accent : c.line)),
-              padding: const EdgeInsets.symmetric(
-                  horizontal: Space.l, vertical: Space.m),
-              child: Row(
-                children: [
-                  Container(
-                    width: 3,
-                    height: hi ? 22 : 12,
-                    margin: const EdgeInsetsDirectional.only(end: Space.l),
-                    decoration: BoxDecoration(
-                        color: hi ? c.accent : c.line,
-                        borderRadius: BorderRadius.circular(2)),
+          Builder(
+            builder: (context) {
+              final e = schedule.entries
+                  .where((e) => e.prayer == p)
+                  .firstOrNull;
+              final hi = p == highlight;
+              return cascade(
+                i,
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Space.l,
+                    vertical: 3,
                   ),
-                  Expanded(
-                    child: Text(prayerLabel(contentL(context), p),
-                        style: t.titleMedium!.copyWith(
-                            fontSize: 17,
-                            color: p == Prayer.sunrise ? c.quiet : c.ink,
-                            fontWeight: hi ? FontWeight.w600 : FontWeight.w400)),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onOpen == null || p == Prayer.sunrise
+                        ? null
+                        : () => onOpen!(p),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: hi ? c.mist : c.surface,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: hi ? c.accent : c.line),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: Space.l,
+                        vertical: Space.m,
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 3,
+                            height: hi ? 22 : 12,
+                            margin: const EdgeInsetsDirectional.only(
+                              end: Space.l,
+                            ),
+                            decoration: BoxDecoration(
+                              color: hi ? c.accent : c.line,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              prayerLabel(contentL(context), p),
+                              style: t.titleMedium!.copyWith(
+                                fontSize: 17,
+                                color: p == Prayer.sunrise ? c.quiet : c.ink,
+                                fontWeight: hi
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                          if (e == null)
+                            Text(
+                              l.unavailableTime,
+                              style: t.bodySmall!.copyWith(color: c.error),
+                            )
+                          else
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  _hm(context, e.local),
+                                  textDirection: ui.TextDirection.ltr,
+                                  style: TextStyle(
+                                    fontFamily: AppType.ui,
+                                    fontSize: 18,
+                                    color: c.ink,
+                                    fontWeight: hi
+                                        ? FontWeight.w600
+                                        : FontWeight.w400,
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
+                                ),
+                                if (e.estimatedBy != null)
+                                  Text(
+                                    l.estimatedTime,
+                                    style: t.labelSmall!.copyWith(
+                                      color: c.accentText,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          if (onToggle != null &&
+                              obligatory.contains(p) &&
+                              e != null)
+                            Padding(
+                              padding: const EdgeInsetsDirectional.only(
+                                start: Space.m,
+                              ),
+                              child: _MarkButton(
+                                done: done.contains(p),
+                                label: l.prayerMarkLabel(
+                                  prayerLabel(contentL(context), p),
+                                ),
+                                onTap: () => onToggle!(p),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
-                  if (e == null)
-                    Text(l.unavailableTime,
-                        style: t.bodySmall!.copyWith(color: c.error))
-                  else
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(_hm(context, e.local),
-                            textDirection: ui.TextDirection.ltr,
-                            style: TextStyle(
-                                fontFamily: AppType.ui,
-                                fontSize: 18,
-                                color: c.ink,
-                                fontWeight: hi ? FontWeight.w600 : FontWeight.w400,
-                                fontFeatures: const [FontFeature.tabularFigures()])),
-                        if (e.estimatedBy != null)
-                          Text(l.estimatedTime,
-                              style: t.labelSmall!.copyWith(color: c.accentText)),
-                      ],
-                    ),
-                  if (onToggle != null && obligatory.contains(p) && e != null)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(start: Space.m),
-                      child: _MarkButton(
-                          done: done.contains(p),
-                          label: l.prayerMarkLabel(prayerLabel(contentL(context), p)),
-                          onTap: () => onToggle!(p)),
-                    ),
-                ],
-              ),
-            ))));
-          }),
+                ),
+              );
+            },
+          ),
       ],
     );
   }
 }
 
-
 /// Round tick the user taps to note that they prayed. Quiet when empty, gold
 /// when marked; there is no "missed" look.
 class _MarkButton extends StatelessWidget {
-  const _MarkButton({required this.done, required this.label, required this.onTap});
+  const _MarkButton({
+    required this.done,
+    required this.label,
+    required this.onTap,
+  });
   final bool done;
   final String label;
   final VoidCallback onTap;
@@ -342,7 +429,10 @@ class _MarkButton extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: done ? c.accent : Colors.transparent,
-                border: Border.all(color: done ? c.accent : c.quiet.withValues(alpha: 0.6), width: 1.5),
+                border: Border.all(
+                  color: done ? c.accent : c.quiet.withValues(alpha: 0.6),
+                  width: 1.5,
+                ),
               ),
               child: done
                   ? Icon(Icons.check, size: 16, color: c.onPrimary)

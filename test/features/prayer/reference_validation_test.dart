@@ -31,10 +31,11 @@ void main() {
   List<int> diffsFor(String day, List<String> expected) {
     final p = day.split('-').map(int.parse).toList();
     final t = computePrayerTimes(
-        date: DateTime.utc(p[0], p[1], p[2]),
-        latitude: ankaraLat,
-        longitude: ankaraLon,
-        method: mwl);
+      date: DateTime.utc(p[0], p[1], p[2]),
+      latitude: ankaraLat,
+      longitude: ankaraLon,
+      method: mwl,
+    );
     final got = [t.fajr, t.sunrise, t.dhuhr, t.asr, t.maghrib, t.isha];
     return [for (var i = 0; i < 6; i++) _minutes(got[i]!) - _hm(expected[i])];
   }
@@ -59,8 +60,11 @@ void main() {
     final a = diffsFor('2026-12-14', cases['2026-12-14']!);
     final b = diffsFor('2026-12-23', cases['2026-12-23']!);
     for (final i in [1, 2, 3, 4]) {
-      expect((a[i] - b[i]).abs() <= 1, isTrue,
-          reason: '${names[i]}: ${a[i]} vs ${b[i]}');
+      expect(
+        (a[i] - b[i]).abs() <= 1,
+        isTrue,
+        reason: '${names[i]}: ${a[i]} vs ${b[i]}',
+      );
     }
   });
 
@@ -73,22 +77,40 @@ void main() {
   test('London 2026-12-14 sunrise, noon, sunset and both Asr within 2 min', () {
     DateTime h(int hh, int mm) => DateTime.utc(2026, 12, 14, hh, mm);
     final t = computePrayerTimes(
-        date: DateTime.utc(2026, 12, 14),
-        latitude: 51.5074,
-        longitude: -0.1278,
-        method: mwl);
+      date: DateTime.utc(2026, 12, 14),
+      latitude: 51.5074,
+      longitude: -0.1278,
+      method: mwl,
+    );
     final tHanafi = computePrayerTimes(
-        date: DateTime.utc(2026, 12, 14),
-        latitude: 51.5074,
-        longitude: -0.1278,
-        method: mwl,
-        asr: AsrMethod.hanafi);
+      date: DateTime.utc(2026, 12, 14),
+      latitude: 51.5074,
+      longitude: -0.1278,
+      method: mwl,
+      asr: AsrMethod.hanafi,
+    );
     int d(DateTime? a, DateTime b) => a!.difference(b).inMinutes;
-    expect(d(t.sunrise, h(7, 59)).abs() <= 2, isTrue, reason: 'sunrise ${t.sunrise}');
-    expect(d(t.dhuhr, h(11, 55)).abs() <= 2, isTrue, reason: 'dhuhr ${t.dhuhr}');
-    expect(d(t.maghrib, h(15, 52)).abs() <= 2, isTrue, reason: 'maghrib ${t.maghrib}');
+    expect(
+      d(t.sunrise, h(7, 59)).abs() <= 2,
+      isTrue,
+      reason: 'sunrise ${t.sunrise}',
+    );
+    expect(
+      d(t.dhuhr, h(11, 55)).abs() <= 2,
+      isTrue,
+      reason: 'dhuhr ${t.dhuhr}',
+    );
+    expect(
+      d(t.maghrib, h(15, 52)).abs() <= 2,
+      isTrue,
+      reason: 'maghrib ${t.maghrib}',
+    );
     expect(d(t.asr, h(13, 36)).abs() <= 2, isTrue, reason: 'asr1 ${t.asr}');
-    expect(d(tHanafi.asr, h(14, 6)).abs() <= 2, isTrue, reason: 'asr2 ${tHanafi.asr}');
+    expect(
+      d(tHanafi.asr, h(14, 6)).abs() <= 2,
+      isTrue,
+      reason: 'asr2 ${tHanafi.asr}',
+    );
   });
 
   // Reference: registry id `jakim-solat-sgr01`. The response states no angles,
@@ -102,23 +124,23 @@ void main() {
     };
     List<int> diffs(int day) {
       final t = computePrayerTimes(
-          date: DateTime.utc(2026, 12, day),
-          latitude: 3.139,
-          longitude: 101.687,
-          method: methods.firstWhere((e) => e.id == 'karachi'));
+        date: DateTime.utc(2026, 12, day),
+        latitude: 3.139,
+        longitude: 101.687,
+        method: methods.firstWhere((e) => e.id == 'karachi'),
+      );
       final got = [t.fajr, t.sunrise, t.dhuhr, t.asr, t.maghrib, t.isha];
       return [
         for (var i = 0; i < 6; i++)
           (got[i]!.add(const Duration(hours: 8)).hour * 60 +
                   got[i]!.add(const Duration(hours: 8)).minute) -
-              _hm(ref[day]![i])
+              _hm(ref[day]![i]),
       ];
     }
 
     final a = diffs(1), b = diffs(14);
     for (var i = 0; i < 6; i++) {
-      expect((a[i] - b[i]).abs() <= 1, isTrue,
-          reason: '${names[i]}: $a vs $b');
+      expect((a[i] - b[i]).abs() <= 1, isTrue, reason: '${names[i]}: $a vs $b');
     }
   });
 
@@ -130,11 +152,11 @@ void main() {
       (DateTime.utc(2026, 10, 24), DateTime.utc(2026, 10, 25)),
     ]) {
       DateTime dhuhr(DateTime d) => computePrayerTimes(
-              date: d,
-              latitude: 51.5074,
-              longitude: -0.1278,
-              method: mwl)
-          .dhuhr!;
+        date: d,
+        latitude: 51.5074,
+        longitude: -0.1278,
+        method: mwl,
+      ).dhuhr!;
       final delta = dhuhr(b).difference(dhuhr(a)).inMinutes.abs() - 1440;
       expect(delta.abs() < 3, isTrue, reason: 'utc shift $delta');
       // Civil clock offset does change by one hour on the transition day.

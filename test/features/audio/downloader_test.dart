@@ -9,7 +9,8 @@ import 'package:muslim/features/quran/quran_importer.dart';
 
 void main() {
   final counts = ayahCountsFromMetadataXml(
-      File('assets/data/quran-data.xml').readAsStringSync());
+    File('assets/data/quran-data.xml').readAsStringSync(),
+  );
   final alafasy = reciters.firstWhere((e) => e.id == 'ar.alafasy');
   final yasser = reciters.firstWhere((e) => e.id == 'ar.yasseraldossari');
   late Directory dir;
@@ -17,17 +18,24 @@ void main() {
   tearDown(() => dir.deleteSync(recursive: true));
 
   http.Client okClient(List<Uri> log) => MockClient((req) async {
-        log.add(req.url);
-        return http.Response.bytes(List.filled(100, 7), 200,
-            headers: {'content-length': '100'});
-      });
+    log.add(req.url);
+    return http.Response.bytes(
+      List.filled(100, 7),
+      200,
+      headers: {'content-length': '100'},
+    );
+  });
 
   test('downloads every ayah of a surah and reports progress', () async {
     final log = <Uri>[];
     final d = AudioDownloader(client: okClient(log), root: dir);
     final progress = <int>[];
-    await d.downloadSurah(alafasy, counts, 112,
-        onProgress: (done, total) => progress.add(done));
+    await d.downloadSurah(
+      alafasy,
+      counts,
+      112,
+      onProgress: (done, total) => progress.add(done),
+    );
     expect(log.length, 4); // surah 112 has 4 ayat
     expect(progress.last, 4);
     expect(d.isSurahDownloaded(alafasy, counts, 112), isTrue);
@@ -48,12 +56,17 @@ void main() {
     final client = MockClient((req) async {
       n++;
       if (n == 3) return http.Response('nope', 404);
-      return http.Response.bytes(List.filled(50, 1), 200,
-          headers: {'content-length': '50'});
+      return http.Response.bytes(
+        List.filled(50, 1),
+        200,
+        headers: {'content-length': '50'},
+      );
     });
     final d = AudioDownloader(client: client, root: dir);
-    await expectLater(d.downloadSurah(alafasy, counts, 112),
-        throwsA(isA<DownloadError>()));
+    await expectLater(
+      d.downloadSurah(alafasy, counts, 112),
+      throwsA(isA<DownloadError>()),
+    );
     final leftovers = dir
         .listSync(recursive: true)
         .whereType<File>()
@@ -63,11 +76,18 @@ void main() {
   });
 
   test('a truncated body (length mismatch) is rejected', () async {
-    final client = MockClient((req) async => http.Response.bytes(
-        List.filled(10, 1), 200, headers: {'content-length': '100'}));
+    final client = MockClient(
+      (req) async => http.Response.bytes(
+        List.filled(10, 1),
+        200,
+        headers: {'content-length': '100'},
+      ),
+    );
     final d = AudioDownloader(client: client, root: dir);
-    await expectLater(d.downloadSurah(alafasy, counts, 112),
-        throwsA(isA<DownloadError>()));
+    await expectLater(
+      d.downloadSurah(alafasy, counts, 112),
+      throwsA(isA<DownloadError>()),
+    );
     expect(d.isSurahDownloaded(alafasy, counts, 112), isFalse);
   });
 

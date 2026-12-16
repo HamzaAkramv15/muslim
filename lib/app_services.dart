@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show compute;
+
 import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:flutter/services.dart';
@@ -55,8 +56,8 @@ class AppServices {
     this.hadith,
     CompassSource? compass,
     DateTime Function()? now,
-  })  : compass = compass ?? DeviceCompass(),
-        now = now ?? DateTime.now;
+  }) : compass = compass ?? DeviceCompass(),
+       now = now ?? DateTime.now;
 
   final SettingsStore settings;
   final List<Ayah> quran;
@@ -79,8 +80,13 @@ class AppServices {
   String? _lastFingerprint;
   Future<void> _syncQueue = Future.value();
 
-  AppLocalizations _l() => lookupAppLocalizations(Locale(
-      settings.value.contentLocaleCode ?? settings.value.localeCode ?? PlatformDispatcher.instance.locale.languageCode));
+  AppLocalizations _l() => lookupAppLocalizations(
+    Locale(
+      settings.value.contentLocaleCode ??
+          settings.value.localeCode ??
+          PlatformDispatcher.instance.locale.languageCode,
+    ),
+  );
 
   /// Plans prayer alerts from the current settings. The permission prompt is
   /// shown only when [requestPermission] is true (the user pressed Save).
@@ -121,7 +127,7 @@ class AppServices {
 
   final _translations = <String, Translation>{};
   late final Set<String> _verseKeys = {
-    for (final a in quran) '${a.surah}:${a.ayah}'
+    for (final a in quran) '${a.surah}:${a.ayah}',
   };
 
   String get basmala => quran.first.text;
@@ -169,15 +175,23 @@ class AppServices {
     final xml = await rootBundle.loadString('assets/data/quran-data.xml');
     final counts = ayahCountsFromMetadataXml(xml);
     final text = await rootBundle.loadString('assets/data/quran-uthmani.txt');
-    final sha = (await rootBundle.loadString('assets/data/quran-uthmani.sha256'))
-        .trim();
-    final quran =
-        importQuran(text: text, expectedSha256: sha, ayahCountsBySurah: counts);
+    final sha = (await rootBundle.loadString(
+      'assets/data/quran-uthmani.sha256',
+    )).trim();
+    final quran = importQuran(
+      text: text,
+      expectedSha256: sha,
+      ayahCountsBySurah: counts,
+    );
     final cities = CityIndex.parse(
-        await rootBundle.loadString('assets/data/cities.tsv'));
+      await rootBundle.loadString('assets/data/cities.tsv'),
+    );
     HadithLibrary? hadith;
     try {
-      hadith = await HadithLibrary.load(rootBundle, root: downloader?.root.parent);
+      hadith = await HadithLibrary.load(
+        rootBundle,
+        root: downloader?.root.parent,
+      );
     } catch (_) {
       hadith = null; // the rest of the app works without it
     }

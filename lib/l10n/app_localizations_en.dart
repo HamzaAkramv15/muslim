@@ -508,6 +508,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'This reciter has not recorded this surah. Choose another reciter in Settings.';
 
   @override
+  String audioToEndOfJuz(int n) {
+    return 'Play from this verse to the end of juz $n';
+  }
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override

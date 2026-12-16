@@ -15,8 +15,8 @@ double? qiblaBearing(double latitude, double longitude) {
   final p1 = _rad(latitude), p2 = _rad(kaabaLatitude);
   final dl = _rad(kaabaLongitude - longitude);
   final y = math.sin(dl) * math.cos(p2);
-  final x = math.cos(p1) * math.sin(p2) -
-      math.sin(p1) * math.cos(p2) * math.cos(dl);
+  final x =
+      math.cos(p1) * math.sin(p2) - math.sin(p1) * math.cos(p2) * math.cos(dl);
   if (x.abs() < 1e-12 && y.abs() < 1e-12) return null;
   return (_deg(math.atan2(y, x)) + 360) % 360;
 }
@@ -25,7 +25,8 @@ double distanceToKaabaKm(double latitude, double longitude) {
   final p1 = _rad(latitude), p2 = _rad(kaabaLatitude);
   final dp = p2 - p1;
   final dl = _rad(kaabaLongitude - longitude);
-  final a = math.pow(math.sin(dp / 2), 2) +
+  final a =
+      math.pow(math.sin(dp / 2), 2) +
       math.cos(p1) * math.cos(p2) * math.pow(math.sin(dl / 2), 2);
   return _earthRadiusKm * 2 * math.asin(math.sqrt(a.toDouble()));
 }

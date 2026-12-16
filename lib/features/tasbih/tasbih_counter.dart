@@ -19,7 +19,10 @@ class TasbihCounter {
   static Future<TasbihCounter> load([SharedPreferences? prefs]) async {
     final p = prefs ?? await SharedPreferences.getInstance();
     return TasbihCounter._(
-        p, p.getInt(_countKey) ?? 0, p.getInt(_targetKey) ?? 33);
+      p,
+      p.getInt(_countKey) ?? 0,
+      p.getInt(_targetKey) ?? 33,
+    );
   }
 
   bool get reached => target > 0 && count >= target;

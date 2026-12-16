@@ -38,15 +38,14 @@ class AudioDownloader {
     return out;
   }
 
-  File fileFor(Reciter r, int surah, [int? ayah]) => File(p.join(
-      root.path,
-      r.id,
-      ayah == null ? '$surah.mp3' : '${surah}_$ayah.mp3'));
+  File fileFor(Reciter r, int surah, [int? ayah]) => File(
+    p.join(root.path, r.id, ayah == null ? '$surah.mp3' : '${surah}_$ayah.mp3'),
+  );
 
   List<File> _filesOf(Reciter r, Map<int, int> counts, int surah) =>
       r.canHighlightAyah
-          ? [for (var a = 1; a <= counts[surah]!; a++) fileFor(r, surah, a)]
-          : [fileFor(r, surah)];
+      ? [for (var a = 1; a <= counts[surah]!; a++) fileFor(r, surah, a)]
+      : [fileFor(r, surah)];
 
   bool isSurahDownloaded(Reciter r, Map<int, int> counts, int surah) =>
       _filesOf(r, counts, surah).every((f) => f.existsSync());
@@ -82,7 +81,8 @@ class AudioDownloader {
       final expected = int.tryParse(res.headers['content-length'] ?? '');
       if (expected != null && expected != res.bodyBytes.length) {
         throw DownloadError(
-            'incomplete download for $url (${res.bodyBytes.length} of $expected bytes)');
+          'incomplete download for $url (${res.bodyBytes.length} of $expected bytes)',
+        );
       }
       if (res.bodyBytes.isEmpty) throw DownloadError('empty body for $url');
       await part.writeAsBytes(res.bodyBytes, flush: true);

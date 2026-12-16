@@ -9,10 +9,12 @@ void main() {
   juzOfTests();
   final xml = File('assets/data/quran-data.xml').readAsStringSync();
   final quran = importQuran(
-      text: File('assets/data/quran-uthmani.txt').readAsStringSync(),
-      expectedSha256:
-          File('assets/data/quran-uthmani.sha256').readAsStringSync().trim(),
-      ayahCountsBySurah: ayahCountsFromMetadataXml(xml));
+    text: File('assets/data/quran-uthmani.txt').readAsStringSync(),
+    expectedSha256: File('assets/data/quran-uthmani.sha256')
+        .readAsStringSync()
+        .trim(),
+    ayahCountsBySurah: ayahCountsFromMetadataXml(xml),
+  );
 
   test('reads 114 surahs with names and revelation type', () {
     final s = surahsFromMetadataXml(xml);
@@ -30,8 +32,11 @@ void main() {
     final parts = splitBasmala(a21, basmala);
     expect(parts.basmala, basmala);
     expect(parts.rest, 'الٓمٓ');
-    expect('${parts.basmala} ${parts.rest}', a21.text,
-        reason: 'splitting must lose nothing');
+    expect(
+      '${parts.basmala} ${parts.rest}',
+      a21.text,
+      reason: 'splitting must lose nothing',
+    );
   });
 
   test('surah 1 and surah 9 are never split; other ayat untouched', () {
@@ -46,22 +51,27 @@ void main() {
     }
   });
 
-  test('every surah except 1 and 9 splits into a 4-word basmala and a rest',
-      () {
-    final basmala = quran.first.text;
-    for (final a in quran.where((a) => a.ayah == 1)) {
-      final p = splitBasmala(a, basmala);
-      if (a.surah == 1 || a.surah == 9) {
-        expect(p.basmala, isNull, reason: 'surah ${a.surah}');
-      } else {
-        expect(p.basmala, isNotNull, reason: 'surah ${a.surah}');
-        expect(p.basmala!.split(' ').length, 4, reason: 'surah ${a.surah}');
-        expect(p.rest, isNotEmpty, reason: 'surah ${a.surah}');
-        expect('${p.basmala} ${p.rest}', a.text,
-            reason: 'surah ${a.surah} lost text');
+  test(
+    'every surah except 1 and 9 splits into a 4-word basmala and a rest',
+    () {
+      final basmala = quran.first.text;
+      for (final a in quran.where((a) => a.ayah == 1)) {
+        final p = splitBasmala(a, basmala);
+        if (a.surah == 1 || a.surah == 9) {
+          expect(p.basmala, isNull, reason: 'surah ${a.surah}');
+        } else {
+          expect(p.basmala, isNotNull, reason: 'surah ${a.surah}');
+          expect(p.basmala!.split(' ').length, 4, reason: 'surah ${a.surah}');
+          expect(p.rest, isNotEmpty, reason: 'surah ${a.surah}');
+          expect(
+            '${p.basmala} ${p.rest}',
+            a.text,
+            reason: 'surah ${a.surah} lost text',
+          );
+        }
       }
-    }
-  });
+    },
+  );
 
   test('surah 95 keeps the file\'s own spelling of the basmala', () {
     final basmala = quran.first.text;

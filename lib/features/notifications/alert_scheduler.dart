@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -46,12 +47,22 @@ abstract class AlertScheduler {
 /// Needs device testing on Android and iOS: reboot, DST change, location
 /// change, denied exact-alarm permission. Not verifiable on this build host.
 /// Wait, buzz, pause, buzz ... five buzzes (milliseconds).
-final fiveVibrationPattern = Int64List.fromList(
-    [0, 300, 220, 300, 220, 300, 220, 300, 220, 300]);
+final fiveVibrationPattern = Int64List.fromList([
+  0,
+  300,
+  220,
+  300,
+  220,
+  300,
+  220,
+  300,
+  220,
+  300,
+]);
 
 class LocalNotificationScheduler implements AlertScheduler {
   LocalNotificationScheduler([FlutterLocalNotificationsPlugin? plugin])
-      : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+    : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
   final FlutterLocalNotificationsPlugin _plugin;
   bool _ready = false;
@@ -92,14 +103,21 @@ class LocalNotificationScheduler implements AlertScheduler {
   Future<bool> notificationsEnabled() async {
     if (!_platformSupported) return false;
     await init();
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-    if (android != null) return await android.areNotificationsEnabled() ?? false;
-    final ios = _plugin.resolvePlatformSpecificImplementation<
-        IOSFlutterLocalNotificationsPlugin>();
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (android != null)
+      return await android.areNotificationsEnabled() ?? false;
+    final ios = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
     if (ios != null) return (await ios.checkPermissions())?.isEnabled ?? false;
-    final mac = _plugin.resolvePlatformSpecificImplementation<
-        MacOSFlutterLocalNotificationsPlugin>();
+    final mac = _plugin
+        .resolvePlatformSpecificImplementation<
+          MacOSFlutterLocalNotificationsPlugin
+        >();
     if (mac != null) return (await mac.checkPermissions())?.isEnabled ?? false;
     return false;
   }
@@ -108,16 +126,22 @@ class LocalNotificationScheduler implements AlertScheduler {
   Future<bool> exactAlarmsAllowed() async {
     if (!_platformSupported) return true;
     await init();
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-    return android == null ? true : (await android.canScheduleExactNotifications() ?? false);
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    return android == null
+        ? true
+        : (await android.canScheduleExactNotifications() ?? false);
   }
 
   @override
   Future<void> openExactAlarmSettings() async {
     await init();
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     await android?.requestExactAlarmsPermission();
   }
 
@@ -125,15 +149,19 @@ class LocalNotificationScheduler implements AlertScheduler {
   Future<bool> requestPermissionIfNeeded() async {
     await init();
     if (!_platformSupported) return false;
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (android != null) {
       final ok = await android.requestNotificationsPermission() ?? false;
       await android.requestExactAlarmsPermission();
       return ok;
     }
-    final ios = _plugin.resolvePlatformSpecificImplementation<
-        IOSFlutterLocalNotificationsPlugin>();
+    final ios = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
     if (ios != null) {
       return await ios.requestPermissions(alert: true, sound: true) ?? false;
     }
@@ -149,7 +177,8 @@ class LocalNotificationScheduler implements AlertScheduler {
           android: AndroidNotificationDetails(
             'prayer_vibrate5',
             'Prayer alerts (five vibrations)',
-            channelDescription: 'Prayer time alerts that vibrate five times, silently',
+            channelDescription:
+                'Prayer time alerts that vibrate five times, silently',
             importance: Importance.high,
             priority: Priority.high,
             playSound: false,
@@ -222,15 +251,18 @@ class LocalNotificationScheduler implements AlertScheduler {
   }) async {
     if (!_platformSupported) {
       return const SchedulingReport(
-          scheduled: 0,
-          exact: false,
-          supported: false,
-          note: 'Scheduled alerts are not supported on this platform.');
+        scheduled: 0,
+        exact: false,
+        supported: false,
+        note: 'Scheduled alerts are not supported on this platform.',
+      );
     }
     await init();
     await _plugin.cancelAll();
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     final exact = android == null
         ? true
         : (await android.canScheduleExactNotifications() ?? false);
@@ -249,11 +281,12 @@ class LocalNotificationScheduler implements AlertScheduler {
       count++;
     }
     return SchedulingReport(
-        scheduled: count,
-        exact: exact,
-        supported: true,
-        note: exact
-            ? null
-            : 'Exact alarms are not allowed; alerts may be delayed by minutes.');
+      scheduled: count,
+      exact: exact,
+      supported: true,
+      note: exact
+          ? null
+          : 'Exact alarms are not allowed; alerts may be delayed by minutes.',
+    );
   }
 }

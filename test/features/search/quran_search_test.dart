@@ -9,15 +9,18 @@ import 'package:muslim/features/search/quran_search.dart';
 void main() {
   final xml = File('assets/data/quran-data.xml').readAsStringSync();
   final quran = importQuran(
-      text: File('assets/data/quran-uthmani.txt').readAsStringSync(),
-      expectedSha256:
-          File('assets/data/quran-uthmani.sha256').readAsStringSync().trim(),
-      ayahCountsBySurah: ayahCountsFromMetadataXml(xml));
+    text: File('assets/data/quran-uthmani.txt').readAsStringSync(),
+    expectedSha256: File('assets/data/quran-uthmani.sha256')
+        .readAsStringSync()
+        .trim(),
+    ayahCountsBySurah: ayahCountsFromMetadataXml(xml),
+  );
   final surahs = surahsFromMetadataXml(xml);
   final keys = {for (final a in quran) '${a.surah}:${a.ayah}'};
   final sahih = importTranslation(
-      text: File('assets/data/translations/en.sahih.txt').readAsStringSync(),
-      expectedVerseKeys: keys);
+    text: File('assets/data/translations/en.sahih.txt').readAsStringSync(),
+    expectedVerseKeys: keys,
+  );
   final search = QuranSearch(quran: quran, surahs: surahs);
 
   test('Arabic normalisation folds marks, alef, ya and ta marbuta', () {
@@ -53,7 +56,9 @@ void main() {
 
   test('blank query returns nothing and limits are respected', () {
     expect(search.search('   ', translations: [sahih]).isEmpty, isTrue);
-    expect(search.search('the', translations: [sahih], limit: 7).verses.length,
-        lessThanOrEqualTo(7));
+    expect(
+      search.search('the', translations: [sahih], limit: 7).verses.length,
+      lessThanOrEqualTo(7),
+    );
   });
 }

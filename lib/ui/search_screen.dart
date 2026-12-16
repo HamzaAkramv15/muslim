@@ -10,11 +10,16 @@ import 'labels.dart';
 import 'reader_screen.dart';
 
 Future<void> openSearch(BuildContext context, AppServices services) =>
-    Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => SearchScreen(services: services)));
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => SearchScreen(services: services)));
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key, required this.services, this.initialQuery = ''});
+  const SearchScreen({
+    super.key,
+    required this.services,
+    this.initialQuery = '',
+  });
   final AppServices services;
   final String initialQuery;
 
@@ -36,7 +41,9 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Future<void> _loadTranslations() async {
     final ids = widget.services.settings.value.translationIds;
-    final loaded = [for (final id in ids) await widget.services.translation(id)];
+    final loaded = [
+      for (final id in ids) await widget.services.translation(id),
+    ];
     if (!mounted) return;
     setState(() => _translations = loaded);
     if (widget.initialQuery.isNotEmpty) {
@@ -78,29 +85,34 @@ class _SearchScreenState extends State<SearchScreen> {
       body: _query.trim().isEmpty
           ? EmptyState(title: l.searchTitle, body: l.searchEmpty)
           : _results.isEmpty
-              ? EmptyState(title: l.noResults, body: l.searchEmpty)
-              : ListView(
-                  padding: const EdgeInsets.only(bottom: Space.huge),
-                  children: [
-                    if (_results.surahs.isNotEmpty) SectionTitle(l.searchSurahs),
-                    for (final s in _results.surahs)
-                      HairlineRow(
-                        title: surahLabel(context, s),
-                        subtitle: s.englishName,
-                        trailing: Text(s.arabicName,
-                            style: TextStyle(
-                                fontFamily: AppType.quran,
-                                fontSize: 24,
-                                color: c.primary)),
-                        onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                            builder: (_) =>
-                                ReaderScreen(services: svc, surah: s.number))),
+          ? EmptyState(title: l.noResults, body: l.searchEmpty)
+          : ListView(
+              padding: const EdgeInsets.only(bottom: Space.huge),
+              children: [
+                if (_results.surahs.isNotEmpty) SectionTitle(l.searchSurahs),
+                for (final s in _results.surahs)
+                  HairlineRow(
+                    title: surahLabel(context, s),
+                    subtitle: s.englishName,
+                    trailing: Text(
+                      s.arabicName,
+                      style: TextStyle(
+                        fontFamily: AppType.quran,
+                        fontSize: 24,
+                        color: c.primary,
                       ),
-                    if (_results.verses.isNotEmpty) SectionTitle(l.searchVerses),
-                    for (final v in _results.verses)
-                      _verseRow(context, v, c, t),
-                  ],
-                ),
+                    ),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            ReaderScreen(services: svc, surah: s.number),
+                      ),
+                    ),
+                  ),
+                if (_results.verses.isNotEmpty) SectionTitle(l.searchVerses),
+                for (final v in _results.verses) _verseRow(context, v, c, t),
+              ],
+            ),
     );
   }
 
@@ -116,10 +128,19 @@ class _SearchScreenState extends State<SearchScreen> {
       padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 4),
       child: CreamCard(
         radius: 16,
-        padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m),
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.l,
+          vertical: Space.m,
+        ),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
             builder: (_) => ReaderScreen(
-                services: svc, surah: v.surah, initialAyah: v.ayah))),
+              services: svc,
+              surah: v.surah,
+              initialAyah: v.ayah,
+            ),
+          ),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -133,15 +154,20 @@ class _SearchScreenState extends State<SearchScreen> {
                 overflow: TextOverflow.ellipsis,
                 style: arabic
                     ? TextStyle(
-                        fontFamily: AppType.quran, fontSize: 24, height: 1.9, color: c.ink)
+                        fontFamily: AppType.quran,
+                        fontSize: 24,
+                        height: 1.9,
+                        color: c.ink,
+                      )
                     : AppType(Localizations.localeOf(context).languageCode)
-                        .reading(c, lang: lang),
+                          .reading(c, lang: lang),
               ),
             ),
             const SizedBox(height: Space.xs),
             Text(
-                '${verseRef(context, surah, v.ayah)}${source == null ? '' : ', ${isolate(source.meta.name.trim())}'}',
-                style: t.labelMedium),
+              '${verseRef(context, surah, v.ayah)}${source == null ? '' : ', ${isolate(source.meta.name.trim())}'}',
+              style: t.labelMedium,
+            ),
           ],
         ),
       ),

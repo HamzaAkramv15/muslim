@@ -45,14 +45,17 @@ void main() {
   });
 
   test('rejects redistribution_allowed false with bundle_offline true', () {
-    final errors =
-        validateRegistry(record(redistribution: 'false', bundle: 'true'));
+    final errors = validateRegistry(
+      record(redistribution: 'false', bundle: 'true'),
+    );
     expect(errors.any((e) => e.contains('bundle_offline')), isTrue);
   });
 
   test('accepts gap record with licence unknown', () {
-    expect(validateRegistry(record(licence: 'unknown', status: 'gap')),
-        isEmpty);
+    expect(
+      validateRegistry(record(licence: 'unknown', status: 'gap')),
+      isEmpty,
+    );
   });
 
   test('accepts complete unreviewed record', () {
@@ -64,16 +67,29 @@ void main() {
     expect(validateRegistry(text), isEmpty);
   });
 
-  test('bundling without redistribution rights needs a written owner decision', () {
-    final without = validateRegistry(record(redistribution: 'false', bundle: 'true'));
-    expect(without.any((e) => e.contains('owner_override')), isTrue);
-    final short = validateRegistry(
-        record(redistribution: 'false', bundle: 'true', override: 'owner_override: "ok"'));
-    expect(short.any((e) => e.contains('owner_override')), isTrue);
-    final ok = validateRegistry(record(
-        redistribution: 'false',
-        bundle: 'true',
-        override: 'owner_override: "Owner decision 2026-12-15: include anyway, non-profit app."'));
-    expect(ok, isEmpty);
-  });
+  test(
+    'bundling without redistribution rights needs a written owner decision',
+    () {
+      final without = validateRegistry(
+        record(redistribution: 'false', bundle: 'true'),
+      );
+      expect(without.any((e) => e.contains('owner_override')), isTrue);
+      final short = validateRegistry(
+        record(
+          redistribution: 'false',
+          bundle: 'true',
+          override: 'owner_override: "ok"',
+        ),
+      );
+      expect(short.any((e) => e.contains('owner_override')), isTrue);
+      final ok = validateRegistry(
+        record(
+          redistribution: 'false',
+          bundle: 'true',
+          override: 'owner_override: "Owner decision 2026-12-15: include anyway, non-profit app."',
+        ),
+      );
+      expect(ok, isEmpty);
+    },
+  );
 }

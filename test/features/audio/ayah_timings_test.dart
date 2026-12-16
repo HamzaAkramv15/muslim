@@ -6,7 +6,9 @@ import 'package:muslim/features/audio/ayah_timings.dart';
 void main() {
   // Real response from mp3quran.net for surah 112, reader 112 (Minshawi
   // murattal), reduced to the three fields used. Entry 0 is the lead-in.
-  final spans = parseTimings(File('test/fixtures/timing_minshawi_112.json').readAsStringSync());
+  final spans = parseTimings(
+    File('test/fixtures/timing_minshawi_112.json').readAsStringSync(),
+  );
 
   test('lead-in entry is dropped and ayat 1..4 remain in order', () {
     expect(spans.map((s) => s.ayah), [1, 2, 3, 4]);
@@ -29,7 +31,9 @@ void main() {
   });
 
   test('malformed rows are ignored, not guessed', () {
-    final s = parseTimings('[{"ayah":1,"start_time":5,"end_time":3},{"ayah":"x"},{"ayah":2,"start_time":1,"end_time":9}]');
+    final s = parseTimings(
+      '[{"ayah":1,"start_time":5,"end_time":3},{"ayah":"x"},{"ayah":2,"start_time":1,"end_time":9}]',
+    );
     expect(s.map((e) => e.ayah), [2]);
     expect(parseTimings('{"not":"a list"}'), isEmpty);
   });

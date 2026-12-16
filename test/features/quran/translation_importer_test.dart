@@ -6,11 +6,14 @@ import 'package:muslim/features/quran/translation_importer.dart';
 
 void main() {
   final quran = importQuran(
-      text: File('assets/data/quran-uthmani.txt').readAsStringSync(),
-      expectedSha256:
-          File('assets/data/quran-uthmani.sha256').readAsStringSync().trim(),
-      ayahCountsBySurah: ayahCountsFromMetadataXml(
-          File('assets/data/quran-data.xml').readAsStringSync()));
+    text: File('assets/data/quran-uthmani.txt').readAsStringSync(),
+    expectedSha256: File('assets/data/quran-uthmani.sha256')
+        .readAsStringSync()
+        .trim(),
+    ayahCountsBySurah: ayahCountsFromMetadataXml(
+      File('assets/data/quran-data.xml').readAsStringSync(),
+    ),
+  );
   final keys = {for (final a in quran) '${a.surah}:${a.ayah}'};
 
   final files = Directory('assets/data/translations')
@@ -24,15 +27,19 @@ void main() {
   });
 
   for (final f in files) {
-    test('${f.uri.pathSegments.last} maps 1:1 onto the Quran and names its translator',
-        () {
-      final t = importTranslation(
-          text: f.readAsStringSync(), expectedVerseKeys: keys);
-      expect(t.verses.length, 6236);
-      expect(t.meta.translator.trim(), isNotEmpty);
-      expect(t.meta.language, isNotEmpty);
-      expect(t.meta.id, f.uri.pathSegments.last.replaceAll('.txt', ''));
-    });
+    test(
+      '${f.uri.pathSegments.last} maps 1:1 onto the Quran and names its translator',
+      () {
+        final t = importTranslation(
+          text: f.readAsStringSync(),
+          expectedVerseKeys: keys,
+        );
+        expect(t.verses.length, 6236);
+        expect(t.meta.translator.trim(), isNotEmpty);
+        expect(t.meta.language, isNotEmpty);
+        expect(t.meta.id, f.uri.pathSegments.last.replaceAll('.txt', ''));
+      },
+    );
   }
 
   test('a translation missing one verse is rejected naming the verse', () {
@@ -42,10 +49,15 @@ void main() {
     final i = lines.indexWhere((l) => l.startsWith('2|255|'));
     final broken = [...lines]..removeAt(i);
     expect(
-        () => importTranslation(
-            text: broken.join('\n'), expectedVerseKeys: keys),
-        throwsA(isA<TranslationImportError>()
-            .having((e) => e.message, 'message', contains('2:255'))));
+      () => importTranslation(text: broken.join('\n'), expectedVerseKeys: keys),
+      throwsA(
+        isA<TranslationImportError>().having(
+          (e) => e.message,
+          'message',
+          contains('2:255'),
+        ),
+      ),
+    );
   });
 
   test('a file without translator metadata is rejected', () {
@@ -54,7 +66,9 @@ void main() {
         .split('\n')
         .where((l) => !l.startsWith('#  Translator:'))
         .join('\n');
-    expect(() => importTranslation(text: lines, expectedVerseKeys: keys),
-        throwsA(isA<TranslationImportError>()));
+    expect(
+      () => importTranslation(text: lines, expectedVerseKeys: keys),
+      throwsA(isA<TranslationImportError>()),
+    );
   });
 }

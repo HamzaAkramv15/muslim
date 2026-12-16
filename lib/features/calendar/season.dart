@@ -30,20 +30,22 @@ extension SeasonLooks on Season {
 
   /// Header picture for Home.
   String? get scene => switch (this) {
-        Season.ramadan => 'assets/images/scenes/season_ramadan_dusk.webp',
-        Season.eidFitr => 'assets/images/scenes/season_eid_festival.webp',
-        Season.eidAdha => 'assets/images/scenes/season_eid_bunting.webp',
-        Season.hajj => 'assets/images/scenes/season_hajj_kaaba.webp',
-        Season.none => null,
-      };
+    Season.ramadan => 'assets/images/scenes/season_ramadan_dusk.webp',
+    Season.eidFitr => 'assets/images/scenes/season_eid_festival.webp',
+    Season.eidAdha => 'assets/images/scenes/season_eid_bunting.webp',
+    Season.hajj => 'assets/images/scenes/season_hajj_kaaba.webp',
+    Season.none => null,
+  };
 
   /// Page background; light variants exist only for the pilgrims' days.
   String? background({required bool dark}) => switch (this) {
-        Season.ramadan => dark ? 'assets/images/frames/bg_ramadan_dark.webp' : null,
-        Season.eidFitr || Season.eidAdha => dark ? 'assets/images/frames/bg_eid_dark.webp' : null,
-        Season.hajj => dark
-            ? 'assets/images/frames/bg_hajj_dark.webp'
-            : 'assets/images/frames/bg_hajj_light.webp',
-        Season.none => null,
-      };
+    Season.ramadan => dark ? 'assets/images/frames/bg_ramadan_dark.webp' : null,
+    Season.eidFitr ||
+    Season.eidAdha => dark ? 'assets/images/frames/bg_eid_dark.webp' : null,
+    Season.hajj =>
+      dark
+          ? 'assets/images/frames/bg_hajj_dark.webp'
+          : 'assets/images/frames/bg_hajj_light.webp',
+    Season.none => null,
+  };
 }

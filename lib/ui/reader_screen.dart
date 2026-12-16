@@ -255,6 +255,18 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     _togglePlay(l, a);
                   },
                 ),
+                // To the end of the juz (it can end in this surah or in a later one).
+                if (_player.canPlayOnlyThis(_reciter))
+                  HairlineRow(
+                    title: l.audioToEndOfJuz(
+                      juzOf(widget.services.juzs, a.surah, a.ayah),
+                    ),
+                    leading: Icon(Icons.queue_music, color: c.primary),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      _togglePlay(l, a, untilJuzEnd: true);
+                    },
+                  ),
               ],
               HairlineRow(
                 title: marked ? l.bookmarkRemove : l.bookmarkAdd,
@@ -366,7 +378,10 @@ class _ReaderScreenState extends State<ReaderScreen> {
     final info = widget.services.surahs[widget.surah - 1];
     final s = widget.services.settings.value;
     final basmala = widget.services.basmala;
-    final playingAyah = _player.playing ? _player.currentAyah : null;
+    // The recitation can run past this surah (end of juz): only highlight here.
+    final playingAyah = _player.playing && _player.currentSurah == widget.surah
+        ? _player.currentAyah
+        : null;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: c.surface,
@@ -742,13 +757,16 @@ class _ReaderScreenState extends State<ReaderScreen> {
     AppLocalizations l,
     Ayah a, {
     bool onlyThis = false,
+    bool untilJuzEnd = false,
   }) async {
     if (!_player.supported) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l.audioUnsupported)));
       return;
     }
-    if (_player.playing && _player.currentAyah == a.ayah) {
+    if (_player.playing &&
+        _player.currentSurah == a.surah &&
+        _player.currentAyah == a.ayah) {
       await _player.stop();
       return;
     }
@@ -756,6 +774,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
       await _suggestReciters(l, a);
       return;
     }
+    final end = untilJuzEnd
+        ? juzEndOf(
+            widget.services.juzs,
+            widget.services.counts,
+            a.surah,
+            a.ayah,
+          )
+        : null;
     // Start the sound first; saving the reading place can wait.
     final started = _player.playFrom(
       reciter: _reciter,
@@ -764,6 +790,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
       ayah: a.ayah,
       downloader: widget.services.downloader,
       onlyThis: onlyThis,
+      endSurah: end?.$1,
+      endAyah: end?.$2,
     );
     unawaited(_remember(a.ayah));
     await started;

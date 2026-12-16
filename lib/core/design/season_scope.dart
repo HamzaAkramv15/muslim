@@ -8,7 +8,8 @@ class SeasonScope extends InheritedWidget {
   final Season season;
 
   static Season of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<SeasonScope>()?.season ?? Season.none;
+      context.dependOnInheritedWidgetOfExactType<SeasonScope>()?.season ??
+      Season.none;
 
   @override
   bool updateShouldNotify(SeasonScope old) => old.season != season;

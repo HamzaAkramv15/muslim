@@ -12,7 +12,9 @@ void main() {
 
   test('Arabic locale dates come out with Western digits', () async {
     await initializeDateFormatting('ar');
-    final s = latinDigits(DateFormat.Hm('ar').format(DateTime(2026, 12, 14, 12, 44)));
+    final s = latinDigits(
+      DateFormat.Hm('ar').format(DateTime(2026, 12, 14, 12, 44)),
+    );
     expect(s, '12:44');
   });
 }

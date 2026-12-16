@@ -72,7 +72,8 @@ List<Ayah> importQuran({
     final expected = ayahCountsBySurah[s];
     if (seen[s] != expected) {
       throw QuranImportError(
-          'surah $s has ${seen[s] ?? 0} ayat, expected $expected');
+        'surah $s has ${seen[s] ?? 0} ayat, expected $expected',
+      );
     }
   }
   var i = 0;
@@ -84,7 +85,9 @@ List<Ayah> importQuran({
     }
   }
   if (ayat.length != totalAyatInQuran) {
-    throw QuranImportError('expected $totalAyatInQuran ayat, got ${ayat.length}');
+    throw QuranImportError(
+      'expected $totalAyatInQuran ayat, got ${ayat.length}',
+    );
   }
   return ayat;
 }

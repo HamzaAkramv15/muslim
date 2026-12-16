@@ -69,47 +69,59 @@ List<PlannedAlert> planAlerts({
   for (var i = 0; i < days + 2; i++) {
     final d = DateTime.utc(start.year, start.month, start.day + i);
     final sched = scheduleFor(
-        place: place,
-        year: d.year,
-        month: d.month,
-        day: d.day,
-        method: method,
-        asr: asr,
-        isRamadan: isRamadan?.call(d) ?? false);
+      place: place,
+      year: d.year,
+      month: d.month,
+      day: d.day,
+      method: method,
+      asr: asr,
+      isRamadan: isRamadan?.call(d) ?? false,
+    );
     for (final e in sched.entries) {
       final s = settings[e.prayer];
       if (s == null || !s.enabled) continue;
       if (e.utc.isAfter(nowUtc)) {
-        out.add(PlannedAlert(
+        out.add(
+          PlannedAlert(
             id: alertId(d, e.prayer, false),
             utc: e.utc,
             prayer: e.prayer,
             style: s.style,
-            isReminder: false));
+            isReminder: false,
+          ),
+        );
       }
       // Five-tick add-on, one minute before, when the main sound is not itself
       // the tick or silence.
-      if (s.fiveTick && s.style != AlertStyle.fiveTick && s.style != AlertStyle.silent) {
+      if (s.fiveTick &&
+          s.style != AlertStyle.fiveTick &&
+          s.style != AlertStyle.silent) {
         final t = e.utc.subtract(const Duration(minutes: 1));
         if (t.isAfter(nowUtc)) {
-          out.add(PlannedAlert(
+          out.add(
+            PlannedAlert(
               id: alertId(d, e.prayer, false, tick: true),
               utc: t,
               prayer: e.prayer,
               style: AlertStyle.fiveTick,
-              isReminder: false));
+              isReminder: false,
+            ),
+          );
         }
       }
       final lead = s.reminderMinutes;
       if (lead != null) {
         final r = e.utc.subtract(Duration(minutes: lead));
         if (r.isAfter(nowUtc)) {
-          out.add(PlannedAlert(
+          out.add(
+            PlannedAlert(
               id: alertId(d, e.prayer, true),
               utc: r,
               prayer: e.prayer,
               style: AlertStyle.standard,
-              isReminder: true));
+              isReminder: true,
+            ),
+          );
         }
       }
     }
@@ -117,7 +129,10 @@ List<PlannedAlert> planAlerts({
   out.sort((a, b) => a.utc.compareTo(b.utc));
   // Drop duplicates by id (a day can appear twice when the window overlaps).
   final seen = <int>{};
-  final unique = [for (final a in out) if (seen.add(a.id)) a];
+  final unique = [
+    for (final a in out)
+      if (seen.add(a.id)) a,
+  ];
   final horizon = nowUtc.add(Duration(days: days));
   return unique.where((a) => a.utc.isBefore(horizon)).take(cap).toList();
 }

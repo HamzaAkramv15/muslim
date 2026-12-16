@@ -56,25 +56,33 @@ class _PrayerScreenState extends State<PrayerScreen> {
     final locale = Localizations.localeOf(context).toString();
     final children = <Widget>[
       PageHeader(
-          title: l.navPrayer,
-          image: 'assets/images/scenes/courtyard_arch_mosque.webp',
-          actions: [
-        IconButton(
+        title: l.navPrayer,
+        image: 'assets/images/scenes/courtyard_arch_mosque.webp',
+        actions: [
+          IconButton(
             tooltip: l.searchTitle,
             icon: const Icon(Icons.search),
-            onPressed: () => openSearch(context, svc)),
-      ]),
+            onPressed: () => openSearch(context, svc),
+          ),
+        ],
+      ),
     ];
     if (s.place == null) {
-      children.add(SetupPanel(
+      children.add(
+        SetupPanel(
           title: l.chooseLocation,
           body: l.chooseLocationHint,
-          onTap: () => pickLocation(context, svc)));
+          onTap: () => pickLocation(context, svc),
+        ),
+      );
     } else if (s.method == null) {
-      children.add(SetupPanel(
+      children.add(
+        SetupPanel(
           title: l.chooseMethod,
           body: l.chooseMethodHint,
-          onTap: () => pickMethod(context, svc)));
+          onTap: () => pickMethod(context, svc),
+        ),
+      );
     } else {
       final place = s.place!;
       final nowUtc = svc.now().toUtc();
@@ -82,29 +90,32 @@ class _PrayerScreenState extends State<PrayerScreen> {
       final base = tz.TZDateTime.from(nowUtc, loc);
       final day = DateTime(base.year, base.month, base.day + _dayOffset);
       final sched = scheduleFor(
-          place: place,
-          year: day.year,
-          month: day.month,
-          day: day.day,
-          method: s.method!,
-          asr: s.asr,
-          isRamadan: isRamadanOn(day));
+        place: place,
+        year: day.year,
+        month: day.month,
+        day: day.day,
+        method: s.method!,
+        asr: s.asr,
+        isRamadan: isRamadanOn(day),
+      );
       final todaySched = scheduleFor(
-          place: place,
-          year: base.year,
-          month: base.month,
-          day: base.day,
-          method: s.method!,
-          asr: s.asr,
-          isRamadan: isRamadanOn(base));
+        place: place,
+        year: base.year,
+        month: base.month,
+        day: base.day,
+        method: s.method!,
+        asr: s.asr,
+        isRamadan: isRamadanOn(base),
+      );
       final tracker = PrayerTracker(svc.db);
       final dayKey = PrayerTracker.dayKey(day.year, day.month, day.day);
       final next = nextPrayer(
-          place: place,
-          method: s.method!,
-          nowUtc: nowUtc,
-          asr: s.asr,
-          isRamadan: isRamadanOn(base));
+        place: place,
+        method: s.method!,
+        nowUtc: nowUtc,
+        asr: s.asr,
+        isRamadan: isRamadanOn(base),
+      );
       children.addAll([
         PrayerPanel(
           next: next,
@@ -119,17 +130,22 @@ class _PrayerScreenState extends State<PrayerScreen> {
           child: Row(
             children: [
               IconButton(
-                  tooltip: MaterialLocalizations.of(context).previousPageTooltip,
-                  icon: const Icon(Icons.chevron_left),
-                  onPressed: () => setState(() => _dayOffset--)),
+                tooltip: MaterialLocalizations.of(context).previousPageTooltip,
+                icon: const Icon(Icons.chevron_left),
+                onPressed: () => setState(() => _dayOffset--),
+              ),
               Expanded(
-                child: Text(latinDigits(DateFormat.yMMMMEEEEd(locale).format(day)),
-                    textAlign: TextAlign.center, style: t.titleMedium),
+                child: Text(
+                  latinDigits(DateFormat.yMMMMEEEEd(locale).format(day)),
+                  textAlign: TextAlign.center,
+                  style: t.titleMedium,
+                ),
               ),
               IconButton(
-                  tooltip: MaterialLocalizations.of(context).nextPageTooltip,
-                  icon: const Icon(Icons.chevron_right),
-                  onPressed: () => setState(() => _dayOffset++)),
+                tooltip: MaterialLocalizations.of(context).nextPageTooltip,
+                icon: const Icon(Icons.chevron_right),
+                onPressed: () => setState(() => _dayOffset++),
+              ),
             ],
           ),
         ),
@@ -137,31 +153,49 @@ class _PrayerScreenState extends State<PrayerScreen> {
           stream: tracker.watchDay(dayKey),
           builder: (context, snap) {
             final done = snap.data ?? const <Prayer>{};
-            return Column(children: [
-              PrayerDayList(
+            return Column(
+              children: [
+                PrayerDayList(
                   schedule: sched,
                   highlight: _dayOffset == 0 ? next.prayer : null,
                   done: done,
                   onToggle: (p) => tracker.toggle(dayKey, p),
-                  onOpen: (p) => Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => PrayerGuideScreen(prayer: p)))),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(Space.page, Space.s, Space.page, 0),
-                child: Text(
+                  onOpen: (p) => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => PrayerGuideScreen(prayer: p),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    Space.page,
+                    Space.s,
+                    Space.page,
+                    0,
+                  ),
+                  child: Text(
                     '${l.prayerMarkedCount(done.length)}. ${l.prayerMarkPrivate}',
                     textAlign: TextAlign.center,
-                    style: t.labelMedium),
-              ),
-            ]);
+                    style: t.labelMedium,
+                  ),
+                ),
+              ],
+            );
           },
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(Space.page, Space.m, Space.page, Space.s),
+          padding: const EdgeInsets.fromLTRB(
+            Space.page,
+            Space.m,
+            Space.page,
+            Space.s,
+          ),
           child: Text(
-              '${place.timeZone}\n'
-              '${s.method!.ramadanIshaExtraMinutes > 0 ? '${l.ramadanIshaNote}\n' : ''}'
-              '${l.roundingNote}',
-              style: t.labelMedium),
+            '${place.timeZone}\n'
+            '${s.method!.ramadanIshaExtraMinutes > 0 ? '${l.ramadanIshaNote}\n' : ''}'
+            '${l.roundingNote}',
+            style: t.labelMedium,
+          ),
         ),
         const SizedBox(height: Space.l),
         HairlineRow(
@@ -171,16 +205,20 @@ class _PrayerScreenState extends State<PrayerScreen> {
               width: 56,
               height: 40,
               child: ExcludeSemantics(
-                child: Image.asset('assets/images/scenes/kaaba_illustration.webp',
-                    fit: BoxFit.cover),
+                child: Image.asset(
+                  'assets/images/scenes/kaaba_illustration.webp',
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),
           title: l.qiblaTitle,
           trailing: Icon(Icons.chevron_right, color: c.quiet),
-          onTap: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) =>
-                  QiblaScreen(place: place, compass: svc.compass))),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => QiblaScreen(place: place, compass: svc.compass),
+            ),
+          ),
         ),
         HairlineRow(
           title: l.prayerAlertsRow,
@@ -197,14 +235,18 @@ class _PrayerScreenState extends State<PrayerScreen> {
         HairlineRow(
           title: l.locationLabel,
           subtitle: place.name,
-          trailing: Text(l.changeLocation,
-              style: t.labelLarge!.copyWith(color: c.primary)),
+          trailing: Text(
+            l.changeLocation,
+            style: t.labelLarge!.copyWith(color: c.primary),
+          ),
           onTap: () => pickLocation(context, svc),
           last: true,
         ),
       ]);
     }
     return ListView(
-        padding: const EdgeInsets.only(bottom: Space.huge), children: children);
+      padding: const EdgeInsets.only(bottom: Space.huge),
+      children: children,
+    );
   }
 }

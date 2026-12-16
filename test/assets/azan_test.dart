@@ -19,7 +19,8 @@ void main() {
   });
 
   test('keep.xml protects the Azan resource from shrinking', () {
-    final keep = File('android/app/src/main/res/raw/keep.xml').readAsStringSync();
+    final keep = File('android/app/src/main/res/raw/keep.xml')
+        .readAsStringSync();
     expect(keep, contains('@raw/azan_default'));
   });
 }
