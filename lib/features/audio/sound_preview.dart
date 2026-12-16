@@ -19,6 +19,9 @@ abstract class SoundPreview extends ChangeNotifier {
     Duration limit = const Duration(seconds: 20),
   });
   Future<void> stop();
+
+  /// Gets the audio engine ready so the first "hear it" tap is instant.
+  void warmUp() {}
 }
 
 /// Assets (see pubspec `assets/sounds/`) for each alert sound.
@@ -127,6 +130,9 @@ class JustAudioSoundPreview extends SoundPreview {
     Uri url, {
     Duration limit = const Duration(seconds: 20),
   }) => _start(key, (p) => p.setUrl(url.toString()), limit);
+
+  @override
+  void warmUp() => _ensure();
 
   @override
   Future<void> stop() async {
