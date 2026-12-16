@@ -393,6 +393,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       AlertStyle.fiveTick,
                       AlertStyle.azan,
                       AlertStyle.azan2,
+                      AlertStyle.azanRefaat,
                       AlertStyle.standard,
                       AlertStyle.silent,
                     ])

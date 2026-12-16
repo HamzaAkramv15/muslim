@@ -2,9 +2,9 @@ import '../location/place.dart';
 import '../prayer/methods.dart';
 import '../prayer/schedule_service.dart';
 
-/// azan = Azan voice 1, azan2 = Azan voice 2. fiveTick as a main style is the
+/// azan = Azan voice 1, azan2 = Azan voice 2, azanRefaat = Azan voice 3 (Muhammad Refaat). fiveTick as a main style is the
 /// old behaviour (tick only); new settings use [AlertSetting.fiveTick] instead.
-enum AlertStyle { fiveTick, azan, standard, silent, azan2 }
+enum AlertStyle { fiveTick, azan, standard, silent, azan2, azanRefaat }
 
 class AlertSetting {
   const AlertSetting({

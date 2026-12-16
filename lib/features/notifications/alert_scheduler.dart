@@ -70,6 +70,7 @@ class LocalNotificationScheduler implements AlertScheduler {
   static const _fiveTickSound = 'five_tick';
   static const _azanSound = 'azan_default';
   static const _azan2Sound = 'azan_2';
+  static const _azanRefaatSound = 'azan_refaat';
 
   /// The plugin implements zonedSchedule for Android, iOS and macOS only
   /// (registry `flutter-local-notifications`); Linux, Windows and web have no
@@ -228,6 +229,20 @@ class LocalNotificationScheduler implements AlertScheduler {
           ),
           iOS: DarwinNotificationDetails(sound: '$_azan2Sound.wav'),
           macOS: DarwinNotificationDetails(sound: '$_azan2Sound.wav'),
+        );
+      case AlertStyle.azanRefaat:
+        return const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'prayer_azan_refaat',
+            'Prayer alerts (Azan, Muhammad Refaat)',
+            channelDescription:
+                'Prayer time alerts with the Azan of Muhammad Refaat',
+            importance: Importance.high,
+            priority: Priority.high,
+            sound: RawResourceAndroidNotificationSound(_azanRefaatSound),
+          ),
+          iOS: DarwinNotificationDetails(sound: '$_azanRefaatSound.wav'),
+          macOS: DarwinNotificationDetails(sound: '$_azanRefaatSound.wav'),
         );
       case AlertStyle.standard:
         return const NotificationDetails(

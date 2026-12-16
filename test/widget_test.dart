@@ -130,28 +130,44 @@ void main() {
     },
   );
 
-  testWidgets('with page transitions off, a page is there on the very next frame', (tester) async {
-    unmountOnTearDown(tester);
-    final s = await tester.runAsync(() => testServices(settings: const Settings(transitions: false)));
-    await tester.pumpWidget(MuslimApp(services: s!, locale: const Locale('en')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.tune).first);
-    await tester.pump(); // build the route
-    await tester.pump(const Duration(milliseconds: 16));
-    expect(find.byType(SettingsScreen), findsOneWidget);
-    expect(Settings.fromJson(const Settings(transitions: false).toJson()).transitions, isFalse);
-  });
+  testWidgets(
+    'with page transitions off, a page is there on the very next frame',
+    (tester) async {
+      unmountOnTearDown(tester);
+      final s = await tester.runAsync(
+        () => testServices(settings: const Settings(transitions: false)),
+      );
+      await tester.pumpWidget(
+        MuslimApp(services: s!, locale: const Locale('en')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.tune).first);
+      await tester.pump(); // build the route
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(find.byType(SettingsScreen), findsOneWidget);
+      expect(
+        Settings.fromJson(const Settings(transitions: false).toJson())
+            .transitions,
+        isFalse,
+      );
+    },
+  );
 
-  testWidgets('with page transitions on, the page is still sliding after one frame', (tester) async {
-    unmountOnTearDown(tester);
-    final s = await tester.runAsync(testServices);
-    await tester.pumpWidget(MuslimApp(services: s!, locale: const Locale('en')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.tune).first);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 16));
-    expect(tester.hasRunningAnimations, isTrue);
-    await tester.pumpAndSettle();
-    expect(find.byType(SettingsScreen), findsOneWidget);
-  });
+  testWidgets(
+    'with page transitions on, the page is still sliding after one frame',
+    (tester) async {
+      unmountOnTearDown(tester);
+      final s = await tester.runAsync(testServices);
+      await tester.pumpWidget(
+        MuslimApp(services: s!, locale: const Locale('en')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.tune).first);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(tester.hasRunningAnimations, isTrue);
+      await tester.pumpAndSettle();
+      expect(find.byType(SettingsScreen), findsOneWidget);
+    },
+  );
 }

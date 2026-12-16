@@ -5,7 +5,12 @@ import 'package:muslim/features/notifications/alert_planner.dart';
 
 void main() {
   test('every audible alert style has a bundled sample, silent and standard have none', () {
-    for (final s in [AlertStyle.fiveTick, AlertStyle.azan, AlertStyle.azan2]) {
+    for (final s in [
+      AlertStyle.fiveTick,
+      AlertStyle.azan,
+      AlertStyle.azan2,
+      AlertStyle.azanRefaat,
+    ]) {
       expect(previewAssets[previewKeyFor(s)], isNotNull, reason: '$s');
     }
     expect(previewKeyFor(AlertStyle.silent), isNull);

@@ -581,7 +581,7 @@ abstract class AppLocalizations {
   /// No description provided for @khatmTitle.
   ///
   /// In en, this message translates to:
-  /// **'Reading plan'**
+  /// **'Quran khatma plan'**
   String get khatmTitle;
 
   /// No description provided for @khatmHint.
@@ -821,7 +821,7 @@ abstract class AppLocalizations {
   /// No description provided for @azanCredit.
   ///
   /// In en, this message translates to:
-  /// **'Azan 1: \"The Adhan - Muslim Call to Prayer\" by Aaqib Azeez (uploaded by Atcovi), CC0, Wikimedia Commons. Azan 2: \"Adhan, Great Mosque of Mecca, 21 Jan 2013\" by Seyfula Islam, CC BY 3.0, Wikimedia Commons (audio extracted from the video).'**
+  /// **'Azan 1: \"The Adhan - Muslim Call to Prayer\" by Aaqib Azeez (uploaded by Atcovi), CC0, Wikimedia Commons. Azan 2: \"Adhan, Great Mosque of Mecca, 21 Jan 2013\" by Seyfula Islam, CC BY 3.0, Wikimedia Commons (audio extracted from the video). Azan 3: \"Azan by Mohamed Rifaat\" (Sheikh Muhammad Refaat, 1882-1950), supplied by the app owner; licence not confirmed.'**
   String get azanCredit;
 
   /// No description provided for @hadithCredit.
@@ -1435,6 +1435,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Azan 2 (Makkah)'**
   String get alertStyleAzan2;
+
+  /// No description provided for @alertStyleAzanRefaat.
+  ///
+  /// In en, this message translates to:
+  /// **'Azan 3 (Muhammad Refaat)'**
+  String get alertStyleAzanRefaat;
 
   /// No description provided for @alertFiveTickToggle.
   ///

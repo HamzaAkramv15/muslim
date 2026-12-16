@@ -7,6 +7,7 @@ import '../core/design/theme.dart';
 import '../l10n/app_localizations.dart';
 import 'labels.dart';
 import 'full_quran_screen.dart';
+import 'khatm_screen.dart';
 import 'reader_screen.dart';
 import 'search_screen.dart';
 
@@ -68,6 +69,15 @@ class _QuranScreenState extends State<QuranScreen> {
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => FullQuranScreen(services: svc)),
           ),
+        ),
+        HairlineRow(
+          leading: Icon(Icons.event_repeat_outlined, color: c.primary),
+          title: l.khatmTitle,
+          subtitle: l.khatmHint,
+          trailing: Icon(Icons.chevron_right, color: c.quiet),
+          onTap: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => KhatmScreen(services: svc))),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(

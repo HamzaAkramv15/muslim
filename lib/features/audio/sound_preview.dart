@@ -29,6 +29,7 @@ const previewAssets = {
   'five_tick': 'assets/sounds/five_tick.wav',
   'azan_1': 'assets/sounds/azan_1_preview.mp3',
   'azan_2': 'assets/sounds/azan_2_preview.mp3',
+  'azan_refaat': 'assets/sounds/azan_refaat_preview.mp3',
 };
 
 /// Which sample belongs to an alert style (null: nothing to hear).
@@ -36,6 +37,7 @@ String? previewKeyFor(AlertStyle s) => switch (s) {
   AlertStyle.fiveTick => 'five_tick',
   AlertStyle.azan => 'azan_1',
   AlertStyle.azan2 => 'azan_2',
+  AlertStyle.azanRefaat => 'azan_refaat',
   _ => null,
 };
 

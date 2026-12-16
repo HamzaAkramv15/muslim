@@ -848,21 +848,22 @@ sources:
     bundle_offline: true
     review_status: "unreviewed"
   - id: "azan-muhammad-refaat"
-    title: "Adhan by Sheikh Muhammad Refaat (requested by owner)"
+    title: "Adhan by Sheikh Muhammad Refaat (supplied by owner)"
     kind: "audio"
-    author: "Muhammad Refaat (1882-1950)"
-    edition: "none found"
+    author: "Muhammad Refaat (1882-1950); upload credited to the channel \"القرآن الحكيم\""
+    edition: "MP3 160 kbps, file title \"أذان القارئ الشيخ محمد رفعت Azan by Mohamed Rifaat\", 259.6 s, sha256 11091d612ae1ad321b290a4a31266caad6776aa9212a7231326a8100736f41c9"
     url: "https://en.wikipedia.org/wiki/Muhammad_Rifat"
-    licence: "unknown"
-    retrieved: "2026-12-15"
-    provides: "Nothing yet."
-    limitations: "GAP. No copy with a readable licence was found on Wikimedia Commons, Internet Archive, or the mp3quran, alquran.cloud and everyayah catalogues. Owner said licence does not matter; the builder still will not download an unidentified file and label it as his, because a mislabelled religious recording is an accuracy problem. Owner can supply the file and run tool/install_azan.sh <file>."
-    offline: false
-    update_policy: "Owner supplies the file"
-    fallback: "azan-aaqib-azeez"
+    licence: "unknown. The owner supplied the file on 2026-12-16; no licence text was found with it. Owner decision: use it (non-profit app)."
+    retrieved: "2026-12-16"
+    provides: "Azan voice 3 for prayer alerts (tool/install_azan.sh <file> 3)."
+    limitations: "Old recording, so the sound is dated. The builder cut the first 0.3 s (silence) and everything after 232.9 s: the recitation ends there with a natural decay and the remaining 26 s are a spoken outro (seen as a hard cut in the spectrogram). A 0.2 s fade-in and 0.6 s fade-out were added; nothing inside the call was changed. The builder cannot hear audio: the identity of the reciter rests on the file title and the owner's word. iOS and macOS use a 29 second cut. Not reviewed by a scholar."
+    offline: true
+    update_policy: "Replace with tool/install_azan.sh <file> 3"
+    fallback: "Azan voice 1"
     redistribution_allowed: false
-    bundle_offline: false
-    review_status: "gap"
+    owner_override: "Owner decision 2026-12-16: bundle this recording although its licence is unknown; the app is non-profit. Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
   - id: "mp3quran-audio"
     title: "MP3Quran.net recitation catalogue and audio files"
     kind: "audio"

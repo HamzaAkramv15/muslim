@@ -64,34 +64,53 @@ void main() {
     },
   );
 
-  testWidgets('the stop sign can be placed on a verse, is shown there, and removed again', (tester) async {
-    unmountOnTearDown(tester);
-    final s = await tester.runAsync(() async {
-      final x = await testServices();
-      await preloadTranslations(x);
-      return x;
-    });
-    await tester.pumpWidget(host(FullQuranScreen(services: s!, startAt: (112, 1))));
-    await tester.pumpAndSettle();
-    final verse = s.quran.firstWhere((a) => a.surah == 112 && a.ayah == 2).text;
-    Future<void> openMenu() async {
-      await tester.tap(find.textContaining(verse.substring(0, verse.length - 1), findRichText: true).first);
+  testWidgets(
+    'the stop sign can be placed on a verse, is shown there, and removed again',
+    (tester) async {
+      unmountOnTearDown(tester);
+      final s = await tester.runAsync(() async {
+        final x = await testServices();
+        await preloadTranslations(x);
+        return x;
+      });
+      await tester.pumpWidget(
+        host(FullQuranScreen(services: s!, startAt: (112, 1))),
+      );
       await tester.pumpAndSettle();
-    }
+      final verse = s.quran
+          .firstWhere((a) => a.surah == 112 && a.ayah == 2)
+          .text;
+      Future<void> openMenu() async {
+        await tester.tap(
+          find
+              .textContaining(
+                verse.substring(0, verse.length - 1),
+                findRichText: true,
+              )
+              .first,
+        );
+        await tester.pumpAndSettle();
+      }
 
-    expect(s.settings.value.stop, isNull);
-    await openMenu();
-    await tester.tap(find.text('Mark where I stopped'));
-    await tester.pumpAndSettle();
-    expect(s.settings.value.stop, (112, 2));
-    expect(find.text('Where I stopped'), findsOneWidget); // the banner above the verse
-    await tester.pump(const Duration(seconds: 5)); // let the confirmation message go
-    await tester.pumpAndSettle();
-    await openMenu();
-    expect(find.text('Remove my stop sign'), findsOneWidget);
-    await tester.tap(find.text('Remove my stop sign'));
-    await tester.pumpAndSettle();
-    expect(s.settings.value.stop, isNull);
-    expect(find.text('Where I stopped'), findsNothing);
-  });
+      expect(s.settings.value.stop, isNull);
+      await openMenu();
+      await tester.tap(find.text('Mark where I stopped'));
+      await tester.pumpAndSettle();
+      expect(s.settings.value.stop, (112, 2));
+      expect(
+        find.text('Where I stopped'),
+        findsOneWidget,
+      ); // the banner above the verse
+      await tester.pump(
+        const Duration(seconds: 5),
+      ); // let the confirmation message go
+      await tester.pumpAndSettle();
+      await openMenu();
+      expect(find.text('Remove my stop sign'), findsOneWidget);
+      await tester.tap(find.text('Remove my stop sign'));
+      await tester.pumpAndSettle();
+      expect(s.settings.value.stop, isNull);
+      expect(find.text('Where I stopped'), findsNothing);
+    },
+  );
 }

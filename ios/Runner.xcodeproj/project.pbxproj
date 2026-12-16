@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		A1B2C3D4E5F60718293A4C00 /* azan_default.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B00 /* azan_default.wav */; };
 		A1B2C3D4E5F60718293A4C01 /* azan_2.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B01 /* azan_2.wav */; };
+		A1B2C3D4E5F60718293A4C02 /* azan_refaat.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B02 /* azan_refaat.wav */; };
 		A1B2C3D4E5F60718293A4C02 /* five_tick.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B02 /* five_tick.wav */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
@@ -47,6 +48,7 @@
 /* Begin PBXFileReference section */
 		A1B2C3D4E5F60718293A4B00 /* azan_default.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = azan_default.wav; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B01 /* azan_2.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = azan_2.wav; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B02 /* azan_refaat.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = azan_refaat.wav; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B02 /* five_tick.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = five_tick.wav; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
@@ -127,6 +129,7 @@
 				97C147021CF9000F007C117D /* Info.plist */,
 				A1B2C3D4E5F60718293A4B00 /* azan_default.wav */,
 				A1B2C3D4E5F60718293A4B01 /* azan_2.wav */,
+				A1B2C3D4E5F60718293A4B02 /* azan_refaat.wav */,
 				A1B2C3D4E5F60718293A4B02 /* five_tick.wav */,
 				1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */,
 				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
@@ -240,6 +243,7 @@
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 				A1B2C3D4E5F60718293A4C00 /* azan_default.wav in Resources */,
 				A1B2C3D4E5F60718293A4C01 /* azan_2.wav in Resources */,
+				A1B2C3D4E5F60718293A4C02 /* azan_refaat.wav in Resources */,
 				A1B2C3D4E5F60718293A4C02 /* five_tick.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

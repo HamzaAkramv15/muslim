@@ -511,12 +511,12 @@ void main() {
       base,
       after: (t) async {
         await t.scrollUntilVisible(
-          find.text('Reading plan'),
+          find.text('Quran khatma plan'),
           300,
           scrollable: find.byType(Scrollable).first,
         );
         await t.pumpAndSettle();
-        await t.tap(find.text('Reading plan'));
+        await t.tap(find.text('Quran khatma plan'));
         await t.pumpAndSettle();
       },
     );
@@ -528,12 +528,12 @@ void main() {
       base,
       after: (t) async {
         await t.scrollUntilVisible(
-          find.text('Reading plan'),
+          find.text('Quran khatma plan'),
           300,
           scrollable: find.byType(Scrollable).first,
         );
         await t.pumpAndSettle();
-        await t.tap(find.text('Reading plan'));
+        await t.tap(find.text('Quran khatma plan'));
         await t.pumpAndSettle();
         await t.scrollUntilVisible(
           find.text('Start plan'),
@@ -558,12 +558,12 @@ void main() {
 
   Future<void> openPlan(WidgetTester t) async {
     await t.scrollUntilVisible(
-      find.text('Reading plan'),
+      find.text('Quran khatma plan'),
       300,
       scrollable: find.byType(Scrollable).first,
     );
     await t.pumpAndSettle();
-    await t.tap(find.text('Reading plan'));
+    await t.tap(find.text('Quran khatma plan'));
     await t.pumpAndSettle();
   }
 
@@ -684,12 +684,12 @@ void main() {
       mode: ThemeMode.dark,
       after: (t) async {
         await t.scrollUntilVisible(
-          find.text('خطة القراءة'),
+          find.text('خطة ختمة القرآن'),
           300,
           scrollable: find.byType(Scrollable).first,
         );
         await t.pumpAndSettle();
-        await t.tap(find.text('خطة القراءة'));
+        await t.tap(find.text('خطة ختمة القرآن'));
         await t.pumpAndSettle();
         await t.tap(find.text('ابدأ الخطة'));
         await t.pumpAndSettle();
