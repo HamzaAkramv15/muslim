@@ -424,4 +424,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(fake.lastEnd, (114, 6), reason: 'juz 30 ends at the last verse of the Quran');
   });
+
+  testWidgets('the reader can place a stop sign, and the Quran tab offers to continue from it', (tester) async {
+    unmountOnTearDown(tester);
+    final s = await tester.runAsync(() async {
+      final x = await testServices();
+      await preloadTranslations(x);
+      return x;
+    });
+    await tester.pumpWidget(host(ReaderScreen(services: s!, surah: 112, player: FakePlayer())));
+    await tester.pumpAndSettle();
+    final rest = splitBasmala(s.quran.firstWhere((a) => a.surah == 112 && a.ayah == 1), s.basmala).rest;
+    await tester.tap(find.textContaining(rest.substring(0, 6), findRichText: true).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mark where I stopped'));
+    await tester.pumpAndSettle();
+    expect(s.settings.value.stop, (112, 1));
+    expect(find.text('Where I stopped'), findsOneWidget);
+  });
 }

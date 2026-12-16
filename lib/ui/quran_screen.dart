@@ -43,6 +43,21 @@ class _QuranScreenState extends State<QuranScreen> {
             ),
           ],
         ),
+        if (svc.settings.value.stop case (final ss, final sa))
+          HairlineRow(
+            leading: Icon(Icons.front_hand, color: c.accentText),
+            title: l.stopMarkRowTitle,
+            subtitle: l.stopMarkRowSub(
+              verseRef(context, svc.surahs[ss - 1], sa),
+            ),
+            trailing: Icon(Icons.chevron_right, color: c.quiet),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) =>
+                    ReaderScreen(services: svc, surah: ss, initialAyah: sa),
+              ),
+            ),
+          ),
         HairlineRow(
           leading: Icon(Icons.auto_stories_outlined, color: c.primary),
           title: l.fullQuranTitle,

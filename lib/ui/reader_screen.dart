@@ -180,6 +180,24 @@ class _ReaderScreenState extends State<ReaderScreen> {
     HapticFeedback.selectionClick();
   }
 
+  /// The stop sign: one marker, moved here or removed if it is already here.
+  void _toggleStop(AppLocalizations l, Ayah a) {
+    final st = widget.services.settings;
+    final here = st.value.stop == (a.surah, a.ayah);
+    st.update(
+      here ? st.value.withStop(null, null) : st.value.withStop(a.surah, a.ayah),
+    );
+    HapticFeedback.selectionClick();
+    if (!here) {
+      final info = widget.services.surahs[a.surah - 1];
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l.stopMarkDone(verseRef(context, info, a.ayah))),
+        ),
+      );
+    }
+  }
+
   Reciter get _reciter {
     final id = widget.services.settings.value.reciterId;
     return allReciters.firstWhere(
@@ -277,6 +295,16 @@ class _ReaderScreenState extends State<ReaderScreen> {
                 onTap: () {
                   Navigator.of(ctx).pop();
                   _toggleBookmark(a);
+                },
+              ),
+              HairlineRow(
+                title: widget.services.settings.value.stop == (a.surah, a.ayah)
+                    ? l.stopMarkRemove
+                    : l.stopMarkSet,
+                leading: Icon(Icons.front_hand_outlined, color: c.primary),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  _toggleStop(l, a);
                 },
               ),
               HairlineRow(
@@ -585,6 +613,13 @@ class _ReaderScreenState extends State<ReaderScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (s.stop == (a.surah, a.ayah))
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: StopSignBanner(
+                    label: AppLocalizations.of(context).stopMarkRowTitle,
+                  ),
+                ),
               Text.rich(
                 TextSpan(
                   children: [

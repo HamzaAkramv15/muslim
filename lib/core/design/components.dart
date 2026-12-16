@@ -432,6 +432,9 @@ Future<T?> showAppSheet<T>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
+    sheetAnimationStyle: MediaQuery.of(context).disableAnimations
+        ? AnimationStyle.noAnimation
+        : null,
     builder: (ctx) => Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -573,4 +576,39 @@ class _FoldPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_FoldPainter o) => o.page != page || o.under != under;
+}
+
+/// The "stop sign" shown above the verse where the reader stopped.
+class StopSignBanner extends StatelessWidget {
+  const StopSignBanner({super.key, required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      margin: const EdgeInsets.only(bottom: Space.s),
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.m,
+        vertical: Space.xs,
+      ),
+      decoration: BoxDecoration(
+        color: c.accent.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: c.accent.withValues(alpha: 0.6)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.front_hand, size: 18, color: c.accentText),
+          const SizedBox(width: Space.s),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelLarge!
+                .copyWith(color: c.accentText),
+          ),
+        ],
+      ),
+    );
+  }
 }

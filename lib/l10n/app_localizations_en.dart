@@ -513,6 +513,35 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get transitionsSetting => 'Animation';
+
+  @override
+  String get transitionsToggle => 'Page transitions';
+
+  @override
+  String get transitionsHint =>
+      'Turn off to open pages and sheets instantly, everywhere.';
+
+  @override
+  String get stopMarkSet => 'Mark where I stopped';
+
+  @override
+  String get stopMarkRemove => 'Remove my stop sign';
+
+  @override
+  String stopMarkDone(String ref) {
+    return 'Stop sign placed at $ref. Find it on the Quran page.';
+  }
+
+  @override
+  String get stopMarkRowTitle => 'Where I stopped';
+
+  @override
+  String stopMarkRowSub(String ref) {
+    return '$ref, tap to continue';
+  }
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override

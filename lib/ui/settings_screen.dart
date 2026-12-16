@@ -163,6 +163,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ),
           ),
+          SectionTitle(l.transitionsSetting),
+          SwitchListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: Space.page),
+            title: Text(l.transitionsToggle, style: t.titleMedium),
+            subtitle: Text(l.transitionsHint, style: t.bodySmall),
+            value: s.transitions,
+            onChanged: (v) => _svc.settings.update(s.copyWith(transitions: v)),
+          ),
           SectionTitle(l.readerSettings),
           SwitchListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: Space.page),

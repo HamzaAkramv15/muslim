@@ -27,6 +27,9 @@ class Settings {
     this.ramadan = false,
     this.showTranslations = true,
     this.themeMode = 'system',
+    this.transitions = true,
+    this.stopSurah,
+    this.stopAyah,
   });
 
   final String? localeCode; // null = follow device
@@ -48,6 +51,16 @@ class Settings {
   /// data). Used for the Umm al-Qura Isha adjustment.
   final bool ramadan;
   final bool showTranslations;
+
+  /// Page and sheet transitions; off means everything opens instantly.
+  final bool transitions;
+
+  /// The "stop sign": where the reader put a marker to remember where they
+  /// stopped. Separate from the automatic last-read place and from bookmarks.
+  final int? stopSurah;
+  final int? stopAyah;
+  (int, int)? get stop =>
+      stopSurah == null || stopAyah == null ? null : (stopSurah!, stopAyah!);
 
   /// 'system' (follow the phone), 'light' or 'dark'.
   final String themeMode;
@@ -76,6 +89,30 @@ class Settings {
     ramadan: ramadan,
     showTranslations: showTranslations,
     themeMode: themeMode,
+    transitions: transitions,
+    stopSurah: stopSurah,
+    stopAyah: stopAyah,
+  );
+
+  /// Sets or clears (null) the stop sign. copyWith cannot clear a value.
+  Settings withStop(int? surah, int? ayah) => Settings(
+    localeCode: localeCode,
+    contentLocaleCode: contentLocaleCode,
+    methodId: methodId,
+    asr: asr,
+    place: place,
+    translationIds: translationIds,
+    alerts: alerts,
+    arabicFontScale: arabicFontScale,
+    reciterId: reciterId,
+    lastReadSurah: lastReadSurah,
+    lastReadAyah: lastReadAyah,
+    ramadan: ramadan,
+    showTranslations: showTranslations,
+    themeMode: themeMode,
+    transitions: transitions,
+    stopSurah: surah,
+    stopAyah: ayah,
   );
 
   Settings withLocale(String? code) => _withLanguages(code, contentLocaleCode);
@@ -96,6 +133,7 @@ class Settings {
     bool? ramadan,
     bool? showTranslations,
     String? themeMode,
+    bool? transitions,
   }) => Settings(
     localeCode: localeCode ?? this.localeCode,
     contentLocaleCode: contentLocaleCode ?? this.contentLocaleCode,
@@ -111,6 +149,9 @@ class Settings {
     ramadan: ramadan ?? this.ramadan,
     showTranslations: showTranslations ?? this.showTranslations,
     themeMode: themeMode ?? this.themeMode,
+    transitions: transitions ?? this.transitions,
+    stopSurah: stopSurah,
+    stopAyah: stopAyah,
   );
 
   Map<String, Object?> toJson() => {
@@ -143,6 +184,9 @@ class Settings {
     'ramadan': ramadan,
     'showTranslations': showTranslations,
     'themeMode': themeMode,
+    'transitions': transitions,
+    'stopSurah': stopSurah,
+    'stopAyah': stopAyah,
   };
 
   static Settings fromJson(Map<String, Object?> j) {
@@ -189,6 +233,9 @@ class Settings {
       lastReadAyah: j['lastReadAyah'] as int?,
       ramadan: j['ramadan'] == true,
       showTranslations: j['showTranslations'] != false,
+      transitions: j['transitions'] != false,
+      stopSurah: j['stopSurah'] as int?,
+      stopAyah: j['stopAyah'] as int?,
       themeMode: const {'light', 'dark'}.contains(j['themeMode'])
           ? j['themeMode'] as String
           : 'system',

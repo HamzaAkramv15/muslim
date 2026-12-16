@@ -509,6 +509,35 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get transitionsSetting => 'الحركة';
+
+  @override
+  String get transitionsToggle => 'انتقالات الصفحات';
+
+  @override
+  String get transitionsHint =>
+      'أوقفها لفتح الصفحات والنوافذ فورًا في كل مكان.';
+
+  @override
+  String get stopMarkSet => 'ضع علامة وقوف هنا';
+
+  @override
+  String get stopMarkRemove => 'أزل علامة الوقوف';
+
+  @override
+  String stopMarkDone(String ref) {
+    return 'وُضعت علامة الوقوف عند $ref. تجدها في صفحة القرآن.';
+  }
+
+  @override
+  String get stopMarkRowTitle => 'حيث توقفت';
+
+  @override
+  String stopMarkRowSub(String ref) {
+    return '$ref، اضغط للمتابعة';
+  }
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

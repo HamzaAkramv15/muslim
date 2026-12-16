@@ -932,6 +932,54 @@ abstract class AppLocalizations {
   /// **'Play from this verse to the end of juz {n}'**
   String audioToEndOfJuz(int n);
 
+  /// No description provided for @transitionsSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Animation'**
+  String get transitionsSetting;
+
+  /// No description provided for @transitionsToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Page transitions'**
+  String get transitionsToggle;
+
+  /// No description provided for @transitionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off to open pages and sheets instantly, everywhere.'**
+  String get transitionsHint;
+
+  /// No description provided for @stopMarkSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark where I stopped'**
+  String get stopMarkSet;
+
+  /// No description provided for @stopMarkRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove my stop sign'**
+  String get stopMarkRemove;
+
+  /// No description provided for @stopMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sign placed at {ref}. Find it on the Quran page.'**
+  String stopMarkDone(String ref);
+
+  /// No description provided for @stopMarkRowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where I stopped'**
+  String get stopMarkRowTitle;
+
+  /// No description provided for @stopMarkRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{ref}, tap to continue'**
+  String stopMarkRowSub(String ref);
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

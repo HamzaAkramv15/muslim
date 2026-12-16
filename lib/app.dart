@@ -92,28 +92,44 @@ class _MuslimAppState extends State<MuslimApp> {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
-      builder: (context, child) => ContentLanguage(
-        code: services.settings.value.contentLocaleCode,
-        child: SeasonScope(
-          season: seasonOverride ?? seasonFor(services.now()),
-          // On a phone every page already carries its own paper, so no second
-          // full-screen layer is drawn. On wide windows (tablet, desktop,
-          // web) a phone-width column sits in the middle and the paper
-          // fills the sides.
-          child: MediaQuery.sizeOf(context).width <= 640
-              ? child!
-              : PaperBackdrop(
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 640),
-                      child: ClipRect(child: child!),
+      builder: (context, child) => MediaQuery(
+        // With page transitions off, every animation helper sees "reduced motion".
+        data: MediaQuery.of(context).copyWith(
+          disableAnimations:
+              MediaQuery.of(context).disableAnimations ||
+              !services.settings.value.transitions,
+        ),
+        child: ContentLanguage(
+          code: services.settings.value.contentLocaleCode,
+          child: SeasonScope(
+            season: seasonOverride ?? seasonFor(services.now()),
+            // On a phone every page already carries its own paper, so no second
+            // full-screen layer is drawn. On wide windows (tablet, desktop,
+            // web) a phone-width column sits in the middle and the paper
+            // fills the sides.
+            child: MediaQuery.sizeOf(context).width <= 640
+                ? child!
+                : PaperBackdrop(
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 640),
+                        child: ClipRect(child: child!),
+                      ),
                     ),
                   ),
-                ),
+          ),
         ),
       ),
-      theme: buildTheme(brightness: Brightness.light, languageCode: lang),
-      darkTheme: buildTheme(brightness: Brightness.dark, languageCode: lang),
+      theme: buildTheme(
+        brightness: Brightness.light,
+        languageCode: lang,
+        transitions: services.settings.value.transitions,
+      ),
+      darkTheme: buildTheme(
+        brightness: Brightness.dark,
+        languageCode: lang,
+        transitions: services.settings.value.transitions,
+      ),
       themeMode:
           themeMode ??
           switch (services.settings.value.themeMode) {

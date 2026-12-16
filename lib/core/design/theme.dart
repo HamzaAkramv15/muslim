@@ -15,6 +15,7 @@ export 'typography.dart';
 ThemeData buildTheme({
   required Brightness brightness,
   required String languageCode,
+  bool transitions = true,
 }) {
   final c = brightness == Brightness.dark ? AppColors.dark : AppColors.light;
   final type = AppType(languageCode);
@@ -43,28 +44,39 @@ ThemeData buildTheme({
     fontFamily: AppType.ui,
     fontFamilyFallback: type.fallback,
     splashFactory: InkRipple.splashFactory,
-    pageTransitionsTheme: const PageTransitionsTheme(
-      builders: {
-        TargetPlatform.android: PaperPageTransitions(
-          ZoomPageTransitionsBuilder(),
-        ),
-        TargetPlatform.iOS: PaperPageTransitions(
-          CupertinoPageTransitionsBuilder(),
-        ),
-        TargetPlatform.macOS: PaperPageTransitions(
-          CupertinoPageTransitionsBuilder(),
-        ),
-        TargetPlatform.linux: PaperPageTransitions(
-          ZoomPageTransitionsBuilder(),
-        ),
-        TargetPlatform.windows: PaperPageTransitions(
-          ZoomPageTransitionsBuilder(),
-        ),
-        TargetPlatform.fuchsia: PaperPageTransitions(
-          ZoomPageTransitionsBuilder(),
-        ),
-      },
-    ),
+    pageTransitionsTheme: transitions
+        ? const PageTransitionsTheme(
+            builders: {
+              TargetPlatform.android: PaperPageTransitions(
+                ZoomPageTransitionsBuilder(),
+              ),
+              TargetPlatform.iOS: PaperPageTransitions(
+                CupertinoPageTransitionsBuilder(),
+              ),
+              TargetPlatform.macOS: PaperPageTransitions(
+                CupertinoPageTransitionsBuilder(),
+              ),
+              TargetPlatform.linux: PaperPageTransitions(
+                ZoomPageTransitionsBuilder(),
+              ),
+              TargetPlatform.windows: PaperPageTransitions(
+                ZoomPageTransitionsBuilder(),
+              ),
+              TargetPlatform.fuchsia: PaperPageTransitions(
+                ZoomPageTransitionsBuilder(),
+              ),
+            },
+          )
+        : const PageTransitionsTheme(
+            builders: {
+              TargetPlatform.android: _Instant(),
+              TargetPlatform.iOS: _Instant(),
+              TargetPlatform.macOS: _Instant(),
+              TargetPlatform.linux: _Instant(),
+              TargetPlatform.windows: _Instant(),
+              TargetPlatform.fuchsia: _Instant(),
+            },
+          ),
     dividerColor: c.line,
     dividerTheme: DividerThemeData(color: c.line, thickness: 1, space: 1),
     appBarTheme: AppBarThemeData(
@@ -190,4 +202,22 @@ ThemeData buildTheme({
     extensions: [c],
   );
   return base;
+}
+
+/// No transition at all: the page is simply there. Used when the user turns
+/// page transitions off in Settings.
+class _Instant extends PageTransitionsBuilder {
+  const _Instant();
+  @override
+  Duration get transitionDuration => Duration.zero;
+  @override
+  Duration get reverseTransitionDuration => Duration.zero;
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => PaperBackdrop(child: child);
 }
