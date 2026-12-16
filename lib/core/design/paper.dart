@@ -182,19 +182,20 @@ class PaperPageTransitions extends PageTransitionsBuilder {
   }
 }
 
-/// A calm page change for Android, Linux, Windows and the web: the new page
-/// fades in while drifting a few pixels in from the reading direction, and
-/// the page below drifts back a little. It is slower and softer than the
-/// default zoom, which made pages seem to pop in and out. iOS and macOS keep
-/// the native swipe-back transition.
+/// Page change for Android, Linux, Windows and the web. Only movement, no
+/// fading: the new page (which carries its own solid paper) slides in from the
+/// reading direction while the page below drifts back a little. Moving an
+/// already-drawn layer costs the GPU almost nothing, whereas fading a whole
+/// screen of pictures forces it to be redrawn off-screen every frame, which
+/// stuttered on mid-range phones. iOS and macOS keep the native transition.
 class CalmPageTransitions extends PageTransitionsBuilder {
   const CalmPageTransitions();
 
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 400);
+  Duration get transitionDuration => const Duration(milliseconds: 320);
 
   @override
-  Duration get reverseTransitionDuration => const Duration(milliseconds: 320);
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 280);
 
   @override
   Widget buildTransitions<T>(PageRoute<T> route, BuildContext context,
@@ -205,16 +206,10 @@ class CalmPageTransitions extends PageTransitionsBuilder {
     final under = CurvedAnimation(
         parent: secondaryAnimation, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
     return SlideTransition(
-      position: Tween(begin: Offset.zero, end: Offset(-0.05 * dir, 0)).animate(under),
-      child: FadeTransition(
-        opacity: Tween(begin: 1.0, end: 0.85).animate(under),
-        child: SlideTransition(
-          position: Tween(begin: Offset(0.08 * dir, 0), end: Offset.zero).animate(enter),
-          child: FadeTransition(
-            opacity: enter,
-            child: PaperBackdrop(child: child),
-          ),
-        ),
+      position: Tween(begin: Offset.zero, end: Offset(-0.18 * dir, 0)).animate(under),
+      child: SlideTransition(
+        position: Tween(begin: Offset(1.0 * dir, 0), end: Offset.zero).animate(enter),
+        child: RepaintBoundary(child: PaperBackdrop(child: child)),
       ),
     );
   }
