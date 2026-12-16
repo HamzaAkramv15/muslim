@@ -126,8 +126,8 @@ class Radii {
 
 /// Motion: short and purposeful, skipped when reduced motion is on.
 class Motion {
-  static const quick = Duration(milliseconds: 160);
-  static const base = Duration(milliseconds: 240);
+  static const quick = Duration(milliseconds: 200);
+  static const base = Duration(milliseconds: 320);
   static const curve = Curves.easeOutCubic;
 }
 
