@@ -16,6 +16,7 @@ import '../features/settings/settings.dart';
 import '../l10n/app_localizations.dart';
 import 'ayah_player.dart';
 import 'labels.dart';
+import 'reciter_picker.dart';
 import 'study_sheet.dart';
 
 const _arabicIndic = '٠١٢٣٤٥٦٧٨٩';
@@ -198,13 +199,23 @@ class _ReaderScreenState extends State<ReaderScreen> {
     }
   }
 
-  Reciter get _reciter {
+  /// The reciter chosen in Settings. Never changed by a fallback pick.
+  Reciter get _defaultReciter {
     final id = widget.services.settings.value.reciterId;
     return allReciters.firstWhere(
       (r) => r.id == id,
       orElse: () => reciters.first,
     );
   }
+
+  /// A stand-in picked while reading this surah because the default has no
+  /// recording of it. It lives only as long as this page.
+  Reciter? _standIn;
+
+  Reciter get _reciter =>
+      !_defaultReciter.hasSurah(widget.surah) && _standIn != null
+      ? _standIn!
+      : _defaultReciter;
 
   @override
   void dispose() {
@@ -712,36 +723,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
   /// The chosen reciter has no recording of this surah: say so and offer
   /// working alternatives (same reciter's other recordings first).
   Future<void> _suggestReciters(AppLocalizations l, Ayah a) async {
-    final options = alternativesFor(_reciter, a.surah);
-    final picked = await showModalBottomSheet<Reciter>(
-      context: context,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.l),
-          children: [
-            Text(l.audioNoSurah, style: Theme.of(ctx).textTheme.bodyMedium),
-            const SizedBox(height: Space.m),
-            Text(l.audioTryInstead, style: Theme.of(ctx).textTheme.titleSmall),
-            const SizedBox(height: Space.s),
-            for (final r in options)
-              HairlineRow(
-                title: reciterLabel(ctx, r.englishName, r.arabicName),
-                subtitle: r.recitation,
-                trailing: Icon(
-                  r.followsAyah ? Icons.format_list_numbered : Icons.play_arrow,
-                ),
-                onTap: () => Navigator.of(ctx).pop(r),
-              ),
-          ],
-        ),
-      ),
+    final picked = await askAlternativeReciter(
+      context,
+      _defaultReciter,
+      a.surah,
     );
     if (picked == null || !mounted) return;
-    final st = widget.services.settings;
-    await st.update(st.value.copyWith(reciterId: picked.id));
-    if (mounted) await _togglePlay(l, a);
+    setState(() => _standIn = picked);
+    await _togglePlay(l, a);
   }
 
   /// Tapping the surah title: offer to listen to the whole surah from its start.

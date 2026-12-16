@@ -269,6 +269,58 @@ class AppLocalizationsAr extends AppLocalizations {
       'النقطة المملوءة: لها حديث. الحلقة: يحييها كثيرون ولم يُراجَع لها مصدر بعد.';
 
   @override
+  String get audioTryInsteadNote =>
+      'لهذه القراءة فقط. يبقى قارئك المختار هو الافتراضي لكل ما سواها.';
+
+  @override
+  String get worshipHubIntro => 'ممارستك اليومية، مرتّبة.';
+
+  @override
+  String get worshipSecDaily => 'كل يوم';
+
+  @override
+  String get worshipSecPrayer => 'الصلاة والقرآن';
+
+  @override
+  String get worshipSecTime => 'الوقت والصيام';
+
+  @override
+  String get worshipSecQuran => 'ممارسة القرآن';
+
+  @override
+  String get shortcutsTitle => 'اختصارات';
+
+  @override
+  String get shortcutsAll => 'كل العبادات';
+
+  @override
+  String get libraryStories => 'القصص';
+
+  @override
+  String get libraryStoriesHint => 'سورة يوسف، من القرآن وحده';
+
+  @override
+  String get librarySoon => 'قريبًا بعد المراجعة';
+
+  @override
+  String get quranBookmarksRow => 'العلامات';
+
+  @override
+  String get calendarTabMonth => 'الشهر';
+
+  @override
+  String get calendarTabEvents => 'المناسبات';
+
+  @override
+  String get calendarAllEvents => 'كل المناسبات حسب الشهر';
+
+  @override
+  String get calendarShowHadith => 'اعرض الحديث';
+
+  @override
+  String get khatmTileHint => 'أتمّ في عدد أيام أو بحسب وقتك اليومي';
+
+  @override
   String get hijriCalculated => 'حساب أم القرى';
 
   @override

@@ -272,6 +272,58 @@ class AppLocalizationsEn extends AppLocalizations {
       'Filled dot: backed by a hadith. Ring: observed by many, no source checked yet.';
 
   @override
+  String get audioTryInsteadNote =>
+      'Only for this reading. Your chosen reciter stays your default for everything else.';
+
+  @override
+  String get worshipHubIntro => 'Your daily practice, sorted.';
+
+  @override
+  String get worshipSecDaily => 'Every day';
+
+  @override
+  String get worshipSecPrayer => 'Prayer and Quran';
+
+  @override
+  String get worshipSecTime => 'Time and fasting';
+
+  @override
+  String get worshipSecQuran => 'Quran practice';
+
+  @override
+  String get shortcutsTitle => 'Shortcuts';
+
+  @override
+  String get shortcutsAll => 'All worship';
+
+  @override
+  String get libraryStories => 'Stories';
+
+  @override
+  String get libraryStoriesHint => 'Surah Yusuf, from the Quran only';
+
+  @override
+  String get librarySoon => 'Coming after review';
+
+  @override
+  String get quranBookmarksRow => 'Bookmarks';
+
+  @override
+  String get calendarTabMonth => 'Month';
+
+  @override
+  String get calendarTabEvents => 'Events';
+
+  @override
+  String get calendarAllEvents => 'All events by month';
+
+  @override
+  String get calendarShowHadith => 'Show the hadith';
+
+  @override
+  String get khatmTileHint => 'Finish in days or by daily time';
+
+  @override
   String get hijriCalculated => 'calculated, Umm al-Qura';
 
   @override

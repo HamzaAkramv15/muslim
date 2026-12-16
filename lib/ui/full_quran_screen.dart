@@ -15,6 +15,7 @@ import '../features/quran/translation_importer.dart';
 import '../l10n/app_localizations.dart';
 import 'ayah_player.dart';
 import 'labels.dart';
+import 'reciter_picker.dart';
 import 'study_sheet.dart';
 
 sealed class _Item {}
@@ -57,13 +58,25 @@ class _FullQuranScreenState extends State<FullQuranScreen> {
   final _bookmarked = <String>{};
   (int, int)? _selected;
 
-  Reciter get _reciter {
+  /// The reciter chosen in Settings. Never changed by a fallback pick.
+  Reciter get _defaultReciter {
     final id = widget.services.settings.value.reciterId;
     return allReciters.firstWhere(
       (r) => r.id == id,
       orElse: () => reciters.first,
     );
   }
+
+  /// Stand-in picked for a surah the default lacks; used only for such
+  /// surahs, and only while this page is open.
+  Reciter? _standIn;
+
+  Reciter _reciterFor(int surah) =>
+      !_defaultReciter.hasSurah(surah) && (_standIn?.hasSurah(surah) ?? false)
+      ? _standIn!
+      : _defaultReciter;
+
+  Reciter get _reciter => _reciterFor(_current.value);
 
   String _id(Ayah a) => 'quran:${a.surah}:${a.ayah}';
 
@@ -226,13 +239,17 @@ class _FullQuranScreenState extends State<FullQuranScreen> {
       await _player.stop();
       return;
     }
-    if (!_reciter.hasSurah(a.surah)) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l.reciterNoSurah)));
-      return;
+    if (!_reciterFor(a.surah).hasSurah(a.surah)) {
+      final picked = await askAlternativeReciter(
+        context,
+        _defaultReciter,
+        a.surah,
+      );
+      if (picked == null || !mounted) return;
+      setState(() => _standIn = picked);
     }
     await _player.playFrom(
-      reciter: _reciter,
+      reciter: _reciterFor(a.surah),
       counts: widget.services.counts,
       surah: a.surah,
       ayah: a.ayah,

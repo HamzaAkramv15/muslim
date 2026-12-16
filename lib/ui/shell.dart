@@ -4,7 +4,7 @@ import '../app_services.dart';
 import '../core/design/theme.dart';
 import '../l10n/app_localizations.dart';
 import 'home_screen.dart';
-import 'learn_screen.dart';
+import 'worship_screen.dart';
 import 'library_screen.dart';
 import 'prayer_screen.dart';
 import 'quran_screen.dart';
@@ -113,8 +113,8 @@ class _ShellState extends State<Shell> {
     final pages = [
       HomeScreen(services: s, onOpenTab: _open),
       QuranScreen(services: s),
-      LearnScreen(services: s, onOpenTab: _open),
       PrayerScreen(services: s),
+      WorshipScreen(services: s),
       LibraryScreen(services: s),
     ];
     return Scaffold(
@@ -140,8 +140,8 @@ class _ShellState extends State<Shell> {
         destinations: [
           _dest(NavGlyph.home, l.navHome),
           _dest(NavGlyph.quran, l.navQuran),
-          _dest(NavGlyph.learn, l.navLearn),
           _dest(NavGlyph.prayer, l.navPrayer),
+          _dest(NavGlyph.worship, l.navWorship),
           _dest(NavGlyph.library, l.navLibrary),
         ],
       ),

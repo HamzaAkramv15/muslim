@@ -164,9 +164,13 @@ class AdhkarCategoryScreen extends StatelessWidget {
     required this.category,
     required this.all,
     required this.today,
+    this.highlightId,
   });
   final AppServices services;
   final AdhkarCategory category;
+
+  /// A dhikr to show first, outlined (opened from the dhikr of the day).
+  final String? highlightId;
   final List<AdhkarCategory> all;
   final DateTime today;
 
@@ -195,8 +199,17 @@ class AdhkarCategoryScreen extends StatelessWidget {
           for (final q in category.quran)
             QuranDhikrCard(q: q, services: services, hadith: byId[q.hadithId]),
           if (category.quran.isNotEmpty) const SizedBox(height: Space.m),
-          for (final d in category.items)
-            DhikrTile(dhikr: d, services: services, tracker: tracker, day: day),
+          for (final d in [
+            ...category.items.where((d) => d.id == highlightId),
+            ...category.items.where((d) => d.id != highlightId),
+          ])
+            DhikrTile(
+              dhikr: d,
+              services: services,
+              tracker: tracker,
+              day: day,
+              highlight: d.id == highlightId,
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               Space.page,
@@ -226,7 +239,9 @@ class DhikrTile extends StatelessWidget {
     required this.services,
     required this.tracker,
     required this.day,
+    this.highlight = false,
   });
+  final bool highlight;
   final Dhikr dhikr;
   final AppServices services;
   final AdhkarTracker tracker;
@@ -238,11 +253,18 @@ class DhikrTile extends StatelessWidget {
     final c = context.colors;
     final t = Theme.of(context).textTheme;
     final count = dhikr.count;
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: Space.l,
+    return Container(
+      margin: const EdgeInsets.symmetric(
+        horizontal: Space.m,
         vertical: Space.xs,
       ),
+      padding: const EdgeInsets.symmetric(horizontal: Space.s),
+      decoration: highlight
+          ? BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: c.accent, width: 1.5),
+            )
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

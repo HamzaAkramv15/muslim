@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/features/audio/reciters.dart';
@@ -5,6 +7,7 @@ import 'package:muslim/features/quran/surah_info.dart';
 import 'package:muslim/features/settings/settings.dart';
 import 'package:muslim/ui/ayah_player.dart';
 import 'package:muslim/ui/reader_screen.dart';
+import 'package:muslim/core/design/components.dart';
 import 'package:muslim/core/design/theme.dart';
 import 'package:muslim/l10n/app_localizations.dart';
 
@@ -138,6 +141,45 @@ void main() {
     expect(find.textContaining('Tanzil Project'), findsOneWidget);
     expect(find.textContaining('whole-surah files only'), findsOneWidget);
   });
+
+  testWidgets(
+    'a stand-in reciter is used for this reading only and never saved as the default',
+    (tester) async {
+      unmountOnTearDown(tester);
+      final raw = await tester.runAsync(
+        () => File('assets/data/reciters_mp3quran.json').readAsString(),
+      );
+      allReciters = [...reciters, ...parseReciterCatalogue(raw!)];
+      addTearDown(() => allReciters = List.of(reciters));
+      final partial = allReciters.firstWhere(
+        (r) => r.surahs != null && !r.hasSurah(112),
+      );
+      final s = await tester.runAsync(() async {
+        final x = await testServices(settings: Settings(reciterId: partial.id));
+        await preloadTranslations(x);
+        return x;
+      });
+      final player = FakePlayer();
+      await tester.pumpWidget(
+        host(ReaderScreen(services: s!, surah: 112, player: player)),
+      );
+      await tester.pumpAndSettle();
+      final first = s.quran.firstWhere((a) => a.surah == 112 && a.ayah == 1);
+      final rest = splitBasmala(first, s.basmala).rest;
+      await tester.tap(
+        find.textContaining(rest.substring(0, 6), findRichText: true).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Play the surah'));
+      await tester.pumpAndSettle();
+      expect(find.text('Listen with one of these instead'), findsOneWidget);
+      expect(find.textContaining('stays your default'), findsOneWidget);
+      await tester.tap(find.byType(HairlineRow).first);
+      await tester.pumpAndSettle();
+      expect(player.playedAyah, 1);
+      expect(s.settings.value.reciterId, partial.id);
+    },
+  );
 
   testWidgets('each chosen translation is shown with its own translator', (
     tester,

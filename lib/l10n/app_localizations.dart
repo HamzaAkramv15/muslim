@@ -542,6 +542,108 @@ abstract class AppLocalizations {
   /// **'Filled dot: backed by a hadith. Ring: observed by many, no source checked yet.'**
   String get calendarLegend;
 
+  /// No description provided for @audioTryInsteadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for this reading. Your chosen reciter stays your default for everything else.'**
+  String get audioTryInsteadNote;
+
+  /// No description provided for @worshipHubIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily practice, sorted.'**
+  String get worshipHubIntro;
+
+  /// No description provided for @worshipSecDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get worshipSecDaily;
+
+  /// No description provided for @worshipSecPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer and Quran'**
+  String get worshipSecPrayer;
+
+  /// No description provided for @worshipSecTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time and fasting'**
+  String get worshipSecTime;
+
+  /// No description provided for @worshipSecQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran practice'**
+  String get worshipSecQuran;
+
+  /// No description provided for @shortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts'**
+  String get shortcutsTitle;
+
+  /// No description provided for @shortcutsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All worship'**
+  String get shortcutsAll;
+
+  /// No description provided for @libraryStories.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories'**
+  String get libraryStories;
+
+  /// No description provided for @libraryStoriesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah Yusuf, from the Quran only'**
+  String get libraryStoriesHint;
+
+  /// No description provided for @librarySoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming after review'**
+  String get librarySoon;
+
+  /// No description provided for @quranBookmarksRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get quranBookmarksRow;
+
+  /// No description provided for @calendarTabMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get calendarTabMonth;
+
+  /// No description provided for @calendarTabEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get calendarTabEvents;
+
+  /// No description provided for @calendarAllEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'All events by month'**
+  String get calendarAllEvents;
+
+  /// No description provided for @calendarShowHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the hadith'**
+  String get calendarShowHadith;
+
+  /// No description provided for @khatmTileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in days or by daily time'**
+  String get khatmTileHint;
+
   /// No description provided for @hijriCalculated.
   ///
   /// In en, this message translates to:

@@ -43,6 +43,7 @@ class _DhikrDayCardState extends State<DhikrDayCard> {
               items: [d],
               note: sunnahOfDayReviewed ? null : l.sunnahOfDayNote,
               cats: cats,
+              highlightId: d.id,
             ),
             if (friday != null) ...[
               const SizedBox(height: Space.m),
@@ -52,6 +53,7 @@ class _DhikrDayCardState extends State<DhikrDayCard> {
                 items: friday.items,
                 note: l.sunnahFridayNote,
                 cats: cats,
+                categoryId: 'friday',
               ),
             ],
           ],
@@ -66,6 +68,8 @@ class _DhikrDayCardState extends State<DhikrDayCard> {
     required List<Dhikr> items,
     required String? note,
     required List<AdhkarCategory> cats,
+    String? highlightId,
+    String? categoryId,
   }) {
     final c = context.colors;
     final t = Theme.of(context).textTheme;
@@ -74,12 +78,26 @@ class _DhikrDayCardState extends State<DhikrDayCard> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Space.l),
       child: CreamCard(
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) =>
-                AdhkarScreen(services: widget.services, today: widget.today),
-          ),
-        ),
+        // Straight to the dhikr itself, in its own section.
+        onTap: () {
+          final cat = cats.firstWhere(
+            (c) => categoryId != null
+                ? c.id == categoryId
+                : c.items.any((d) => d.id == highlightId),
+            orElse: () => cats.first,
+          );
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => AdhkarCategoryScreen(
+                services: widget.services,
+                category: cat,
+                all: cats,
+                today: widget.today,
+                highlightId: highlightId,
+              ),
+            ),
+          );
+        },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

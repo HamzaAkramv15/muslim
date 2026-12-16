@@ -15,7 +15,7 @@ void main() {
       MuslimApp(services: s!, locale: const Locale('en')),
     );
     await tester.pumpAndSettle();
-    for (final label in ['Home', 'Quran', 'Learn', 'Prayer', 'Library']) {
+    for (final label in ['Home', 'Quran', 'Prayer', 'Worship', 'Library']) {
       expect(find.text(label), findsWidgets, reason: label);
     }
   });

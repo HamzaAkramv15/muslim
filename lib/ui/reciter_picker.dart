@@ -213,3 +213,45 @@ class ReciterPickerScreenSearch {
   static bool matches(Reciter r, String q) =>
       _ReciterPickerScreenState.matches(r, q);
 }
+
+/// The chosen reciter has no recording of [surah]: say so and offer working
+/// alternatives (the same reciter's other recordings first). The pick is for
+/// the current reading only; the caller must NOT save it as the default.
+Future<Reciter?> askAlternativeReciter(
+  BuildContext context,
+  Reciter from,
+  int surah,
+) {
+  final l = AppLocalizations.of(context);
+  final options = alternativesFor(from, surah);
+  return showModalBottomSheet<Reciter>(
+    context: context,
+    showDragHandle: true,
+    builder: (ctx) => SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.l),
+        children: [
+          Text(l.audioNoSurah, style: Theme.of(ctx).textTheme.bodyMedium),
+          const SizedBox(height: Space.m),
+          Text(l.audioTryInstead, style: Theme.of(ctx).textTheme.titleSmall),
+          const SizedBox(height: Space.s),
+          Text(
+            l.audioTryInsteadNote,
+            style: Theme.of(ctx).textTheme.labelMedium,
+          ),
+          const SizedBox(height: Space.s),
+          for (final r in options)
+            HairlineRow(
+              title: reciterLabel(ctx, r.englishName, r.arabicName),
+              subtitle: r.recitation,
+              trailing: Icon(
+                r.followsAyah ? Icons.format_list_numbered : Icons.play_arrow,
+              ),
+              onTap: () => Navigator.of(ctx).pop(r),
+            ),
+        ],
+      ),
+    ),
+  );
+}

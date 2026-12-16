@@ -179,13 +179,13 @@ void main() {
     );
   });
   testWidgets('10 prayer', (t) async {
-    await scene(t, '10-prayer', base, tab: 3);
+    await scene(t, '10-prayer', base, tab: 2);
   });
   testWidgets('11 library', (t) async {
     await scene(t, '11-library', base, tab: 4, bookmarks: true);
   });
   testWidgets('12 learn', (t) async {
-    await scene(t, '12-learn', base, tab: 2);
+    await scene(t, '12-worship', base, tab: 3);
   });
   testWidgets('13 settings', (t) async {
     await scene(
@@ -220,7 +220,7 @@ void main() {
         methodId: 'mwl',
         translationIds: ['en.sahih'],
       ),
-      tab: 3,
+      tab: 2,
       after: (t) async {
         await t.scrollUntilVisible(
           find.text('Qibla'),

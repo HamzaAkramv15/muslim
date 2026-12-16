@@ -11,6 +11,7 @@ import 'labels.dart';
 import 'hadith_screens.dart';
 import 'reader_screen.dart';
 import 'search_screen.dart';
+import 'story_screen.dart';
 
 /// Personal space: where you stopped and what you saved. All of it stays on
 /// this device.
@@ -107,10 +108,15 @@ class LibraryScreen extends StatelessWidget {
                     _tile(
                       c,
                       t,
-                      Icons.back_hand_outlined,
-                      l.learnDuas,
-                      l.learnPending,
-                      false,
+                      Icons.auto_stories_outlined,
+                      l.libraryStories,
+                      l.libraryStoriesHint,
+                      true,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => StoryScreen(services: services),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -122,6 +128,36 @@ class LibraryScreen extends StatelessWidget {
             else
               for (var i = 0; i < marks.length; i++)
                 _bookmarkRow(context, marks[i], c, t, i == marks.length - 1),
+            SectionTitle(l.librarySoon),
+            for (final m in [
+              l.learnProphets,
+              l.learnSeerah,
+              l.learnSahaba,
+              l.learnSunnah,
+            ])
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Space.l,
+                  vertical: 3,
+                ),
+                child: Opacity(
+                  opacity: 0.8,
+                  child: CreamCard(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Space.l,
+                      vertical: Space.m,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(child: Text(m, style: t.titleMedium)),
+                        Icon(Icons.lock_outline, size: 18, color: c.quiet),
+                        const SizedBox(width: Space.s),
+                        Text(l.learnPending, style: t.labelMedium),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
           ],
         );
       },
