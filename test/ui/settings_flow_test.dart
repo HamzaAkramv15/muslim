@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/app.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:muslim/features/location/place.dart';
 import 'package:muslim/features/notifications/alert_planner.dart';
 import 'package:muslim/features/prayer/schedule_service.dart';
@@ -107,6 +108,36 @@ void main() {
     await tester.tap(find.textContaining('Europe/Istanbul').first);
     await tester.pumpAndSettle();
     expect(s!.settings.value.place?.timeZone, 'Europe/Istanbul');
+  });
+
+  testWidgets('first place offers five-tick alerts and says how to change them', (tester) async {
+    unmountOnTearDown(tester);
+    SharedPreferences.setMockInitialValues({});
+    final s = await tester.runAsync(testServices);
+    await tester.pumpWidget(plain(Scaffold(
+      body: Builder(
+        builder: (c) => TextButton(
+          onPressed: () => pickLocation(c, s!, device: NoGps()),
+          child: const Text('open'),
+        ),
+      ),
+    )));
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'istanbul');
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Europe/Istanbul').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Prayer alerts'), findsOneWidget);
+    expect(find.textContaining('five short ticks'), findsOneWidget);
+    expect(find.textContaining('Settings, then Prayer alerts'), findsOneWidget);
+    await tester.tap(find.text('Turn on'));
+    await tester.pumpAndSettle();
+    final a = s!.settings.value.alerts;
+    expect(a.length, 5);
+    expect(a.values.every((x) => x.enabled && x.style == AlertStyle.fiveTick), isTrue);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.textContaining('five-tick sound'), findsOneWidget);
   });
 
   testWidgets('denied GPS shows a message and does not set a place', (

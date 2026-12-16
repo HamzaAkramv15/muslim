@@ -1,3 +1,8 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../features/notifications/alert_planner.dart';
+import '../features/prayer/schedule_service.dart';
+
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
@@ -68,8 +73,70 @@ Future<void> pickLocation(
     if (method != null && context.mounted) {
       final l = AppLocalizations.of(context);
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          SnackBar(content: Text(l.methodAuto(methodName(l, method)))));
+        SnackBar(content: Text(l.methodAuto(methodName(l, method)))),
+      );
     }
+    if (context.mounted) await _offerFirstAlerts(context, services);
+  }
+}
+
+/// First time a place is set: offer prayer alerts, telling the user plainly
+/// what the default sounds like (five short ticks) and where to change it.
+Future<void> _offerFirstAlerts(
+  BuildContext context,
+  AppServices services,
+) async {
+  if (services.settings.value.alerts.isNotEmpty) return;
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool('alerts.offered') == true || !context.mounted) return;
+  await prefs.setBool('alerts.offered', true);
+  if (!context.mounted) return;
+  final l = AppLocalizations.of(context);
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l.alertsOfferTitle),
+      content: Text(l.alertsOfferBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: Text(l.alertsOfferLater),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(ctx, true),
+          child: Text(l.alertsOfferYes),
+        ),
+      ],
+    ),
+  );
+  if (yes != true) return;
+  const fiveTick = AlertSetting(enabled: true, style: AlertStyle.fiveTick);
+  await services.settings.update(
+    services.settings.value.copyWith(
+      alerts: {
+        for (final p in const [
+          Prayer.fajr,
+          Prayer.dhuhr,
+          Prayer.asr,
+          Prayer.maghrib,
+          Prayer.isha,
+        ])
+          p: fiveTick,
+      },
+    ),
+  );
+  final r = await services.syncAlerts(requestPermission: true);
+  if (context.mounted) {
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 6),
+          content: Text(
+            r.permissionDenied ? l.alertsPermissionDenied : l.alertsOfferDone,
+          ),
+        ),
+      );
   }
 }
 

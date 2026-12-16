@@ -431,6 +431,23 @@ class AppLocalizationsAr extends AppLocalizations {
       'التنبيهات الدقيقة متوقفة، فقد تتأخر تنبيهات الصلاة حتى ساعة. اضغط هنا وفعّلها.';
 
   @override
+  String get alertsOfferTitle => 'تنبيهات الصلاة';
+
+  @override
+  String get alertsOfferBody =>
+      'هل تريد تفعيل التنبيهات للصلوات الخمس؟ النغمة الافتراضية خمس نقرات قصيرة عند وقت كل صلاة. لتغييرها افتح الإعدادات ثم تنبيهات الصلاة، واختر الأذان أو إشعارًا عاديًا أو الصمت لكل صلاة، أو أضف تذكيرًا قبلها.';
+
+  @override
+  String get alertsOfferYes => 'تفعيل';
+
+  @override
+  String get alertsOfferLater => 'ليس الآن';
+
+  @override
+  String get alertsOfferDone =>
+      'التنبيهات مفعّلة بنغمة النقرات الخمس. يمكنك تغييرها من الإعدادات ثم تنبيهات الصلاة.';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

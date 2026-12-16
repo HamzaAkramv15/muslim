@@ -800,6 +800,36 @@ abstract class AppLocalizations {
   /// **'Exact alarms are off, so prayer alerts can arrive up to an hour late. Tap here and allow them.'**
   String get alertsExactOff;
 
+  /// No description provided for @alertsOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer alerts'**
+  String get alertsOfferTitle;
+
+  /// No description provided for @alertsOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on alerts for the five prayers? The default is a signature of five short ticks at each prayer time. To change it, open Settings, then Prayer alerts, and choose Azan, a standard notification or silent for each prayer, or add a reminder before it.'**
+  String get alertsOfferBody;
+
+  /// No description provided for @alertsOfferYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get alertsOfferYes;
+
+  /// No description provided for @alertsOfferLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get alertsOfferLater;
+
+  /// No description provided for @alertsOfferDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts are on with the five-tick sound. Change it in Settings, Prayer alerts.'**
+  String get alertsOfferDone;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

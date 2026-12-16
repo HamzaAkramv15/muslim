@@ -434,6 +434,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'Exact alarms are off, so prayer alerts can arrive up to an hour late. Tap here and allow them.';
 
   @override
+  String get alertsOfferTitle => 'Prayer alerts';
+
+  @override
+  String get alertsOfferBody =>
+      'Turn on alerts for the five prayers? The default is a signature of five short ticks at each prayer time. To change it, open Settings, then Prayer alerts, and choose Azan, a standard notification or silent for each prayer, or add a reminder before it.';
+
+  @override
+  String get alertsOfferYes => 'Turn on';
+
+  @override
+  String get alertsOfferLater => 'Not now';
+
+  @override
+  String get alertsOfferDone =>
+      'Alerts are on with the five-tick sound. Change it in Settings, Prayer alerts.';
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override
