@@ -5,6 +5,7 @@ import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../features/hadith/hadith_data.dart';
 import '../l10n/app_localizations.dart';
+import 'hadith_topics_screen.dart';
 
 bool _ar(BuildContext c) => Localizations.localeOf(c).languageCode == 'ar';
 
@@ -61,6 +62,26 @@ class _HadithLibraryScreenState extends State<HadithLibraryScreen> {
                 padding: const EdgeInsets.all(Space.page),
                 child: Text(l.dataError, style: t.bodyMedium))
           else ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.s),
+              child: CreamCard(
+                radius: 16,
+                padding: const EdgeInsets.all(Space.m),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => HadithTopicsScreen(services: widget.services))),
+                child: Row(children: [
+                  Icon(Icons.explore_outlined, color: c.primary),
+                  const SizedBox(width: Space.m),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(l.hadithTopicsTitle, style: t.titleMedium),
+                      Text(l.hadithTopicsCardSub, style: t.bodySmall),
+                    ]),
+                  ),
+                  Icon(Icons.chevron_right, color: c.quiet),
+                ]),
+              ),
+            ),
             SectionTitle(l.hadithOnDevice),
             for (final (i, b) in lib.bundled.indexed)
               cascade(
@@ -259,6 +280,11 @@ class HadithDetailScreen extends StatelessWidget {
                   Text(l.hadithNoEnglish, style: t.bodyMedium!.copyWith(color: c.quiet)),
               ]),
             ),
+          ),
+          SectionTitle(l.hadithExplainTitle),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.page),
+            child: Text(l.hadithExplainGap, style: t.bodyMedium!.copyWith(color: c.quiet)),
           ),
           SectionTitle(l.hadithGradings),
           if (entry.grades.isEmpty)

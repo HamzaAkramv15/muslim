@@ -1057,3 +1057,35 @@ sources:
     redistribution_allowed: true
     bundle_offline: true
     review_status: "unreviewed"
+  - id: "hadith-explanations"
+    title: "Hadith explanations (sharh), e.g. Fath al-Bari, Sharh Sahih Muslim by an-Nawawi"
+    kind: "hadith"
+    author: "unknown"
+    edition: "unknown"
+    url: "unknown"
+    licence: "unknown"
+    retrieved: "2026-12-16"
+    provides: "Scholarly explanation of individual hadith"
+    limitations: "No openly licensed, checkable, machine-readable explanation dataset was opened and verified. The builder does not write explanations. The app shows an honest note on every hadith until the owner approves a source."
+    offline: false
+    update_policy: "unknown"
+    fallback: "Show the hadith text and gradings only, with a note that an explanation is not available yet"
+    redistribution_allowed: false
+    bundle_offline: false
+    review_status: "gap"
+  - id: "khatm-dua"
+    title: "Dua for completing the Quran (khatm al-Quran)"
+    kind: "hadith"
+    author: "unknown"
+    edition: "unknown"
+    url: "unknown"
+    licence: "unknown"
+    retrieved: "2026-12-16"
+    provides: "Supplication to read when the whole Quran has been completed"
+    limitations: "Text and authentic source (with grading) must be supplied or approved by the owner's reviewers; the builder does not write or guess du'a wording. The end-of-Quran card shows an honest note until then."
+    offline: true
+    update_policy: "unknown"
+    fallback: "Note that the text is pending review"
+    redistribution_allowed: false
+    bundle_offline: false
+    review_status: "gap"

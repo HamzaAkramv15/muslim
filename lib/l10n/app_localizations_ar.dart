@@ -457,6 +457,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reciterHear => 'استمع إلى مقطع';
 
   @override
+  String get hadithTopicsTitle => 'ابحث بالموضوع أو الشعور';
+
+  @override
+  String get hadithTopicsCardSub => 'الحزن، الكرم، العلم، الطهارة وغيرها';
+
+  @override
+  String get hadithTopicsHint => 'اكتب كلمة، مثل patience';
+
+  @override
+  String get hadithTopicsNote =>
+      'تُستخرج النتائج من كلمات النص الإنجليزي وليس من تصنيف عالم. اقرأ الحديث كاملًا ودرجته دائمًا.';
+
+  @override
+  String get hadithTopicsNone => 'لا نتائج. جرّب كلمة أو موضوعًا آخر.';
+
+  @override
+  String hadithTopicsFound(int count, int books) {
+    return 'وُجد $count حديثًا في $books كتبًا على هذا الجهاز';
+  }
+
+  @override
+  String hadithTopicsMatched(String words) {
+    return 'الكلمات المطابقة: $words';
+  }
+
+  @override
+  String get hadithExplainTitle => 'الشرح';
+
+  @override
+  String get hadithExplainGap =>
+      'شرح هذا الحديث غير متوفر بعد. سنضيف الشروح فقط من مصدر علمي يعتمده مراجعونا، فلا شيء هنا من كتابة التطبيق. اقرأ النص ودرجته الآن واسأل عالمًا موثوقًا.';
+
+  @override
   String get tasbihTitle => 'عدّاد التسبيح';
 
   @override

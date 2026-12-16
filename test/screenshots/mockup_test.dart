@@ -599,4 +599,38 @@ void main() {
       await t.pump(const Duration(milliseconds: 400));
     });
   });
+
+  Future<void> toTopics(WidgetTester t) async {
+    await t.scrollUntilVisible(find.text('Hadith'), 300, scrollable: find.byType(Scrollable).first);
+    await t.pumpAndSettle();
+    await t.tap(find.text('Hadith'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Find by topic or feeling'));
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('52 hadith topics', (t) async {
+    await scene(t, '52-hadith-topics', base, tab: 2, after: toTopics);
+  });
+  testWidgets('53 hadith topic results', (t) async {
+    await scene(t, '53-hadith-topic-generosity-dark', base, tab: 2, mode: ThemeMode.dark,
+        after: (t) async {
+      await toTopics(t);
+      await t.tap(find.text('Generosity and charity'));
+      await t.pumpAndSettle();
+      expect(find.textContaining('hadith found in'), findsOneWidget);
+    });
+  });
+  testWidgets('54 hadith topics arabic', (t) async {
+    await scene(t, '54-hadith-topics-arabic', base, tab: 2, locale: 'ar', after: (t) async {
+      await t.scrollUntilVisible(find.text('الحديث'), 300, scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+      await t.tap(find.text('الحديث').last);
+      await t.pumpAndSettle();
+      await t.tap(find.text('ابحث بالموضوع أو الشعور'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('أشعر بالحزن أو القلق'));
+      await t.pumpAndSettle();
+    });
+  });
 }

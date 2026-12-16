@@ -460,6 +460,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reciterHear => 'Hear a sample';
 
   @override
+  String get hadithTopicsTitle => 'Find by topic or feeling';
+
+  @override
+  String get hadithTopicsCardSub =>
+      'Sad, generosity, knowledge, cleanliness and more';
+
+  @override
+  String get hadithTopicsHint => 'Type a word, e.g. patience';
+
+  @override
+  String get hadithTopicsNote =>
+      'Matches are found by the words in the English text, not by a scholar\'s classification. Always read the full hadith and its grading.';
+
+  @override
+  String get hadithTopicsNone => 'Nothing found. Try another word or topic.';
+
+  @override
+  String hadithTopicsFound(int count, int books) {
+    return '$count hadith found in $books books on this device';
+  }
+
+  @override
+  String hadithTopicsMatched(String words) {
+    return 'Matched: $words';
+  }
+
+  @override
+  String get hadithExplainTitle => 'Explanation';
+
+  @override
+  String get hadithExplainGap =>
+      'An explanation of this hadith is not available yet. Explanations will be added only from a scholarly source that our reviewers have approved, so nothing here is written by the app. For now, read the text and its grading, and ask a trusted scholar.';
+
+  @override
   String get tasbihTitle => 'Tasbih counter';
 
   @override

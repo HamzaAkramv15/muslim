@@ -848,6 +848,60 @@ abstract class AppLocalizations {
   /// **'Hear a sample'**
   String get reciterHear;
 
+  /// No description provided for @hadithTopicsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find by topic or feeling'**
+  String get hadithTopicsTitle;
+
+  /// No description provided for @hadithTopicsCardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sad, generosity, knowledge, cleanliness and more'**
+  String get hadithTopicsCardSub;
+
+  /// No description provided for @hadithTopicsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a word, e.g. patience'**
+  String get hadithTopicsHint;
+
+  /// No description provided for @hadithTopicsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches are found by the words in the English text, not by a scholar\'s classification. Always read the full hadith and its grading.'**
+  String get hadithTopicsNote;
+
+  /// No description provided for @hadithTopicsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found. Try another word or topic.'**
+  String get hadithTopicsNone;
+
+  /// No description provided for @hadithTopicsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hadith found in {books} books on this device'**
+  String hadithTopicsFound(int count, int books);
+
+  /// No description provided for @hadithTopicsMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched: {words}'**
+  String hadithTopicsMatched(String words);
+
+  /// No description provided for @hadithExplainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get hadithExplainTitle;
+
+  /// No description provided for @hadithExplainGap.
+  ///
+  /// In en, this message translates to:
+  /// **'An explanation of this hadith is not available yet. Explanations will be added only from a scholarly source that our reviewers have approved, so nothing here is written by the app. For now, read the text and its grading, and ask a trusted scholar.'**
+  String get hadithExplainGap;
+
   /// No description provided for @tasbihTitle.
   ///
   /// In en, this message translates to:

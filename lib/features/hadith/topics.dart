@@ -76,7 +76,9 @@ class TopicHit {
   final List<String> matched;
 }
 
-RegExp _word(String w) => RegExp('\\b${RegExp.escape(w)}\\b', caseSensitive: false);
+final _wordCache = <String, RegExp>{};
+RegExp _word(String w) =>
+    _wordCache.putIfAbsent(w, () => RegExp('\\b${RegExp.escape(w)}\\b', caseSensitive: false));
 
 const _stop = {
   'the', 'and', 'for', 'with', 'that', 'this', 'are', 'was', 'were', 'from', 'about',
@@ -147,3 +149,27 @@ List<TopicHit> searchHadith(
 List<TopicHit> searchTopic(List<HadithBook> books, HadithTopic t, {int limit = 150}) =>
     searchHadith(books,
         words: t.words, phrases: t.phrases, minScore: t.phrases.isEmpty ? 1 : 1, limit: limit);
+
+/// Same as [searchHadith] but gives the screen a chance to paint between
+/// books, so a big library never freezes the app while it searches.
+Future<List<TopicHit>> searchHadithAsync(
+  List<HadithBook> books, {
+  required List<String> words,
+  List<String> phrases = const [],
+  double minScore = 1,
+  int limit = 150,
+}) async {
+  final all = <TopicHit>[];
+  for (final b in books) {
+    all.addAll(searchHadith([b], words: words, phrases: phrases, minScore: minScore, limit: limit));
+    await Future<void>.delayed(Duration.zero);
+  }
+  const order = ['bukhari', 'muslim', 'nawawi', 'tirmidhi', 'abudawud', 'ibnmajah', 'nasai', 'malik', 'qudsi', 'dehlawi'];
+  all.sort((a, b) {
+    final c = b.score.compareTo(a.score);
+    if (c != 0) return c;
+    final ia = order.indexOf(a.book.id), ib = order.indexOf(b.book.id);
+    return (ia < 0 ? 99 : ia).compareTo(ib < 0 ? 99 : ib);
+  });
+  return all.take(limit).toList();
+}
