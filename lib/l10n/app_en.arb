@@ -721,5 +721,20 @@
   "prophetsIntro": "For each prophet, the hadith of Sahih al-Bukhari's Book of the Prophets whose text names him, shown whole with their source. The app writes no story of its own.",
   "prophetsCount": "{count, plural, =1{1 hadith} other{{count} hadith}}",
   "@prophetsCount": {"placeholders": {"count": {"type": "int"}}},
-  "prophetsNote": "A hadith is listed only if both its English and its Arabic text contain the name. Hadith that call him by a title, such as the Messiah, are not listed, and nothing from outside Bukhari's book is added: no source for a full life story, dates or places was found that is free to use. English: the dataset's own translation, with its bracketed notes. Not reviewed."
+  "prophetsNote": "A hadith is listed only if both its English and its Arabic text contain the name. Hadith that call him by a title, such as the Messiah, are not listed, and nothing from outside Bukhari's book is added: no source for a full life story, dates or places was found that is free to use. English: the dataset's own translation, with its bracketed notes. Not reviewed.",
+  "storiesTitle": "Stories of the Prophets",
+  "storiesIntro": "Twenty-nine chapters from Ibn Kathir's Stories of the Prophets, from Adam to the life of the Prophet Muhammad, in the book's own words.",
+  "storiesMinutes": "About {count} min",
+  "@storiesMinutes": {"placeholders": {"count": {"type": "int"}}},
+  "storiesNote": "The app's rights to this text are not confirmed: the owner has accepted that risk and the reviewers will check it. The text is shown unchanged; only the line breaks were re-flowed into paragraphs. It is not graded and not reviewed.",
+  "storiesSourceTitle": "Where this text comes from",
+  "storiesSourceLine": "{title}, {author}. {edition}.",
+  "@storiesSourceLine": {"placeholders": {"title": {"type": "String"}, "author": {"type": "String"}, "edition": {"type": "String"}}},
+  "storiesClassNote": "This is a retelling, not a hadith collection. It mixes Quran verses, hadith and reports taken from earlier peoples, and the book does not grade its reports. Do not treat a detail as established because it is told here: check any hadith it quotes against the hadith screens.",
+  "storiesEnglishOnly": "The book is in English; the app has no Arabic edition of it.",
+  "storiesHadithRow": "Hadith that name {name}",
+  "@storiesHadithRow": {"placeholders": {"name": {"type": "String"}}},
+  "storiesHadithRowNote": "From Sahih al-Bukhari, with their source",
+  "storiesMarkRead": "Mark as read",
+  "storiesMarkedRead": "Marked as read"
 }

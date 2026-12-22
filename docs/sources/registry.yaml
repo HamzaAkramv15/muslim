@@ -1151,10 +1151,29 @@ sources:
     licence: "unknown"
     retrieved: "2026-12-22"
     provides: "Nothing. Guillaume's 1955 English Ibn Ishaq has no files to download on the archive page and is probably in copyright; Ibn Sa'd in English is Haq (1967, 1972) or Aisha Bewley (modern, commercial); the English Tha'labi is a modern Brill translation. A web search found no text with a stated free licence. Gustav Weil's 1864 German Ibn Ishaq is a possible public-domain candidate but was not opened."
-    limitations: "No story, Seerah, Sahaba-biography, map, tree or timeline content is built from these. Round 15 lists what a reviewer or the owner could supply."
+    limitations: "Superseded in part: the owner accepted the rights risk for Ibn Kathir's Stories of the Prophets (entry ibn-kathir-stories-of-the-prophets), which is used for the prophet chapters and a Seerah chapter. Still a gap: Sahaba and scholars biographies, maps, family trees and timelines, and any Seerah text beyond that one chapter."
     offline: false
     update_policy: "unknown"
     fallback: "No Seerah or Sahaba screen"
     redistribution_allowed: false
     bundle_offline: false
     review_status: "gap"
+
+  - id: "ibn-kathir-stories-of-the-prophets"
+    title: "Stories of the Prophets, Ibn Kathir (English edition circulated by islambasics.com)"
+    kind: "other"
+    author: "Ibn Kathir (Al-Imam Ibn Kathir); translator not named in the file"
+    edition: "PDF of 228 pages from the Internet Archive item stories-of-the-prophets-by-ibn-kathir-english-pdf (uploader apisstore); its sha256 is stored in assets/data/stories.json"
+    url: "https://archive.org/details/stories-of-the-prophets-by-ibn-kathir-english-pdf"
+    licence: "unknown: the item has no licence field; the upload looks unofficial. Publisher editions of this book (Darussalam, IIPH) are copyrighted."
+    retrieved: "2026-12-22"
+    provides: "29 chapters (Adam to Muhammad, including a Seerah chapter of about 23,800 words with 54 sub-headings), in the book's own words, built by tool/make_stories.py from the PDF's text layer. A check in the script proves the words are identical to the PDF's; only the footer line and the line breaks were changed."
+    limitations: "Not a verified-rights text. It is a retelling that mixes Quran verses, hadith and reports from earlier peoples without grading them; the book states some dates and details the app cannot confirm. The translator is unknown. Hilali-Khan style bracketed glosses appear inside the Quran quotations. English only. All of it needs the reviewers."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Hide the Stories screen"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-22: asked how to get full stories without a verified free licence, the owner chose to use the best source in the best way possible at the owner's own risk (the owner's words: use the best in the best way possible and on my own risk dont worry). Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
+

@@ -1679,4 +1679,50 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get prophetsNote =>
       'لا يُدرج حديث إلا إذا ورد الاسم في نصه العربي والإنجليزي معًا. والأحاديث التي يُذكر فيها بلقب، كالمسيح، غير مدرجة، ولا يُضاف شيء من خارج كتاب البخاري: لم يوجد مصدر حرّ الاستعمال لسيرة كاملة أو تواريخ أو أماكن. الترجمة: ترجمة المجموعة نفسها مع ملاحظاتها بين قوسين. غير مراجَع.';
+
+  @override
+  String get storiesTitle => 'قصص الأنبياء';
+
+  @override
+  String get storiesIntro =>
+      'تسعة وعشرون فصلًا من كتاب قصص الأنبياء لابن كثير، من آدم إلى سيرة النبي محمد، بكلام الكتاب نفسه.';
+
+  @override
+  String storiesMinutes(int count) {
+    return 'نحو $count دقيقة';
+  }
+
+  @override
+  String get storiesNote =>
+      'حقوق التطبيق في هذا النص غير مؤكدة: قَبِل المالك هذه المخاطرة وسيراجعه المراجعون. النص كما هو؛ لم يُغيَّر إلا تقسيم الأسطر إلى فقرات. وهو غير مُدرَّج الدرجات وغير مراجَع.';
+
+  @override
+  String get storiesSourceTitle => 'مصدر هذا النص';
+
+  @override
+  String storiesSourceLine(String title, String author, String edition) {
+    return '$title، $author. $edition.';
+  }
+
+  @override
+  String get storiesClassNote =>
+      'هذا سرد وليس مجموعة أحاديث. فيه آيات وأحاديث وأخبار عن الأمم السابقة، ولا يحكم الكتاب على أخباره. فلا تعدّ تفصيلًا ثابتًا لأنه مذكور هنا: وتحقق من الأحاديث التي يذكرها في شاشات الحديث.';
+
+  @override
+  String get storiesEnglishOnly =>
+      'الكتاب بالإنجليزية؛ وليس للتطبيق نسخة عربية منه.';
+
+  @override
+  String storiesHadithRow(String name) {
+    return 'أحاديث تذكر $name';
+  }
+
+  @override
+  String get storiesHadithRowNote => 'من صحيح البخاري مع مصدرها';
+
+  @override
+  String get storiesMarkRead => 'علّمه مقروءًا';
+
+  @override
+  String get storiesMarkedRead => 'تمت قراءته';
 }

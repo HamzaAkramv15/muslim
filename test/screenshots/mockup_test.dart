@@ -18,6 +18,7 @@ import 'package:muslim/ui/jumuah_screen.dart';
 import 'package:muslim/ui/names_screen.dart';
 import 'package:muslim/ui/zakat_screen.dart';
 import 'package:muslim/ui/prophets_screen.dart';
+import 'package:muslim/ui/stories_screen.dart';
 import 'package:muslim/ui/wudu_steps_screen.dart';
 import 'package:muslim/data/app_database.dart';
 import 'package:muslim/features/location/place.dart';
@@ -1483,6 +1484,67 @@ void main() {
       base,
       tab: 0,
       after: (t) => openProphets(t, detail: true),
+    );
+  });
+  Future<void> openStories(
+    WidgetTester t, {
+    String? chapter,
+    double scroll = 0,
+  }) async {
+    final nav = t.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(MaterialPageRoute(builder: (_) => const StoriesScreen()));
+    for (var i = 0; i < 40; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 50));
+      if (find.text('Adam').evaluate().isNotEmpty) break;
+    }
+    if (chapter != null) {
+      await t.scrollUntilVisible(
+        find.text(chapter),
+        300,
+        scrollable: find
+            .descendant(
+              of: find.byType(StoriesScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await t.pump(const Duration(milliseconds: 200));
+      await t.tap(find.text(chapter).first);
+      for (var i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      if (scroll != 0) {
+        await t.drag(find.byType(ListView).first, Offset(0, -scroll));
+        await t.pump(const Duration(milliseconds: 300));
+      }
+    }
+  }
+
+  testWidgets('96 stories list', (t) async {
+    await scene(t, '96-stories-list', base, tab: 0, after: openStories);
+  });
+  testWidgets('97 story reader', (t) async {
+    await scene(
+      t,
+      '97-story-reader-yusuf',
+      base,
+      tab: 0,
+      after: (t) =>
+          openStories(t, chapter: 'Prophet Yusuf (Joseph)', scroll: 520),
+    );
+  });
+  testWidgets('98 story reader dark arabic ui', (t) async {
+    await scene(
+      t,
+      '98-story-reader-ar-dark',
+      base,
+      tab: 0,
+      locale: 'ar',
+      mode: ThemeMode.dark,
+      after: (t) => openStories(t, chapter: 'Prophet Muhammad'),
     );
   });
   testWidgets('52 hadith topics', (t) async {

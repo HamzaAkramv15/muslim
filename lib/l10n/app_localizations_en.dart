@@ -1689,4 +1689,50 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get prophetsNote =>
       'A hadith is listed only if both its English and its Arabic text contain the name. Hadith that call him by a title, such as the Messiah, are not listed, and nothing from outside Bukhari\'s book is added: no source for a full life story, dates or places was found that is free to use. English: the dataset\'s own translation, with its bracketed notes. Not reviewed.';
+
+  @override
+  String get storiesTitle => 'Stories of the Prophets';
+
+  @override
+  String get storiesIntro =>
+      'Twenty-nine chapters from Ibn Kathir\'s Stories of the Prophets, from Adam to the life of the Prophet Muhammad, in the book\'s own words.';
+
+  @override
+  String storiesMinutes(int count) {
+    return 'About $count min';
+  }
+
+  @override
+  String get storiesNote =>
+      'The app\'s rights to this text are not confirmed: the owner has accepted that risk and the reviewers will check it. The text is shown unchanged; only the line breaks were re-flowed into paragraphs. It is not graded and not reviewed.';
+
+  @override
+  String get storiesSourceTitle => 'Where this text comes from';
+
+  @override
+  String storiesSourceLine(String title, String author, String edition) {
+    return '$title, $author. $edition.';
+  }
+
+  @override
+  String get storiesClassNote =>
+      'This is a retelling, not a hadith collection. It mixes Quran verses, hadith and reports taken from earlier peoples, and the book does not grade its reports. Do not treat a detail as established because it is told here: check any hadith it quotes against the hadith screens.';
+
+  @override
+  String get storiesEnglishOnly =>
+      'The book is in English; the app has no Arabic edition of it.';
+
+  @override
+  String storiesHadithRow(String name) {
+    return 'Hadith that name $name';
+  }
+
+  @override
+  String get storiesHadithRowNote => 'From Sahih al-Bukhari, with their source';
+
+  @override
+  String get storiesMarkRead => 'Mark as read';
+
+  @override
+  String get storiesMarkedRead => 'Marked as read';
 }

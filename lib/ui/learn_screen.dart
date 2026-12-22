@@ -8,6 +8,7 @@ import 'hadith_screens.dart';
 import 'search_screen.dart';
 import 'names_screen.dart';
 import 'prophets_screen.dart';
+import 'stories_screen.dart';
 import 'zakat_screen.dart';
 import 'story_screen.dart';
 
@@ -31,7 +32,6 @@ class LearnScreen extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final top = MediaQuery.paddingOf(context).top;
     final pending = [
-      (l.learnSeerah, 'assets/images/scenes/desert_city_dusk.webp'),
       (l.learnSahaba, 'assets/images/scenes/watercolor_courtyard.webp'),
     ];
     final more = [l.learnSunnah, l.learnDuas];
@@ -128,6 +128,14 @@ class LearnScreen extends StatelessWidget {
               builder: (_) => HadithLibraryScreen(services: services),
             ),
           ),
+        ),
+        _tile(
+          c,
+          t,
+          Icons.auto_stories_outlined,
+          l.storiesTitle,
+          () => Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const StoriesScreen())),
         ),
         _tile(
           c,

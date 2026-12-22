@@ -2827,6 +2827,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A hadith is listed only if both its English and its Arabic text contain the name. Hadith that call him by a title, such as the Messiah, are not listed, and nothing from outside Bukhari\'s book is added: no source for a full life story, dates or places was found that is free to use. English: the dataset\'s own translation, with its bracketed notes. Not reviewed.'**
   String get prophetsNote;
+
+  /// No description provided for @storiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories of the Prophets'**
+  String get storiesTitle;
+
+  /// No description provided for @storiesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty-nine chapters from Ibn Kathir\'s Stories of the Prophets, from Adam to the life of the Prophet Muhammad, in the book\'s own words.'**
+  String get storiesIntro;
+
+  /// No description provided for @storiesMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'About {count} min'**
+  String storiesMinutes(int count);
+
+  /// No description provided for @storiesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The app\'s rights to this text are not confirmed: the owner has accepted that risk and the reviewers will check it. The text is shown unchanged; only the line breaks were re-flowed into paragraphs. It is not graded and not reviewed.'**
+  String get storiesNote;
+
+  /// No description provided for @storiesSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where this text comes from'**
+  String get storiesSourceTitle;
+
+  /// No description provided for @storiesSourceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {author}. {edition}.'**
+  String storiesSourceLine(String title, String author, String edition);
+
+  /// No description provided for @storiesClassNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a retelling, not a hadith collection. It mixes Quran verses, hadith and reports taken from earlier peoples, and the book does not grade its reports. Do not treat a detail as established because it is told here: check any hadith it quotes against the hadith screens.'**
+  String get storiesClassNote;
+
+  /// No description provided for @storiesEnglishOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The book is in English; the app has no Arabic edition of it.'**
+  String get storiesEnglishOnly;
+
+  /// No description provided for @storiesHadithRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith that name {name}'**
+  String storiesHadithRow(String name);
+
+  /// No description provided for @storiesHadithRowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From Sahih al-Bukhari, with their source'**
+  String get storiesHadithRowNote;
+
+  /// No description provided for @storiesMarkRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get storiesMarkRead;
+
+  /// No description provided for @storiesMarkedRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as read'**
+  String get storiesMarkedRead;
 }
 
 class _AppLocalizationsDelegate
