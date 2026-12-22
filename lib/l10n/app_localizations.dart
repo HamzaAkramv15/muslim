@@ -2549,8 +2549,38 @@ abstract class AppLocalizations {
   /// No description provided for @wuduNote.
   ///
   /// In en, this message translates to:
-  /// **'The order and the counts come only from the hadith shown here (mainly Muslim 539). Which parts are obligatory and which are recommended is not stated: no source for it has been opened, and the schools differ. The pictures are illustrations, not part of any source. Not reviewed.'**
+  /// **'The order and the counts come only from the hadith shown here (mainly Muslim 539). The four acts that the verse of the Quran (5:6) names are marked. The app gives no other ruling on obligatory versus recommended parts: no source for it has been opened. The pictures are illustrations, not part of any source. Not reviewed.'**
   String get wuduNote;
+
+  /// No description provided for @wuduInQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Commanded in the Quran, 5:6'**
+  String get wuduInQuran;
+
+  /// No description provided for @wuduVerseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The verse'**
+  String get wuduVerseTitle;
+
+  /// No description provided for @wuduVerseCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah al-Ma\'idah 5:6. Arabic: Tanzil Project, unchanged. Translation: Saheeh International.'**
+  String get wuduVerseCredit;
+
+  /// No description provided for @wuduIntentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Intention'**
+  String get wuduIntentionTitle;
+
+  /// No description provided for @wuduIntentionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This hadith is about intentions in general. The app does not say what words to say or how to hold the intention for wudu: no source opened states that.'**
+  String get wuduIntentionNote;
 }
 
 class _AppLocalizationsDelegate

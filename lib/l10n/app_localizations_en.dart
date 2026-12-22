@@ -1517,5 +1517,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wuduNote =>
-      'The order and the counts come only from the hadith shown here (mainly Muslim 539). Which parts are obligatory and which are recommended is not stated: no source for it has been opened, and the schools differ. The pictures are illustrations, not part of any source. Not reviewed.';
+      'The order and the counts come only from the hadith shown here (mainly Muslim 539). The four acts that the verse of the Quran (5:6) names are marked. The app gives no other ruling on obligatory versus recommended parts: no source for it has been opened. The pictures are illustrations, not part of any source. Not reviewed.';
+
+  @override
+  String get wuduInQuran => 'Commanded in the Quran, 5:6';
+
+  @override
+  String get wuduVerseTitle => 'The verse';
+
+  @override
+  String get wuduVerseCredit =>
+      'Surah al-Ma\'idah 5:6. Arabic: Tanzil Project, unchanged. Translation: Saheeh International.';
+
+  @override
+  String get wuduIntentionTitle => 'Intention';
+
+  @override
+  String get wuduIntentionNote =>
+      'This hadith is about intentions in general. The app does not say what words to say or how to hold the intention for wudu: no source opened states that.';
 }

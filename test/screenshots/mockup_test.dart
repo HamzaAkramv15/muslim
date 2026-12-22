@@ -1315,6 +1315,24 @@ void main() {
       after: (t) async {
         await openWudu(t, 3);
         expect(find.text('غسل الوجه'), findsOneWidget);
+        await t.scrollUntilVisible(
+          find.text('الآية'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle(const Duration(milliseconds: 100));
+      },
+    );
+  });
+  testWidgets('86 wudu face step names the verse', (t) async {
+    await scene(
+      t,
+      '86-wudu-step-4-verse',
+      base,
+      tab: 3,
+      after: (t) async {
+        await openWudu(t, 3);
+        expect(find.text('Commanded in the Quran, 5:6'), findsOneWidget);
       },
     );
   });

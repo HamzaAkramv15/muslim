@@ -19,7 +19,7 @@ class WuduStepsScreen extends StatefulWidget {
 }
 
 class _WuduStepsScreenState extends State<WuduStepsScreen> {
-  final _data = loadWuduSteps(rootBundle);
+  final _data = loadWuduGuide(rootBundle);
   late int _i = widget.initialStep;
 
   // The pictures are cream drawings: they sit on a cream plate in both themes.
@@ -33,10 +33,10 @@ class _WuduStepsScreenState extends State<WuduStepsScreen> {
     final ar = contentIsArabic(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      body: FutureBuilder<List<WuduStep>>(
+      body: FutureBuilder<WuduGuide>(
         future: _data,
         builder: (context, snap) {
-          final steps = snap.data;
+          final guide = snap.data;
           return ListView(
             padding: const EdgeInsets.only(bottom: Space.huge),
             children: [
@@ -52,13 +52,13 @@ class _WuduStepsScreenState extends State<WuduStepsScreen> {
                   padding: const EdgeInsets.all(Space.page),
                   child: Text(l.dataError, style: t.bodyMedium),
                 )
-              else if (steps == null)
+              else if (guide == null)
                 const Padding(
                   padding: EdgeInsets.all(Space.xl),
                   child: Center(child: CircularProgressIndicator()),
                 )
               else
-                ..._body(context, l, c, t, ar, steps),
+                ..._body(context, l, c, t, ar, guide),
             ],
           );
         },
@@ -72,8 +72,9 @@ class _WuduStepsScreenState extends State<WuduStepsScreen> {
     AppColors c,
     TextTheme t,
     bool ar,
-    List<WuduStep> steps,
+    WuduGuide guide,
   ) {
+    final steps = guide.steps;
     final s = steps[_i];
     return [
       Padding(
@@ -127,9 +128,16 @@ class _WuduStepsScreenState extends State<WuduStepsScreen> {
                     Text(ar ? s.titleAr : s.titleEn, style: t.headlineSmall),
                     const SizedBox(height: Space.xs),
                     Text(ar ? s.bodyAr : s.bodyEn, style: t.bodyMedium),
-                    if (s.count != null) ...[
+                    if (s.count != null || s.inVerse) ...[
                       const SizedBox(height: Space.s),
-                      Chip(label: Text(l.wuduTimes(s.count!))),
+                      Wrap(
+                        spacing: Space.s,
+                        children: [
+                          if (s.inVerse) Chip(label: Text(l.wuduInQuran)),
+                          if (s.count != null)
+                            Chip(label: Text(l.wuduTimes(s.count!))),
+                        ],
+                      ),
                     ],
                   ],
                 ),
@@ -160,6 +168,34 @@ class _WuduStepsScreenState extends State<WuduStepsScreen> {
           ],
         ),
       ),
+      if (s.inVerse) ...[
+        SectionTitle(l.wuduVerseTitle),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Space.l),
+          child: CreamCard(
+            padding: const EdgeInsets.all(Space.l),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  guide.verse.arabic,
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                    fontFamily: AppType.quran,
+                    fontSize: 22,
+                    height: 1.9,
+                    color: c.ink,
+                  ),
+                ),
+                const SizedBox(height: Space.s),
+                Text(guide.verse.english, style: t.bodyMedium),
+                const SizedBox(height: Space.xs),
+                Text(l.wuduVerseCredit, style: t.labelMedium),
+              ],
+            ),
+          ),
+        ),
+      ],
       SectionTitle(l.wuduHadithTitle),
       for (final h in s.hadith)
         Padding(
@@ -169,6 +205,18 @@ class _WuduStepsScreenState extends State<WuduStepsScreen> {
           ),
           child: GuideHadithCard(h),
         ),
+      SectionTitle(l.wuduIntentionTitle),
+      Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.l,
+          vertical: Space.xs,
+        ),
+        child: GuideHadithCard(guide.intention),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, 0),
+        child: Text(l.wuduIntentionNote, style: t.labelMedium),
+      ),
       SectionTitle(l.wuduOverview),
       SizedBox(
         height: 64,

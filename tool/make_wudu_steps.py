@@ -10,6 +10,12 @@ the dataset has them. Titles and one-line statements are the builder's
 give it; otherwise it is null. No ruling is made: the labels fard, sunnah,
 duration and the mockup's intention card are NOT used, because no opened
 source supplied them (see docs/sources/research-notes.md, Round 11).
+The verse 5:6 is copied unchanged from the pinned Tanzil text and the
+Saheeh International translation bundled with the app; the script checks the
+command words in both. Steps whose act the verse names (face, arms, head, feet)
+carry it; no step is called "obligatory" by the builder, the verse's own words
+are shown. The intention card is Bukhari 1, shown as what it says (about
+intentions in general, not about wudu in particular).
 Run: GUIDE_CACHE=/some/dir python3 tool/make_wudu_steps.py
 """
 import hashlib, json, os, urllib.request
@@ -95,10 +101,29 @@ STEPS = [
         "من توضأ فأحسن الوضوء ثم قال الشهادتين فُتحت له أبواب الجنة الثمانية.")]),
 ]
 
+def line(path, key):
+    for l in open(path, encoding="utf-8"):
+        if l.startswith(key + "|"):
+            return l.rstrip("\n").split("|", 2)[2]
+    raise AssertionError(key)
+
+VERSE_AR = line("assets/data/quran-uthmani.txt", "5|6")
+VERSE_EN = line("assets/data/translations/en.sahih.txt", "5|6")
+assert "فَٱغْسِلُوا۟ وُجُوهَكُمْ" in VERSE_AR and "ٱلْكَعْبَيْنِ" in VERSE_AR
+assert "wash your faces and your forearms to the elbows and wipe over your heads and wash your feet to the ankles" in VERSE_EN
+IN_VERSE = {"face", "arms", "head", "feet"}
+INTENTION = item("bukhari", 1, "depends upon the intentions",
+                 "Deeds are rewarded according to the intentions behind them.",
+                 "الأعمال بالنيات، ولكل امرئ ما نوى.")
+
 out = {"source": "hadith-api pinned commit " + MANIFEST["commit"], "steps": []}
 for i, (sid, te, ta, be, ba, count, rows) in enumerate(STEPS, 1):
     out["steps"].append({"id": sid, "n": i, "titleEn": te, "titleAr": ta, "bodyEn": be, "bodyAr": ba,
-                         "count": count, "hadith": [r if isinstance(r, dict) else r for r in rows]})
+                         "count": count, "inVerse": sid in IN_VERSE, "hadith": rows})
+out["verse"] = {"surah": 5, "ayah": 6, "ar": VERSE_AR, "en": VERSE_EN,
+                "translation": "Saheeh International (bundled en.sahih)",
+                "note": "Arabic copied unchanged from the pinned Tanzil text."}
+out["intention"] = INTENTION
 raw = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 open("assets/data/wudu_steps.json", "w", encoding="utf-8").write(raw)
 open("assets/data/wudu_steps.sha256", "w").write(hashlib.sha256(raw.encode()).hexdigest())
