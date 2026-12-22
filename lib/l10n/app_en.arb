@@ -1222,5 +1222,23 @@
       }
     }
   },
-  "caliphsTimelineSource": "Years as given in the section headings of As-Suyuti's Tarikh al-Khulafa (Shamela book 11995). Hijri years only; the book does not give both calendars."
+  "caliphsTimelineSource": "Years as given in the section headings of As-Suyuti's Tarikh al-Khulafa (Shamela book 11995). Hijri years only; the book does not give both calendars.",
+  "pathTitle": "A path for new Muslims",
+  "pathHint": "Ten steps from the basics, in an order that suits a beginner",
+  "pathIntro": "Take these one at a time. Each step opens a part of the app that has its own sources.",
+  "pathNote": "The order is the app's suggestion for a beginner, not a ruling. Ask a teacher you trust about anything you are unsure of.",
+  "pathProgress": "{done} of {total} done",
+  "@pathProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pathMarkDone": "Mark done",
+  "pathUnmark": "Done. Tap to undo",
+  "pathOpen": "Open"
 }

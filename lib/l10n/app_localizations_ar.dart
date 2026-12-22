@@ -2000,4 +2000,32 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get caliphsTimelineSource =>
       'السنوات كما وردت في عناوين الأقسام في «تاريخ الخلفاء» للسيوطي (المكتبة الشاملة، كتاب 11995). بالتقويم الهجري فقط.';
+
+  @override
+  String get pathTitle => 'مسار للمسلم الجديد';
+
+  @override
+  String get pathHint => 'عشر خطوات من الأساسيات بترتيب يناسب المبتدئ';
+
+  @override
+  String get pathIntro =>
+      'خذها خطوة خطوة. كل خطوة تفتح جزءًا من التطبيق له مصادره.';
+
+  @override
+  String get pathNote =>
+      'الترتيب اقتراح من التطبيق للمبتدئ وليس حكمًا شرعيًا. اسأل معلمًا تثق به عمّا لا تتأكد منه.';
+
+  @override
+  String pathProgress(int done, int total) {
+    return 'تمّ $done من $total';
+  }
+
+  @override
+  String get pathMarkDone => 'تم';
+
+  @override
+  String get pathUnmark => 'تمّ. اضغط للتراجع';
+
+  @override
+  String get pathOpen => 'افتح';
 }

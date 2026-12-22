@@ -18,6 +18,7 @@ import 'package:muslim/ui/jumuah_screen.dart';
 import 'package:muslim/ui/names_screen.dart';
 import 'package:muslim/ui/zakat_screen.dart';
 import 'package:muslim/ui/prophets_screen.dart';
+import 'package:muslim/ui/path_screen.dart';
 import 'package:muslim/ui/stories_hub_screen.dart';
 import 'package:muslim/ui/stories_screen.dart';
 import 'package:muslim/ui/sahaba_screen.dart';
@@ -1573,6 +1574,33 @@ void main() {
     }
   }
 
+  testWidgets('113 learning path', (t) async {
+    await scene(
+      t,
+      '113-learning-path',
+      base,
+      tab: 2,
+      after: (t) async {
+        final nav = t.state<NavigatorState>(find.byType(Navigator).first);
+        nav.push(
+          MaterialPageRoute(
+            builder: (_) => PathScreen(
+              services: t.widget<MuslimApp>(find.byType(MuslimApp)).services,
+              onOpenTab: (_) {},
+            ),
+          ),
+        );
+        for (var i = 0; i < 20; i++) {
+          await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
+          );
+          await t.pump(const Duration(milliseconds: 50));
+        }
+        await t.tap(find.byKey(const Key('path-mark-wudu')));
+        await t.pump(const Duration(milliseconds: 300));
+      },
+    );
+  });
   testWidgets('109 stories hub', (t) async {
     await scene(
       t,

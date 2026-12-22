@@ -7,6 +7,7 @@ import '../l10n/app_localizations.dart';
 import 'hadith_screens.dart';
 import 'search_screen.dart';
 import 'names_screen.dart';
+import 'path_screen.dart';
 import 'prophets_screen.dart';
 import 'sahaba_screen.dart';
 import 'stories_hub_screen.dart';
@@ -117,6 +118,18 @@ class LearnScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: Space.m),
+        _tile(
+          c,
+          t,
+          Icons.flag_outlined,
+          l.pathTitle,
+          () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) =>
+                  PathScreen(services: services, onOpenTab: onOpenTab),
+            ),
+          ),
+        ),
         _tile(
           c,
           t,

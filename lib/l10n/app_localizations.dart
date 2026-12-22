@@ -3367,6 +3367,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Years as given in the section headings of As-Suyuti\'s Tarikh al-Khulafa (Shamela book 11995). Hijri years only; the book does not give both calendars.'**
   String get caliphsTimelineSource;
+
+  /// No description provided for @pathTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A path for new Muslims'**
+  String get pathTitle;
+
+  /// No description provided for @pathHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten steps from the basics, in an order that suits a beginner'**
+  String get pathHint;
+
+  /// No description provided for @pathIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Take these one at a time. Each step opens a part of the app that has its own sources.'**
+  String get pathIntro;
+
+  /// No description provided for @pathNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The order is the app\'s suggestion for a beginner, not a ruling. Ask a teacher you trust about anything you are unsure of.'**
+  String get pathNote;
+
+  /// No description provided for @pathProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String pathProgress(int done, int total);
+
+  /// No description provided for @pathMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get pathMarkDone;
+
+  /// No description provided for @pathUnmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. Tap to undo'**
+  String get pathUnmark;
+
+  /// No description provided for @pathOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get pathOpen;
 }
 
 class _AppLocalizationsDelegate

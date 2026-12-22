@@ -2013,4 +2013,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get caliphsTimelineSource =>
       'Years as given in the section headings of As-Suyuti\'s Tarikh al-Khulafa (Shamela book 11995). Hijri years only; the book does not give both calendars.';
+
+  @override
+  String get pathTitle => 'A path for new Muslims';
+
+  @override
+  String get pathHint =>
+      'Ten steps from the basics, in an order that suits a beginner';
+
+  @override
+  String get pathIntro =>
+      'Take these one at a time. Each step opens a part of the app that has its own sources.';
+
+  @override
+  String get pathNote =>
+      'The order is the app\'s suggestion for a beginner, not a ruling. Ask a teacher you trust about anything you are unsure of.';
+
+  @override
+  String pathProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get pathMarkDone => 'Mark done';
+
+  @override
+  String get pathUnmark => 'Done. Tap to undo';
+
+  @override
+  String get pathOpen => 'Open';
 }
