@@ -1602,7 +1602,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zakatIntro =>
-      'Abu Dawud 1573 gives two conditions: a minimum amount, and a full year passing on it. Then a fortieth (2.5%) is payable. List what you hold, in any one currency, and type the value of that minimum in the same currency yourself. The app works in whatever currency code you give and converts nothing: it has no exchange rates, gold or silver prices, or dirham and dinar weights, because no source was opened for them. Nothing you type is saved.';
+      'Abu Dawud 1573 gives two conditions: a minimum amount (the nisab) and a full year passing on it. Then a fortieth (2.5%) is payable. The app has no prices and converts no currency: you type the price of a gram of silver or gold yourself. Nothing you type is saved.';
 
   @override
   String get zakatMinimumLabel => 'Value of the minimum, in that currency';
@@ -1618,7 +1618,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zakatYearLabel => 'A full year has passed on it';
 
   @override
-  String get zakatNeed => 'Enter both amounts.';
+  String get zakatNeed => 'Enter the nisab and at least one amount you own.';
 
   @override
   String get zakatBelow =>
@@ -1638,7 +1638,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zakatNote =>
-      'Not included, because no source was opened for it: what counts as wealth, debts, gold jewellery, the value of the minimum in grams or money, and the zakat on crops, livestock and trade goods. Ask your scholar. Bukhari 1447 includes translator notes in brackets, shown as they are. Not reviewed.';
+      'The grams (85 gold, 595 silver) come from Islam Q&A answer 64 and Islamweb\'s Summary of Zakah rulings, which says they are approximate. Not covered: livestock, crops, minerals, jewellery (scholars differ) and which debts count. Ask your scholar. Bukhari 1447 includes translator notes in brackets, shown as they are. Not reviewed.';
 
   @override
   String get zakatCurrencyLabel =>
@@ -1842,8 +1842,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zakatTip =>
-      'A simple, private calculator. Nothing you type is saved, and nothing is converted.';
+      'Fill the steps in order. The result at the bottom updates as you type. Nothing is saved or sent.';
 
   @override
   String get zakatCardTitle => 'Currency and minimum';
+
+  @override
+  String get zakatStepCurrency => '1. Currency';
+
+  @override
+  String get zakatStepNisab => '2. The nisab (the minimum)';
+
+  @override
+  String get zakatStepOwn => '3. What you own';
+
+  @override
+  String get zakatStepDebts => '4. Debts';
+
+  @override
+  String get zakatStepYear => '5. A full year';
+
+  @override
+  String get zakatOtherCode => 'Other currency code (3 letters)';
+
+  @override
+  String get zakatBasisSilver => 'Silver (595 g)';
+
+  @override
+  String get zakatBasisGold => 'Gold (85 g)';
+
+  @override
+  String get zakatBasisOwn => 'I know the value';
+
+  @override
+  String get zakatGramPriceSilver => 'Price of 1 gram of silver';
+
+  @override
+  String get zakatGramPriceGold => 'Price of 1 gram of gold';
+
+  @override
+  String get zakatBasisNote =>
+      'The hadith names 200 dirhams of silver or 20 dinars of gold: about 595 g and 85 g (Islam Q&A answer 64; Islamweb\'s Summary of Zakah rulings says approximately). For cash and savings, scholars differ: some use silver, which is the lower amount, and some use gold. Follow what your scholar says.';
+
+  @override
+  String zakatNisabIs(String grams, String price, String value, String code) {
+    return 'Nisab: $grams g × $price = $value $code';
+  }
+
+  @override
+  String get zakatAddLabel => 'Tap to add';
+
+  @override
+  String get zakatPresetCash => 'Cash';
+
+  @override
+  String get zakatPresetSavings => 'Bank savings';
+
+  @override
+  String get zakatPresetGold => 'Gold (grams)';
+
+  @override
+  String get zakatPresetSilver => 'Silver (grams)';
+
+  @override
+  String get zakatPresetTrade => 'Trade goods';
+
+  @override
+  String get zakatPresetShares => 'Shares and investments';
+
+  @override
+  String get zakatPresetOwed => 'Money owed to you';
+
+  @override
+  String get zakatOwnHint =>
+      'For gold or silver, put the grams under How many and the price of one gram under Value of one. Money owed to you counts only if the debtor can pay and it is due this year (Islamweb).';
+
+  @override
+  String get zakatDebtsLabel => 'Debts you owe and expect to pay this year';
+
+  @override
+  String get zakatDebtsHelp =>
+      'Islamweb\'s summary subtracts these from the total. Leave empty if none.';
+
+  @override
+  String get zakatYearHelp =>
+      'Zakat is due on wealth held for one full lunar year (354 days).';
+
+  @override
+  String zakatLineTotal(String value, String code) {
+    return 'You own: $value $code';
+  }
+
+  @override
+  String zakatLineDebts(String value, String code) {
+    return 'Debts: − $value $code';
+  }
+
+  @override
+  String zakatLineNet(String value, String code) {
+    return 'After debts: $value $code';
+  }
+
+  @override
+  String zakatLineNisab(String value, String code) {
+    return 'Nisab: $value $code';
+  }
+
+  @override
+  String get zakatDueLabel => 'Zakat due (2.5%)';
+
+  @override
+  String get zakatClear => 'Clear everything';
 }

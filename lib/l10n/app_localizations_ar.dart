@@ -1593,7 +1593,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get zakatIntro =>
-      'حديث أبي داود 1573 يذكر شرطين: نصابًا، ومرور حول كامل عليه، ثم يجب ربع العشر (2.5%). اكتب ما تملكه بعملة واحدة من اختيارك، واكتب أنت قيمة النصاب بالعملة نفسها. يعمل التطبيق بأي رمز عملة تكتبه ولا يحوّل شيئًا: ليس عنده أسعار صرف ولا أسعار الذهب والفضة ولا أوزان الدرهم والدينار، لأنه لم يُفتح لها مصدر. لا يُحفظ شيء مما تكتب.';
+      'حديث أبي داود 1573 يذكر شرطين: نصابًا، ومرور حول كامل عليه، ثم يجب ربع العشر (2.5%). لا أسعار في التطبيق ولا يحوّل عملات: اكتب أنت سعر غرام الفضة أو الذهب. لا يُحفظ شيء مما تكتب.';
 
   @override
   String get zakatMinimumLabel => 'قيمة النصاب بتلك العملة';
@@ -1609,7 +1609,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get zakatYearLabel => 'حال عليه الحول';
 
   @override
-  String get zakatNeed => 'أدخل المبلغين.';
+  String get zakatNeed => 'اكتب النصاب ومبلغًا واحدًا على الأقل مما تملك.';
 
   @override
   String get zakatBelow =>
@@ -1628,7 +1628,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get zakatNote =>
-      'غير مذكور لأنه لم يُفتح له مصدر: ما يُعدّ مالًا، والديون، وحلي الذهب، وقيمة النصاب بالغرام أو بالمال، وزكاة الزروع والأنعام وعروض التجارة. اسأل عالمًا. وفي البخاري 1447 ملاحظات المترجم بين قوسين كما هي. غير مراجَع.';
+      'الغرامات (85 ذهبًا و595 فضة) من الإسلام سؤال وجواب رقم 64 ومن ملخص أحكام الزكاة في إسلام ويب الذي يقول إنها تقريبية. غير مشمول: الأنعام والزروع والمعادن والحلي (يختلف العلماء) وأي الديون تُحتسب. اسأل عالمك. في صحيح البخاري 1447 ملاحظات مترجم بين أقواس تُعرض كما هي. لم تُراجع.';
 
   @override
   String get zakatCurrencyLabel =>
@@ -1829,8 +1829,115 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get zakatTip =>
-      'حاسبة بسيطة وخاصة. لا يُحفظ شيء مما تكتب، ولا يُحوَّل شيء.';
+      'املأ الخطوات بالترتيب. تتحدث النتيجة في الأسفل أثناء الكتابة. لا يُحفظ شيء ولا يُرسل.';
 
   @override
   String get zakatCardTitle => 'العملة والنصاب';
+
+  @override
+  String get zakatStepCurrency => '١. العملة';
+
+  @override
+  String get zakatStepNisab => '٢. النصاب (الحد الأدنى)';
+
+  @override
+  String get zakatStepOwn => '٣. ما تملكه';
+
+  @override
+  String get zakatStepDebts => '٤. الديون';
+
+  @override
+  String get zakatStepYear => '٥. مرور الحول';
+
+  @override
+  String get zakatOtherCode => 'رمز عملة أخرى (3 أحرف)';
+
+  @override
+  String get zakatBasisSilver => 'الفضة · 595 غ';
+
+  @override
+  String get zakatBasisGold => 'الذهب · 85 غ';
+
+  @override
+  String get zakatBasisOwn => 'أعرف القيمة';
+
+  @override
+  String get zakatGramPriceSilver => 'سعر غرام الفضة';
+
+  @override
+  String get zakatGramPriceGold => 'سعر غرام الذهب';
+
+  @override
+  String get zakatBasisNote =>
+      'ذكر الحديث مئتي درهم من الفضة أو عشرين دينارًا من الذهب: نحو 595 غرامًا و85 غرامًا (الإسلام سؤال وجواب رقم 64؛ وملخص أحكام الزكاة في إسلام ويب يقول «تقريبًا»). في النقود والمدخرات يختلف العلماء: بعضهم يعتمد الفضة وهي الأقل، وبعضهم الذهب. اتبع ما يقوله عالمك.';
+
+  @override
+  String zakatNisabIs(String grams, String price, String value, String code) {
+    return 'النصاب: $grams غ × $price = $value $code';
+  }
+
+  @override
+  String get zakatAddLabel => 'اضغط للإضافة';
+
+  @override
+  String get zakatPresetCash => 'نقد';
+
+  @override
+  String get zakatPresetSavings => 'مدخرات بنكية';
+
+  @override
+  String get zakatPresetGold => 'ذهب (غرامات)';
+
+  @override
+  String get zakatPresetSilver => 'فضة (غرامات)';
+
+  @override
+  String get zakatPresetTrade => 'عروض تجارة';
+
+  @override
+  String get zakatPresetShares => 'أسهم واستثمارات';
+
+  @override
+  String get zakatPresetOwed => 'ديون لك عند الناس';
+
+  @override
+  String get zakatOwnHint =>
+      'للذهب أو الفضة اكتب الغرامات في «العدد» وسعر الغرام الواحد في «قيمة الواحد». الدين الذي لك يُحسب إن كان المدين قادرًا على السداد وحلّ هذا العام (إسلام ويب).';
+
+  @override
+  String get zakatDebtsLabel => 'ديون عليك تنوي سدادها هذا العام';
+
+  @override
+  String get zakatDebtsHelp =>
+      'ملخص إسلام ويب يطرحها من المجموع. اتركها فارغة إن لم تكن.';
+
+  @override
+  String get zakatYearHelp =>
+      'تجب الزكاة في مال مضى عليه حول قمري كامل (354 يومًا).';
+
+  @override
+  String zakatLineTotal(String value, String code) {
+    return 'تملك: $value $code';
+  }
+
+  @override
+  String zakatLineDebts(String value, String code) {
+    return 'الديون: − $value $code';
+  }
+
+  @override
+  String zakatLineNet(String value, String code) {
+    return 'بعد الديون: $value $code';
+  }
+
+  @override
+  String zakatLineNisab(String value, String code) {
+    return 'النصاب: $value $code';
+  }
+
+  @override
+  String get zakatDueLabel => 'الزكاة الواجبة (2.5%)';
+
+  @override
+  String get zakatClear => 'مسح كل شيء';
 }

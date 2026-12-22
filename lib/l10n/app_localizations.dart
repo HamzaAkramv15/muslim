@@ -2693,7 +2693,7 @@ abstract class AppLocalizations {
   /// No description provided for @zakatIntro.
   ///
   /// In en, this message translates to:
-  /// **'Abu Dawud 1573 gives two conditions: a minimum amount, and a full year passing on it. Then a fortieth (2.5%) is payable. List what you hold, in any one currency, and type the value of that minimum in the same currency yourself. The app works in whatever currency code you give and converts nothing: it has no exchange rates, gold or silver prices, or dirham and dinar weights, because no source was opened for them. Nothing you type is saved.'**
+  /// **'Abu Dawud 1573 gives two conditions: a minimum amount (the nisab) and a full year passing on it. Then a fortieth (2.5%) is payable. The app has no prices and converts no currency: you type the price of a gram of silver or gold yourself. Nothing you type is saved.'**
   String get zakatIntro;
 
   /// No description provided for @zakatMinimumLabel.
@@ -2723,7 +2723,7 @@ abstract class AppLocalizations {
   /// No description provided for @zakatNeed.
   ///
   /// In en, this message translates to:
-  /// **'Enter both amounts.'**
+  /// **'Enter the nisab and at least one amount you own.'**
   String get zakatNeed;
 
   /// No description provided for @zakatBelow.
@@ -2753,7 +2753,7 @@ abstract class AppLocalizations {
   /// No description provided for @zakatNote.
   ///
   /// In en, this message translates to:
-  /// **'Not included, because no source was opened for it: what counts as wealth, debts, gold jewellery, the value of the minimum in grams or money, and the zakat on crops, livestock and trade goods. Ask your scholar. Bukhari 1447 includes translator notes in brackets, shown as they are. Not reviewed.'**
+  /// **'The grams (85 gold, 595 silver) come from Islam Q&A answer 64 and Islamweb\'s Summary of Zakah rulings, which says they are approximate. Not covered: livestock, crops, minerals, jewellery (scholars differ) and which debts count. Ask your scholar. Bukhari 1447 includes translator notes in brackets, shown as they are. Not reviewed.'**
   String get zakatNote;
 
   /// No description provided for @zakatCurrencyLabel.
@@ -3071,7 +3071,7 @@ abstract class AppLocalizations {
   /// No description provided for @zakatTip.
   ///
   /// In en, this message translates to:
-  /// **'A simple, private calculator. Nothing you type is saved, and nothing is converted.'**
+  /// **'Fill the steps in order. The result at the bottom updates as you type. Nothing is saved or sent.'**
   String get zakatTip;
 
   /// No description provided for @zakatCardTitle.
@@ -3079,6 +3079,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Currency and minimum'**
   String get zakatCardTitle;
+
+  /// No description provided for @zakatStepCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Currency'**
+  String get zakatStepCurrency;
+
+  /// No description provided for @zakatStepNisab.
+  ///
+  /// In en, this message translates to:
+  /// **'2. The nisab (the minimum)'**
+  String get zakatStepNisab;
+
+  /// No description provided for @zakatStepOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'3. What you own'**
+  String get zakatStepOwn;
+
+  /// No description provided for @zakatStepDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Debts'**
+  String get zakatStepDebts;
+
+  /// No description provided for @zakatStepYear.
+  ///
+  /// In en, this message translates to:
+  /// **'5. A full year'**
+  String get zakatStepYear;
+
+  /// No description provided for @zakatOtherCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Other currency code (3 letters)'**
+  String get zakatOtherCode;
+
+  /// No description provided for @zakatBasisSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver (595 g)'**
+  String get zakatBasisSilver;
+
+  /// No description provided for @zakatBasisGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold (85 g)'**
+  String get zakatBasisGold;
+
+  /// No description provided for @zakatBasisOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'I know the value'**
+  String get zakatBasisOwn;
+
+  /// No description provided for @zakatGramPriceSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Price of 1 gram of silver'**
+  String get zakatGramPriceSilver;
+
+  /// No description provided for @zakatGramPriceGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Price of 1 gram of gold'**
+  String get zakatGramPriceGold;
+
+  /// No description provided for @zakatBasisNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith names 200 dirhams of silver or 20 dinars of gold: about 595 g and 85 g (Islam Q&A answer 64; Islamweb\'s Summary of Zakah rulings says approximately). For cash and savings, scholars differ: some use silver, which is the lower amount, and some use gold. Follow what your scholar says.'**
+  String get zakatBasisNote;
+
+  /// No description provided for @zakatNisabIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab: {grams} g × {price} = {value} {code}'**
+  String zakatNisabIs(String grams, String price, String value, String code);
+
+  /// No description provided for @zakatAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add'**
+  String get zakatAddLabel;
+
+  /// No description provided for @zakatPresetCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get zakatPresetCash;
+
+  /// No description provided for @zakatPresetSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank savings'**
+  String get zakatPresetSavings;
+
+  /// No description provided for @zakatPresetGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold (grams)'**
+  String get zakatPresetGold;
+
+  /// No description provided for @zakatPresetSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver (grams)'**
+  String get zakatPresetSilver;
+
+  /// No description provided for @zakatPresetTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade goods'**
+  String get zakatPresetTrade;
+
+  /// No description provided for @zakatPresetShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares and investments'**
+  String get zakatPresetShares;
+
+  /// No description provided for @zakatPresetOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Money owed to you'**
+  String get zakatPresetOwed;
+
+  /// No description provided for @zakatOwnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For gold or silver, put the grams under How many and the price of one gram under Value of one. Money owed to you counts only if the debtor can pay and it is due this year (Islamweb).'**
+  String get zakatOwnHint;
+
+  /// No description provided for @zakatDebtsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts you owe and expect to pay this year'**
+  String get zakatDebtsLabel;
+
+  /// No description provided for @zakatDebtsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamweb\'s summary subtracts these from the total. Leave empty if none.'**
+  String get zakatDebtsHelp;
+
+  /// No description provided for @zakatYearHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat is due on wealth held for one full lunar year (354 days).'**
+  String get zakatYearHelp;
+
+  /// No description provided for @zakatLineTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'You own: {value} {code}'**
+  String zakatLineTotal(String value, String code);
+
+  /// No description provided for @zakatLineDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts: − {value} {code}'**
+  String zakatLineDebts(String value, String code);
+
+  /// No description provided for @zakatLineNet.
+  ///
+  /// In en, this message translates to:
+  /// **'After debts: {value} {code}'**
+  String zakatLineNet(String value, String code);
+
+  /// No description provided for @zakatLineNisab.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab: {value} {code}'**
+  String zakatLineNisab(String value, String code);
+
+  /// No description provided for @zakatDueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat due (2.5%)'**
+  String get zakatDueLabel;
+
+  /// No description provided for @zakatClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear everything'**
+  String get zakatClear;
 }
 
 class _AppLocalizationsDelegate

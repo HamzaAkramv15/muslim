@@ -79,7 +79,7 @@
   "stopAudio": "Stop",
   "audioUnsupported": "Audio playback is not supported on this platform yet.",
   "audioSurahOnly": "This reciter has whole-surah files only, so verses are not highlighted.",
-  "worshipTitle": "Prayer times",
+  "worshipTitle": "Wudu and voluntary prayers",
   "qiblaTitle": "Qibla",
   "qiblaBearing": "Qibla is {degrees}° from true north",
   "@qiblaBearing": {
@@ -116,7 +116,13 @@
   "adhkarMarkDone": "Mark as said today",
   "adhkarStar": "Star",
   "adhkarCountLine": "The hadith gives a count: {n}",
-  "@adhkarCountLine": {"placeholders": {"n": {"type": "String"}}},
+  "@adhkarCountLine": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "adhkarOpenCounter": "Open the counter",
   "adhkarQuranRead": "From the Quran (unchanged Tanzil text)",
   "adhkarQuranHadith": "The hadith that says to recite it:",
@@ -125,7 +131,6 @@
   "sunnahOfDayNote": "Chosen by day from the sourced adhkar. This selection has not been reviewed yet.",
   "sunnahFridayTitle": "On Fridays",
   "sunnahFridayNote": "Two hadith about Friday. These summaries have not been reviewed yet.",
-  "worshipTitle": "Wudu and voluntary prayers",
   "worshipRowHint": "Wudu, Duha, night prayer, Witr and Istikhara",
   "worshipDifferences": "Where scholars differ (for example on the number of rak'ahs or whether a prayer is required): not stated here, because no source for those differences has been opened and read yet.",
   "worshipNote": "Each point is a hadith from the hadith books with the gradings the dataset gives. The one-line summaries are ours and have not been reviewed.",
@@ -136,7 +141,6 @@
   "calendarInMonth": "This month",
   "calendarLegend": "Filled dot: backed by a hadith. Ring: observed by many, no source checked yet.",
   "audioTryInsteadNote": "Only for this reading. Your chosen reciter stays your default for everything else.",
-  "navWorship": "Worship",
   "worshipHubIntro": "Your daily practice, sorted.",
   "worshipSecDaily": "Every day",
   "worshipSecPrayer": "Prayer and Quran",
@@ -174,24 +178,54 @@
   "prayerHistoryTitle": "Prayer history",
   "prayerHistoryHint": "Days with nothing marked are simply empty. Nothing is counted against you, and there are no streaks.",
   "prayerHistoryDay": "{marked} of 5 marked",
-  "@prayerHistoryDay": {"placeholders": {"marked": {"type": "int"}}},
+  "@prayerHistoryDay": {
+    "placeholders": {
+      "marked": {
+        "type": "int"
+      }
+    }
+  },
   "ramadanTitle": "Ramadan",
   "ramadanDay": "Day {day} of Ramadan (calculated)",
-  "@ramadanDay": {"placeholders": {"day": {"type": "int"}}},
+  "@ramadanDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "ramadanSuhoorEnds": "Suhoor ends",
   "ramadanIftar": "Iftar",
   "ramadanFastedToday": "I fasted this day",
   "ramadanFastedCount": "{count, plural, =1{1 day marked this Ramadan} other{{count} days marked this Ramadan}}",
-  "@ramadanFastedCount": {"placeholders": {"count": {"type": "int"}}},
+  "@ramadanFastedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ramadanNote": "Suhoor ends at the Fajr time and iftar is the Maghrib time shown above, from your chosen method. Private to this device. No streaks.",
   "fastingDaysTitle": "Fasting days",
   "fastingDaysRowHint": "Voluntary days the hadith name",
   "fastingDaysNote": "Each day is a hadith from the hadith books. The headings and one-line summaries are ours and have not been reviewed. Dates come from the calculated Hijri calendar and can differ by a day where the moon is sighted.",
   "fastingNext": "Next: {date}",
-  "@fastingNext": {"placeholders": {"date": {"type": "String"}}},
+  "@fastingNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "fastingEveryMonday": "Every Monday",
   "fastingMonth": "During {month}",
-  "@fastingMonth": {"placeholders": {"month": {"type": "String"}}},
+  "@fastingMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "fastingDateFrom": "The date comes from:",
   "fastingMonthlyNote": "Which three days: the hadith below name the 13th, 14th and 15th (the white days).",
   "fastingPatternNote": "A pattern, not a date: one day fasting, the next day not.",
@@ -199,12 +233,33 @@
   "khatmModeDays": "By days",
   "khatmModeTime": "By daily time",
   "khatmMinutes": "{count} min a day",
-  "@khatmMinutes": {"placeholders": {"count": {"type": "int"}}},
+  "@khatmMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "khatmPaceLabel": "Your reading pace. Change it to match how you read.",
   "khatmPace": "{pace} ayat a minute",
-  "@khatmPace": {"placeholders": {"pace": {"type": "String"}}},
+  "@khatmPace": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
   "khatmResultDays": "About {days} days, around {ayat} ayat a day",
-  "@khatmResultDays": {"placeholders": {"days": {"type": "int"}, "ayat": {"type": "int"}}},
+  "@khatmResultDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "ayat": {
+        "type": "int"
+      }
+    }
+  },
   "khatmSplitTitle": "Spread each day's reading",
   "khatmSplitOne": "One sitting",
   "khatmSplitPrayers": "After each prayer (app times)",
@@ -216,18 +271,54 @@
   "khatmOpenFull": "Open in Full Quran",
   "khatmSittings": "Today's sittings",
   "khatmCatchUp": "You are on day {day}. The plan waits for you; nothing is counted as missed.",
-  "@khatmCatchUp": {"placeholders": {"day": {"type": "int"}}},
+  "@khatmCatchUp": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "khatmDaysEstimate": "{days} days",
-  "@khatmDaysEstimate": {"placeholders": {"days": {"type": "int"}}},
+  "@khatmDaysEstimate": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "khatmTitle": "Quran khatma plan",
   "khatmHint": "Split the Quran into daily readings. Choose the number of days, or how long you can read each day.",
   "khatmDays": "{count} days",
-  "@khatmDays": {"placeholders": {"count": {"type": "int"}}},
+  "@khatmDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "khatmStart": "Start plan",
   "khatmToday": "Day {day} of {total}",
-  "@khatmToday": {"placeholders": {"day": {"type": "int"}, "total": {"type": "int"}}},
+  "@khatmToday": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "khatmRange": "{from} to {to}",
-  "@khatmRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "@khatmRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "khatmOpen": "Open in reader",
   "khatmMarkRead": "Mark as read",
   "khatmRead": "Read",
@@ -237,29 +328,68 @@
   "khatmNote": "Just arithmetic on the real ayah counts. Stored on this device only.",
   "reciterSearch": "Search reciters",
   "reciterCount": "{count} recitations",
-  "@reciterCount": {"placeholders": {"count": {"type": "int"}}},
+  "@reciterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reciterPartial": "{count} of 114 surahs available",
-  "@reciterPartial": {"placeholders": {"count": {"type": "int"}}},
+  "@reciterPartial": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "audioNoSurah": "This reciter has no recording of this surah in the catalogue. Choose another reciter.",
   "reciterSource": "Recitations: mp3quran.net and Islamic Network. Recordings belong to their reciters.",
   "hadithTitle": "Hadith",
   "hadithOnDevice": "On this device",
   "hadithToDownload": "Download once, then read offline",
   "hadithDownload": "Download ({size} MB)",
-  "@hadithDownload": {"placeholders": {"size": {"type": "String"}}},
+  "@hadithDownload": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "hadithDownloading": "Downloading",
   "hadithDownloadFailed": "Download failed or did not pass its integrity check. Nothing was saved.",
   "hadithCount": "{count} hadith",
-  "@hadithCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hadithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hadithRef": "{book}, hadith {number}",
-  "@hadithRef": {"placeholders": {"book": {"type": "String"}, "number": {"type": "String"}}},
+  "@hadithRef": {
+    "placeholders": {
+      "book": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "hadithGradings": "Gradings",
   "hadithNoGrading": "No grading is given for this hadith in the dataset. The app does not add one.",
   "hadithNoEnglish": "No English translation for this hadith in the dataset.",
   "hadithSourceNote": "Text from the open hadith-api dataset (pinned version). It credits its sources but not each translator, so translations are shown as unreviewed. Check against a printed edition.",
   "hadithDelete": "Remove from this device",
   "hadithChapter": "Chapter {number}",
-  "@hadithChapter": {"placeholders": {"number": {"type": "int"}}},
+  "@hadithChapter": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "hadithNoArabic": "No Arabic text for this hadith in the dataset.",
   "audioTryInstead": "Listen with one of these instead",
   "studyTabExplanation": "Explanation",
@@ -268,7 +398,16 @@
   "tafsirNone": "This book has no explanation for this verse.",
   "tafsirBooks": "Book",
   "tafsirSource": "{name}, by {author}. From the open tafsir-api dataset, which takes it from quran.com. The rights to this text are not confirmed. Not reviewed. A book may explain a group of verses together.",
-  "@tafsirSource": {"placeholders": {"name": {"type": "String"}, "author": {"type": "String"}}},
+  "@tafsirSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
   "azanCredit": "Azan 1: \"The Adhan - Muslim Call to Prayer\" by Aaqib Azeez (uploaded by Atcovi), CC0, Wikimedia Commons. Azan 2: \"Azan by Mohamed Rifaat\" (Sheikh Muhammad Refaat, 1882-1950), supplied by the app owner; licence not confirmed.",
   "hadithCredit": "Hadith: the open hadith-api dataset (pinned version), which compiles Arabic texts, English translations and named gradings from al-maktaba.org, sunnah.com and others. Not reviewed by a scholar.",
   "tafsirCredit": "Explanations (tafsir): delivered by the open tafsir-api dataset (spa5k/tafsir_api, MIT licence on its code). Al-Jalalayn comes from altafsir.com; Ibn Kathir (abridged), Maarif-ul-Quran and Al-Mukhtasar come from the Quranic Universal Library (qul.tarteel.ai); the texts are also published on quran.com, whose terms allow non-commercial use. This app is free, non-profit and non-commercial. The rights to each book's text are not confirmed. Not reviewed.",
@@ -301,7 +440,13 @@
   "audioPlaySurah": "Play the surah",
   "audioFromStart": "Listen from the beginning",
   "audioWholeSurahAsk": "Listen to all of {surah}?",
-  "@audioWholeSurahAsk": {"placeholders": {"surah": {"type": "String"}}},
+  "@audioWholeSurahAsk": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
   "cancel": "Cancel",
   "alertsExactOff": "Exact alarms are off, so prayer alerts can arrive up to an hour late. Tap here and allow them.",
   "alertsOfferTitle": "Prayer alerts",
@@ -318,9 +463,24 @@
   "hadithTopicsNote": "Matches are found by the words in the English text, not by a scholar's classification. Always read the full hadith and its grading.",
   "hadithTopicsNone": "Nothing found. Try another word or topic.",
   "hadithTopicsFound": "{count} hadith found in {books} books on this device",
-  "@hadithTopicsFound": {"placeholders": {"count": {"type": "int"}, "books": {"type": "int"}}},
+  "@hadithTopicsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "books": {
+        "type": "int"
+      }
+    }
+  },
   "hadithTopicsMatched": "Matched: {words}",
-  "@hadithTopicsMatched": {"placeholders": {"words": {"type": "String"}}},
+  "@hadithTopicsMatched": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
   "hadithExplainTitle": "Explanation",
   "hadithExplainGap": "An explanation of this hadith is not available yet. Explanations will be added only from a scholarly source that our reviewers have approved, so nothing here is written by the app. For now, read the text and its grading, and ask a trusted scholar.",
   "contentLanguageLabel": "Language of Quran, prayers and names",
@@ -328,17 +488,35 @@
   "contentLanguageSame": "Same as the menus",
   "reciterNoSurah": "This reciter has not recorded this surah. Choose another reciter in Settings.",
   "audioToEndOfJuz": "Play from this verse to the end of juz {n}",
-  "@audioToEndOfJuz": {"placeholders": {"n": {"type": "int"}}},
+  "@audioToEndOfJuz": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "transitionsSetting": "Animation",
   "transitionsToggle": "Page transitions",
   "transitionsHint": "Turn off to open pages and sheets instantly, everywhere.",
   "stopMarkSet": "Mark where I stopped",
   "stopMarkRemove": "Remove my stop sign",
   "stopMarkDone": "Stop sign placed at {ref}. Find it on the Quran page.",
-  "@stopMarkDone": {"placeholders": {"ref": {"type": "String"}}},
+  "@stopMarkDone": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
   "stopMarkRowTitle": "Where I stopped",
   "stopMarkRowSub": "{ref}, tap to continue",
-  "@stopMarkRowSub": {"placeholders": {"ref": {"type": "String"}}},
+  "@stopMarkRowSub": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
   "tasbihTitle": "Tasbih counter",
   "tasbihHint": "A simple counter. You choose the target.",
   "tasbihTap": "Tap to count",
@@ -384,7 +562,13 @@
   "methodSingapore": "Islamic Religious Council of Singapore",
   "methodRussia": "Spiritual Administration of Muslims of Russia",
   "methodAuto": "Chosen for your region: {name}. You can change it in Settings.",
-  "@methodAuto": {"placeholders": {"name": {"type": "String"}}},
+  "@methodAuto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "methodMakkah": "Umm al-Qura, Makkah",
   "ramadanIshaNote": "Umm al-Qura adds 30 minutes to Isha in Ramadan. Switch Ramadan on in Settings.",
   "translationsSetting": "Quran translations",
@@ -396,7 +580,13 @@
   "alertStyleAzanRefaat": "Azan 2 (Muhammad Refaat)",
   "alertFiveTickToggle": "Five vibrations one minute before",
   "alertOptionsFor": "Sound for {prayer}",
-  "@alertOptionsFor": {"placeholders": {"prayer": {"type": "String"}}},
+  "@alertOptionsFor": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "alertStyleStandard": "Standard notification",
   "alertStyleSilent": "Silent",
   "alertsAutoSaved": "Saved automatically.",
@@ -644,12 +834,36 @@
   "hifzHint": "Learn a surah in daily portions, with revision",
   "hifzChooseSurah": "Surah",
   "hifzFromTo": "From ayah {from} to ayah {to}",
-  "@hifzFromTo": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
+  "@hifzFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
   "hifzPerDay": "{count} ayat a day",
-  "@hifzPerDay": {"placeholders": {"count": {"type": "int"}}},
+  "@hifzPerDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hifzStart": "Start the plan",
   "hifzProgress": "{done} of {total} portions learned",
-  "@hifzProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@hifzProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hifzNext": "Next portion",
   "hifzOpen": "Open it to read",
   "hifzMarkLearned": "Mark as learned",
@@ -657,15 +871,39 @@
   "hifzRevisionTitle": "Revision",
   "hifzRevisionNone": "No revision is due today.",
   "hifzRevisionRow": "{range}: revision after {gap} days",
-  "@hifzRevisionRow": {"placeholders": {"range": {"type": "String"}, "gap": {"type": "int"}}},
+  "@hifzRevisionRow": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "gap": {
+        "type": "int"
+      }
+    }
+  },
   "hifzDelete": "Delete this plan",
   "hifzNote": "The plan only divides the ayat and keeps a calendar on this device. The revision gaps (1, 3, 7, 14 and 30 days) are the app's own planning choice, not a ruling or a recommended pace. It does not replace a teacher.",
   "wuduStepsTitle": "Wudu step by step",
   "wuduStepsHint": "Nine steps, each with the hadith behind it",
   "wuduStepOf": "Step {n} of {total}",
-  "@wuduStepOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "@wuduStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "wuduTimes": "{count} times",
-  "@wuduTimes": {"placeholders": {"count": {"type": "int"}}},
+  "@wuduTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "wuduNext": "Next step",
   "wuduPrevious": "Previous step",
   "wuduHadithTitle": "The hadith behind this step",
@@ -681,7 +919,13 @@
   "jumuahTitle": "Jumu'ah",
   "jumuahCardHint": "What the Quran and hadith say about today",
   "jumuahTimeTitle": "Jumu'ah is shown at {time}",
-  "@jumuahTimeTitle": {"placeholders": {"time": {"type": "String"}}},
+  "@jumuahTimeTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "jumuahTimeNote": "This is the calculated Dhuhr time for your place. Your mosque sets its own time: follow it.",
   "jumuahChecklist": "Today",
   "jumuahChecklistNote": "Your own ticks, kept on this device. Nothing is counted, nothing is recorded as missed.",
@@ -691,23 +935,38 @@
   "namesTitle": "Names of Allah",
   "namesHint": "The list as one hadith gives it, with its gradings",
   "namesIntro": "This is the list in one hadith (Ibn Majah 3861), shown whole and in its own order. It holds {count} entries, not ninety-nine: As-Samad and Ar-Rahim each appear twice. The app does not choose which to leave out. The hadith's gradings are below, and they differ.",
-  "@namesIntro": {"placeholders": {"count": {"type": "int"}}},
+  "@namesIntro": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "namesHadithTitle": "The hadith",
   "namesNote": "Another hadith with a list, Tirmidhi 3507, is graded Daif by every grader in the dataset and is not used. Sahih hadith in Bukhari say only that Allah has ninety-nine names. English: the hadith's own translation. Not reviewed.",
   "zakatTitle": "Zakat calculator",
   "zakatHint": "A fortieth of what you hold for a year, as the hadith gives it",
-  "zakatIntro": "Abu Dawud 1573 gives two conditions: a minimum amount, and a full year passing on it. Then a fortieth (2.5%) is payable. List what you hold, in any one currency, and type the value of that minimum in the same currency yourself. The app works in whatever currency code you give and converts nothing: it has no exchange rates, gold or silver prices, or dirham and dinar weights, because no source was opened for them. Nothing you type is saved.",
+  "zakatIntro": "Abu Dawud 1573 gives two conditions: a minimum amount (the nisab) and a full year passing on it. Then a fortieth (2.5%) is payable. The app has no prices and converts no currency: you type the price of a gram of silver or gold yourself. Nothing you type is saved.",
   "zakatMinimumLabel": "Value of the minimum, in that currency",
   "zakatMinimumHelp": "The hadith names 200 dirhams of silver or 20 dinars of gold. Ask your scholar or a trusted authority for its present value.",
   "zakatWealthLabel": "What you hold",
   "zakatYearLabel": "A full year has passed on it",
-  "zakatNeed": "Enter both amounts.",
+  "zakatNeed": "Enter the nisab and at least one amount you own.",
   "zakatBelow": "This is below the minimum you entered, so by this hadith nothing is payable.",
   "zakatYear": "The hadith says nothing is payable until a year passes on it.",
   "zakatDue": "A fortieth (2.5%) is {amount} {code}.",
-  "@zakatDue": {"placeholders": {"amount": {"type": "String"}, "code": {"type": "String"}}},
+  "@zakatDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "zakatSources": "The hadith",
-  "zakatNote": "Not included, because no source was opened for it: what counts as wealth, debts, gold jewellery, the value of the minimum in grams or money, and the zakat on crops, livestock and trade goods. Ask your scholar. Bukhari 1447 includes translator notes in brackets, shown as they are. Not reviewed.",
+  "zakatNote": "The grams (85 gold, 595 silver) come from Islam Q&A answer 64 and Islamweb's Summary of Zakah rulings, which says they are approximate. Not covered: livestock, crops, minerals, jewellery (scholars differ) and which debts count. Ask your scholar. Bukhari 1447 includes translator notes in brackets, shown as they are. Not reviewed.",
   "zakatCurrencyLabel": "Currency code (any, for example USD, YER, EUR)",
   "zakatCurrencyHelp": "Three letters. Every amount below is in this one currency; the app does not convert between currencies.",
   "zakatItemName": "Item, for example cash or gold",
@@ -716,29 +975,74 @@
   "zakatAddItem": "Add an item",
   "zakatRemoveItem": "Remove this item",
   "zakatTotal": "Total listed: {amount} {code}",
-  "@zakatTotal": {"placeholders": {"amount": {"type": "String"}, "code": {"type": "String"}}},
+  "@zakatTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "prophetsTitle": "The Prophets",
   "prophetsIntro": "For each prophet, the hadith of Sahih al-Bukhari's Book of the Prophets whose text names him, shown whole with their source. The app writes no story of its own.",
   "prophetsCount": "{count, plural, =1{1 hadith} other{{count} hadith}}",
-  "@prophetsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@prophetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "prophetsNote": "A hadith is listed only if both its English and its Arabic text contain the name. Hadith that call him by a title, such as the Messiah, are not listed, and nothing from outside Bukhari's book is added: no source for a full life story, dates or places was found that is free to use. English: the dataset's own translation, with its bracketed notes. Not reviewed.",
   "storiesTitle": "Stories of the Prophets",
   "storiesIntro": "Twenty-nine chapters from Ibn Kathir's Stories of the Prophets, from Adam to the life of the Prophet Muhammad, in the book's own words.",
   "storiesMinutes": "About {count} min",
-  "@storiesMinutes": {"placeholders": {"count": {"type": "int"}}},
+  "@storiesMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "storiesNote": "The app's rights to this text are not confirmed: the owner has accepted that risk and the reviewers will check it. The text is shown unchanged; only the line breaks were re-flowed into paragraphs. It is not graded and not reviewed.",
   "storiesSourceTitle": "Where this text comes from",
   "storiesSourceLine": "{title}, {author}. {edition}.",
-  "@storiesSourceLine": {"placeholders": {"title": {"type": "String"}, "author": {"type": "String"}, "edition": {"type": "String"}}},
+  "@storiesSourceLine": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "edition": {
+        "type": "String"
+      }
+    }
+  },
   "storiesClassNote": "This is a retelling, not a hadith collection. It mixes Quran verses, hadith and reports taken from earlier peoples, and the book does not grade its reports. Do not treat a detail as established because it is told here: check any hadith it quotes against the hadith screens.",
   "storiesEnglishOnly": "The book is in English; the app has no Arabic edition of it.",
   "storiesHadithRow": "Hadith that name {name}",
-  "@storiesHadithRow": {"placeholders": {"name": {"type": "String"}}},
+  "@storiesHadithRow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "storiesHadithRowNote": "From Sahih al-Bukhari, with their source",
   "storiesMarkRead": "Mark as read",
   "storiesMarkedRead": "Marked as read",
   "storiesVerseCaption": "Quran {ref}, as the book cites it. Saheeh International.",
-  "@storiesVerseCaption": {"placeholders": {"ref": {"type": "String"}}},
+  "@storiesVerseCaption": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
   "sahabaTitle": "The Companions",
   "sahabaIntro": "Stories about sixty Companions, and for each Companion the hadith that name them: their virtues, and their stands and incidents (mawaqif) in the expeditions. Everything is shown whole with its source.",
   "sahabaStoriesTitle": "Stories of the Companions",
@@ -749,7 +1053,16 @@
   "sahabaHadithTitle": "Hadith about each Companion",
   "sahabaHadithRowNote": "From Bukhari, Muslim and Tirmidhi, with their source",
   "sahabaCounts": "{virtues} virtues, {incidents} incidents",
-  "@sahabaCounts": {"placeholders": {"virtues": {"type": "int"}, "incidents": {"type": "int"}}},
+  "@sahabaCounts": {
+    "placeholders": {
+      "virtues": {
+        "type": "int"
+      },
+      "incidents": {
+        "type": "int"
+      }
+    }
+  },
   "sahabaVirtues": "Their virtues",
   "sahabaIncidents": "Their stands and incidents (mawaqif)",
   "sahabaNote": "A hadith is listed only if the Companion's name is in both its English and Arabic text. Virtues are from the books of virtues (Bukhari 61-63, Muslim 44, Tirmidhi 49); incidents are from the books of military expeditions (Bukhari 64, Muslim 32). Hadith that call someone by a title or a kunya the app does not search are missing. Not reviewed.",
@@ -767,7 +1080,100 @@
   "storiesNextUp": "Next to read",
   "storiesReadStory": "Read the story",
   "storiesSectionCount": "{count} sections",
-  "@storiesSectionCount": {"placeholders": {"count": {"type": "int"}}},
-  "zakatTip": "A simple, private calculator. Nothing you type is saved, and nothing is converted.",
-  "zakatCardTitle": "Currency and minimum"
+  "@storiesSectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "zakatTip": "Fill the steps in order. The result at the bottom updates as you type. Nothing is saved or sent.",
+  "zakatCardTitle": "Currency and minimum",
+  "zakatStepCurrency": "1. Currency",
+  "zakatStepNisab": "2. The nisab (the minimum)",
+  "zakatStepOwn": "3. What you own",
+  "zakatStepDebts": "4. Debts",
+  "zakatStepYear": "5. A full year",
+  "zakatOtherCode": "Other currency code (3 letters)",
+  "zakatBasisSilver": "Silver (595 g)",
+  "zakatBasisGold": "Gold (85 g)",
+  "zakatBasisOwn": "I know the value",
+  "zakatGramPriceSilver": "Price of 1 gram of silver",
+  "zakatGramPriceGold": "Price of 1 gram of gold",
+  "zakatBasisNote": "The hadith names 200 dirhams of silver or 20 dinars of gold: about 595 g and 85 g (Islam Q&A answer 64; Islamweb's Summary of Zakah rulings says approximately). For cash and savings, scholars differ: some use silver, which is the lower amount, and some use gold. Follow what your scholar says.",
+  "zakatNisabIs": "Nisab: {grams} g × {price} = {value} {code}",
+  "@zakatNisabIs": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatAddLabel": "Tap to add",
+  "zakatPresetCash": "Cash",
+  "zakatPresetSavings": "Bank savings",
+  "zakatPresetGold": "Gold (grams)",
+  "zakatPresetSilver": "Silver (grams)",
+  "zakatPresetTrade": "Trade goods",
+  "zakatPresetShares": "Shares and investments",
+  "zakatPresetOwed": "Money owed to you",
+  "zakatOwnHint": "For gold or silver, put the grams under How many and the price of one gram under Value of one. Money owed to you counts only if the debtor can pay and it is due this year (Islamweb).",
+  "zakatDebtsLabel": "Debts you owe and expect to pay this year",
+  "zakatDebtsHelp": "Islamweb's summary subtracts these from the total. Leave empty if none.",
+  "zakatYearHelp": "Zakat is due on wealth held for one full lunar year (354 days).",
+  "zakatLineTotal": "You own: {value} {code}",
+  "@zakatLineTotal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatLineDebts": "Debts: − {value} {code}",
+  "@zakatLineDebts": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatLineNet": "After debts: {value} {code}",
+  "@zakatLineNet": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatLineNisab": "Nisab: {value} {code}",
+  "@zakatLineNisab": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatDueLabel": "Zakat due (2.5%)",
+  "zakatClear": "Clear everything"
 }

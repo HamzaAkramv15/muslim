@@ -34,7 +34,9 @@ void main() {
     await open(t);
     String result() =>
         t.widget<Text>(find.byKey(const Key('zakat-result'))).data!;
-    expect(result(), 'Enter both amounts.');
+    expect(result(), 'Enter the nisab and at least one amount you own.');
+    await t.tap(find.text('I know the value'));
+    await t.pump();
     await t.enterText(find.byKey(const Key('zakat-minimum')), '200');
     await t.enterText(find.byKey(const Key('zakat-currency')), 'yer');
     await t.enterText(find.byKey(const Key('zakat-val-0')), '1000');
@@ -48,7 +50,10 @@ void main() {
     await t.enterText(find.byKey(const Key('zakat-qty-1')), '10');
     await t.enterText(find.byKey(const Key('zakat-val-1')), '50');
     await t.pump();
-    expect(find.text('Total listed: 1500.00 YER'), findsOneWidget);
+    expect(
+      find.text('Total listed: 1,500.00 YER', skipOffstage: false),
+      findsOneWidget,
+    );
     await t.enterText(find.byKey(const Key('zakat-val-0')), '1000');
     await t.pump();
     expect(result(), 'A fortieth (2.5%) is 37.50 YER.');
@@ -57,5 +62,32 @@ void main() {
     await t.pump();
     expect(result(), contains('below the minimum'));
     expect(find.textContaining('twenty dinars'), findsWidgets);
+  });
+
+  testWidgets('nisab from the price of a gram, thousands commas, debts', (
+    t,
+  ) async {
+    await open(t);
+    await t.tap(find.text('YER'));
+    await t.pump();
+    // silver is the default basis: 595 g at 10 a gram = 5,950
+    await t.enterText(find.byKey(const Key('zakat-gram')), '10');
+    await t.pump();
+    expect(find.textContaining('Nisab: 595 g'), findsOneWidget);
+    expect(find.textContaining('5,950.00 YER'), findsWidgets);
+    await t.enterText(find.byKey(const Key('zakat-val-0')), '10,000');
+    await t.tap(find.byKey(const Key('zakat-year')));
+    await t.pump();
+    expect(
+      t.widget<Text>(find.byKey(const Key('zakat-result'))).data,
+      'A fortieth (2.5%) is 250.00 YER.',
+    );
+    // debts bring it under the nisab
+    await t.enterText(find.byKey(const Key('zakat-debts')), '5,000');
+    await t.pump();
+    expect(
+      t.widget<Text>(find.byKey(const Key('zakat-result'))).data,
+      contains('below the minimum'),
+    );
   });
 }

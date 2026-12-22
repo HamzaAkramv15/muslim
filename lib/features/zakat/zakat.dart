@@ -61,6 +61,57 @@ String? currencyCode(String raw) {
   return RegExp(r'^[A-Z]{3}$').hasMatch(c) ? c : null;
 }
 
+/// Gram weights of the nisab as Islam Q&A answer 64 gives them (20 mithqal of
+/// gold = 85 g; 200 dirhams of silver = 595 g); the Islamweb summary of zakah
+/// rulings calls both "approximately". The app has no prices: the user types the
+/// price of a gram.
+const goldNisabGrams = 85.0;
+const silverNisabGrams = 595.0;
+
+/// Value of the nisab: grams times the user's price per gram, or null.
+double? nisabValue(double grams, double? pricePerGram) =>
+    (pricePerGram == null || pricePerGram <= 0) ? null : grams * pricePerGram;
+
+/// What is zakatable after subtracting debts the user expects to pay this year
+/// (Islamweb, Summary of Zakah rulings). Never below zero.
+double netOf(double total, double? debts) {
+  final n = total - (debts ?? 0);
+  return n < 0 ? 0 : n;
+}
+
+/// A number as people type it: Arabic-Indic digits, spaces, thousands commas
+/// ("2,500,000"), or a decimal comma ("2,5"). Null when it is not a number.
+double? parseAmount(String raw) {
+  var t = raw.trim();
+  if (t.isEmpty) return null;
+  const ar = '٠١٢٣٤٥٦٧٨٩', fa = '۰۱۲۳۴۵۶۷۸۹';
+  final b = StringBuffer();
+  for (final r in t.runes) {
+    final ch = String.fromCharCode(r);
+    final i = ar.indexOf(ch), j = fa.indexOf(ch);
+    if (i >= 0) {
+      b.write(i);
+    } else if (j >= 0) {
+      b.write(j);
+    } else if (ch == '٫') {
+      b.write('.');
+    } else if (ch == '٬') {
+      b.write(',');
+    } else if (ch.trim().isNotEmpty) {
+      b.write(ch);
+    }
+  }
+  t = b.toString();
+  if (t.contains(',') && t.contains('.')) {
+    t = t.replaceAll(',', '');
+  } else if (t.contains(',')) {
+    t = RegExp(r'^\d{1,3}(,\d{3})+$').hasMatch(t)
+        ? t.replaceAll(',', '')
+        : t.replaceAll(',', '.');
+  }
+  return double.tryParse(t);
+}
+
 class ZakatData {
   const ZakatData({required this.hadith});
   final List<GuideHadith> hadith;

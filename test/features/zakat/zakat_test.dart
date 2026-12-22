@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:muslim/features/zakat/zakat.dart';
 
 void main() {
+  parseTests();
   test('worked examples from Abu Dawud 1573: 200 gives 5, 20 gives half', () {
     final silver = computeZakat(wealth: 200, minimum: 200, yearPassed: true);
     expect(silver.outcome, ZakatOutcome.due);
@@ -79,5 +80,25 @@ void main() {
       ),
       throwsA(anything),
     );
+  });
+}
+
+void parseTests() {
+  group('typed numbers', () {
+    test('thousands commas, decimal commas, spaces and Arabic digits', () {
+      expect(parseAmount('2,500,000'), 2500000);
+      expect(parseAmount('2 500 000'), 2500000);
+      expect(parseAmount('1,234.56'), 1234.56);
+      expect(parseAmount('2,5'), 2.5);
+      expect(parseAmount('٢٥٠٠'), 2500);
+      expect(parseAmount('abc'), isNull);
+      expect(parseAmount(''), isNull);
+    });
+    test('nisab from the price of a gram, and debts never go below zero', () {
+      expect(nisabValue(silverNisabGrams, 2), 1190);
+      expect(nisabValue(goldNisabGrams, null), isNull);
+      expect(netOf(1000, 300), 700);
+      expect(netOf(100, 300), 0);
+    });
   });
 }

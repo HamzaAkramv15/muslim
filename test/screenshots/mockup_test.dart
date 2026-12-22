@@ -1440,24 +1440,38 @@ void main() {
       );
       await t.pump(const Duration(milliseconds: 50));
     }
-    await t.enterText(find.byKey(const Key('zakat-currency')), 'YER');
-    await t.enterText(find.byKey(const Key('zakat-minimum')), '4000000');
+    await t.tap(find.text('YER'));
+    await t.pump();
+    await showKey(t, 'zakat-gram');
+    await t.enterText(find.byKey(const Key('zakat-gram')), '2,500');
     await showKey(t, 'zakat-name-0');
     await t.enterText(find.byKey(const Key('zakat-name-0')), 'Cash');
-    await t.enterText(find.byKey(const Key('zakat-val-0')), '2500000');
-    await showKey(t, 'zakat-add');
-    await t.tap(find.byKey(const Key('zakat-add')));
+    await t.enterText(find.byKey(const Key('zakat-val-0')), '2,500,000');
+    await t.scrollUntilVisible(
+      find.byKey(const Key('zakat-preset-gold')),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(ZakatScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+      maxScrolls: 60,
+    );
+    await t.drag(find.byType(ListView).first, const Offset(0, 250));
+    await t.pump();
+    await t.tap(find.byKey(const Key('zakat-preset-gold')));
     await t.pump();
     await showKey(t, 'zakat-name-1');
-    await t.enterText(find.byKey(const Key('zakat-name-1')), 'Gold, grams');
     await t.enterText(find.byKey(const Key('zakat-qty-1')), '40');
-    await t.enterText(find.byKey(const Key('zakat-val-1')), '60000');
+    await t.enterText(find.byKey(const Key('zakat-val-1')), '60,000');
+    await showKey(t, 'zakat-debts');
+    await t.enterText(find.byKey(const Key('zakat-debts')), '200,000');
     await showKey(t, 'zakat-year');
     await t.tap(find.byKey(const Key('zakat-year')));
     await t.pump(const Duration(milliseconds: 300));
     if (result) {
-      await showKey(t, 'zakat-result');
-      await t.drag(find.byType(ListView).first, const Offset(0, 420));
+      await t.drag(find.byType(ListView).first, const Offset(0, 1500));
     } else {
       await t.drag(find.byType(ListView).first, const Offset(0, 4000));
     }

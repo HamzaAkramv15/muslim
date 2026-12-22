@@ -79,7 +79,7 @@
   "stopAudio": "إيقاف",
   "audioUnsupported": "تشغيل الصوت غير مدعوم على هذه المنصة بعد.",
   "audioSurahOnly": "لدى هذا القارئ ملفات سور كاملة فقط، لذلك لا تُميَّز الآيات.",
-  "worshipTitle": "مواقيت الصلاة",
+  "worshipTitle": "الوضوء والصلوات النافلة",
   "qiblaTitle": "القبلة",
   "qiblaBearing": "القبلة {degrees}° من الشمال الحقيقي",
   "@qiblaBearing": {
@@ -116,7 +116,13 @@
   "adhkarMarkDone": "علّمه بأنك قلته اليوم",
   "adhkarStar": "نجمة",
   "adhkarCountLine": "العدد كما في الحديث: {n}",
-  "@adhkarCountLine": {"placeholders": {"n": {"type": "String"}}},
+  "@adhkarCountLine": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "adhkarOpenCounter": "افتح العدّاد",
   "adhkarQuranRead": "من القرآن الكريم (نص تنزيل دون تغيير)",
   "adhkarQuranHadith": "الحديث الذي يأمر بقراءتها:",
@@ -125,7 +131,6 @@
   "sunnahOfDayNote": "يُختار حسب اليوم من الأذكار الموثّقة. لم يُراجَع هذا الاختيار بعد.",
   "sunnahFridayTitle": "يوم الجمعة",
   "sunnahFridayNote": "حديثان عن يوم الجمعة. لم تُراجَع هذه الملخصات بعد.",
-  "worshipTitle": "الوضوء والصلوات النافلة",
   "worshipRowHint": "الوضوء والضحى وقيام الليل والوتر والاستخارة",
   "worshipDifferences": "مواضع اختلاف العلماء (مثل عدد الركعات أو وجوب الصلاة): لا تُذكر هنا لأنه لم يُفتح ويُقرأ مصدر لها بعد.",
   "worshipNote": "كل نقطة حديث من كتب الحديث مع الدرجات التي في المجموعة. الملخصات القصيرة من عندنا ولم تُراجَع.",
@@ -136,7 +141,6 @@
   "calendarInMonth": "هذا الشهر",
   "calendarLegend": "النقطة المملوءة: لها حديث. الحلقة: يحييها كثيرون ولم يُراجَع لها مصدر بعد.",
   "audioTryInsteadNote": "لهذه القراءة فقط. يبقى قارئك المختار هو الافتراضي لكل ما سواها.",
-  "navWorship": "العبادة",
   "worshipHubIntro": "ممارستك اليومية، مرتّبة.",
   "worshipSecDaily": "كل يوم",
   "worshipSecPrayer": "الصلاة والقرآن",
@@ -212,12 +216,36 @@
   "khatmTitle": "خطة ختمة القرآن",
   "khatmHint": "قسّم القرآن إلى قراءات يومية. اختر عدد الأيام أو المدة التي تستطيع القراءة فيها كل يوم.",
   "khatmDays": "{count} يومًا",
-  "@khatmDays": {"placeholders": {"count": {"type": "int"}}},
+  "@khatmDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "khatmStart": "ابدأ الخطة",
   "khatmToday": "اليوم {day} من {total}",
-  "@khatmToday": {"placeholders": {"day": {"type": "int"}, "total": {"type": "int"}}},
+  "@khatmToday": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "khatmRange": "من {from} إلى {to}",
-  "@khatmRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "@khatmRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "khatmOpen": "افتح في القارئ",
   "khatmMarkRead": "تم قراءته",
   "khatmRead": "مقروء",
@@ -227,29 +255,68 @@
   "khatmNote": "حساب بسيط على عدد الآيات الفعلي. يُحفظ على هذا الجهاز فقط.",
   "reciterSearch": "ابحث عن قارئ",
   "reciterCount": "{count} تلاوة",
-  "@reciterCount": {"placeholders": {"count": {"type": "int"}}},
+  "@reciterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reciterPartial": "{count} من 114 سورة متاحة",
-  "@reciterPartial": {"placeholders": {"count": {"type": "int"}}},
+  "@reciterPartial": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "audioNoSurah": "لا يوجد لهذا القارئ تسجيل لهذه السورة في الفهرس. اختر قارئًا آخر.",
   "reciterSource": "التلاوات: mp3quran.net وشبكة إسلامك. التسجيلات ملك لقرّائها.",
   "hadithTitle": "الحديث",
   "hadithOnDevice": "على هذا الجهاز",
   "hadithToDownload": "حمّل مرة واحدة ثم اقرأ بلا إنترنت",
   "hadithDownload": "تحميل ({size} م.ب)",
-  "@hadithDownload": {"placeholders": {"size": {"type": "String"}}},
+  "@hadithDownload": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "hadithDownloading": "جارٍ التحميل",
   "hadithDownloadFailed": "فشل التحميل أو لم يجتز فحص السلامة. لم يُحفظ شيء.",
   "hadithCount": "{count} حديثًا",
-  "@hadithCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hadithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hadithRef": "{book}، الحديث {number}",
-  "@hadithRef": {"placeholders": {"book": {"type": "String"}, "number": {"type": "String"}}},
+  "@hadithRef": {
+    "placeholders": {
+      "book": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "hadithGradings": "الدرجات",
   "hadithNoGrading": "لا توجد درجة لهذا الحديث في البيانات، ولا يضيف التطبيق درجة من عنده.",
   "hadithNoEnglish": "لا توجد ترجمة إنجليزية لهذا الحديث في البيانات.",
   "hadithSourceNote": "النص من مجموعة hadith-api المفتوحة (إصدار مثبّت). تذكر مصادرها ولا تذكر كل مترجم، لذا تُعرض الترجمات غير مراجَعة. قارن بطبعة مطبوعة.",
   "hadithDelete": "إزالة من هذا الجهاز",
   "hadithChapter": "الباب {number}",
-  "@hadithChapter": {"placeholders": {"number": {"type": "int"}}},
+  "@hadithChapter": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "hadithNoArabic": "لا يوجد نص عربي لهذا الحديث في البيانات.",
   "audioTryInstead": "استمع بأحد هؤلاء بدلًا منه",
   "studyTabExplanation": "التفسير",
@@ -258,7 +325,16 @@
   "tafsirNone": "لا يوجد في هذا الكتاب تفسير لهذه الآية.",
   "tafsirBooks": "الكتاب",
   "tafsirSource": "{name}، تأليف {author}. من مجموعة tafsir-api المفتوحة التي تأخذه من quran.com. حقوق هذا النص غير مؤكدة. غير مراجَع. قد يشرح الكتاب مجموعة آيات معًا.",
-  "@tafsirSource": {"placeholders": {"name": {"type": "String"}, "author": {"type": "String"}}},
+  "@tafsirSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
   "azanCredit": "الأذان الأول: «الأذان - دعوة المسلمين للصلاة» لعاقب عزيز (رفعه Atcovi)، CC0، ويكيميديا كومنز. الأذان الثاني: «أذان القارئ الشيخ محمد رفعت»، قدّمه مالك التطبيق؛ الترخيص غير مؤكد.",
   "hadithCredit": "الحديث: مجموعة hadith-api المفتوحة (إصدار مثبّت) التي تجمع النصوص العربية والترجمات الإنجليزية والدرجات المنسوبة لأصحابها من al-maktaba.org وsunnah.com وغيرها. لم يراجعها عالم.",
   "tafsirCredit": "التفسير: يصل عبر مجموعة tafsir-api المفتوحة (spa5k/tafsir_api، شيفرتها بترخيص MIT). تفسير الجلالين من altafsir.com؛ وابن كثير (المختصر) ومعارف القرآن والمختصر من مكتبة القرآن الشاملة (qul.tarteel.ai)؛ والنصوص منشورة أيضًا على quran.com التي تسمح شروطها بالاستعمال غير التجاري. هذا التطبيق مجاني وغير ربحي وغير تجاري. حقوق نصوص كل كتاب غير مؤكدة. غير مراجَعة.",
@@ -291,7 +367,13 @@
   "audioPlaySurah": "استمع إلى السورة",
   "audioFromStart": "استمع من البداية",
   "audioWholeSurahAsk": "هل تريد الاستماع إلى سورة {surah} كاملة؟",
-  "@audioWholeSurahAsk": {"placeholders": {"surah": {"type": "String"}}},
+  "@audioWholeSurahAsk": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
   "cancel": "إلغاء",
   "alertsExactOff": "التنبيهات الدقيقة متوقفة، فقد تتأخر تنبيهات الصلاة حتى ساعة. اضغط هنا وفعّلها.",
   "alertsOfferTitle": "تنبيهات الصلاة",
@@ -308,9 +390,24 @@
   "hadithTopicsNote": "تُستخرج النتائج من كلمات النص الإنجليزي وليس من تصنيف عالم. اقرأ الحديث كاملًا ودرجته دائمًا.",
   "hadithTopicsNone": "لا نتائج. جرّب كلمة أو موضوعًا آخر.",
   "hadithTopicsFound": "وُجد {count} حديثًا في {books} كتبًا على هذا الجهاز",
-  "@hadithTopicsFound": {"placeholders": {"count": {"type": "int"}, "books": {"type": "int"}}},
+  "@hadithTopicsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "books": {
+        "type": "int"
+      }
+    }
+  },
   "hadithTopicsMatched": "الكلمات المطابقة: {words}",
-  "@hadithTopicsMatched": {"placeholders": {"words": {"type": "String"}}},
+  "@hadithTopicsMatched": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
   "hadithExplainTitle": "الشرح",
   "hadithExplainGap": "شرح هذا الحديث غير متوفر بعد. سنضيف الشروح فقط من مصدر علمي يعتمده مراجعونا، فلا شيء هنا من كتابة التطبيق. اقرأ النص ودرجته الآن واسأل عالمًا موثوقًا.",
   "contentLanguageLabel": "لغة القرآن والصلوات والأسماء",
@@ -318,17 +415,35 @@
   "contentLanguageSame": "مثل القوائم",
   "reciterNoSurah": "لم يسجّل هذا القارئ هذه السورة. اختر قارئًا آخر من الإعدادات.",
   "audioToEndOfJuz": "استمع من هذه الآية إلى نهاية الجزء {n}",
-  "@audioToEndOfJuz": {"placeholders": {"n": {"type": "int"}}},
+  "@audioToEndOfJuz": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "transitionsSetting": "الحركة",
   "transitionsToggle": "انتقالات الصفحات",
   "transitionsHint": "أوقفها لفتح الصفحات والنوافذ فورًا في كل مكان.",
   "stopMarkSet": "ضع علامة وقوف هنا",
   "stopMarkRemove": "أزل علامة الوقوف",
   "stopMarkDone": "وُضعت علامة الوقوف عند {ref}. تجدها في صفحة القرآن.",
-  "@stopMarkDone": {"placeholders": {"ref": {"type": "String"}}},
+  "@stopMarkDone": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
   "stopMarkRowTitle": "حيث توقفت",
   "stopMarkRowSub": "{ref}، اضغط للمتابعة",
-  "@stopMarkRowSub": {"placeholders": {"ref": {"type": "String"}}},
+  "@stopMarkRowSub": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
   "tasbihTitle": "عدّاد التسبيح",
   "tasbihHint": "عدّاد بسيط. أنت تختار العدد المطلوب.",
   "tasbihTap": "اضغط للعد",
@@ -374,7 +489,13 @@
   "methodSingapore": "مجلس الشؤون الدينية الإسلامية في سنغافورة",
   "methodRussia": "الإدارة الروحية لمسلمي روسيا",
   "methodAuto": "اختيرت لمنطقتك: {name}. يمكنك تغييرها من الإعدادات.",
-  "@methodAuto": {"placeholders": {"name": {"type": "String"}}},
+  "@methodAuto": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "methodMakkah": "أم القرى، مكة المكرمة",
   "ramadanIshaNote": "تضيف أم القرى 30 دقيقة إلى العشاء في رمضان. فعّل رمضان من الإعدادات.",
   "translationsSetting": "ترجمات القرآن",
@@ -386,7 +507,13 @@
   "alertStyleAzanRefaat": "الأذان الثاني (الشيخ محمد رفعت)",
   "alertFiveTickToggle": "خمس اهتزازات قبل الصلاة بدقيقة",
   "alertOptionsFor": "صوت {prayer}",
-  "@alertOptionsFor": {"placeholders": {"prayer": {"type": "String"}}},
+  "@alertOptionsFor": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "alertStyleStandard": "إشعار عادي",
   "alertStyleSilent": "صامت",
   "alertsAutoSaved": "يُحفظ تلقائيًا.",
@@ -678,17 +805,17 @@
   "namesNote": "حديث آخر فيه قائمة، الترمذي 3507، ضعيف عند كل من حكم عليه في المجموعة ولم يُستعمل. وفي البخاري أحاديث صحيحة تذكر العدد فقط. الترجمة: ترجمة الحديث نفسه. غير مراجَع.",
   "zakatTitle": "حاسبة الزكاة",
   "zakatHint": "ربع العشر مما حال عليه الحول، كما في الحديث",
-  "zakatIntro": "حديث أبي داود 1573 يذكر شرطين: نصابًا، ومرور حول كامل عليه، ثم يجب ربع العشر (2.5%). اكتب ما تملكه بعملة واحدة من اختيارك، واكتب أنت قيمة النصاب بالعملة نفسها. يعمل التطبيق بأي رمز عملة تكتبه ولا يحوّل شيئًا: ليس عنده أسعار صرف ولا أسعار الذهب والفضة ولا أوزان الدرهم والدينار، لأنه لم يُفتح لها مصدر. لا يُحفظ شيء مما تكتب.",
+  "zakatIntro": "حديث أبي داود 1573 يذكر شرطين: نصابًا، ومرور حول كامل عليه، ثم يجب ربع العشر (2.5%). لا أسعار في التطبيق ولا يحوّل عملات: اكتب أنت سعر غرام الفضة أو الذهب. لا يُحفظ شيء مما تكتب.",
   "zakatMinimumLabel": "قيمة النصاب بتلك العملة",
   "zakatMinimumHelp": "ذكر الحديث مئتي درهم من الفضة أو عشرين دينارًا من الذهب. اسأل عالمًا أو جهة موثوقة عن قيمته اليوم.",
   "zakatWealthLabel": "ما تملكه",
   "zakatYearLabel": "حال عليه الحول",
-  "zakatNeed": "أدخل المبلغين.",
+  "zakatNeed": "اكتب النصاب ومبلغًا واحدًا على الأقل مما تملك.",
   "zakatBelow": "هذا أقل من النصاب الذي أدخلته، فلا شيء واجب بهذا الحديث.",
   "zakatYear": "يقول الحديث إنه لا زكاة حتى يحول عليه الحول.",
   "zakatDue": "ربع العشر (2.5%) هو {amount} {code}.",
   "zakatSources": "الحديث",
-  "zakatNote": "غير مذكور لأنه لم يُفتح له مصدر: ما يُعدّ مالًا، والديون، وحلي الذهب، وقيمة النصاب بالغرام أو بالمال، وزكاة الزروع والأنعام وعروض التجارة. اسأل عالمًا. وفي البخاري 1447 ملاحظات المترجم بين قوسين كما هي. غير مراجَع.",
+  "zakatNote": "الغرامات (85 ذهبًا و595 فضة) من الإسلام سؤال وجواب رقم 64 ومن ملخص أحكام الزكاة في إسلام ويب الذي يقول إنها تقريبية. غير مشمول: الأنعام والزروع والمعادن والحلي (يختلف العلماء) وأي الديون تُحتسب. اسأل عالمك. في صحيح البخاري 1447 ملاحظات مترجم بين أقواس تُعرض كما هي. لم تُراجع.",
   "zakatCurrencyLabel": "رمز العملة (أي عملة، مثل USD أو YER أو EUR)",
   "zakatCurrencyHelp": "ثلاثة أحرف. كل المبالغ أدناه بهذه العملة الواحدة؛ ولا يحوّل التطبيق بين العملات.",
   "zakatItemName": "البند، مثل نقد أو ذهب",
@@ -741,6 +868,37 @@
   "storiesNextUp": "التالي للقراءة",
   "storiesReadStory": "اقرأ القصة",
   "storiesSectionCount": "{count} أقسام",
-  "zakatTip": "حاسبة بسيطة وخاصة. لا يُحفظ شيء مما تكتب، ولا يُحوَّل شيء.",
-  "zakatCardTitle": "العملة والنصاب"
+  "zakatTip": "املأ الخطوات بالترتيب. تتحدث النتيجة في الأسفل أثناء الكتابة. لا يُحفظ شيء ولا يُرسل.",
+  "zakatCardTitle": "العملة والنصاب",
+  "zakatStepCurrency": "١. العملة",
+  "zakatStepNisab": "٢. النصاب (الحد الأدنى)",
+  "zakatStepOwn": "٣. ما تملكه",
+  "zakatStepDebts": "٤. الديون",
+  "zakatStepYear": "٥. مرور الحول",
+  "zakatOtherCode": "رمز عملة أخرى (3 أحرف)",
+  "zakatBasisSilver": "الفضة · 595 غ",
+  "zakatBasisGold": "الذهب · 85 غ",
+  "zakatBasisOwn": "أعرف القيمة",
+  "zakatGramPriceSilver": "سعر غرام الفضة",
+  "zakatGramPriceGold": "سعر غرام الذهب",
+  "zakatBasisNote": "ذكر الحديث مئتي درهم من الفضة أو عشرين دينارًا من الذهب: نحو 595 غرامًا و85 غرامًا (الإسلام سؤال وجواب رقم 64؛ وملخص أحكام الزكاة في إسلام ويب يقول «تقريبًا»). في النقود والمدخرات يختلف العلماء: بعضهم يعتمد الفضة وهي الأقل، وبعضهم الذهب. اتبع ما يقوله عالمك.",
+  "zakatNisabIs": "النصاب: {grams} غ × {price} = {value} {code}",
+  "zakatAddLabel": "اضغط للإضافة",
+  "zakatPresetCash": "نقد",
+  "zakatPresetSavings": "مدخرات بنكية",
+  "zakatPresetGold": "ذهب (غرامات)",
+  "zakatPresetSilver": "فضة (غرامات)",
+  "zakatPresetTrade": "عروض تجارة",
+  "zakatPresetShares": "أسهم واستثمارات",
+  "zakatPresetOwed": "ديون لك عند الناس",
+  "zakatOwnHint": "للذهب أو الفضة اكتب الغرامات في «العدد» وسعر الغرام الواحد في «قيمة الواحد». الدين الذي لك يُحسب إن كان المدين قادرًا على السداد وحلّ هذا العام (إسلام ويب).",
+  "zakatDebtsLabel": "ديون عليك تنوي سدادها هذا العام",
+  "zakatDebtsHelp": "ملخص إسلام ويب يطرحها من المجموع. اتركها فارغة إن لم تكن.",
+  "zakatYearHelp": "تجب الزكاة في مال مضى عليه حول قمري كامل (354 يومًا).",
+  "zakatLineTotal": "تملك: {value} {code}",
+  "zakatLineDebts": "الديون: − {value} {code}",
+  "zakatLineNet": "بعد الديون: {value} {code}",
+  "zakatLineNisab": "النصاب: {value} {code}",
+  "zakatDueLabel": "الزكاة الواجبة (2.5%)",
+  "zakatClear": "مسح كل شيء"
 }
