@@ -1417,7 +1417,21 @@ void main() {
       },
     );
   });
-  Future<void> openZakat(WidgetTester t) async {
+  Future<void> showKey(WidgetTester t, String key) async {
+    await t.scrollUntilVisible(
+      find.byKey(Key(key)),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(ZakatScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+      maxScrolls: 60,
+    );
+  }
+
+  Future<void> openZakat(WidgetTester t, {bool result = false}) async {
     final nav = t.state<NavigatorState>(find.byType(Navigator).first);
     nav.push(MaterialPageRoute(builder: (_) => const ZakatScreen()));
     for (var i = 0; i < 20; i++) {
@@ -1428,21 +1442,37 @@ void main() {
     }
     await t.enterText(find.byKey(const Key('zakat-currency')), 'YER');
     await t.enterText(find.byKey(const Key('zakat-minimum')), '4000000');
+    await showKey(t, 'zakat-name-0');
     await t.enterText(find.byKey(const Key('zakat-name-0')), 'Cash');
     await t.enterText(find.byKey(const Key('zakat-val-0')), '2500000');
+    await showKey(t, 'zakat-add');
     await t.tap(find.byKey(const Key('zakat-add')));
     await t.pump();
+    await showKey(t, 'zakat-name-1');
     await t.enterText(find.byKey(const Key('zakat-name-1')), 'Gold, grams');
     await t.enterText(find.byKey(const Key('zakat-qty-1')), '40');
     await t.enterText(find.byKey(const Key('zakat-val-1')), '60000');
-    await t.ensureVisible(find.byKey(const Key('zakat-year')));
-    await t.pump();
+    await showKey(t, 'zakat-year');
     await t.tap(find.byKey(const Key('zakat-year')));
     await t.pump(const Duration(milliseconds: 300));
-    await t.drag(find.byType(ListView).first, const Offset(0, 760));
+    if (result) {
+      await showKey(t, 'zakat-result');
+      await t.drag(find.byType(ListView).first, const Offset(0, 420));
+    } else {
+      await t.drag(find.byType(ListView).first, const Offset(0, 4000));
+    }
     await t.pump(const Duration(milliseconds: 300));
   }
 
+  testWidgets('108 zakat result', (t) async {
+    await scene(
+      t,
+      '108-zakat-result',
+      base,
+      tab: 0,
+      after: (t) => openZakat(t, result: true),
+    );
+  });
   testWidgets('92 zakat calculator', (t) async {
     await scene(t, '92-zakat-calculator', base, tab: 0, after: openZakat);
   });
@@ -1491,19 +1521,23 @@ void main() {
     WidgetTester t, {
     String? chapter,
     double scroll = 0,
+    StoryKind kind = StoryKind.prophets,
+    String probe = 'Adam',
   }) async {
     final nav = t.state<NavigatorState>(find.byType(Navigator).first);
-    nav.push(MaterialPageRoute(builder: (_) => const StoriesScreen()));
+    nav.push(MaterialPageRoute(builder: (_) => StoriesScreen(kind: kind)));
     for (var i = 0; i < 40; i++) {
       await t.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 100)),
       );
       await t.pump(const Duration(milliseconds: 50));
-      if (find.text('Adam').evaluate().isNotEmpty) break;
+      if (find.text(probe).evaluate().isNotEmpty) break;
     }
     if (chapter != null) {
+      // the featured card repeats one title, so allow two matches
+      final row = find.text(chapter);
       await t.scrollUntilVisible(
-        find.text(chapter),
+        row.evaluate().length > 1 ? row.first : row,
         300,
         scrollable: find
             .descendant(
@@ -1513,7 +1547,7 @@ void main() {
             .first,
       );
       await t.pump(const Duration(milliseconds: 200));
-      await t.tap(find.text(chapter).first);
+      await t.tap(find.text(chapter).last);
       for (var i = 0; i < 8; i++) {
         await t.pump(const Duration(milliseconds: 100));
       }
@@ -1524,6 +1558,57 @@ void main() {
     }
   }
 
+  testWidgets('104 caliphs list', (t) async {
+    await scene(
+      t,
+      '104-caliphs-list',
+      base,
+      tab: 0,
+      after: (t) =>
+          openStories(t, kind: StoryKind.caliphs, probe: 'Umar ibn al-Khattab'),
+    );
+  });
+  testWidgets('105 caliph story reader', (t) async {
+    await scene(
+      t,
+      '105-caliph-story-umar',
+      base,
+      tab: 0,
+      after: (t) => openStories(
+        t,
+        kind: StoryKind.caliphs,
+        probe: 'Umar ibn al-Khattab',
+        chapter: 'Umar ibn al-Khattab',
+        scroll: 600,
+      ),
+    );
+  });
+  testWidgets('106 women list', (t) async {
+    await scene(
+      t,
+      '106-women-list',
+      base,
+      tab: 0,
+      after: (t) =>
+          openStories(t, kind: StoryKind.women, probe: 'Aaminah bint Wahb'),
+    );
+  });
+  testWidgets('107 women story reader dark', (t) async {
+    await scene(
+      t,
+      '107-women-story-khadeejah-dark',
+      base,
+      tab: 0,
+      mode: ThemeMode.dark,
+      after: (t) => openStories(
+        t,
+        kind: StoryKind.women,
+        probe: 'Aaminah bint Wahb',
+        chapter: 'Khadeejah bint Khuwaylid',
+        scroll: 300,
+      ),
+    );
+  });
   testWidgets('96 stories list', (t) async {
     await scene(t, '96-stories-list', base, tab: 0, after: openStories);
   });
@@ -1557,8 +1642,9 @@ void main() {
     final nav = t.state<NavigatorState>(find.byType(Navigator).first);
     nav.push(
       MaterialPageRoute(
-        builder: (_) =>
-            stories ? const StoriesScreen(sahaba: true) : const SahabaScreen(),
+        builder: (_) => stories
+            ? const StoriesScreen(kind: StoryKind.sahaba)
+            : const SahabaScreen(),
       ),
     );
     final probe = stories ? 'The Light They Followed' : 'Abu Bakr as-Siddiq';

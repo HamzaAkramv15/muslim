@@ -2983,6 +2983,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A hadith is listed only if the Companion\'s name is in both its English and Arabic text. Virtues are from the books of virtues (Bukhari 61-63, Muslim 44, Tirmidhi 49); incidents are from the books of military expeditions (Bukhari 64, Muslim 32). Hadith that call someone by a title or a kunya the app does not search are missing. Not reviewed.'**
   String get sahabaNote;
+
+  /// No description provided for @caliphsStoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories of the Caliphs'**
+  String get caliphsStoriesTitle;
+
+  /// No description provided for @caliphsStoriesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Abu Bakr, Umar, Uthman and Ali'**
+  String get caliphsStoriesHint;
+
+  /// No description provided for @caliphsStoriesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Five biographies from Biographies of the Rightly-Guided Caliphs: Abu Bakr, Umar, Uthman, Ali, and a fifth the book adds, Umar ibn Abdul-Aziz, in the book\'s own words.'**
+  String get caliphsStoriesIntro;
+
+  /// No description provided for @caliphsStoriesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The app\'s rights to this text are not confirmed: the book\'s copyright page reserves all rights; the owner has accepted the risk and the reviewers will check it. The text comes from the Internet Archive\'s automatic reading of the scanned pages, so it can contain misread words and a few garbled lines, and it is shown as read. It is not graded and not reviewed.'**
+  String get caliphsStoriesNote;
+
+  /// No description provided for @caliphsClassNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a compiled biography drawn from historians such as Ibn Katheer, At-Tabari and As-Suyooti. It mixes hadith with reports that are not graded here. Do not treat a detail as established because it is told here: check any hadith it quotes against the hadith screens.'**
+  String get caliphsClassNote;
+
+  /// No description provided for @womenStoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Women around the Messenger'**
+  String get womenStoriesTitle;
+
+  /// No description provided for @womenStoriesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Thirty-four chapters, from Aaminah to Faatimah'**
+  String get womenStoriesHint;
+
+  /// No description provided for @womenStoriesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Thirty-four chapters from Muhammad Ali Qutb\'s Women Around the Messenger: the Prophet\'s mothers, wives, daughters and other women of his time, in the book\'s own words. Quran verses and hadith the book cites are shown after the paragraph that cites them.'**
+  String get womenStoriesIntro;
+
+  /// No description provided for @womenStoriesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The app\'s rights to this text are not confirmed: the owner has accepted the risk and the reviewers will check it. The text is shown unchanged, apart from re-flowed lines; the book\'s footnotes stay where the page put them. It is not graded and not reviewed.'**
+  String get womenStoriesNote;
+
+  /// No description provided for @womenClassNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a modern retelling with lessons drawn by the author, not a hadith collection. Do not treat a detail as established because it is told here: check the hadith under the woman\'s name where the Companions screen has her.'**
+  String get womenClassNote;
+
+  /// No description provided for @storiesStartHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get storiesStartHere;
+
+  /// No description provided for @storiesNextUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Next to read'**
+  String get storiesNextUp;
+
+  /// No description provided for @storiesReadStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the story'**
+  String get storiesReadStory;
+
+  /// No description provided for @storiesSectionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sections'**
+  String storiesSectionCount(int count);
+
+  /// No description provided for @zakatTip.
+  ///
+  /// In en, this message translates to:
+  /// **'A simple, private calculator. Nothing you type is saved, and nothing is converted.'**
+  String get zakatTip;
+
+  /// No description provided for @zakatCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency and minimum'**
+  String get zakatCardTitle;
 }
 
 class _AppLocalizationsDelegate

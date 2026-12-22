@@ -1788,4 +1788,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sahabaNote =>
       'A hadith is listed only if the Companion\'s name is in both its English and Arabic text. Virtues are from the books of virtues (Bukhari 61-63, Muslim 44, Tirmidhi 49); incidents are from the books of military expeditions (Bukhari 64, Muslim 32). Hadith that call someone by a title or a kunya the app does not search are missing. Not reviewed.';
+
+  @override
+  String get caliphsStoriesTitle => 'Stories of the Caliphs';
+
+  @override
+  String get caliphsStoriesHint => 'Abu Bakr, Umar, Uthman and Ali';
+
+  @override
+  String get caliphsStoriesIntro =>
+      'Five biographies from Biographies of the Rightly-Guided Caliphs: Abu Bakr, Umar, Uthman, Ali, and a fifth the book adds, Umar ibn Abdul-Aziz, in the book\'s own words.';
+
+  @override
+  String get caliphsStoriesNote =>
+      'The app\'s rights to this text are not confirmed: the book\'s copyright page reserves all rights; the owner has accepted the risk and the reviewers will check it. The text comes from the Internet Archive\'s automatic reading of the scanned pages, so it can contain misread words and a few garbled lines, and it is shown as read. It is not graded and not reviewed.';
+
+  @override
+  String get caliphsClassNote =>
+      'This is a compiled biography drawn from historians such as Ibn Katheer, At-Tabari and As-Suyooti. It mixes hadith with reports that are not graded here. Do not treat a detail as established because it is told here: check any hadith it quotes against the hadith screens.';
+
+  @override
+  String get womenStoriesTitle => 'Women around the Messenger';
+
+  @override
+  String get womenStoriesHint =>
+      'Thirty-four chapters, from Aaminah to Faatimah';
+
+  @override
+  String get womenStoriesIntro =>
+      'Thirty-four chapters from Muhammad Ali Qutb\'s Women Around the Messenger: the Prophet\'s mothers, wives, daughters and other women of his time, in the book\'s own words. Quran verses and hadith the book cites are shown after the paragraph that cites them.';
+
+  @override
+  String get womenStoriesNote =>
+      'The app\'s rights to this text are not confirmed: the owner has accepted the risk and the reviewers will check it. The text is shown unchanged, apart from re-flowed lines; the book\'s footnotes stay where the page put them. It is not graded and not reviewed.';
+
+  @override
+  String get womenClassNote =>
+      'This is a modern retelling with lessons drawn by the author, not a hadith collection. Do not treat a detail as established because it is told here: check the hadith under the woman\'s name where the Companions screen has her.';
+
+  @override
+  String get storiesStartHere => 'Start here';
+
+  @override
+  String get storiesNextUp => 'Next to read';
+
+  @override
+  String get storiesReadStory => 'Read the story';
+
+  @override
+  String storiesSectionCount(int count) {
+    return '$count sections';
+  }
+
+  @override
+  String get zakatTip =>
+      'A simple, private calculator. Nothing you type is saved, and nothing is converted.';
+
+  @override
+  String get zakatCardTitle => 'Currency and minimum';
 }

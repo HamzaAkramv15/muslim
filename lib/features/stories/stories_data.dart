@@ -45,8 +45,12 @@ class StoryChapter {
     required this.title,
     required this.prophetId,
     required this.blocks,
+    this.group,
   });
   final String id, title;
+
+  /// The book's own grouping (for example "The Mothers"), when it has one.
+  final String? group;
 
   /// The id used by the Prophets screen (Bukhari's Book of the Prophets), when
   /// that screen has this prophet.
@@ -97,6 +101,7 @@ StoriesBook parseStories(String raw, {required String expectedSha256}) {
           id: c['id'] as String,
           title: c['titleEn'] as String,
           prophetId: c['prophetId'] as String?,
+          group: c['group'] as String?,
           blocks: [
             for (final x in (c['blocks'] as List).cast<Map<String, dynamic>>())
               StoryBlock(

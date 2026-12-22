@@ -1203,7 +1203,7 @@ sources:
     url: "https://github.com/fawazahmed0/hadith-api"
     licence: "See fawazahmed0-hadith-api (owner-accepted risk of 2026-12-15)"
     retrieved: "2026-12-22"
-    provides: "For 36 Companions, the hadith that name them, in two groups decided only by the book they sit in: virtues (Bukhari 61-63, Muslim 44, Tirmidhi 49) and incidents/mawaqif (Bukhari 64 Military Expeditions, Muslim 32). 636 distinct hadith, shown whole with the dataset's gradings. A hadith is listed only if the name occurs in both its English body and its Arabic text. Built by tool/make_sahaba.py."
+    provides: "For 44 Companions (the Companions list now includes the Prophet's wives Hafsa, Umm Salama, Zaynab bint Jahsh, Sawda, Juwayriya, Maymuna and Umm Habiba, and Umm Sulaym), the hadith that name them, in two groups decided only by the book they sit in: virtues (Bukhari 61-63, Muslim 44, Tirmidhi 49) and incidents/mawaqif (Bukhari 64 Military Expeditions, Muslim 32). 636 distinct hadith, shown whole with the dataset's gradings. A hadith is listed only if the name occurs in both its English body and its Arabic text. Built by tool/make_sahaba.py."
     limitations: "The Arabic check uses the name as written (Ali is the word with a final yaa, Umar excludes ibn Umar), so hadith that refer to a person by a title or kunya the script does not search are missing, and a hadith can name two Companions and so appears under both. Companions not in the list of 36 (many) are absent. Abu Hurairah is mostly the narrator, who is not matched, so he has few entries. No narrator or biography fields exist in the dataset. Daif-in-every-grading hadith are dropped."
     offline: true
     update_policy: "n/a"
@@ -1213,3 +1213,38 @@ sources:
     bundle_offline: true
     review_status: "unreviewed"
 
+  - id: "rightly-guided-caliphs-biographies"
+    title: "Biographies of the Rightly-Guided Caliphs (English)"
+    kind: "other"
+    author: "Dar Al-Manarah, compiled from Ibn Katheer, At-Tabari, As-Suyooti and other historians; edited by M. Ibrahim Kamara and Joanne McEwan"
+    edition: "First edition May 2001, Dar Al-Manarah for Translation, Publishing and Distribution (Mansoura, Egypt). Internet Archive item en_Biographies_of_the_Rightly-Guided_Caliphs_islamdetailed.com, file *_djvu.txt (the Archive's OCR text); its sha256 is stored in assets/data/caliphs_stories.json"
+    url: "https://archive.org/details/en_Biographies_of_the_Rightly-Guided_Caliphs_islamdetailed.com"
+    licence: "The copyright page reads all rights reserved, no copying without the publisher's written permission. Not confirmed free. Two other uploads of the same book carry an uploader-set CC BY-NC-ND 4.0 label (BiographiesOfTheRightlyGuidedCaliphs_201905); an uploader's label is not the rights holder's grant."
+    retrieved: "2026-12-22"
+    provides: "Five biographies (Abu Bakr, Umar, Uthman, Ali and Umar ibn Abdul-Aziz, about 119,000 words) as chapters, built by tool/make_more_stories.py. The book's own contents outline for each biography is dropped; short unpunctuated blocks are marked as sub-headings; lines that are OCR noise from Arabic script (a handful) are dropped and counted by the script. A check proves the remaining words equal the source text's. Each of the four caliphs links to the Companions hadith page."
+    limitations: "The text is OCR with recognition errors (about 3 percent of words are damaged or unusual; names are spelled the translator's way, long vowels doubled). The book cites Quran verses by name, not by number, so no verses are placed (placing them would be guessing); 22 hadith cards are placed by exact wording. It mixes hadith with historians' reports that it does not grade. English only. All of it needs the reviewers."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Hide the caliphs stories"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-22: use the best source in the best way possible at the owner's own risk (the owner's words: use the best in the best way possible and on my own risk dont worry), repeated for these books with the request: stories for Abu Bakr, Umar, Uthman and Ali are a must. Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
+
+  - id: "qutb-women-around-the-messenger"
+    title: "Women Around the Messenger, Muhammad Ali Qutb (English)"
+    kind: "other"
+    author: "Muhammad Ali Qutb (Muhammad Ali Qutb); English translator not named in the file"
+    edition: "Islamic Propagation Office in Rabwah, Riyadh, 2010 (1431 AH), source www.islamweb.net; Internet Archive item en_Women_Around_The_Messenger (PDF text layer); its sha256 is stored in assets/data/women_stories.json"
+    url: "https://archive.org/details/en_Women_Around_The_Messenger"
+    licence: "Not stated in the file beyond the publisher and islamweb.net as source; no licence found. Another upload (women_around_the_messenger) carries an uploader-set CC BY-ND 4.0 label, which is not the rights holder's grant."
+    retrieved: "2026-12-22"
+    provides: "34 chapters in the book's four groups (the Prophet's mothers, wives, daughters, and women connected with him; about 95,000 words), built by tool/make_more_stories.py from the PDF text layer. A check proves the words equal the source's; only page numbers and line breaks changed. 53 Quran passages the book cites as [Quran s:v] are placed from Tanzil and Saheeh International (2 dropped by the safety checks); 5 hadith cards placed by exact wording. Chapters for Khadijah, Sawdah and Aisha, Hafsah, Umm Salamah, Zaynab bint Jahsh, Juwayriyah, Maymoonah, Umm Habeebah, Umm Sulaym and Fatimah link to the Companions hadith page."
+    limitations: "A modern retelling with the author's lessons, not a hadith collection. Footnote lines stay where the page put them. Three chapters cover two women (Barakah with Faatimah bint Asad; Sawdah with Aisha; Umm Haani with Nab'ah), as the book prints them. English only. All of it needs the reviewers."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Hide the women stories"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-22: use the best source in the best way possible at the owner's own risk (the owner's words: use the best in the best way possible and on my own risk dont worry), repeated with the request to add women. Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"

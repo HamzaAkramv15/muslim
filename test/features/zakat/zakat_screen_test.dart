@@ -10,7 +10,7 @@ void main() {
   setUpAll(loadFonts);
 
   Future<void> open(WidgetTester t) async {
-    await t.binding.setSurfaceSize(const Size(430, 1400));
+    await t.binding.setSurfaceSize(const Size(430, 3200));
     await t.pumpWidget(
       MaterialApp(
         localizationsDelegates: [

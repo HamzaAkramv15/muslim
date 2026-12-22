@@ -139,6 +139,28 @@ class LearnScreen extends StatelessWidget {
         _tile(
           c,
           t,
+          Icons.shield_moon_outlined,
+          l.caliphsStoriesTitle,
+          () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => const StoriesScreen(kind: StoryKind.caliphs),
+            ),
+          ),
+        ),
+        _tile(
+          c,
+          t,
+          Icons.favorite_border,
+          l.womenStoriesTitle,
+          () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => const StoriesScreen(kind: StoryKind.women),
+            ),
+          ),
+        ),
+        _tile(
+          c,
+          t,
           Icons.groups_outlined,
           l.sahabaTitle,
           () => Navigator.of(context)

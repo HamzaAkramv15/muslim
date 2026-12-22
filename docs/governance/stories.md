@@ -32,3 +32,11 @@ Everything here is `unreviewed`. The reviewers should check, in order: the Ibn K
 - A Quran verse is placed only where the book cites its number. Out-of-range or unmatched references are dropped, never corrected by the builder.
 - A hadith is placed only on an exact-wording match with one dominant hadith; the card says so. Ambiguous quotes get no card.
 - Companions' hadith are grouped by the book they sit in (virtues versus expeditions), never by the builder's judgement of their content.
+
+## Four story books, and artwork (added 2026-12-22)
+
+- Books: Ibn Kathir (prophets), Khalid (Companions), Biographies of the Rightly-Guided Caliphs (OCR), Qutb (women). Each has its own registry entry with the owner's decision and the rights status.
+- OCR text is allowed only when no text layer exists, and the edition line then says so. Lines of OCR noise from Arabic script may be dropped by the builder, and the count is printed; no word of readable text is corrected.
+- Verses are placed only where the book gives a number. The caliphs book gives names only, so none are placed.
+- Artwork: decorative, never a depiction of a prophet or a Companion. The mockup picture of Yunus on a whale was not used for that reason. Thumbnails are mood art and are not claimed to illustrate the chapter, except the Ark on Nuh.
+- Nothing from the mockup that the app cannot back is shown (invented story titles, audio, categories).

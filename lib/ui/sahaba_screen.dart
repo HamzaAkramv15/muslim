@@ -59,7 +59,28 @@ class _SahabaScreenState extends State<SahabaScreen> {
                 subtitle: l.sahabaStoriesHint,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) => const StoriesScreen(sahaba: true),
+                    builder: (_) => const StoriesScreen(kind: StoryKind.sahaba),
+                  ),
+                ),
+              ),
+              HairlineRow(
+                leading: Icon(Icons.shield_moon_outlined, color: c.primary),
+                title: l.caliphsStoriesTitle,
+                subtitle: l.caliphsStoriesHint,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        const StoriesScreen(kind: StoryKind.caliphs),
+                  ),
+                ),
+              ),
+              HairlineRow(
+                leading: Icon(Icons.favorite_border, color: c.primary),
+                title: l.womenStoriesTitle,
+                subtitle: l.womenStoriesHint,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const StoriesScreen(kind: StoryKind.women),
                   ),
                 ),
               ),

@@ -18,24 +18,43 @@ const _scenes = [
   'assets/images/scenes/watercolor_courtyard.webp',
 ];
 
-/// Ibn Kathir's Stories of the Prophets, one chapter per prophet, ending with
-/// the Prophet Muhammad's life. The text is the book's own.
-class StoriesScreen extends StatefulWidget {
-  const StoriesScreen({super.key, this.sahaba = false});
+/// Which story book a screen shows. Each has its own asset in assets/data.
+enum StoryKind {
+  prophets('stories'),
+  sahaba('sahaba_stories'),
+  caliphs('caliphs_stories'),
+  women('women_stories');
 
-  /// False: Ibn Kathir's Stories of the Prophets. True: Khalid Muhammad
-  /// Khalid's Men Around the Messenger (the Companions).
-  final bool sahaba;
+  const StoryKind(this.asset);
+  final String asset;
+
+  /// True for books whose chapters link to a Companion's hadith page.
+  bool get companions => this != prophets;
+}
+
+/// Illustrations cropped from the design sheet, used as mood art only.
+const _thumbs = [
+  'story_book',
+  'story_traveler',
+  'story_bird',
+  'story_river',
+  'story_boy',
+];
+
+String _thumbFor(StoryChapter ch, int i) =>
+    ch.id == 'nuh' ? 'story_ark' : _thumbs[i % _thumbs.length];
+
+/// A story book: one chapter per person, in the book's own words.
+class StoriesScreen extends StatefulWidget {
+  const StoriesScreen({super.key, this.kind = StoryKind.prophets});
+  final StoryKind kind;
 
   @override
   State<StoriesScreen> createState() => _StoriesScreenState();
 }
 
 class _StoriesScreenState extends State<StoriesScreen> {
-  late final _book = loadStories(
-    rootBundle,
-    widget.sahaba ? 'sahaba_stories' : 'stories',
-  );
+  late final _book = loadStories(rootBundle, widget.kind.asset);
   StoriesProgress? _progress;
 
   @override
@@ -45,6 +64,25 @@ class _StoriesScreenState extends State<StoriesScreen> {
       if (mounted) setState(() => _progress = p);
     });
   }
+
+  String _title(AppLocalizations l) => switch (widget.kind) {
+    StoryKind.prophets => l.storiesTitle,
+    StoryKind.sahaba => l.sahabaStoriesTitle,
+    StoryKind.caliphs => l.caliphsStoriesTitle,
+    StoryKind.women => l.womenStoriesTitle,
+  };
+  String _intro(AppLocalizations l) => switch (widget.kind) {
+    StoryKind.prophets => l.storiesIntro,
+    StoryKind.sahaba => l.sahabaStoriesIntro,
+    StoryKind.caliphs => l.caliphsStoriesIntro,
+    StoryKind.women => l.womenStoriesIntro,
+  };
+  String _note(AppLocalizations l) => switch (widget.kind) {
+    StoryKind.prophets => l.storiesNote,
+    StoryKind.sahaba => l.sahabaStoriesNote,
+    StoryKind.caliphs => l.caliphsStoriesNote,
+    StoryKind.women => l.womenStoriesNote,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +99,7 @@ class _StoriesScreenState extends State<StoriesScreen> {
             padding: const EdgeInsets.only(bottom: Space.huge),
             children: [
               PageHeader(
-                title: widget.sahaba ? l.sahabaStoriesTitle : l.storiesTitle,
+                title: _title(l),
                 back: true,
                 image: dark
                     ? 'assets/images/scenes/night_arch_crescent.webp'
@@ -74,10 +112,7 @@ class _StoriesScreenState extends State<StoriesScreen> {
                   Space.page,
                   Space.s,
                 ),
-                child: Text(
-                  widget.sahaba ? l.sahabaStoriesIntro : l.storiesIntro,
-                  style: t.bodyMedium,
-                ),
+                child: Text(_intro(l), style: t.bodyMedium),
               ),
               if (snap.hasError)
                 Padding(
@@ -90,58 +125,14 @@ class _StoriesScreenState extends State<StoriesScreen> {
                   child: Center(child: CircularProgressIndicator()),
                 )
               else ...[
-                for (var i = 0; i < b.chapters.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: Space.l,
-                      vertical: 3,
-                    ),
-                    child: CreamCard(
-                      radius: 16,
-                      onTap: () async {
-                        await Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => StoryReaderScreen(
-                              book: b,
-                              chapter: b.chapters[i],
-                              sahaba: widget.sahaba,
-                              image: _scenes[i % _scenes.length],
-                            ),
-                          ),
-                        );
-                        final p = await StoriesProgress.load();
-                        if (mounted) setState(() => _progress = p);
-                      },
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: Space.l,
-                        vertical: Space.m,
-                      ),
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: 30,
-                            child: Text('${i + 1}', style: t.labelMedium),
-                          ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(b.chapters[i].title, style: t.titleSmall),
-                                Text(
-                                  l.storiesMinutes(b.chapters[i].minutes),
-                                  style: t.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (_progress?.read.contains(b.chapters[i].id) ??
-                              false)
-                            Icon(Icons.check_circle, color: c.primary),
-                          Icon(Icons.chevron_right, color: c.quiet),
-                        ],
-                      ),
-                    ),
-                  ),
+                _featured(context, b, l, c, t),
+                for (var i = 0; i < b.chapters.length; i++) ...[
+                  if (b.chapters[i].group != null &&
+                      (i == 0 ||
+                          b.chapters[i - 1].group != b.chapters[i].group))
+                    SectionTitle(b.chapters[i].group!),
+                  _chapterRow(context, b, i, l, c, t),
+                ],
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
                     Space.page,
@@ -150,7 +141,7 @@ class _StoriesScreenState extends State<StoriesScreen> {
                     0,
                   ),
                   child: Text(
-                    widget.sahaba ? l.sahabaStoriesNote : l.storiesNote,
+                    _note(l),
                     textAlign: TextAlign.center,
                     style: t.labelMedium!.copyWith(color: c.quiet),
                   ),
@@ -162,6 +153,163 @@ class _StoriesScreenState extends State<StoriesScreen> {
       ),
     );
   }
+
+  Future<void> _open(StoriesBook b, int i) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => StoryReaderScreen(
+          book: b,
+          chapter: b.chapters[i],
+          kind: widget.kind,
+          image: _scenes[i % _scenes.length],
+        ),
+      ),
+    );
+    final p = await StoriesProgress.load();
+    if (mounted) setState(() => _progress = p);
+  }
+
+  /// The first chapter not yet marked read (or the first one), in a dark card.
+  Widget _featured(
+    BuildContext context,
+    StoriesBook b,
+    AppLocalizations l,
+    AppColors c,
+    TextTheme t,
+  ) {
+    var i = b.chapters.indexWhere(
+      (ch) => !(_progress?.read.contains(ch.id) ?? false),
+    );
+    final started = i > 0;
+    if (i < 0) i = 0;
+    final ch = b.chapters[i];
+    final sections = ch.blocks.where((x) => x.isHeading).length;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, Space.s),
+      child: Container(
+        key: const Key('story-featured'),
+        decoration: BoxDecoration(
+          color: c.panel,
+          borderRadius: BorderRadius.circular(Radii.card),
+        ),
+        padding: const EdgeInsets.all(Space.l),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        (started ? l.storiesNextUp : l.storiesStartHere)
+                            .toUpperCase(),
+                        style: t.labelMedium!.copyWith(color: c.accent),
+                      ),
+                      const SizedBox(height: Space.xs),
+                      Text(
+                        ch.title,
+                        textDirection: TextDirection.ltr,
+                        style: t.titleLarge!.copyWith(color: c.onPanel),
+                      ),
+                      const SizedBox(height: Space.xs),
+                      Text(
+                        [
+                          l.storiesMinutes(ch.minutes),
+                          if (sections > 0) l.storiesSectionCount(sections),
+                        ].join('  ·  '),
+                        style: t.bodySmall!.copyWith(color: c.onPanelQuiet),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: Space.m),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(Radii.field),
+                  child: ExcludeSemantics(
+                    child: Image.asset(
+                      'assets/images/art/story_book.png',
+                      width: 84,
+                      height: 84,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: Space.m),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const Key('story-featured-read'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: c.accent,
+                  foregroundColor: c.ink,
+                ),
+                onPressed: () => _open(b, i),
+                icon: const Icon(Icons.menu_book_outlined),
+                label: Text(l.storiesReadStory),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _chapterRow(
+    BuildContext context,
+    StoriesBook b,
+    int i,
+    AppLocalizations l,
+    AppColors c,
+    TextTheme t,
+  ) {
+    final ch = b.chapters[i];
+    final read = _progress?.read.contains(ch.id) ?? false;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 3),
+      child: CreamCard(
+        radius: 16,
+        onTap: () => _open(b, i),
+        padding: const EdgeInsets.all(Space.s),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(Radii.field),
+              child: ExcludeSemantics(
+                child: Image.asset(
+                  'assets/images/art/${_thumbFor(ch, i)}.png',
+                  width: 56,
+                  height: 56,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+            const SizedBox(width: Space.m),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    ch.title,
+                    textDirection: TextDirection.ltr,
+                    style: t.titleSmall,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(l.storiesMinutes(ch.minutes), style: t.bodySmall),
+                ],
+              ),
+            ),
+            if (read) Icon(Icons.check_circle, color: c.primary),
+            Icon(Icons.chevron_right, color: c.quiet),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class StoryReaderScreen extends StatefulWidget {
@@ -170,9 +318,9 @@ class StoryReaderScreen extends StatefulWidget {
     required this.book,
     required this.chapter,
     required this.image,
-    this.sahaba = false,
+    this.kind = StoryKind.prophets,
   });
-  final bool sahaba;
+  final StoryKind kind;
   final StoriesBook book;
   final StoryChapter chapter;
   final String image;
@@ -193,7 +341,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
   }
 
   Future<void> _openHadith() async {
-    if (widget.sahaba) {
+    if (widget.kind.companions) {
       final data = await loadSahaba(rootBundle);
       final p = data.people
           .where((p) => p.id == widget.chapter.prophetId)
@@ -211,6 +359,13 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
     await Navigator.of(context)
         .push(MaterialPageRoute(builder: (_) => ProphetScreen(prophet: p)));
   }
+
+  String _classNote(AppLocalizations l) => switch (widget.kind) {
+    StoryKind.prophets => l.storiesClassNote,
+    StoryKind.sahaba => l.sahabaClassNote,
+    StoryKind.caliphs => l.caliphsClassNote,
+    StoryKind.women => l.womenClassNote,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -255,10 +410,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                       style: t.bodySmall,
                     ),
                     const SizedBox(height: Space.s),
-                    Text(
-                      widget.sahaba ? l.sahabaClassNote : l.storiesClassNote,
-                      style: t.bodySmall,
-                    ),
+                    Text(_classNote(l), style: t.bodySmall),
                     const SizedBox(height: Space.s),
                     Text(l.storiesEnglishOnly, style: t.bodySmall),
                   ],
@@ -270,7 +422,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
             return HairlineRow(
               leading: Icon(Icons.format_quote, color: c.primary),
               title: l.storiesHadithRow(ch.title),
-              subtitle: widget.sahaba
+              subtitle: widget.kind.companions
                   ? l.sahabaHadithRowNote
                   : l.storiesHadithRowNote,
               onTap: _openHadith,

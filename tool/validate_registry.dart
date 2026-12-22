@@ -63,8 +63,10 @@ List<String> validateRegistry(String yamlText) {
     if (!seen.add(id)) errors.add('$id: duplicate id');
     final status = entry['review_status'];
     if (status != null && !_allowedStatus.contains(status)) {
-      errors.add('$id: review_status "$status" not allowed '
-          '(only unreviewed or gap)');
+      errors.add(
+        '$id: review_status "$status" not allowed '
+        '(only unreviewed or gap)',
+      );
     }
     final kind = entry['kind'];
     if (kind != null && !_allowedKinds.contains(kind)) {
@@ -74,8 +76,10 @@ List<String> validateRegistry(String yamlText) {
     if (entry['redistribution_allowed'] == false &&
         entry['bundle_offline'] == true &&
         !(override is String && override.trim().length > 20)) {
-      errors.add('$id: bundle_offline true but redistribution not allowed '
-          '(needs a written owner_override naming the decision and date)');
+      errors.add(
+        '$id: bundle_offline true but redistribution not allowed '
+        '(needs a written owner_override naming the decision and date)',
+      );
     }
   }
   return errors;
@@ -83,7 +87,8 @@ List<String> validateRegistry(String yamlText) {
 
 void main() {
   final errors = validateRegistry(
-      File('docs/sources/registry.yaml').readAsStringSync());
+    File('docs/sources/registry.yaml').readAsStringSync(),
+  );
   for (final e in errors) {
     stderr.writeln(e);
   }
