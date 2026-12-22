@@ -2677,6 +2677,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Another hadith with a list, Tirmidhi 3507, is graded Daif by every grader in the dataset and is not used. Sahih hadith in Bukhari say only that Allah has ninety-nine names. English: the hadith\'s own translation. Not reviewed.'**
   String get namesNote;
+
+  /// No description provided for @zakatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat calculator'**
+  String get zakatTitle;
+
+  /// No description provided for @zakatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A fortieth of what you hold for a year, as the hadith gives it'**
+  String get zakatHint;
+
+  /// No description provided for @zakatIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Abu Dawud 1573 gives two conditions: a minimum amount, and a full year passing on it. Then a fortieth (2.5%) is payable. List what you hold, in any one currency, and type the value of that minimum in the same currency yourself. The app works in whatever currency code you give and converts nothing: it has no exchange rates, gold or silver prices, or dirham and dinar weights, because no source was opened for them. Nothing you type is saved.'**
+  String get zakatIntro;
+
+  /// No description provided for @zakatMinimumLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Value of the minimum, in that currency'**
+  String get zakatMinimumLabel;
+
+  /// No description provided for @zakatMinimumHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith names 200 dirhams of silver or 20 dinars of gold. Ask your scholar or a trusted authority for its present value.'**
+  String get zakatMinimumHelp;
+
+  /// No description provided for @zakatWealthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What you hold'**
+  String get zakatWealthLabel;
+
+  /// No description provided for @zakatYearLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'A full year has passed on it'**
+  String get zakatYearLabel;
+
+  /// No description provided for @zakatNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter both amounts.'**
+  String get zakatNeed;
+
+  /// No description provided for @zakatBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'This is below the minimum you entered, so by this hadith nothing is payable.'**
+  String get zakatBelow;
+
+  /// No description provided for @zakatYear.
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith says nothing is payable until a year passes on it.'**
+  String get zakatYear;
+
+  /// No description provided for @zakatDue.
+  ///
+  /// In en, this message translates to:
+  /// **'A fortieth (2.5%) is {amount} {code}.'**
+  String zakatDue(String amount, String code);
+
+  /// No description provided for @zakatSources.
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith'**
+  String get zakatSources;
+
+  /// No description provided for @zakatNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Not included, because no source was opened for it: what counts as wealth, debts, gold jewellery, the value of the minimum in grams or money, and the zakat on crops, livestock and trade goods. Ask your scholar. Bukhari 1447 includes translator notes in brackets, shown as they are. Not reviewed.'**
+  String get zakatNote;
+
+  /// No description provided for @zakatCurrencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency code (any, for example USD, YER, EUR)'**
+  String get zakatCurrencyLabel;
+
+  /// No description provided for @zakatCurrencyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Three letters. Every amount below is in this one currency; the app does not convert between currencies.'**
+  String get zakatCurrencyHelp;
+
+  /// No description provided for @zakatItemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Item, for example cash or gold'**
+  String get zakatItemName;
+
+  /// No description provided for @zakatItemQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'How many'**
+  String get zakatItemQuantity;
+
+  /// No description provided for @zakatItemValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value of one'**
+  String get zakatItemValue;
+
+  /// No description provided for @zakatAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get zakatAddItem;
+
+  /// No description provided for @zakatRemoveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this item'**
+  String get zakatRemoveItem;
+
+  /// No description provided for @zakatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total listed: {amount} {code}'**
+  String zakatTotal(String amount, String code);
 }
 
 class _AppLocalizationsDelegate

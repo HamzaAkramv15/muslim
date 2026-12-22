@@ -151,3 +151,11 @@ Built from the owner's mockups (see docs/design/assets.md) with content only fro
 ## Round 13 (2026-12-22): Names of Allah built (owner: "finish 3")
 
 `tool/make_names.py` builds `assets/data/names.json` from Ibn Majah 3861 only. It pairs the Arabic list with the hadith's own English list (both have 102 entries; the script fails otherwise and on a failed spot-check) and states the repeats (As-Samad and Ar-Rahim twice). The screen shows the list whole with the hadith and its four gradings (Sahih al-Albani and Abd al-Baqi, Hasan Sahih al-Arnaut, Daif Zubair Ali Zai). The builder chose nothing to leave out. English meanings are the hadith translation's own words. Status `unreviewed`: the reviewers may decide to hide or replace it.
+
+## Round 14 (2026-12-22): Zakat calculator (owner: any item, any currency)
+
+- **Source.** Abu Dawud 1573 (200 dirhams / 20 dinars held a year: 5 dirhams / half a dinar, i.e. 2.5%; gradings Sahih by Al-Albani and Abdul Hamid, Daif by Zubair Ali Zai) and Bukhari 1447 (no zakat below five awaq of silver). `tool/make_zakat.py` checks the phrases and pins the file.
+- **What 'any item, any currency' means here.** The user lists any number of items (name, quantity, value of one), so cash is 1 x amount and gold is grams x their own price per gram. The user types any three-letter currency code; the app works in that one currency and converts nothing. Because the app never converts, it supports every currency without a currency list or rates.
+- **GAP: exchange rates, gold and silver prices.** They would need a live service. No trusted, licensed, checkable source was opened, and the owner's rules forbid scraping. The user supplies them.
+- **GAP: the value of the nisab in grams or money, what counts as wealth, debts, jewellery, crops, livestock, trade goods.** The hadith gives dirhams and dinars; the app's conversion to grams (85 g gold, 595 g silver is commonly quoted) was NOT asserted because no opened source states it. The user types the minimum's value. The builder asserts no ruling on whether items are zakatable; the user lists what they choose.
+- Nothing typed is stored.

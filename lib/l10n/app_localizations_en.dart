@@ -1592,4 +1592,79 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get namesNote =>
       'Another hadith with a list, Tirmidhi 3507, is graded Daif by every grader in the dataset and is not used. Sahih hadith in Bukhari say only that Allah has ninety-nine names. English: the hadith\'s own translation. Not reviewed.';
+
+  @override
+  String get zakatTitle => 'Zakat calculator';
+
+  @override
+  String get zakatHint =>
+      'A fortieth of what you hold for a year, as the hadith gives it';
+
+  @override
+  String get zakatIntro =>
+      'Abu Dawud 1573 gives two conditions: a minimum amount, and a full year passing on it. Then a fortieth (2.5%) is payable. List what you hold, in any one currency, and type the value of that minimum in the same currency yourself. The app works in whatever currency code you give and converts nothing: it has no exchange rates, gold or silver prices, or dirham and dinar weights, because no source was opened for them. Nothing you type is saved.';
+
+  @override
+  String get zakatMinimumLabel => 'Value of the minimum, in that currency';
+
+  @override
+  String get zakatMinimumHelp =>
+      'The hadith names 200 dirhams of silver or 20 dinars of gold. Ask your scholar or a trusted authority for its present value.';
+
+  @override
+  String get zakatWealthLabel => 'What you hold';
+
+  @override
+  String get zakatYearLabel => 'A full year has passed on it';
+
+  @override
+  String get zakatNeed => 'Enter both amounts.';
+
+  @override
+  String get zakatBelow =>
+      'This is below the minimum you entered, so by this hadith nothing is payable.';
+
+  @override
+  String get zakatYear =>
+      'The hadith says nothing is payable until a year passes on it.';
+
+  @override
+  String zakatDue(String amount, String code) {
+    return 'A fortieth (2.5%) is $amount $code.';
+  }
+
+  @override
+  String get zakatSources => 'The hadith';
+
+  @override
+  String get zakatNote =>
+      'Not included, because no source was opened for it: what counts as wealth, debts, gold jewellery, the value of the minimum in grams or money, and the zakat on crops, livestock and trade goods. Ask your scholar. Bukhari 1447 includes translator notes in brackets, shown as they are. Not reviewed.';
+
+  @override
+  String get zakatCurrencyLabel =>
+      'Currency code (any, for example USD, YER, EUR)';
+
+  @override
+  String get zakatCurrencyHelp =>
+      'Three letters. Every amount below is in this one currency; the app does not convert between currencies.';
+
+  @override
+  String get zakatItemName => 'Item, for example cash or gold';
+
+  @override
+  String get zakatItemQuantity => 'How many';
+
+  @override
+  String get zakatItemValue => 'Value of one';
+
+  @override
+  String get zakatAddItem => 'Add an item';
+
+  @override
+  String get zakatRemoveItem => 'Remove this item';
+
+  @override
+  String zakatTotal(String amount, String code) {
+    return 'Total listed: $amount $code';
+  }
 }

@@ -1584,4 +1584,77 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get namesNote =>
       'حديث آخر فيه قائمة، الترمذي 3507، ضعيف عند كل من حكم عليه في المجموعة ولم يُستعمل. وفي البخاري أحاديث صحيحة تذكر العدد فقط. الترجمة: ترجمة الحديث نفسه. غير مراجَع.';
+
+  @override
+  String get zakatTitle => 'حاسبة الزكاة';
+
+  @override
+  String get zakatHint => 'ربع العشر مما حال عليه الحول، كما في الحديث';
+
+  @override
+  String get zakatIntro =>
+      'حديث أبي داود 1573 يذكر شرطين: نصابًا، ومرور حول كامل عليه، ثم يجب ربع العشر (2.5%). اكتب ما تملكه بعملة واحدة من اختيارك، واكتب أنت قيمة النصاب بالعملة نفسها. يعمل التطبيق بأي رمز عملة تكتبه ولا يحوّل شيئًا: ليس عنده أسعار صرف ولا أسعار الذهب والفضة ولا أوزان الدرهم والدينار، لأنه لم يُفتح لها مصدر. لا يُحفظ شيء مما تكتب.';
+
+  @override
+  String get zakatMinimumLabel => 'قيمة النصاب بتلك العملة';
+
+  @override
+  String get zakatMinimumHelp =>
+      'ذكر الحديث مئتي درهم من الفضة أو عشرين دينارًا من الذهب. اسأل عالمًا أو جهة موثوقة عن قيمته اليوم.';
+
+  @override
+  String get zakatWealthLabel => 'ما تملكه';
+
+  @override
+  String get zakatYearLabel => 'حال عليه الحول';
+
+  @override
+  String get zakatNeed => 'أدخل المبلغين.';
+
+  @override
+  String get zakatBelow =>
+      'هذا أقل من النصاب الذي أدخلته، فلا شيء واجب بهذا الحديث.';
+
+  @override
+  String get zakatYear => 'يقول الحديث إنه لا زكاة حتى يحول عليه الحول.';
+
+  @override
+  String zakatDue(String amount, String code) {
+    return 'ربع العشر (2.5%) هو $amount $code.';
+  }
+
+  @override
+  String get zakatSources => 'الحديث';
+
+  @override
+  String get zakatNote =>
+      'غير مذكور لأنه لم يُفتح له مصدر: ما يُعدّ مالًا، والديون، وحلي الذهب، وقيمة النصاب بالغرام أو بالمال، وزكاة الزروع والأنعام وعروض التجارة. اسأل عالمًا. وفي البخاري 1447 ملاحظات المترجم بين قوسين كما هي. غير مراجَع.';
+
+  @override
+  String get zakatCurrencyLabel =>
+      'رمز العملة (أي عملة، مثل USD أو YER أو EUR)';
+
+  @override
+  String get zakatCurrencyHelp =>
+      'ثلاثة أحرف. كل المبالغ أدناه بهذه العملة الواحدة؛ ولا يحوّل التطبيق بين العملات.';
+
+  @override
+  String get zakatItemName => 'البند، مثل نقد أو ذهب';
+
+  @override
+  String get zakatItemQuantity => 'العدد';
+
+  @override
+  String get zakatItemValue => 'قيمة الواحد';
+
+  @override
+  String get zakatAddItem => 'أضف بندًا';
+
+  @override
+  String get zakatRemoveItem => 'احذف هذا البند';
+
+  @override
+  String zakatTotal(String amount, String code) {
+    return 'المجموع: $amount $code';
+  }
 }

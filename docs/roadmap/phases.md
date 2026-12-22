@@ -119,3 +119,10 @@ Early decisions that must be settled in Phase 1 to avoid rewrites: content and s
 ## After Phase 5
 
 Full-app review by the owner's worldwide reviewers. Each reviewer-approved item can then change from `unreviewed` to `verified`. Corrections follow the incident procedure in the accuracy document.
+
+
+## Status 2026-12-22 (late)
+
+- Phase 2/3 closed: Jumu'ah mode (Dhuhr shown as Jumu'ah on Fridays, a Jumu'ah screen with Quran 62:9-10 and sourced hadith), Names of Allah as Ibn Majah 3861 whole with count and gradings.
+- Phase 4.5: Zakat calculator built (any items, any currency code, nothing converted). Gaps recorded: rates, nisab in grams, rulings (research-notes Round 14).
+- Phase 4 not started: stories (need sources), quizzes, children's mode, halal assistant, extra languages.

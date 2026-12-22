@@ -16,6 +16,7 @@ import 'package:muslim/features/tafsir/tafsir_store.dart';
 import 'package:muslim/ui/study_sheet.dart';
 import 'package:muslim/ui/jumuah_screen.dart';
 import 'package:muslim/ui/names_screen.dart';
+import 'package:muslim/ui/zakat_screen.dart';
 import 'package:muslim/ui/wudu_steps_screen.dart';
 import 'package:muslim/data/app_database.dart';
 import 'package:muslim/features/location/place.dart';
@@ -1411,6 +1412,46 @@ void main() {
           await t.pump(const Duration(milliseconds: 100));
         }
       },
+    );
+  });
+  Future<void> openZakat(WidgetTester t) async {
+    final nav = t.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(MaterialPageRoute(builder: (_) => const ZakatScreen()));
+    for (var i = 0; i < 20; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    await t.enterText(find.byKey(const Key('zakat-currency')), 'YER');
+    await t.enterText(find.byKey(const Key('zakat-minimum')), '4000000');
+    await t.enterText(find.byKey(const Key('zakat-name-0')), 'Cash');
+    await t.enterText(find.byKey(const Key('zakat-val-0')), '2500000');
+    await t.tap(find.byKey(const Key('zakat-add')));
+    await t.pump();
+    await t.enterText(find.byKey(const Key('zakat-name-1')), 'Gold, grams');
+    await t.enterText(find.byKey(const Key('zakat-qty-1')), '40');
+    await t.enterText(find.byKey(const Key('zakat-val-1')), '60000');
+    await t.ensureVisible(find.byKey(const Key('zakat-year')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('zakat-year')));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.drag(find.byType(ListView).first, const Offset(0, 760));
+    await t.pump(const Duration(milliseconds: 300));
+  }
+
+  testWidgets('92 zakat calculator', (t) async {
+    await scene(t, '92-zakat-calculator', base, tab: 0, after: openZakat);
+  });
+  testWidgets('93 zakat calculator arabic dark', (t) async {
+    await scene(
+      t,
+      '93-zakat-calculator-ar-dark',
+      base,
+      tab: 0,
+      locale: 'ar',
+      mode: ThemeMode.dark,
+      after: openZakat,
     );
   });
   testWidgets('52 hadith topics', (t) async {

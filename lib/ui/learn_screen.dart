@@ -7,6 +7,7 @@ import '../l10n/app_localizations.dart';
 import 'hadith_screens.dart';
 import 'search_screen.dart';
 import 'names_screen.dart';
+import 'zakat_screen.dart';
 import 'story_screen.dart';
 
 /// Learn: an illustrated front for what can be learned. Only what is real is
@@ -136,6 +137,15 @@ class LearnScreen extends StatelessWidget {
           () =>
               Navigator.of(context)
                   .push(MaterialPageRoute(builder: (_) => const NamesScreen())),
+        ),
+        _tile(
+          c,
+          t,
+          Icons.calculate_outlined,
+          l.zakatTitle,
+          () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (_) => const ZakatScreen())),
         ),
         for (final m in more)
           Padding(
