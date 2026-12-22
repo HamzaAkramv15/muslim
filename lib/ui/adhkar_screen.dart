@@ -9,6 +9,7 @@ import '../features/adhkar/adhkar_tracker.dart';
 import '../features/prayer/prayer_tracker.dart';
 import '../features/tasbih/tasbih_counter.dart';
 import '../l10n/app_localizations.dart';
+import 'wudu_steps_screen.dart';
 import 'labels.dart';
 import 'prayer_guide_screen.dart' show GuideHadithCard;
 import 'tasbih_screen.dart';
@@ -447,6 +448,15 @@ class _WorshipGuidesScreenState extends State<WorshipGuidesScreen> {
                   child: Center(child: CircularProgressIndicator()),
                 )
               else ...[
+                HairlineRow(
+                  leading: Icon(Icons.water_drop_outlined, color: c.primary),
+                  title: l.wuduStepsTitle,
+                  subtitle: l.wuduStepsHint,
+                  trailing: Icon(Icons.chevron_right, color: c.quiet),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const WuduStepsScreen()),
+                  ),
+                ),
                 for (final cat in cats) ...[
                   SectionTitle(ar ? cat.titleAr : cat.titleEn),
                   for (final d in cat.items)

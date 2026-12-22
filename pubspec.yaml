@@ -97,6 +97,7 @@ flutter:
     - assets/images/frames/
     - assets/images/sheets/
     - assets/images/season/
+    - assets/images/wudu/
   fonts:
     - family: AmiriQuran
       fonts:

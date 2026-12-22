@@ -92,6 +92,7 @@ Future<void> loadFonts() async {
     'fasting_days',
     'prayer_guides',
     'islamic_events',
+    'wudu_steps',
   ]) {
     await rootBundle.loadString('assets/data/$f.json');
     await rootBundle.loadString('assets/data/$f.sha256');

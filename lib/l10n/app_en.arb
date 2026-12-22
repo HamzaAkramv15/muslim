@@ -659,5 +659,16 @@
   "hifzRevisionRow": "{range}: revision after {gap} days",
   "@hifzRevisionRow": {"placeholders": {"range": {"type": "String"}, "gap": {"type": "int"}}},
   "hifzDelete": "Delete this plan",
-  "hifzNote": "The plan only divides the ayat and keeps a calendar on this device. The revision gaps (1, 3, 7, 14 and 30 days) are the app's own planning choice, not a ruling or a recommended pace. It does not replace a teacher."
+  "hifzNote": "The plan only divides the ayat and keeps a calendar on this device. The revision gaps (1, 3, 7, 14 and 30 days) are the app's own planning choice, not a ruling or a recommended pace. It does not replace a teacher.",
+  "wuduStepsTitle": "Wudu step by step",
+  "wuduStepsHint": "Nine steps, each with the hadith behind it",
+  "wuduStepOf": "Step {n} of {total}",
+  "@wuduStepOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "wuduTimes": "{count} times",
+  "@wuduTimes": {"placeholders": {"count": {"type": "int"}}},
+  "wuduNext": "Next step",
+  "wuduPrevious": "Previous step",
+  "wuduHadithTitle": "The hadith behind this step",
+  "wuduOverview": "All steps",
+  "wuduNote": "The order and the counts come only from the hadith shown here (mainly Muslim 539). Which parts are obligatory and which are recommended is not stated: no source for it has been opened, and the schools differ. The pictures are illustrations, not part of any source. Not reviewed."
 }

@@ -1486,4 +1486,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hifzNote =>
       'The plan only divides the ayat and keeps a calendar on this device. The revision gaps (1, 3, 7, 14 and 30 days) are the app\'s own planning choice, not a ruling or a recommended pace. It does not replace a teacher.';
+
+  @override
+  String get wuduStepsTitle => 'Wudu step by step';
+
+  @override
+  String get wuduStepsHint => 'Nine steps, each with the hadith behind it';
+
+  @override
+  String wuduStepOf(int n, int total) {
+    return 'Step $n of $total';
+  }
+
+  @override
+  String wuduTimes(int count) {
+    return '$count times';
+  }
+
+  @override
+  String get wuduNext => 'Next step';
+
+  @override
+  String get wuduPrevious => 'Previous step';
+
+  @override
+  String get wuduHadithTitle => 'The hadith behind this step';
+
+  @override
+  String get wuduOverview => 'All steps';
+
+  @override
+  String get wuduNote =>
+      'The order and the counts come only from the hadith shown here (mainly Muslim 539). Which parts are obligatory and which are recommended is not stated: no source for it has been opened, and the schools differ. The pictures are illustrations, not part of any source. Not reviewed.';
 }

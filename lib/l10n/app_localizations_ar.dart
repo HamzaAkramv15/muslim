@@ -1478,4 +1478,36 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get hifzNote =>
       'الخطة تقسّم الآيات وتحفظ تقويمًا على هذا الجهاز فقط. أيام المراجعة (1 و3 و7 و14 و30) اختيار تخطيطي من التطبيق، وليست حكمًا ولا وتيرة موصى بها. ولا تغني عن المعلّم.';
+
+  @override
+  String get wuduStepsTitle => 'الوضوء خطوة بخطوة';
+
+  @override
+  String get wuduStepsHint => 'تسع خطوات، لكل منها الحديث الذي تقوم عليه';
+
+  @override
+  String wuduStepOf(int n, int total) {
+    return 'الخطوة $n من $total';
+  }
+
+  @override
+  String wuduTimes(int count) {
+    return '$count مرات';
+  }
+
+  @override
+  String get wuduNext => 'الخطوة التالية';
+
+  @override
+  String get wuduPrevious => 'الخطوة السابقة';
+
+  @override
+  String get wuduHadithTitle => 'الحديث الذي تقوم عليه هذه الخطوة';
+
+  @override
+  String get wuduOverview => 'كل الخطوات';
+
+  @override
+  String get wuduNote =>
+      'الترتيب وعدد المرات مأخوذان من الأحاديث المعروضة هنا فقط (وأهمها مسلم 539). لا نذكر ما هو واجب وما هو مستحب: لم يُفحص مصدر لذلك، والمذاهب تختلف. الصور رسوم توضيحية وليست من أي مصدر. غير مراجَع.';
 }

@@ -11,12 +11,19 @@ void main() {
   );
   final links = buildVerseLinks(cats);
 
-  test('Ayat al-Kursi and the end of al-Baqara link to the hadith that names them', () {
-    expect(visibleLinksFor(links, 2, 255).map((l) => l.hadithId), ['bukhari:5010']);
-    expect(visibleLinksFor(links, 2, 286).map((l) => l.hadithId), ['bukhari:5009']);
-    expect(visibleLinksFor(links, 2, 254), isEmpty);
-    expect(visibleLinksFor(links, 1, 1), isEmpty);
-  });
+  test(
+    'Ayat al-Kursi and the end of al-Baqara link to the hadith that names them',
+    () {
+      expect(visibleLinksFor(links, 2, 255).map((l) => l.hadithId), [
+        'bukhari:5010',
+      ]);
+      expect(visibleLinksFor(links, 2, 286).map((l) => l.hadithId), [
+        'bukhari:5009',
+      ]);
+      expect(visibleLinksFor(links, 2, 254), isEmpty);
+      expect(visibleLinksFor(links, 1, 1), isEmpty);
+    },
+  );
 
   test('every link has a source, a class and an unreviewed status', () {
     for (final l in links) {

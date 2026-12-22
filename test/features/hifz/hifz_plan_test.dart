@@ -14,7 +14,10 @@ void main() {
   test('the range is cut into portions that cover every ayah once', () {
     final p = plan();
     expect(p.portions, 3);
-    expect([for (var i = 0; i < 3; i++) p.portion(i)], [(1, 4), (5, 8), (9, 10)]);
+    expect(
+      [for (var i = 0; i < 3; i++) p.portion(i)],
+      [(1, 4), (5, 8), (9, 10)],
+    );
   });
 
   test('a learned portion comes back after 1, 3, 7, 14 and 30 days', () {

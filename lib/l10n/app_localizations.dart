@@ -2497,6 +2497,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The plan only divides the ayat and keeps a calendar on this device. The revision gaps (1, 3, 7, 14 and 30 days) are the app\'s own planning choice, not a ruling or a recommended pace. It does not replace a teacher.'**
   String get hifzNote;
+
+  /// No description provided for @wuduStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wudu step by step'**
+  String get wuduStepsTitle;
+
+  /// No description provided for @wuduStepsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nine steps, each with the hadith behind it'**
+  String get wuduStepsHint;
+
+  /// No description provided for @wuduStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of {total}'**
+  String wuduStepOf(int n, int total);
+
+  /// No description provided for @wuduTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} times'**
+  String wuduTimes(int count);
+
+  /// No description provided for @wuduNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get wuduNext;
+
+  /// No description provided for @wuduPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous step'**
+  String get wuduPrevious;
+
+  /// No description provided for @wuduHadithTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith behind this step'**
+  String get wuduHadithTitle;
+
+  /// No description provided for @wuduOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'All steps'**
+  String get wuduOverview;
+
+  /// No description provided for @wuduNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The order and the counts come only from the hadith shown here (mainly Muslim 539). Which parts are obligatory and which are recommended is not stated: no source for it has been opened, and the schools differ. The pictures are illustrations, not part of any source. Not reviewed.'**
+  String get wuduNote;
 }
 
 class _AppLocalizationsDelegate

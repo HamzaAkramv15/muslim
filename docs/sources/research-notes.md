@@ -127,3 +127,14 @@ Read through the fetch tool. "Verbatim" means the page text was read; "summary" 
 ## Round 10 (2026-12-22): hadith narrators and cross-references (3.3)
 
 Checked the fields of the pinned editions (Bukhari, Muslim, Tirmidhi, opened by code): each hadith has only `hadithnumber`, `arabicnumber` (some books), `text`, `grades` and `reference` (book and number in book). There is no narrator field and no cross-reference field. The narrator's name appears only inside the running text ("Narrated Abu Huraira:"), which the app already shows unchanged. **GAP confirmed:** structured narrator data and cross-references need a source not yet opened; the builder will not extract or invent them from the text.
+
+## Round 11 (2026-12-22): wudu step by step
+
+Built from the owner's mockups (see docs/design/assets.md) with content only from the pinned hadith editions, by `tool/make_wudu_steps.py` (every step names a hadith; the script fails if its English text lacks the listed phrase; sha256 pinned in `assets/data/wudu_steps.sha256`).
+
+- Order of steps 1, 2, 3, 4, 5, 6, 8: Muslim 539 ('Uthman's wudu, which he said was the Messenger's). Its Arabic has `istanthara` for the nose (the English says "cleaned his nose"); the step says that and does not add "inhaling water".
+- Counts: stored only where the hadith's words give "three times": hands, face, arms, feet. None is shown for mouth, nose, head, ears (the hadith used gives none).
+- Ears (7): Nasai 102 (Hasan Sahih al-Albani and Abu Ghuddah; Hasan Zubair Ali Zai) and Tirmidhi 36 (Hasan Sahih Shakir, al-Albani, Maarouf; Sahih Zubair Ali Zai).
+- After wudu (9): Abu Dawud 169 (Sahih, four graders). The words said are those of the hadith; the app writes no other dua.
+- **NOT used, and why:** the mockup's "Essential (Fard)", "Sunnah", "Duration ~10s", the "Spiritual Intention (An-Niyyah)" card and its sentence, rule cards and "nullifiers": no opened source supplies them and scholars differ, so they stay a **gap** (the screen says obligatory versus recommended is not stated). The intention card could be added from a sourced hadith on intentions if the owner wants it.
+- Titles and one-line statements are the builder's: `unreviewed`. Arabic titles follow the mockup's terms; an Arabic reviewer should check them and the generated "bismillah" in the step 1 picture.

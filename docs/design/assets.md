@@ -42,3 +42,21 @@ Prophet rule: only scenes WITHOUT people may sit behind prophet-related titles. 
 | scenes/library_interior.webp | domed library with readers (people, not prophets) | Library header |
 | scenes/village_street.webp | village street with a few people (not prophets) | Settings and Licences header |
 | sheets/*.webp (brand_overview, ornaments_gold, dark_ui_kit, dark_components, light_components, nav_components, kaaba_cards) | design reference sheets | reference only; elements redrawn in code, never cropped as-is |
+
+## Added 2026-12-22 (wudu guide, owner-supplied, AI-generated, status unreviewed)
+
+Source files in `mockup/` (Gemini_Generated_Image_1ee851cf…, 4bd697eb…, 86d4c6b3…, 984377fa…, 6f98a4e4…): full-screen design mockups of a nine-step wudu guide in light and dark, plus a sheet of components (`6f98a4e4…`, not yet used). The app uses the nine step illustrations, cropped (487x270) from the light mockups into `assets/images/wudu/step1.webp` … `step9.webp`.
+
+| Step | File | Source mockup |
+|---|---|---|
+| 1 hands | step1 | 1ee851cf…1591 |
+| 2 mouth | step2 | 1ee851cf…1592 |
+| 3 nose | step3 | 86d4c6b3…f0 |
+| 4 face | step4 | 4bd697eb…629 |
+| 5 arms | step5 | 1ee851cf…1593 |
+| 6 head | step6 | 86d4c6b3…f01 |
+| 7 ears | step7 | 86d4c6b3…f02 |
+| 8 feet | step8 | 1ee851cf…159 |
+| 9 dua | step9 | 86d4c6b3…f03 |
+
+Rules: the pictures are illustrations of the action, not part of any source, and the screen says so. They show an unnamed person washing, not a Prophet or Companion. Step 1 contains generated Arabic ("bismillah"): spelling and form need an Arabic reviewer before it stays. Mockup text (fard/sunnah labels, "~10s" durations, "Spiritual Intention" card, the instruction sentences) is layout only and was NOT used as content: see research-notes Round 11.
