@@ -1,12 +1,16 @@
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
+import '../features/adhkar/adhkar.dart';
 import '../features/quran/translation_importer.dart';
+import '../features/search/adhkar_search.dart';
 import '../features/search/quran_search.dart';
 import '../l10n/app_localizations.dart';
 import 'labels.dart';
+import 'prayer_guide_screen.dart' show GuideHadithCard;
 import 'reader_screen.dart';
 
 Future<void> openSearch(BuildContext context, AppServices services) =>
@@ -32,11 +36,16 @@ class _SearchScreenState extends State<SearchScreen> {
   List<Translation> _translations = const [];
   SearchResults _results = const SearchResults([], []);
   String _query = '';
+  List<AdhkarCategory> _adhkar = const [];
+  List<DhikrHit> _dhikrHits = const [];
 
   @override
   void initState() {
     super.initState();
     _loadTranslations();
+    loadAdhkar(rootBundle).then((a) {
+      if (mounted) setState(() => _adhkar = a);
+    }, onError: (_) {});
   }
 
   Future<void> _loadTranslations() async {
@@ -56,6 +65,7 @@ class _SearchScreenState extends State<SearchScreen> {
     setState(() {
       _query = q;
       _results = widget.services.search.search(q, translations: _translations);
+      _dhikrHits = searchAdhkar(_adhkar, q);
     });
   }
 
@@ -84,7 +94,7 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
       body: _query.trim().isEmpty
           ? EmptyState(title: l.searchTitle, body: l.searchEmpty)
-          : _results.isEmpty
+          : _results.isEmpty && _dhikrHits.isEmpty
           ? EmptyState(title: l.noResults, body: l.searchEmpty)
           : ListView(
               padding: const EdgeInsets.only(bottom: Space.huge),
@@ -106,6 +116,23 @@ class _SearchScreenState extends State<SearchScreen> {
                       MaterialPageRoute(
                         builder: (_) =>
                             ReaderScreen(services: svc, surah: s.number),
+                      ),
+                    ),
+                  ),
+                if (_dhikrHits.isNotEmpty) SectionTitle(l.searchAdhkar),
+                for (final h in _dhikrHits)
+                  HairlineRow(
+                    title: contentIsArabic(context)
+                        ? h.dhikr.hadith.claimAr
+                        : h.dhikr.hadith.claimEn,
+                    subtitle:
+                        '${contentIsArabic(context) ? h.dhikr.hadith.bookNameAr : h.dhikr.hadith.bookName}, ${h.dhikr.hadith.number}',
+                    onTap: () => showAppSheet<void>(
+                      context,
+                      builder: (_) => SafeArea(
+                        child: SingleChildScrollView(
+                          child: GuideHadithCard(h.dhikr.hadith),
+                        ),
                       ),
                     ),
                   ),

@@ -1182,6 +1182,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchVerses => 'Verses';
 
   @override
+  String get searchAdhkar => 'Adhkar and duas';
+
+  @override
   String get searchEmpty =>
       'Type a surah name, a word, or a reference such as 2:255.';
 

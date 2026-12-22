@@ -1239,6 +1239,25 @@ void main() {
       },
     );
   });
+  testWidgets('82 search finds adhkar', (t) async {
+    await scene(
+      t,
+      '82-search-adhkar',
+      base,
+      tab: 4,
+      after: (t) async {
+        await t.tap(find.byIcon(Icons.search).first);
+        await t.pumpAndSettle();
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 300)),
+        );
+        await t.pump();
+        await t.enterText(find.byType(TextField), 'travel');
+        await t.pumpAndSettle();
+        expect(find.text('Adhkar and duas'), findsOneWidget);
+      },
+    );
+  });
   testWidgets('52 hadith topics', (t) async {
     await scene(t, '52-hadith-topics', base, tab: 2, after: toTopics);
   });

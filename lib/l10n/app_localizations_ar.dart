@@ -1176,6 +1176,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchVerses => 'الآيات';
 
   @override
+  String get searchAdhkar => 'الأذكار والأدعية';
+
+  @override
   String get searchEmpty => 'اكتب اسم سورة أو كلمة أو رقم آية مثل 2:255.';
 
   @override

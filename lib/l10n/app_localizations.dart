@@ -2066,6 +2066,12 @@ abstract class AppLocalizations {
   /// **'Verses'**
   String get searchVerses;
 
+  /// No description provided for @searchAdhkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar and duas'**
+  String get searchAdhkar;
+
   /// No description provided for @searchEmpty.
   ///
   /// In en, this message translates to:
