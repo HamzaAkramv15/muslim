@@ -100,6 +100,8 @@ void main() {
           ),
         ),
       );
+      await tester.binding.setSurfaceSize(const Size(400, 900));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(
         MuslimApp(services: s!, locale: const Locale('en')),
       );
