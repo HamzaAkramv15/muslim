@@ -673,7 +673,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tafsirCredit =>
-      'Explanations (tafsir): taken from quran.com by the open tafsir-api dataset. Its code is MIT; the rights to each book\'s text are not confirmed. Not reviewed.';
+      'Explanations (tafsir): delivered by the open tafsir-api dataset (spa5k/tafsir_api, MIT licence on its code). Al-Jalalayn comes from altafsir.com; Ibn Kathir (abridged), Maarif-ul-Quran and Al-Mukhtasar come from the Quranic Universal Library (qul.tarteel.ai); the texts are also published on quran.com, whose terms allow non-commercial use. This app is free, non-profit and non-commercial. The rights to each book\'s text are not confirmed. Not reviewed.';
 
   @override
   String get seasonRamadan => 'Happy Ramadan';

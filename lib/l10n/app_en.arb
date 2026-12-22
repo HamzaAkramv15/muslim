@@ -271,7 +271,7 @@
   "@tafsirSource": {"placeholders": {"name": {"type": "String"}, "author": {"type": "String"}}},
   "azanCredit": "Azan 1: \"The Adhan - Muslim Call to Prayer\" by Aaqib Azeez (uploaded by Atcovi), CC0, Wikimedia Commons. Azan 2: \"Azan by Mohamed Rifaat\" (Sheikh Muhammad Refaat, 1882-1950), supplied by the app owner; licence not confirmed.",
   "hadithCredit": "Hadith: the open hadith-api dataset (pinned version), which compiles Arabic texts, English translations and named gradings from al-maktaba.org, sunnah.com and others. Not reviewed by a scholar.",
-  "tafsirCredit": "Explanations (tafsir): taken from quran.com by the open tafsir-api dataset. Its code is MIT; the rights to each book's text are not confirmed. Not reviewed.",
+  "tafsirCredit": "Explanations (tafsir): delivered by the open tafsir-api dataset (spa5k/tafsir_api, MIT licence on its code). Al-Jalalayn comes from altafsir.com; Ibn Kathir (abridged), Maarif-ul-Quran and Al-Mukhtasar come from the Quranic Universal Library (qul.tarteel.ai); the texts are also published on quran.com, whose terms allow non-commercial use. This app is free, non-profit and non-commercial. The rights to each book's text are not confirmed. Not reviewed.",
   "seasonRamadan": "Happy Ramadan",
   "seasonEid": "Happy Eid",
   "seasonHajj": "Labbayk Allahumma Labbayk",

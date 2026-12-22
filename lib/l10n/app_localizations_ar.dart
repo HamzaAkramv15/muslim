@@ -671,7 +671,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tafsirCredit =>
-      'التفسير: مأخوذ من quran.com عبر مجموعة tafsir-api المفتوحة. شيفرتها بترخيص MIT، أما حقوق نصوص كل كتاب فغير مؤكدة. غير مراجَعة.';
+      'التفسير: يصل عبر مجموعة tafsir-api المفتوحة (spa5k/tafsir_api، شيفرتها بترخيص MIT). تفسير الجلالين من altafsir.com؛ وابن كثير (المختصر) ومعارف القرآن والمختصر من مكتبة القرآن الشاملة (qul.tarteel.ai)؛ والنصوص منشورة أيضًا على quran.com التي تسمح شروطها بالاستعمال غير التجاري. هذا التطبيق مجاني وغير ربحي وغير تجاري. حقوق نصوص كل كتاب غير مؤكدة. غير مراجَعة.';
 
   @override
   String get seasonRamadan => 'رمضان مبارك';
