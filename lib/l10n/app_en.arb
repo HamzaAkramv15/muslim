@@ -66,6 +66,13 @@
     }
   },
   "bookmarkAdd": "Bookmark",
+  "noteAdd": "Add a note",
+  "noteHint": "Your note (kept on this device only)",
+  "noteSave": "Save",
+  "noteCancel": "Cancel",
+  "noteDelete": "Delete note",
+  "libraryNotes": "Notes",
+  "libraryNotesEmpty": "Your own notes on verses appear here. They stay on this device and are never shared.",
   "bookmarkRemove": "Remove bookmark",
   "playAyah": "Play this ayah",
   "stopAudio": "Stop",
@@ -630,5 +637,25 @@
         "type": "String"
       }
     }
-  }
+  },
+  "hifzTitle": "Memorisation plan",
+  "hifzHint": "Learn a surah in daily portions, with revision",
+  "hifzChooseSurah": "Surah",
+  "hifzFromTo": "From ayah {from} to ayah {to}",
+  "@hifzFromTo": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
+  "hifzPerDay": "{count} ayat a day",
+  "@hifzPerDay": {"placeholders": {"count": {"type": "int"}}},
+  "hifzStart": "Start the plan",
+  "hifzProgress": "{done} of {total} portions learned",
+  "@hifzProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "hifzNext": "Next portion",
+  "hifzOpen": "Open it to read",
+  "hifzMarkLearned": "Mark as learned",
+  "hifzAllDone": "All portions are marked as learned.",
+  "hifzRevisionTitle": "Revision",
+  "hifzRevisionNone": "No revision is due today.",
+  "hifzRevisionRow": "{range}: revision after {gap} days",
+  "@hifzRevisionRow": {"placeholders": {"range": {"type": "String"}, "gap": {"type": "int"}}},
+  "hifzDelete": "Delete this plan",
+  "hifzNote": "The plan only divides the ayat and keeps a calendar on this device. The revision gaps (1, 3, 7, 14 and 30 days) are the app's own planning choice, not a ruling or a recommended pace. It does not replace a teacher."
 }

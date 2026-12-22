@@ -5,6 +5,7 @@ import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../data/app_database.dart';
+import '../features/notes/notes_repo.dart';
 import '../features/quran/surah_info.dart';
 import '../l10n/app_localizations.dart';
 import 'labels.dart';
@@ -122,6 +123,22 @@ class LibraryScreen extends StatelessWidget {
             else
               for (var i = 0; i < marks.length; i++)
                 _bookmarkRow(context, marks[i], c, t, i == marks.length - 1),
+            SectionTitle(l.libraryNotes),
+            StreamBuilder<List<Note>>(
+              stream: NotesRepo(db).watchAll(),
+              builder: (context, ns) {
+                final notes = ns.data ?? const <Note>[];
+                if (notes.isEmpty) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Space.page),
+                    child: Text(l.libraryNotesEmpty, style: t.bodyMedium),
+                  );
+                }
+                return Column(
+                  children: [for (final n in notes) _noteRow(context, n, l, t)],
+                );
+              },
+            ),
           ],
         );
       },
@@ -160,6 +177,54 @@ class LibraryScreen extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _noteRow(
+    BuildContext context,
+    Note n,
+    AppLocalizations l,
+    TextTheme t,
+  ) {
+    final parts = n.itemId.split(':'); // quran:S:A
+    final s = int.parse(parts[1]), a = int.parse(parts[2]);
+    final surah = services.surahs[s - 1];
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 4),
+      child: CreamCard(
+        radius: 16,
+        padding: const EdgeInsets.fromLTRB(
+          Space.l,
+          Space.s,
+          Space.xs,
+          Space.s,
+        ),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) =>
+                ReaderScreen(services: services, surah: s, initialAyah: a),
+          ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(verseRef(context, surah, a), style: t.labelMedium),
+                  const SizedBox(height: 2),
+                  Text(n.body, style: t.bodyMedium),
+                ],
+              ),
+            ),
+            IconButton(
+              tooltip: l.noteDelete,
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () => NotesRepo(services.db).remove(n.id),
             ),
           ],
         ),

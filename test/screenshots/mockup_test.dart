@@ -16,6 +16,7 @@ import 'package:muslim/features/tafsir/tafsir_store.dart';
 import 'package:muslim/ui/study_sheet.dart';
 import 'package:muslim/data/app_database.dart';
 import 'package:muslim/features/location/place.dart';
+import 'package:muslim/features/notes/notes_repo.dart';
 import 'package:muslim/features/settings/settings.dart';
 
 import '../support/test_services.dart';
@@ -65,6 +66,7 @@ void main() {
     int tab = 0,
     ThemeMode mode = ThemeMode.light,
     bool bookmarks = false,
+    bool notes = false,
     bool prayerLog = false,
     DateTime? at,
     bool settle = true,
@@ -75,6 +77,13 @@ void main() {
     final s = await tester.runAsync(() async {
       final x = await testServices(settings: settings, now: at);
       await preloadTranslations(x);
+      if (notes) {
+        await NotesRepo(x.db).add(
+          'quran:2:255',
+          'Re-read with the tafsir tonight.',
+          DateTime.utc(2026, 12, 20),
+        );
+      }
       if (bookmarks) {
         for (final (surah, ayah) in [(2, 255), (112, 1), (94, 5)]) {
           await x.db
@@ -1195,6 +1204,41 @@ void main() {
     await t.pumpAndSettle();
   }
 
+  testWidgets('80 hifz plan', (t) async {
+    await scene(
+      t,
+      '80-hifz-plan',
+      base,
+      tab: 1,
+      after: (t) async {
+        await t.tap(find.text('Memorisation plan'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Start the plan'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Mark as learned'));
+        await t.pumpAndSettle();
+        expect(find.textContaining('1 of'), findsOneWidget);
+      },
+    );
+  });
+  testWidgets('81 library notes', (t) async {
+    await scene(
+      t,
+      '81-library-notes',
+      base,
+      tab: 4,
+      bookmarks: true,
+      notes: true,
+      after: (t) async {
+        await t.scrollUntilVisible(
+          find.text('Re-read with the tafsir tonight.'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+      },
+    );
+  });
   testWidgets('52 hadith topics', (t) async {
     await scene(t, '52-hadith-topics', base, tab: 2, after: toTopics);
   });

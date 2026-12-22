@@ -8,6 +8,7 @@ import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../data/app_database.dart';
+import '../features/notes/notes_repo.dart';
 import '../features/audio/reciters.dart';
 import '../features/quran/quran_importer.dart';
 import '../features/quran/surah_info.dart';
@@ -181,6 +182,38 @@ class _ReaderScreenState extends State<ReaderScreen> {
     HapticFeedback.selectionClick();
   }
 
+  Future<void> _addNote(AppLocalizations l, Ayah a) async {
+    final controller = TextEditingController();
+    final text = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          minLines: 3,
+          maxLines: 8,
+          textInputAction: TextInputAction.newline,
+          decoration: InputDecoration(hintText: l.noteHint),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(l.noteCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(controller.text),
+            child: Text(l.noteSave),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (text == null) return;
+    await NotesRepo(
+      widget.services.db,
+    ).add(_id(a), text, widget.services.now());
+  }
+
   /// The stop sign: one marker, moved here or removed if it is already here.
   void _toggleStop(AppLocalizations l, Ayah a) {
     final st = widget.services.settings;
@@ -306,6 +339,14 @@ class _ReaderScreenState extends State<ReaderScreen> {
                 onTap: () {
                   Navigator.of(ctx).pop();
                   _toggleBookmark(a);
+                },
+              ),
+              HairlineRow(
+                title: l.noteAdd,
+                leading: Icon(Icons.edit_note, color: c.primary),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  _addNote(l, a);
                 },
               ),
               HairlineRow(

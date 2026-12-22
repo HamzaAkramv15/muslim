@@ -272,6 +272,48 @@ abstract class AppLocalizations {
   /// **'Bookmark'**
   String get bookmarkAdd;
 
+  /// No description provided for @noteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get noteAdd;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your note (kept on this device only)'**
+  String get noteHint;
+
+  /// No description provided for @noteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get noteSave;
+
+  /// No description provided for @noteCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get noteCancel;
+
+  /// No description provided for @noteDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get noteDelete;
+
+  /// No description provided for @libraryNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get libraryNotes;
+
+  /// No description provided for @libraryNotesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own notes on verses appear here. They stay on this device and are never shared.'**
+  String get libraryNotesEmpty;
+
   /// No description provided for @bookmarkRemove.
   ///
   /// In en, this message translates to:
@@ -2347,6 +2389,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verse {ayah} of {total}, {juz}'**
   String studyPosition(int ayah, int total, String juz);
+
+  /// No description provided for @hifzTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorisation plan'**
+  String get hifzTitle;
+
+  /// No description provided for @hifzHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a surah in daily portions, with revision'**
+  String get hifzHint;
+
+  /// No description provided for @hifzChooseSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah'**
+  String get hifzChooseSurah;
+
+  /// No description provided for @hifzFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'From ayah {from} to ayah {to}'**
+  String hifzFromTo(int from, int to);
+
+  /// No description provided for @hifzPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ayat a day'**
+  String hifzPerDay(int count);
+
+  /// No description provided for @hifzStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the plan'**
+  String get hifzStart;
+
+  /// No description provided for @hifzProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} portions learned'**
+  String hifzProgress(int done, int total);
+
+  /// No description provided for @hifzNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next portion'**
+  String get hifzNext;
+
+  /// No description provided for @hifzOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it to read'**
+  String get hifzOpen;
+
+  /// No description provided for @hifzMarkLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as learned'**
+  String get hifzMarkLearned;
+
+  /// No description provided for @hifzAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All portions are marked as learned.'**
+  String get hifzAllDone;
+
+  /// No description provided for @hifzRevisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revision'**
+  String get hifzRevisionTitle;
+
+  /// No description provided for @hifzRevisionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No revision is due today.'**
+  String get hifzRevisionNone;
+
+  /// No description provided for @hifzRevisionRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{range}: revision after {gap} days'**
+  String hifzRevisionRow(String range, int gap);
+
+  /// No description provided for @hifzDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this plan'**
+  String get hifzDelete;
+
+  /// No description provided for @hifzNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan only divides the ayat and keeps a calendar on this device. The revision gaps (1, 3, 7, 14 and 30 days) are the app\'s own planning choice, not a ruling or a recommended pace. It does not replace a teacher.'**
+  String get hifzNote;
 }
 
 class _AppLocalizationsDelegate

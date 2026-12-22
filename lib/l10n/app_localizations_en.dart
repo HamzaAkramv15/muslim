@@ -118,6 +118,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookmarkAdd => 'Bookmark';
 
   @override
+  String get noteAdd => 'Add a note';
+
+  @override
+  String get noteHint => 'Your note (kept on this device only)';
+
+  @override
+  String get noteSave => 'Save';
+
+  @override
+  String get noteCancel => 'Cancel';
+
+  @override
+  String get noteDelete => 'Delete note';
+
+  @override
+  String get libraryNotes => 'Notes';
+
+  @override
+  String get libraryNotesEmpty =>
+      'Your own notes on verses appear here. They stay on this device and are never shared.';
+
+  @override
   String get bookmarkRemove => 'Remove bookmark';
 
   @override
@@ -1401,4 +1423,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return 'Verse $ayahString of $totalString, $juz';
   }
+
+  @override
+  String get hifzTitle => 'Memorisation plan';
+
+  @override
+  String get hifzHint => 'Learn a surah in daily portions, with revision';
+
+  @override
+  String get hifzChooseSurah => 'Surah';
+
+  @override
+  String hifzFromTo(int from, int to) {
+    return 'From ayah $from to ayah $to';
+  }
+
+  @override
+  String hifzPerDay(int count) {
+    return '$count ayat a day';
+  }
+
+  @override
+  String get hifzStart => 'Start the plan';
+
+  @override
+  String hifzProgress(int done, int total) {
+    return '$done of $total portions learned';
+  }
+
+  @override
+  String get hifzNext => 'Next portion';
+
+  @override
+  String get hifzOpen => 'Open it to read';
+
+  @override
+  String get hifzMarkLearned => 'Mark as learned';
+
+  @override
+  String get hifzAllDone => 'All portions are marked as learned.';
+
+  @override
+  String get hifzRevisionTitle => 'Revision';
+
+  @override
+  String get hifzRevisionNone => 'No revision is due today.';
+
+  @override
+  String hifzRevisionRow(String range, int gap) {
+    return '$range: revision after $gap days';
+  }
+
+  @override
+  String get hifzDelete => 'Delete this plan';
+
+  @override
+  String get hifzNote =>
+      'The plan only divides the ayat and keeps a calendar on this device. The revision gaps (1, 3, 7, 14 and 30 days) are the app\'s own planning choice, not a ruling or a recommended pace. It does not replace a teacher.';
 }

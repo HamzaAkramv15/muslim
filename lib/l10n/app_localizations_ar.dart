@@ -118,6 +118,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookmarkAdd => 'إضافة علامة';
 
   @override
+  String get noteAdd => 'إضافة ملاحظة';
+
+  @override
+  String get noteHint => 'ملاحظتك (تبقى على هذا الجهاز فقط)';
+
+  @override
+  String get noteSave => 'حفظ';
+
+  @override
+  String get noteCancel => 'إلغاء';
+
+  @override
+  String get noteDelete => 'حذف الملاحظة';
+
+  @override
+  String get libraryNotes => 'الملاحظات';
+
+  @override
+  String get libraryNotesEmpty =>
+      'ملاحظاتك الخاصة على الآيات تظهر هنا. تبقى على هذا الجهاز ولا تُشارك.';
+
+  @override
   String get bookmarkRemove => 'إزالة العلامة';
 
   @override
@@ -1393,4 +1415,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
     return 'الآية $ayahString من $totalString، $juz';
   }
+
+  @override
+  String get hifzTitle => 'خطة الحفظ';
+
+  @override
+  String get hifzHint => 'احفظ سورة بمقاطع يومية مع المراجعة';
+
+  @override
+  String get hifzChooseSurah => 'السورة';
+
+  @override
+  String hifzFromTo(int from, int to) {
+    return 'من الآية $from إلى الآية $to';
+  }
+
+  @override
+  String hifzPerDay(int count) {
+    return '$count آيات في اليوم';
+  }
+
+  @override
+  String get hifzStart => 'ابدأ الخطة';
+
+  @override
+  String hifzProgress(int done, int total) {
+    return 'تم حفظ $done من $total مقاطع';
+  }
+
+  @override
+  String get hifzNext => 'المقطع التالي';
+
+  @override
+  String get hifzOpen => 'افتحه للقراءة';
+
+  @override
+  String get hifzMarkLearned => 'تم حفظه';
+
+  @override
+  String get hifzAllDone => 'تم تعليم جميع المقاطع محفوظة.';
+
+  @override
+  String get hifzRevisionTitle => 'المراجعة';
+
+  @override
+  String get hifzRevisionNone => 'لا مراجعة مستحقة اليوم.';
+
+  @override
+  String hifzRevisionRow(String range, int gap) {
+    return '$range: مراجعة بعد $gap أيام';
+  }
+
+  @override
+  String get hifzDelete => 'حذف هذه الخطة';
+
+  @override
+  String get hifzNote =>
+      'الخطة تقسّم الآيات وتحفظ تقويمًا على هذا الجهاز فقط. أيام المراجعة (1 و3 و7 و14 و30) اختيار تخطيطي من التطبيق، وليست حكمًا ولا وتيرة موصى بها. ولا تغني عن المعلّم.';
 }
