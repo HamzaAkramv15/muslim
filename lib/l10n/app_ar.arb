@@ -900,5 +900,15 @@
   "zakatLineNet": "بعد الديون: {value} {code}",
   "zakatLineNisab": "النصاب: {value} {code}",
   "zakatDueLabel": "الزكاة الواجبة (2.5%)",
-  "zakatClear": "مسح كل شيء"
+  "zakatClear": "مسح كل شيء",
+  "storiesPrev": "الفصل السابق",
+  "storiesNext": "الفصل التالي",
+  "storiesSmaller": "تصغير الخط",
+  "storiesLarger": "تكبير الخط",
+  "storiesChapterOf": "الفصل {n} من {total} · قُرئ {pct}٪",
+  "storiesHubTitle": "القصص",
+  "storiesHubIntro": "أربعة كتب قصص، كلٌّ بكلام مؤلفه: الأنبياء، والصحابة، والخلفاء الأربعة، والنساء حول الرسول.",
+  "storiesCollectionCount": "{count} فصلًا",
+  "storiesExplore": "استكشف",
+  "storiesArabicToo": "فيه نسخة عربية"
 }

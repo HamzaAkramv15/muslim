@@ -1175,5 +1175,35 @@
     }
   },
   "zakatDueLabel": "Zakat due (2.5%)",
-  "zakatClear": "Clear everything"
+  "zakatClear": "Clear everything",
+  "storiesPrev": "Previous chapter",
+  "storiesNext": "Next chapter",
+  "storiesSmaller": "Smaller text",
+  "storiesLarger": "Larger text",
+  "storiesChapterOf": "Chapter {n} of {total} · {pct}% read",
+  "@storiesChapterOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "storiesHubTitle": "Stories",
+  "storiesHubIntro": "Four story books, each in its author's own words: the prophets, the Companions, the four caliphs and the women around the Messenger.",
+  "storiesCollectionCount": "{count} chapters",
+  "@storiesCollectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storiesExplore": "Explore",
+  "storiesArabicToo": "Arabic edition inside"
 }

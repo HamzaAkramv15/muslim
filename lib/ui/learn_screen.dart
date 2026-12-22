@@ -9,7 +9,7 @@ import 'search_screen.dart';
 import 'names_screen.dart';
 import 'prophets_screen.dart';
 import 'sahaba_screen.dart';
-import 'stories_screen.dart';
+import 'stories_hub_screen.dart';
 import 'zakat_screen.dart';
 import 'story_screen.dart';
 
@@ -132,31 +132,10 @@ class LearnScreen extends StatelessWidget {
           c,
           t,
           Icons.auto_stories_outlined,
-          l.storiesTitle,
-          () => Navigator.of(context)
-              .push(MaterialPageRoute(builder: (_) => const StoriesScreen())),
-        ),
-        _tile(
-          c,
-          t,
-          Icons.shield_moon_outlined,
-          l.caliphsStoriesTitle,
-          () => Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => const StoriesScreen(kind: StoryKind.caliphs),
-            ),
-          ),
-        ),
-        _tile(
-          c,
-          t,
-          Icons.favorite_border,
-          l.womenStoriesTitle,
-          () => Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => const StoriesScreen(kind: StoryKind.women),
-            ),
-          ),
+          l.storiesHubTitle,
+          () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const StoriesHubScreen())),
         ),
         _tile(
           c,

@@ -18,6 +18,7 @@ import 'package:muslim/ui/jumuah_screen.dart';
 import 'package:muslim/ui/names_screen.dart';
 import 'package:muslim/ui/zakat_screen.dart';
 import 'package:muslim/ui/prophets_screen.dart';
+import 'package:muslim/ui/stories_hub_screen.dart';
 import 'package:muslim/ui/stories_screen.dart';
 import 'package:muslim/ui/sahaba_screen.dart';
 import 'package:muslim/ui/wudu_steps_screen.dart';
@@ -1572,6 +1573,24 @@ void main() {
     }
   }
 
+  testWidgets('109 stories hub', (t) async {
+    await scene(
+      t,
+      '109-stories-hub',
+      base,
+      tab: 0,
+      after: (t) async {
+        final nav = t.state<NavigatorState>(find.byType(Navigator).first);
+        nav.push(MaterialPageRoute(builder: (_) => const StoriesHubScreen()));
+        for (var i = 0; i < 30; i++) {
+          await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
+          );
+          await t.pump(const Duration(milliseconds: 50));
+        }
+      },
+    );
+  });
   testWidgets('104 caliphs list', (t) async {
     await scene(
       t,
@@ -1634,6 +1653,31 @@ void main() {
       tab: 0,
       after: (t) =>
           openStories(t, chapter: 'Prophet Yusuf (Joseph)', scroll: 520),
+    );
+  });
+  testWidgets('110 story reader arabic text', (t) async {
+    await scene(
+      t,
+      '110-story-reader-arabic-text',
+      base,
+      tab: 0,
+      after: (t) async {
+        await openStories(t, chapter: 'Prophet Yusuf (Joseph)');
+        for (var i = 0; i < 40; i++) {
+          await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
+          );
+          await t.pump(const Duration(milliseconds: 50));
+          if (find.byKey(const Key('story-lang-ar')).evaluate().isNotEmpty)
+            break;
+        }
+        await t.tap(find.byKey(const Key('story-lang-ar')));
+        for (var i = 0; i < 8; i++) {
+          await t.pump(const Duration(milliseconds: 100));
+        }
+        await t.drag(find.byType(ListView).first, const Offset(0, -520));
+        await t.pump(const Duration(milliseconds: 300));
+      },
     );
   });
   testWidgets('98 story reader dark arabic ui', (t) async {

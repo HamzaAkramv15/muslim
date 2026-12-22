@@ -1953,4 +1953,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zakatClear => 'Clear everything';
+
+  @override
+  String get storiesPrev => 'Previous chapter';
+
+  @override
+  String get storiesNext => 'Next chapter';
+
+  @override
+  String get storiesSmaller => 'Smaller text';
+
+  @override
+  String get storiesLarger => 'Larger text';
+
+  @override
+  String storiesChapterOf(int n, int total, int pct) {
+    return 'Chapter $n of $total · $pct% read';
+  }
+
+  @override
+  String get storiesHubTitle => 'Stories';
+
+  @override
+  String get storiesHubIntro =>
+      'Four story books, each in its author\'s own words: the prophets, the Companions, the four caliphs and the women around the Messenger.';
+
+  @override
+  String storiesCollectionCount(int count) {
+    return '$count chapters';
+  }
+
+  @override
+  String get storiesExplore => 'Explore';
+
+  @override
+  String get storiesArabicToo => 'Arabic edition inside';
 }

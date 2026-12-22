@@ -1940,4 +1940,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get zakatClear => 'مسح كل شيء';
+
+  @override
+  String get storiesPrev => 'الفصل السابق';
+
+  @override
+  String get storiesNext => 'الفصل التالي';
+
+  @override
+  String get storiesSmaller => 'تصغير الخط';
+
+  @override
+  String get storiesLarger => 'تكبير الخط';
+
+  @override
+  String storiesChapterOf(int n, int total, int pct) {
+    return 'الفصل $n من $total · قُرئ $pct٪';
+  }
+
+  @override
+  String get storiesHubTitle => 'القصص';
+
+  @override
+  String get storiesHubIntro =>
+      'أربعة كتب قصص، كلٌّ بكلام مؤلفه: الأنبياء، والصحابة، والخلفاء الأربعة، والنساء حول الرسول.';
+
+  @override
+  String storiesCollectionCount(int count) {
+    return '$count فصلًا';
+  }
+
+  @override
+  String get storiesExplore => 'استكشف';
+
+  @override
+  String get storiesArabicToo => 'فيه نسخة عربية';
 }

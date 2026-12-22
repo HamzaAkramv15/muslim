@@ -98,6 +98,7 @@ Future<void> loadFonts() async {
     'zakat',
     'prophets',
     'stories',
+    'stories_ar',
     'sahaba_stories',
     'caliphs_stories',
     'women_stories',

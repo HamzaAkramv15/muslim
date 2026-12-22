@@ -99,6 +99,7 @@ flutter:
     - assets/images/season/
     - assets/images/wudu/
     - assets/images/art/
+    - assets/images/vignettes/
   fonts:
     - family: AmiriQuran
       fonts:

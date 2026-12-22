@@ -3265,6 +3265,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear everything'**
   String get zakatClear;
+
+  /// No description provided for @storiesPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous chapter'**
+  String get storiesPrev;
+
+  /// No description provided for @storiesNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next chapter'**
+  String get storiesNext;
+
+  /// No description provided for @storiesSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller text'**
+  String get storiesSmaller;
+
+  /// No description provided for @storiesLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text'**
+  String get storiesLarger;
+
+  /// No description provided for @storiesChapterOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {n} of {total} · {pct}% read'**
+  String storiesChapterOf(int n, int total, int pct);
+
+  /// No description provided for @storiesHubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories'**
+  String get storiesHubTitle;
+
+  /// No description provided for @storiesHubIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Four story books, each in its author\'s own words: the prophets, the Companions, the four caliphs and the women around the Messenger.'**
+  String get storiesHubIntro;
+
+  /// No description provided for @storiesCollectionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} chapters'**
+  String storiesCollectionCount(int count);
+
+  /// No description provided for @storiesExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get storiesExplore;
+
+  /// No description provided for @storiesArabicToo.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic edition inside'**
+  String get storiesArabicToo;
 }
 
 class _AppLocalizationsDelegate
