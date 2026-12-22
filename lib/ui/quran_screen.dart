@@ -83,9 +83,8 @@ class _QuranScreenState extends State<QuranScreen> {
         title: l.hifzTitle,
         subtitle: l.hifzHint,
         trailing: Icon(Icons.chevron_right, color: c.quiet),
-        onTap: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (_) => HifzScreen(services: svc))),
+        onTap: () => Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => HifzScreen(services: svc))),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(

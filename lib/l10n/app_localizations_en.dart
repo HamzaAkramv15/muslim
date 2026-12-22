@@ -445,7 +445,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fastingEidNote =>
-      'The hadith names the two days by what is done on them. Their dates follow the calendar and the moon sighting; see the Hijri calendar.';
+      'The hadith below forbids fasting on the two days of Eid. Their dates follow the calendar and the moon sighting; see the Hijri calendar.';
 
   @override
   String get khatmModeDays => 'By days';
@@ -660,7 +660,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tafsirSource(String name, String author) {
-    return '$name, by $author. From the open tafsir-api dataset, which takes it from quran.com. Not reviewed. A book may explain a group of verses together.';
+    return '$name, by $author. From the open tafsir-api dataset, which takes it from quran.com. The rights to this text are not confirmed. Not reviewed. A book may explain a group of verses together.';
   }
 
   @override
@@ -673,7 +673,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tafsirCredit =>
-      'Explanations (tafsir): the open tafsir-api dataset (MIT), taken from quran.com. Not reviewed.';
+      'Explanations (tafsir): taken from quran.com by the open tafsir-api dataset. Its code is MIT; the rights to each book\'s text are not confirmed. Not reviewed.';
 
   @override
   String get seasonRamadan => 'Happy Ramadan';

@@ -833,7 +833,7 @@ abstract class AppLocalizations {
   /// No description provided for @fastingEidNote.
   ///
   /// In en, this message translates to:
-  /// **'The hadith names the two days by what is done on them. Their dates follow the calendar and the moon sighting; see the Hijri calendar.'**
+  /// **'The hadith below forbids fasting on the two days of Eid. Their dates follow the calendar and the moon sighting; see the Hijri calendar.'**
   String get fastingEidNote;
 
   /// No description provided for @khatmModeDays.
@@ -1181,7 +1181,7 @@ abstract class AppLocalizations {
   /// No description provided for @tafsirSource.
   ///
   /// In en, this message translates to:
-  /// **'{name}, by {author}. From the open tafsir-api dataset, which takes it from quran.com. Not reviewed. A book may explain a group of verses together.'**
+  /// **'{name}, by {author}. From the open tafsir-api dataset, which takes it from quran.com. The rights to this text are not confirmed. Not reviewed. A book may explain a group of verses together.'**
   String tafsirSource(String name, String author);
 
   /// No description provided for @azanCredit.
@@ -1199,7 +1199,7 @@ abstract class AppLocalizations {
   /// No description provided for @tafsirCredit.
   ///
   /// In en, this message translates to:
-  /// **'Explanations (tafsir): the open tafsir-api dataset (MIT), taken from quran.com. Not reviewed.'**
+  /// **'Explanations (tafsir): taken from quran.com by the open tafsir-api dataset. Its code is MIT; the rights to each book\'s text are not confirmed. Not reviewed.'**
   String get tafsirCredit;
 
   /// No description provided for @seasonRamadan.

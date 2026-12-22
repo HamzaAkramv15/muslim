@@ -197,12 +197,7 @@ class LibraryScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 4),
       child: CreamCard(
         radius: 16,
-        padding: const EdgeInsets.fromLTRB(
-          Space.l,
-          Space.s,
-          Space.xs,
-          Space.s,
-        ),
+        padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.xs, Space.s),
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(
             builder: (_) =>

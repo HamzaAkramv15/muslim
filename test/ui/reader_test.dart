@@ -1,6 +1,8 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:muslim/features/links/verse_links.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/features/audio/reciters.dart';
 import 'package:muslim/features/quran/surah_info.dart';
@@ -66,6 +68,14 @@ Widget host(Widget child, {Locale locale = const Locale('en')}) => MaterialApp(
 );
 
 void main() {
+  // ReaderScreen reads adhkar.json (for verse-to-hadith links). The asset
+  // bundle keeps the FIRST read of a file, so make it here in real time, never
+  // inside a test's fake clock (that read would never complete).
+  setUpAll(() async {
+    await rootBundle.loadString('assets/data/adhkar.json');
+    await rootBundle.loadString('assets/data/adhkar.sha256');
+  });
+
   testWidgets(
     'reader shows the unmodified Arabic and an attributed translation',
     (tester) async {
@@ -94,6 +104,38 @@ void main() {
       );
     },
   );
+
+  testWidgets('Ayat al-Kursi offers the hadith that says to recite it', (
+    tester,
+  ) async {
+    unmountOnTearDown(tester);
+    final s = await tester.runAsync(() async {
+      final x = await testServices();
+      await preloadTranslations(x);
+      await VerseLinks.load(rootBundle); // real-time load; see test gotchas
+      return x;
+    });
+    final a = s!.quran.firstWhere((a) => a.surah == 2 && a.ayah == 255);
+    await tester.pumpWidget(
+      host(
+        ReaderScreen(
+          services: s,
+          surah: 2,
+          initialAyah: 255,
+          player: FakePlayer(),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(
+      find.textContaining(a.text.substring(0, 6), findRichText: true).first,
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('A hadith about reciting this verse'), findsOneWidget);
+    expect(find.textContaining('5010'), findsWidgets);
+  });
 
   testWidgets('basmala is a surah header, not part of the numbered ayah 1', (
     tester,

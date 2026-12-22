@@ -444,7 +444,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fastingEidNote =>
-      'يسمّي الحديث اليومين بما يُفعل فيهما. وتاريخهما يتبع التقويم ورؤية الهلال؛ انظر التقويم الهجري.';
+      'الحديث أدناه ينهى عن الصيام في يومي العيد. وتاريخهما يتبع التقويم ورؤية الهلال؛ انظر التقويم الهجري.';
 
   @override
   String get khatmModeDays => 'بالأيام';
@@ -658,7 +658,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String tafsirSource(String name, String author) {
-    return '$name، تأليف $author. من مجموعة tafsir-api المفتوحة التي تأخذه من quran.com. غير مراجَع. قد يشرح الكتاب مجموعة آيات معًا.';
+    return '$name، تأليف $author. من مجموعة tafsir-api المفتوحة التي تأخذه من quran.com. حقوق هذا النص غير مؤكدة. غير مراجَع. قد يشرح الكتاب مجموعة آيات معًا.';
   }
 
   @override
@@ -671,7 +671,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tafsirCredit =>
-      'التفسير: مجموعة tafsir-api المفتوحة (MIT) المأخوذة من quran.com. غير مراجَعة.';
+      'التفسير: مأخوذ من quran.com عبر مجموعة tafsir-api المفتوحة. شيفرتها بترخيص MIT، أما حقوق نصوص كل كتاب فغير مؤكدة. غير مراجَعة.';
 
   @override
   String get seasonRamadan => 'رمضان مبارك';

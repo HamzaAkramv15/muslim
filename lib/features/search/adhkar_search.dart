@@ -20,15 +20,15 @@ List<DhikrHit> searchAdhkar(
   if (q.length < 2) return const [];
   final arabic = RegExp(r'[؀-ۿ]').hasMatch(q);
   final nq = arabic ? normalizeArabic(q) : q.toLowerCase();
-  bool hit(String s) => arabic
-      ? normalizeArabic(s).contains(nq)
-      : s.toLowerCase().contains(nq);
+  bool hit(String s) =>
+      arabic ? normalizeArabic(s).contains(nq) : s.toLowerCase().contains(nq);
   final out = <DhikrHit>[];
   for (final c in categories) {
     final titleHit = hit(arabic ? c.titleAr : c.titleEn);
     for (final d in c.items) {
       final h = d.hadith;
-      final found = titleHit ||
+      final found =
+          titleHit ||
           (arabic
               ? hit(h.arabic) || hit(h.claimAr)
               : hit(h.english) || hit(h.claimEn));

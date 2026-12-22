@@ -66,8 +66,8 @@ List<VerseLink> visibleLinksFor(List<VerseLink> all, int surah, int ayah) => [
 ];
 
 /// Loaded once, kept for the session (a small file). Only the finished list is
-/// kept, never a pending future, so a load that was started and abandoned (a
-/// screen closed early, a test clock stopped) cannot block the next one.
+/// kept, never a pending future. (The asset bundle keeps its own read of
+/// adhkar.json: a test must preload that file in real time, see reader_test.)
 class VerseLinks {
   static List<VerseLink>? _done;
   static Future<List<VerseLink>> load(AssetBundle bundle) async =>
