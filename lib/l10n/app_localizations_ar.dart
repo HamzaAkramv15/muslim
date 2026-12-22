@@ -1527,4 +1527,43 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wuduIntentionNote =>
       'هذا الحديث عن النية عمومًا. لا يذكر التطبيق لفظًا للنية ولا كيفيتها للوضوء: لا مصدر مفتوحًا يذكر ذلك.';
+
+  @override
+  String get prayerJumuah => 'الجمعة';
+
+  @override
+  String get jumuahMubarak => 'جمعة مباركة';
+
+  @override
+  String get jumuahTitle => 'الجمعة';
+
+  @override
+  String get jumuahCardHint => 'ما يقوله القرآن والحديث عن هذا اليوم';
+
+  @override
+  String jumuahTimeTitle(String time) {
+    return 'تظهر الجمعة في $time';
+  }
+
+  @override
+  String get jumuahTimeNote =>
+      'هذا وقت الظهر المحسوب لمكانك. مسجدك يحدد وقته: اتبعه.';
+
+  @override
+  String get jumuahChecklist => 'اليوم';
+
+  @override
+  String get jumuahChecklistNote =>
+      'علاماتك الخاصة على هذا الجهاز. لا يُعدّ شيء ولا يُسجَّل شيء على أنه فات.';
+
+  @override
+  String get jumuahVerseTitle => 'سورة الجمعة 9-10';
+
+  @override
+  String get jumuahVerseCredit =>
+      'النص العربي: مشروع تنزيل دون تغيير. الترجمة: Saheeh International.';
+
+  @override
+  String get jumuahNote =>
+      'كل ما سبق آية أو حديث مع مصدره. لا يعطي التطبيق حكمًا في من يجب عليه الحضور ولا في صفة الصلاة. وقراءة سورة الكهف يوم الجمعة غير مذكورة: لم يوجد حديث بذلك في المجموعات التي يستعملها التطبيق. الملخصات غير مراجَعة.';
 }

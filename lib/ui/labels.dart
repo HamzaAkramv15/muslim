@@ -19,6 +19,12 @@ String prayerLabel(AppLocalizations l, Prayer p) => switch (p) {
   Prayer.isha => l.prayerIsha,
 };
 
+/// On a Friday (in the place's own time) the midday prayer is Jumu'ah.
+String prayerLabelOn(AppLocalizations l, Prayer p, DateTime? local) =>
+    p == Prayer.dhuhr && local?.weekday == DateTime.friday
+    ? l.prayerJumuah
+    : prayerLabel(l, p);
+
 String methodName(AppLocalizations l, String id) => switch (id) {
   'mwl' => l.methodMwl,
   'isna' => l.methodIsna,

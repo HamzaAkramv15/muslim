@@ -12,6 +12,7 @@ import '../core/time/timezones.dart';
 import '../features/discovery/daily_verse.dart';
 import '../features/prayer/schedule_service.dart';
 import '../l10n/app_localizations.dart';
+import 'jumuah_screen.dart';
 import 'labels.dart';
 import 'location_picker.dart';
 import 'method_picker.dart';
@@ -253,6 +254,13 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         Reveal(
+          delay: const Duration(milliseconds: 280),
+          child: JumuahCard(
+            services: widget.services,
+            today: DateTime(localNow.year, localNow.month, localNow.day),
+          ),
+        ),
+        Reveal(
           delay: const Duration(milliseconds: 320),
           child: _discovery(context, l, c, type, localNow),
         ),
@@ -327,7 +335,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Text(l.nextPrayer, style: type.metadata(c)),
                       Text(
-                        prayerLabel(contentL(context), next.prayer),
+                        prayerLabelOn(
+                          contentL(context),
+                          next.prayer,
+                          next.local,
+                        ),
                         style: type.editorialTitle(c, size: 28),
                       ),
                       Text(
@@ -359,7 +371,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Column(
                       children: [
                         Text(
-                          prayerLabel(contentL(context), e.prayer),
+                          prayerLabelOn(contentL(context), e.prayer, e.local),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: type

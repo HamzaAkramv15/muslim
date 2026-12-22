@@ -190,7 +190,11 @@ class AppServices {
       title: (a) => switch (a.prayer.name) {
         'fajr' => l.prayerFajr,
         'sunrise' => l.prayerSunrise,
-        'dhuhr' => l.prayerDhuhr,
+        'dhuhr' =>
+          tz.TZDateTime.from(a.utc, locationFor(s.place!.timeZone)).weekday ==
+                  DateTime.friday
+              ? l.prayerJumuah
+              : l.prayerDhuhr,
         'asr' => l.prayerAsr,
         'maghrib' => l.prayerMaghrib,
         _ => l.prayerIsha,

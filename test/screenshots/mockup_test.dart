@@ -14,6 +14,7 @@ import 'package:muslim/features/calendar/season.dart';
 import 'package:muslim/features/prayer/prayer_guide.dart';
 import 'package:muslim/features/tafsir/tafsir_store.dart';
 import 'package:muslim/ui/study_sheet.dart';
+import 'package:muslim/ui/jumuah_screen.dart';
 import 'package:muslim/ui/wudu_steps_screen.dart';
 import 'package:muslim/data/app_database.dart';
 import 'package:muslim/features/location/place.dart';
@@ -1334,6 +1335,59 @@ void main() {
         await openWudu(t, 3);
         expect(find.text('Commanded in the Quran, 5:6'), findsOneWidget);
       },
+    );
+  });
+  final friday = DateTime.utc(2026, 12, 18, 9);
+  Future<void> openJumuah(WidgetTester t, {bool scroll = false}) async {
+    final svc = (t.widget(find.byType(MuslimApp)) as MuslimApp).services;
+    final nav = t.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(
+      MaterialPageRoute(
+        builder: (_) =>
+            JumuahScreen(services: svc, today: DateTime(2026, 12, 18)),
+      ),
+    );
+    for (var i = 0; i < 40; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 50));
+      if (find.byType(CircularProgressIndicator).evaluate().isEmpty) break;
+    }
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    for (var i = 0; i < 5; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  testWidgets('87 home on Friday', (t) async {
+    await scene(t, '87-jumuah-home', base, tab: 0, at: friday);
+  });
+  testWidgets('88 prayer tab on Friday', (t) async {
+    await scene(t, '88-jumuah-prayer-tab', base, tab: 3, at: friday);
+  });
+  testWidgets('89 jumuah screen', (t) async {
+    await scene(
+      t,
+      '89-jumuah-screen',
+      base,
+      tab: 0,
+      at: friday,
+      after: (t) => openJumuah(t),
+    );
+  });
+  testWidgets('90 jumuah screen arabic dark', (t) async {
+    await scene(
+      t,
+      '90-jumuah-screen-ar-dark',
+      base,
+      tab: 0,
+      at: friday,
+      locale: 'ar',
+      mode: ThemeMode.dark,
+      after: (t) => openJumuah(t),
     );
   });
   testWidgets('52 hadith topics', (t) async {

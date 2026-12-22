@@ -675,5 +675,17 @@
   "wuduVerseTitle": "The verse",
   "wuduVerseCredit": "Surah al-Ma'idah 5:6. Arabic: Tanzil Project, unchanged. Translation: Saheeh International.",
   "wuduIntentionTitle": "Intention",
-  "wuduIntentionNote": "This hadith is about intentions in general. The app does not say what words to say or how to hold the intention for wudu: no source opened states that."
+  "wuduIntentionNote": "This hadith is about intentions in general. The app does not say what words to say or how to hold the intention for wudu: no source opened states that.",
+  "prayerJumuah": "Jumu'ah",
+  "jumuahMubarak": "Jumu'ah Mubarak",
+  "jumuahTitle": "Jumu'ah",
+  "jumuahCardHint": "What the Quran and hadith say about today",
+  "jumuahTimeTitle": "Jumu'ah is shown at {time}",
+  "@jumuahTimeTitle": {"placeholders": {"time": {"type": "String"}}},
+  "jumuahTimeNote": "This is the calculated Dhuhr time for your place. Your mosque sets its own time: follow it.",
+  "jumuahChecklist": "Today",
+  "jumuahChecklistNote": "Your own ticks, kept on this device. Nothing is counted, nothing is recorded as missed.",
+  "jumuahVerseTitle": "Surat al-Jumu'ah, 62:9-10",
+  "jumuahVerseCredit": "Arabic: Tanzil Project, unchanged. Translation: Saheeh International.",
+  "jumuahNote": "Every item above is a Quran verse or a hadith with its source. The app gives no ruling on who must attend or on the prayer's form. Reciting Surat al-Kahf on Friday is not included: no hadith that says so was found in the collections the app uses. The summaries are not reviewed."
 }

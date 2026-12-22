@@ -58,7 +58,7 @@ class PrayerPanel extends StatelessWidget {
     final marks = [
       for (final e in entries)
         DayMark(
-          name: prayerLabel(contentL(context), e.prayer),
+          name: prayerLabelOn(contentL(context), e.prayer, e.local),
           timeLabel: _hm(context, e.local),
           minutes: e.local.hour * 60.0 + e.local.minute,
           isNext: e.prayer == next.prayer && e.utc == next.utc,
@@ -116,7 +116,11 @@ class PrayerPanel extends StatelessWidget {
                             fit: BoxFit.scaleDown,
                             alignment: AlignmentDirectional.centerStart,
                             child: Text(
-                              prayerLabel(contentL(context), next.prayer),
+                              prayerLabelOn(
+                                contentL(context),
+                                next.prayer,
+                                next.local,
+                              ),
                               style: type.editorialTitle(
                                 c,
                                 color: c.onPanel,
@@ -325,7 +329,11 @@ class PrayerDayList extends StatelessWidget {
                           ),
                           Expanded(
                             child: Text(
-                              prayerLabel(contentL(context), p),
+                              prayerLabelOn(
+                                contentL(context),
+                                p,
+                                schedule.entries.firstOrNull?.local,
+                              ),
                               style: t.titleMedium!.copyWith(
                                 fontSize: 17,
                                 color: p == Prayer.sunrise ? c.quiet : c.ink,
@@ -378,7 +386,11 @@ class PrayerDayList extends StatelessWidget {
                               child: _MarkButton(
                                 done: done.contains(p),
                                 label: l.prayerMarkLabel(
-                                  prayerLabel(contentL(context), p),
+                                  prayerLabelOn(
+                                    contentL(context),
+                                    p,
+                                    schedule.entries.firstOrNull?.local,
+                                  ),
                                 ),
                                 onTap: () => onToggle!(p),
                               ),

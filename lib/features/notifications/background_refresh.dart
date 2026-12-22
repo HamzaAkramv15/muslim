@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:workmanager/workmanager.dart';
 
+import 'package:timezone/timezone.dart' as tz;
+
 import '../../core/time/timezones.dart';
 import '../../l10n/app_localizations.dart';
 import '../settings/settings.dart';
@@ -29,7 +31,15 @@ Future<ReplanResult> refreshAlertsFromStorage({
     title: (a) => switch (a.prayer.name) {
       'fajr' => l.prayerFajr,
       'sunrise' => l.prayerSunrise,
-      'dhuhr' => l.prayerDhuhr,
+      'dhuhr' =>
+        s.place != null &&
+                tz.TZDateTime.from(
+                      a.utc,
+                      locationFor(s.place!.timeZone),
+                    ).weekday ==
+                    DateTime.friday
+            ? l.prayerJumuah
+            : l.prayerDhuhr,
       'asr' => l.prayerAsr,
       'maghrib' => l.prayerMaghrib,
       _ => l.prayerIsha,

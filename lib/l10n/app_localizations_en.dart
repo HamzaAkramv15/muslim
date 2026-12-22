@@ -1535,4 +1535,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wuduIntentionNote =>
       'This hadith is about intentions in general. The app does not say what words to say or how to hold the intention for wudu: no source opened states that.';
+
+  @override
+  String get prayerJumuah => 'Jumu\'ah';
+
+  @override
+  String get jumuahMubarak => 'Jumu\'ah Mubarak';
+
+  @override
+  String get jumuahTitle => 'Jumu\'ah';
+
+  @override
+  String get jumuahCardHint => 'What the Quran and hadith say about today';
+
+  @override
+  String jumuahTimeTitle(String time) {
+    return 'Jumu\'ah is shown at $time';
+  }
+
+  @override
+  String get jumuahTimeNote =>
+      'This is the calculated Dhuhr time for your place. Your mosque sets its own time: follow it.';
+
+  @override
+  String get jumuahChecklist => 'Today';
+
+  @override
+  String get jumuahChecklistNote =>
+      'Your own ticks, kept on this device. Nothing is counted, nothing is recorded as missed.';
+
+  @override
+  String get jumuahVerseTitle => 'Surat al-Jumu\'ah, 62:9-10';
+
+  @override
+  String get jumuahVerseCredit =>
+      'Arabic: Tanzil Project, unchanged. Translation: Saheeh International.';
+
+  @override
+  String get jumuahNote =>
+      'Every item above is a Quran verse or a hadith with its source. The app gives no ruling on who must attend or on the prayer\'s form. Reciting Surat al-Kahf on Friday is not included: no hadith that says so was found in the collections the app uses. The summaries are not reviewed.';
 }

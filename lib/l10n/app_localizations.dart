@@ -2581,6 +2581,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This hadith is about intentions in general. The app does not say what words to say or how to hold the intention for wudu: no source opened states that.'**
   String get wuduIntentionNote;
+
+  /// No description provided for @prayerJumuah.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumu\'ah'**
+  String get prayerJumuah;
+
+  /// No description provided for @jumuahMubarak.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumu\'ah Mubarak'**
+  String get jumuahMubarak;
+
+  /// No description provided for @jumuahTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumu\'ah'**
+  String get jumuahTitle;
+
+  /// No description provided for @jumuahCardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What the Quran and hadith say about today'**
+  String get jumuahCardHint;
+
+  /// No description provided for @jumuahTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumu\'ah is shown at {time}'**
+  String jumuahTimeTitle(String time);
+
+  /// No description provided for @jumuahTimeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the calculated Dhuhr time for your place. Your mosque sets its own time: follow it.'**
+  String get jumuahTimeNote;
+
+  /// No description provided for @jumuahChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get jumuahChecklist;
+
+  /// No description provided for @jumuahChecklistNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own ticks, kept on this device. Nothing is counted, nothing is recorded as missed.'**
+  String get jumuahChecklistNote;
+
+  /// No description provided for @jumuahVerseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Surat al-Jumu\'ah, 62:9-10'**
+  String get jumuahVerseTitle;
+
+  /// No description provided for @jumuahVerseCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic: Tanzil Project, unchanged. Translation: Saheeh International.'**
+  String get jumuahVerseCredit;
+
+  /// No description provided for @jumuahNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every item above is a Quran verse or a hadith with its source. The app gives no ruling on who must attend or on the prayer\'s form. Reciting Surat al-Kahf on Friday is not included: no hadith that says so was found in the collections the app uses. The summaries are not reviewed.'**
+  String get jumuahNote;
 }
 
 class _AppLocalizationsDelegate
