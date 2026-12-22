@@ -1123,3 +1123,38 @@ sources:
     redistribution_allowed: false
     bundle_offline: false
     review_status: "gap"
+
+  - id: "prophets-bukhari-book-60"
+    title: "Hadith naming the prophets, from Sahih al-Bukhari's Book of the Prophets (book 60)"
+    kind: "hadith"
+    author: "Sahih al-Bukhari, hadith 3326-3488 in the pinned hadith dataset"
+    edition: "fawazahmed0/hadith-api commit df57907b (see fawazahmed0-hadith-api)"
+    url: "https://github.com/fawazahmed0/hadith-api"
+    licence: "See fawazahmed0-hadith-api (owner-accepted risk of 2026-12-15)"
+    retrieved: "2026-12-22"
+    provides: "For twelve prophets (Adam, Noah, Abraham, Ishmael, Lot, Joseph, Job, Moses, David, Solomon, Jonah, Jesus) every hadith of book 60 whose English text (after the narrator line) and Arabic text both contain his name, shown whole. Built by tool/make_prophets.py; 8 hadith matched only in the English (translator brackets, or a title such as the Messiah) are left out. The dataset gives no gradings for Bukhari."
+    limitations: "This is not a life story: the hadith are separate narrations and the app orders them only by number. Prophets with no or few matches (Idris, Hud, Salih, Zakariya, Yahya) are not listed. Nothing from outside the book is added."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Hide the Prophets screen"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-15 (hadith dataset texts and gradings used regardless of unconfirmed rights; non-profit app) applies: same pinned dataset. Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
+
+  - id: "seerah-and-prophet-stories-text"
+    title: "A full Seerah and prophet-stories text (Ibn Ishaq/Ibn Hisham, Ibn Sa'd, Qisas al-Anbiya)"
+    kind: "other"
+    author: "Various"
+    edition: "Searched 2026-12-22 (Round 15)"
+    url: "https://archive.org/details/lifeofmuhammadtr0000ibnh"
+    licence: "unknown"
+    retrieved: "2026-12-22"
+    provides: "Nothing. Guillaume's 1955 English Ibn Ishaq has no files to download on the archive page and is probably in copyright; Ibn Sa'd in English is Haq (1967, 1972) or Aisha Bewley (modern, commercial); the English Tha'labi is a modern Brill translation. A web search found no text with a stated free licence. Gustav Weil's 1864 German Ibn Ishaq is a possible public-domain candidate but was not opened."
+    limitations: "No story, Seerah, Sahaba-biography, map, tree or timeline content is built from these. Round 15 lists what a reviewer or the owner could supply."
+    offline: false
+    update_policy: "unknown"
+    fallback: "No Seerah or Sahaba screen"
+    redistribution_allowed: false
+    bundle_offline: false
+    review_status: "gap"

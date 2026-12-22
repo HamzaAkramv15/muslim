@@ -7,6 +7,7 @@ import '../l10n/app_localizations.dart';
 import 'hadith_screens.dart';
 import 'search_screen.dart';
 import 'names_screen.dart';
+import 'prophets_screen.dart';
 import 'zakat_screen.dart';
 import 'story_screen.dart';
 
@@ -30,7 +31,6 @@ class LearnScreen extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final top = MediaQuery.paddingOf(context).top;
     final pending = [
-      (l.learnProphets, 'assets/images/scenes/desert_ruins_oasis.webp'),
       (l.learnSeerah, 'assets/images/scenes/desert_city_dusk.webp'),
       (l.learnSahaba, 'assets/images/scenes/watercolor_courtyard.webp'),
     ];
@@ -128,6 +128,14 @@ class LearnScreen extends StatelessWidget {
               builder: (_) => HadithLibraryScreen(services: services),
             ),
           ),
+        ),
+        _tile(
+          c,
+          t,
+          Icons.history_edu_outlined,
+          l.prophetsTitle,
+          () => Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const ProphetsScreen())),
         ),
         _tile(
           c,

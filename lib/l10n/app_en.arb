@@ -716,5 +716,10 @@
   "zakatAddItem": "Add an item",
   "zakatRemoveItem": "Remove this item",
   "zakatTotal": "Total listed: {amount} {code}",
-  "@zakatTotal": {"placeholders": {"amount": {"type": "String"}, "code": {"type": "String"}}}
+  "@zakatTotal": {"placeholders": {"amount": {"type": "String"}, "code": {"type": "String"}}},
+  "prophetsTitle": "The Prophets",
+  "prophetsIntro": "For each prophet, the hadith of Sahih al-Bukhari's Book of the Prophets whose text names him, shown whole with their source. The app writes no story of its own.",
+  "prophetsCount": "{count, plural, =1{1 hadith} other{{count} hadith}}",
+  "@prophetsCount": {"placeholders": {"count": {"type": "int"}}},
+  "prophetsNote": "A hadith is listed only if both its English and its Arabic text contain the name. Hadith that call him by a title, such as the Messiah, are not listed, and nothing from outside Bukhari's book is added: no source for a full life story, dates or places was found that is free to use. English: the dataset's own translation, with its bracketed notes. Not reviewed."
 }

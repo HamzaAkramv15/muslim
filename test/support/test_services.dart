@@ -96,6 +96,7 @@ Future<void> loadFonts() async {
     'jumuah',
     'names',
     'zakat',
+    'prophets',
   ]) {
     await rootBundle.loadString('assets/data/$f.json');
     await rootBundle.loadString('assets/data/$f.sha256');

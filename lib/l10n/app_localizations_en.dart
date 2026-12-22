@@ -1667,4 +1667,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String zakatTotal(String amount, String code) {
     return 'Total listed: $amount $code';
   }
+
+  @override
+  String get prophetsTitle => 'The Prophets';
+
+  @override
+  String get prophetsIntro =>
+      'For each prophet, the hadith of Sahih al-Bukhari\'s Book of the Prophets whose text names him, shown whole with their source. The app writes no story of its own.';
+
+  @override
+  String prophetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hadith',
+      one: '1 hadith',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prophetsNote =>
+      'A hadith is listed only if both its English and its Arabic text contain the name. Hadith that call him by a title, such as the Messiah, are not listed, and nothing from outside Bukhari\'s book is added: no source for a full life story, dates or places was found that is free to use. English: the dataset\'s own translation, with its bracketed notes. Not reviewed.';
 }

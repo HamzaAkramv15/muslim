@@ -2803,6 +2803,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total listed: {amount} {code}'**
   String zakatTotal(String amount, String code);
+
+  /// No description provided for @prophetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Prophets'**
+  String get prophetsTitle;
+
+  /// No description provided for @prophetsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'For each prophet, the hadith of Sahih al-Bukhari\'s Book of the Prophets whose text names him, shown whole with their source. The app writes no story of its own.'**
+  String get prophetsIntro;
+
+  /// No description provided for @prophetsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hadith} other{{count} hadith}}'**
+  String prophetsCount(int count);
+
+  /// No description provided for @prophetsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A hadith is listed only if both its English and its Arabic text contain the name. Hadith that call him by a title, such as the Messiah, are not listed, and nothing from outside Bukhari\'s book is added: no source for a full life story, dates or places was found that is free to use. English: the dataset\'s own translation, with its bracketed notes. Not reviewed.'**
+  String get prophetsNote;
 }
 
 class _AppLocalizationsDelegate

@@ -1657,4 +1657,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String zakatTotal(String amount, String code) {
     return 'المجموع: $amount $code';
   }
+
+  @override
+  String get prophetsTitle => 'الأنبياء';
+
+  @override
+  String get prophetsIntro =>
+      'لكل نبي، أحاديث كتاب الأنبياء من صحيح البخاري التي يرد اسمه في نصها، كاملةً مع مصدرها. ولا يكتب التطبيق قصة من عنده.';
+
+  @override
+  String prophetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أحاديث',
+      one: 'حديث واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prophetsNote =>
+      'لا يُدرج حديث إلا إذا ورد الاسم في نصه العربي والإنجليزي معًا. والأحاديث التي يُذكر فيها بلقب، كالمسيح، غير مدرجة، ولا يُضاف شيء من خارج كتاب البخاري: لم يوجد مصدر حرّ الاستعمال لسيرة كاملة أو تواريخ أو أماكن. الترجمة: ترجمة المجموعة نفسها مع ملاحظاتها بين قوسين. غير مراجَع.';
 }

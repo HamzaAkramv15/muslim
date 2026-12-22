@@ -17,6 +17,7 @@ import 'package:muslim/ui/study_sheet.dart';
 import 'package:muslim/ui/jumuah_screen.dart';
 import 'package:muslim/ui/names_screen.dart';
 import 'package:muslim/ui/zakat_screen.dart';
+import 'package:muslim/ui/prophets_screen.dart';
 import 'package:muslim/ui/wudu_steps_screen.dart';
 import 'package:muslim/data/app_database.dart';
 import 'package:muslim/features/location/place.dart';
@@ -1452,6 +1453,36 @@ void main() {
       locale: 'ar',
       mode: ThemeMode.dark,
       after: openZakat,
+    );
+  });
+  Future<void> openProphets(WidgetTester t, {bool detail = false}) async {
+    final nav = t.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(MaterialPageRoute(builder: (_) => const ProphetsScreen()));
+    for (var i = 0; i < 30; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 50));
+      if (find.text('Abraham').evaluate().isNotEmpty) break;
+    }
+    if (detail) {
+      await t.tap(find.textContaining('Abraham').first);
+      for (var i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
+  }
+
+  testWidgets('94 prophets list', (t) async {
+    await scene(t, '94-prophets', base, tab: 0, after: openProphets);
+  });
+  testWidgets('95 prophet page', (t) async {
+    await scene(
+      t,
+      '95-prophet-abraham',
+      base,
+      tab: 0,
+      after: (t) => openProphets(t, detail: true),
     );
   });
   testWidgets('52 hadith topics', (t) async {
