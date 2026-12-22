@@ -1205,5 +1205,9 @@
     }
   },
   "storiesExplore": "Explore",
-  "storiesArabicToo": "Arabic edition inside"
+  "storiesArabicToo": "Arabic edition inside",
+  "storiesListen": "Listen",
+  "storiesStopListening": "Stop",
+  "storiesNoVoice": "This device has no voice installed for this language. Add one in the device's text-to-speech settings.",
+  "storiesListenNote": "Read aloud by your device's own voice."
 }

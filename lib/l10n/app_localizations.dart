@@ -3325,6 +3325,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arabic edition inside'**
   String get storiesArabicToo;
+
+  /// No description provided for @storiesListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get storiesListen;
+
+  /// No description provided for @storiesStopListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get storiesStopListening;
+
+  /// No description provided for @storiesNoVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no voice installed for this language. Add one in the device\'s text-to-speech settings.'**
+  String get storiesNoVoice;
+
+  /// No description provided for @storiesListenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Read aloud by your device\'s own voice.'**
+  String get storiesListenNote;
 }
 
 class _AppLocalizationsDelegate

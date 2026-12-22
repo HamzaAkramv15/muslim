@@ -1988,4 +1988,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storiesArabicToo => 'Arabic edition inside';
+
+  @override
+  String get storiesListen => 'Listen';
+
+  @override
+  String get storiesStopListening => 'Stop';
+
+  @override
+  String get storiesNoVoice =>
+      'This device has no voice installed for this language. Add one in the device\'s text-to-speech settings.';
+
+  @override
+  String get storiesListenNote => 'Read aloud by your device\'s own voice.';
 }

@@ -4,6 +4,7 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   flutter_timezone
+  flutter_tts
   geolocator_windows
   media_kit_libs_windows_audio
 )

@@ -7,6 +7,7 @@ import '../features/prophets/prophets_data.dart';
 import '../features/sahaba/sahaba_data.dart';
 import '../features/prayer/prayer_guide.dart' show GuideHadith;
 import '../features/stories/stories_data.dart';
+import '../features/stories/narrator.dart';
 import '../features/stories/story_art.dart';
 import '../l10n/app_localizations.dart';
 import 'prayer_guide_screen.dart' show GuideHadithCard;
@@ -332,7 +333,11 @@ class StoryReaderScreen extends StatefulWidget {
     this.kind = StoryKind.prophets,
     this.index = 0,
     this.arabic,
+    this.narrator,
   });
+
+  /// Reads the chapter aloud; the device's voice unless a test gives another.
+  final Narrator? narrator;
   final StoryKind kind;
   final StoriesBook book;
   final StoryChapter chapter;
@@ -355,6 +360,8 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
   double _read = 0;
   double _scale = 1.0;
   bool _ar = false;
+  bool _listening = false;
+  Narrator? _narrator;
 
   StoryChapter? get _arChapter => widget.arabic?.chapters
       .where((c) => c.id == widget.chapter.id)
@@ -373,8 +380,29 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
     });
   }
 
+  Future<void> _toggleListen(StoryChapter ch, bool ar) async {
+    final l = AppLocalizations.of(context);
+    final n = _narrator ??= widget.narrator ?? DeviceNarrator();
+    if (_listening) {
+      await n.stop();
+      if (mounted) setState(() => _listening = false);
+      return;
+    }
+    setState(() => _listening = true);
+    final ok = await n.speak([
+      for (final b in ch.blocks) b.text,
+    ], ar ? 'ar' : 'en-US');
+    if (!mounted) return;
+    setState(() => _listening = false);
+    if (!ok) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.storiesNoVoice)));
+    }
+  }
+
   @override
   void dispose() {
+    _narrator?.stop();
     _ctrl.dispose();
     super.dispose();
   }
@@ -447,6 +475,20 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
               width: double.infinity,
               fit: BoxFit.cover,
             ),
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, 0),
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: FilledButton.tonalIcon(
+            key: const Key('story-listen'),
+            onPressed: () => _toggleListen(ch, ar),
+            icon: Icon(
+              _listening ? Icons.stop_circle_outlined : Icons.headphones,
+            ),
+            label: Text(_listening ? l.storiesStopListening : l.storiesListen),
           ),
         ),
       ),

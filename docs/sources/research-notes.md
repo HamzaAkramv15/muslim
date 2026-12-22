@@ -203,3 +203,5 @@ Owner rule now: find, get and use sources whatever their licence; the owner carr
 - Caliphs (Arabic): no Arabic twin of the Dar Al-Manarah compilation found. Al-Suyuti's Tarikh al-Khulafa (Shamela 11995, one of that book's named sources) is used for the same five people and labelled as a source text, not a translation.
 - Vignettes: 160 tiles cropped from the owner's grids and enlarged 4x with EDSR (a deterministic super-resolution model; plain resizing was blurry and blocky). Grid 6 skipped (number badges).
 - Zakat: Islam Q&A 64 and Islamweb 185563 and 135564 opened; gaps "nisab in grams" and "debts" resolved; the cash-nisab disagreement stays visible in the app.
+
+Audio narration (2026-12-22): no recordings of these books were found that could be matched to the chapters, so the reader has a Listen button that uses the device's own text-to-speech voice (flutter_tts; Arabic and English, depending on the voices installed; the app says so when none is). Nothing is recorded or downloaded by the app.

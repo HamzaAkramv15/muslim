@@ -910,5 +910,9 @@
   "storiesHubIntro": "أربعة كتب قصص، كلٌّ بكلام مؤلفه: الأنبياء، والصحابة، والخلفاء الأربعة، والنساء حول الرسول.",
   "storiesCollectionCount": "{count} فصلًا",
   "storiesExplore": "استكشف",
-  "storiesArabicToo": "فيه نسخة عربية"
+  "storiesArabicToo": "فيه نسخة عربية",
+  "storiesListen": "استمع",
+  "storiesStopListening": "إيقاف",
+  "storiesNoVoice": "لا يوجد على هذا الجهاز صوت لهذه اللغة. أضف صوتًا من إعدادات تحويل النص إلى كلام.",
+  "storiesListenNote": "يُقرأ بصوت جهازك نفسه."
 }

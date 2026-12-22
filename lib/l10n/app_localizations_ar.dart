@@ -1975,4 +1975,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get storiesArabicToo => 'فيه نسخة عربية';
+
+  @override
+  String get storiesListen => 'استمع';
+
+  @override
+  String get storiesStopListening => 'إيقاف';
+
+  @override
+  String get storiesNoVoice =>
+      'لا يوجد على هذا الجهاز صوت لهذه اللغة. أضف صوتًا من إعدادات تحويل النص إلى كلام.';
+
+  @override
+  String get storiesListenNote => 'يُقرأ بصوت جهازك نفسه.';
 }
