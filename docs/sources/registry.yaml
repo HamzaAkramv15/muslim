@@ -392,7 +392,7 @@ sources:
     licence: "Repository code is MIT. Tafsir texts: README says 'We do not write or move tafsir text ourselves'; only one edition (Al-Jami' Al-Wajiz) states a licence, CC BY-ND 4.0. Others unknown."
     retrieved: "2026-12-14"
     provides: "Listed: Ibn Kathir (English and Arabic), As-Sa'di (Arabic, Russian, Urdu and others, no English row seen), Al-Tabari (Arabic), Al-Qurtubi (Arabic), Al-Muyassar (Arabic), Al-Mukhtasar (English, Tafsir Center for Quranic Studies)"
-    limitations: "Per-edition licences not read; individual QUL tafsir pages not opened; MIT licence covers code only; no English As-Sa'di found."
+    limitations: "Per-edition licences not read; individual QUL tafsir pages not opened; MIT licence covers code only; no English As-Sa'di found. 2026-12-22 (research-notes Round 9): spa5k/tafsir_api sidebar says MIT but its LICENSE text was not opened; quran.com terms allow personal non-commercial use only and do not name tafsir; QUL tafsir listing has no per-edition licence lines (its credits page was not opened). No tafsir text has a stated licence."
     offline: true
     update_policy: "unknown"
     fallback: "Omit tafsir"
