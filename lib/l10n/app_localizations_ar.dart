@@ -412,11 +412,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fastingMonthlyNote =>
-      'لا تحدد الأحاديث هنا أي ثلاثة أيام. لا نخمّن.';
+      'أي ثلاثة أيام: تذكر الأحاديث أدناه الثالث عشر والرابع عشر والخامس عشر (الأيام البيض).';
+
+  @override
+  String get fastingPatternNote => 'نمط لا تاريخ: يوم صيام ويوم إفطار.';
 
   @override
   String get fastingEidNote =>
-      'لا نذكر تاريخي العيدين هنا لأنه لم يُفحص لهما مصدر بعد.';
+      'يسمّي الحديث اليومين بما يُفعل فيهما. وتاريخهما يتبع التقويم ورؤية الهلال؛ انظر التقويم الهجري.';
 
   @override
   String get khatmModeDays => 'بالأيام';

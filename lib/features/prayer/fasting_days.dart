@@ -6,7 +6,7 @@ import '../calendar/hijri_date.dart';
 import '../hadith/hadith_data.dart';
 import 'prayer_guide.dart';
 
-enum FastingKind { weekday, hijri, monthly, eid }
+enum FastingKind { weekday, hijri, monthly, pattern, eid }
 
 /// A voluntary fasting day that a hadith names. Built by
 /// tool/make_fasting_days.py from the pinned hadith dataset; the title is the
@@ -90,6 +90,7 @@ DateTime? nextOccurrence(FastingDay d, DateTime from) {
       }
       return null;
     case FastingKind.monthly:
+    case FastingKind.pattern:
     case FastingKind.eid:
       return null;
   }

@@ -11,9 +11,8 @@ one-line statements are the builder's and are shown as unreviewed.
 
 Dates (kind "hijri") use a date source hadith: the dataset's own translation
 note gives the day of the month ("9th of Dhu'l-Hijja", "tenth of Muharram").
-No source was found for which three days of a month to fast (the "white
-days"), nor for the dates of the two Eids, so none are stated: see
-docs/sources/research-notes.md, Round 3.
+The "white days" (13, 14, 15) come from Abu Dawud 2449 and Tirmidhi 761
+(found in Round 7); the fast of Dawud from Muslim 2730 and 2736.
 Run: GUIDE_CACHE=/some/dir python3 tool/make_fasting_days.py
 """
 import hashlib, json, os, re, urllib.request
@@ -100,7 +99,20 @@ DAYS = [
        "أوصى النبي ﷺ أبا هريرة بصيام ثلاثة أيام من كل شهر."),
       ("muslim", 2746, "Fasting three days every month",
        "Three days every month, and Ramadan to Ramadan, is like fasting perpetually.",
-       "ثلاثة أيام من كل شهر ورمضان إلى رمضان هو صيام الدهر.")], []),
+       "ثلاثة أيام من كل شهر ورمضان إلى رمضان هو صيام الدهر."),
+      ("abudawud", 2449, "thirteenth, fourteenth and fifteenth",
+       "The Prophet ﷺ commanded fasting the white days: the 13th, 14th and 15th of the month.",
+       "كان النبي ﷺ يأمر بصيام الأيام البيض: الثالث عشر والرابع عشر والخامس عشر."),
+      ("tirmidhi", 761, "thirteenth, fourteenth, and fifteenth",
+       "To Abu Dharr: when you fast three days of a month, fast the 13th, 14th and 15th.",
+       "لأبي ذر: إذا صمت من الشهر ثلاثة أيام فصم الثالث عشر والرابع عشر والخامس عشر.")], []),
+    ("dawud", "pattern", {}, "The fast of Dawud (every other day)", "صيام داود (يوم وإفطار يوم)",
+     [("muslim", 2730, "fast one day and did not fast the other day",
+       "The fast of Dawud: he fasted one day and did not fast the next.",
+       "صيام داود عليه السلام: كان يصوم يومًا ويفطر يومًا."),
+      ("muslim", 2736, "Observe the fast of David",
+       "To Abdullah ibn Amr, who found himself able to do more: observe the fast of Dawud, one day fasting and one day not.",
+       "قال لعبد الله بن عمرو حين ذكر قدرته على أكثر: صم صوم داود، يومًا وإفطار يوم.")], []),
     ("eid", "eid", {}, "Not on the two Eids", "لا صيام في العيدين",
      [("muslim", 2672, "forbade fasting on these two days",
        "The Prophet ﷺ forbade fasting on the two days of Eid: Eid al-Adha and Eid al-Fitr.",

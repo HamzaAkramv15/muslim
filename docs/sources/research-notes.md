@@ -88,3 +88,14 @@ Pages actually opened (via fetch) and what they gave. Anything not listed here w
 - **Owner decision 2026-12-16:** show every common event, including ones with no source, instead of leaving gaps blank. To keep the paper trail honest each event carries a status that the calendar prints: `hadith` (a hadith names it and its date), `hadith_event` (a hadith names it, the Hijri date follows the calendar or custom: Eid al-Fitr, Isra and Mi'raj, Tasu'a), `none` (no source opened: Islamic New Year, Mawlid, mid-Sha'ban; scholars differ on the last two). The reviewers can filter by this field.
 - Dates found in hadith: Tarwiyah 8 Dhu al-Hijjah (Abu Dawud 1911), Day of Nahr 10 (Bukhari 369), 11 to 13 for the jamra (Muslim 3141), Arafah 9 and Ashura 10 (see Round 3), white days 13 to 15 (Abu Dawud 2449, Tirmidhi 761), Laylat al-Qadr in the odd last nights (Abu Dawud 1381) and the 27th (Muslim 1786), first ten days of Dhu al-Hijjah (Bukhari 969), the four sacred months (Bukhari 4662).
 - The earlier GAP for the Eid dates is narrowed, not closed: the hadith (Tirmidhi 802) names Al-Fitr and Al-Adha by what is done on them; "1 Shawwal" and "10 Dhu al-Hijjah" are the calendar's, and the days follow moon sighting.
+
+## Round 7 (2026-12-22): closing Phase 2 gaps
+
+Searched the pinned hadith editions (`fawazahmed0-hadith-api`, commit df57907b..., English text of Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasai, Ibn Majah, opened and read).
+
+- **CLOSED: which three days of each month.** Abu Dawud 2449 and Tirmidhi 761 name the 13th, 14th and 15th (the white days). Added to the "Three days of each month" entry with the phrase check in `tool/make_fasting_days.py`. The Round 3 gap was wrong only because Bukhari and Muslim do not name them; the calendar events already used these two hadith (Round 6).
+- **CLOSED: another voluntary fast.** The fast of Dawud (one day fasting, one day not) is in Muslim 2730 and 2736; added as a pattern, not a date. Summaries are the builder's: `unreviewed`.
+- **STILL A GAP: scholarly differences on Duha and Witr** (how many rak'ahs, whether Witr is required). The dataset holds hadith only, no scholars' opinions. The hadith themselves give numbers (Tirmidhi 473 twelve rak'ahs, 474 eight, Abu Dawud 1285 two) and the guide shows them as the hadith state them; what the schools conclude from them is not in any opened source.
+- **STILL A GAP: dates of the Islamic New Year, Mawlid, mid-Sha'ban**: unchanged (status `none` in the calendar, scholars differ).
+- **Refaat azan: closed by owner.** Round 4 found no licensed file. The owner later supplied one; it is Azan 2 (registry `azan-muhammad-refaat`, owner override recorded there). Its source and rights are the owner's, `unreviewed`.
+- **DEFERRED: iOS WidgetKit home-screen widget.** It cannot be built or tested on the Linux builder and hand-editing the Xcode project would risk the iOS build. Owner decision 2026-12-22: defer to Phase 5.5 (advanced widgets).

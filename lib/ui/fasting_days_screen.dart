@@ -111,6 +111,8 @@ class _FastingDaysScreenState extends State<FastingDaysScreen> {
         }
       case FastingKind.monthly:
         when = l.fastingMonthlyNote;
+      case FastingKind.pattern:
+        when = l.fastingPatternNote;
       case FastingKind.eid:
         when = l.fastingEidNote;
     }

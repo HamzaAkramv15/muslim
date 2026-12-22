@@ -34,7 +34,7 @@ Early decisions that must be settled in Phase 1 to avoid rewrites: content and s
 
 ## Phase 2: Daily Worship, Sunnah Practice and Calendar
 
-**Status (2026-12-16): built, awaiting review.** 2.1 adhkar and duas (hadith-backed, stars, per-day marks, Quran adhkar); 2.2 wudu, Duha, night prayer, Witr, Istikhara and the prayer guides (scholarly differences stated as a gap); 2.3 prayer tracking and the Android widget (iOS WidgetKit not built, Wear OS/watchOS belong to Phase 5); 2.4 Hijri calendar, Ramadan card, fasting days, khatm planner (Eid dates and other events are recorded source gaps, not shown); 2.5 dhikr of the day and a Friday card, labelled unreviewed because no entry has been reviewed yet.
+**Status (2026-12-22): built, awaiting review.** 2.1 adhkar and duas (hadith-backed, stars, per-day marks, Quran adhkar); 2.2 wudu, Duha, night prayer, Witr, Istikhara and the prayer guides (scholarly differences stated as a gap, see research-notes Round 7); 2.3 prayer tracking and the Android widget (iOS WidgetKit deferred to 5.5 by owner decision, Wear OS/watchOS belong to Phase 5); 2.4 Hijri calendar with every common event, each labelled by how it is backed, Ramadan card, fasting days (including the white days and the fast of Dawud), khatm planner; 2.5 dhikr of the day and a Friday card, labelled unreviewed because no entry has been reviewed yet. Open gaps: Duha/Witr scholarly differences; dates of New Year, Mawlid and mid-Sha'ban.
 
 **Goal:** everything a Muslim uses daily around the five prayers, with the Sunnah woven in.
 

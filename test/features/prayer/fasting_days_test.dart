@@ -18,6 +18,7 @@ void main() {
       'ashura',
       'shawwal',
       'monthly',
+      'dawud',
       'eid',
     ]);
     for (final d in days) {
@@ -36,6 +37,13 @@ void main() {
     // Nothing is dated without a source: no date for monthly or Eid entries.
     expect(day('monthly').hijriDay, isNull);
     expect(day('eid').hijriDay, isNull);
+  });
+
+  test('white days and the fast of Dawud are backed by named hadith', () {
+    final m = day('monthly').hadith.map((h) => '${h.bookName} ${h.number}');
+    expect(m, containsAll(['Sunan Abu Dawud 2449', 'Jami At Tirmidhi 761']));
+    expect(day('dawud').hadith, isNotEmpty);
+    expect(nextOccurrence(day('dawud'), DateTime(2026, 12, 14)), isNull);
   });
 
   test('a changed file fails its integrity check', () {

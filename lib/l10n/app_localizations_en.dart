@@ -412,11 +412,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fastingMonthlyNote =>
-      'The hadith here do not say which three days. None are guessed.';
+      'Which three days: the hadith below name the 13th, 14th and 15th (the white days).';
+
+  @override
+  String get fastingPatternNote =>
+      'A pattern, not a date: one day fasting, the next day not.';
 
   @override
   String get fastingEidNote =>
-      'The dates of the two Eids are not stated here because no source for them has been checked yet.';
+      'The hadith names the two days by what is done on them. Their dates follow the calendar and the moon sighting; see the Hijri calendar.';
 
   @override
   String get khatmModeDays => 'By days';
