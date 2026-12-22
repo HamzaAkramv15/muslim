@@ -2647,6 +2647,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every item above is a Quran verse or a hadith with its source. The app gives no ruling on who must attend or on the prayer\'s form. Reciting Surat al-Kahf on Friday is not included: no hadith that says so was found in the collections the app uses. The summaries are not reviewed.'**
   String get jumuahNote;
+
+  /// No description provided for @namesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Names of Allah'**
+  String get namesTitle;
+
+  /// No description provided for @namesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The list as one hadith gives it, with its gradings'**
+  String get namesHint;
+
+  /// No description provided for @namesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the list in one hadith (Ibn Majah 3861), shown whole and in its own order. It holds {count} entries, not ninety-nine: As-Samad and Ar-Rahim each appear twice. The app does not choose which to leave out. The hadith\'s gradings are below, and they differ.'**
+  String namesIntro(int count);
+
+  /// No description provided for @namesHadithTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith'**
+  String get namesHadithTitle;
+
+  /// No description provided for @namesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Another hadith with a list, Tirmidhi 3507, is graded Daif by every grader in the dataset and is not used. Sahih hadith in Bukhari say only that Allah has ninety-nine names. English: the hadith\'s own translation. Not reviewed.'**
+  String get namesNote;
 }
 
 class _AppLocalizationsDelegate

@@ -1083,13 +1083,14 @@ sources:
     licence: "See fawazahmed0-hadith-api (owner-accepted risk of 2026-12-15)"
     retrieved: "2026-12-22"
     provides: "Nothing yet. Bukhari 2736 and 7392 say Allah has ninety-nine names (no list, no gradings in the dataset). The two hadith that carry a list differ from each other: Tirmidhi 3507 is graded Daif by all three graders in the dataset (Shakir, al-Albani, Zubair Ali Zai); Ibn Majah 3861 is graded Sahih by al-Albani and Fouad Abd al-Baqi, Hasan Sahih by Shuaib al-Arnaut and Daif by Zubair Ali Zai. Counted by code on its Arabic text (the words after 'wa hiya' up to 'alladhi lam yalid', diacritics folded, 'dhu al-quwwah' as one entry): 102 entries including Allah, 101 without; exactly two Arabic entries occur twice (As-Samad, Ar-Rahim); 100 distinct including Allah. The English translation spells some different Arabic names alike (Al-Majid and Al-Majid, Al-Wali and Al-Wali), so only the Arabic count is used."
-    limitations: "No list of exactly ninety-nine could be taken from an opened source. Under the project's grading rule an entry whose every grading is Daif is left out (Tirmidhi 3507). Ibn Majah 3861 is not Daif in every grading but it holds 102 entries, so showing it as 'the 99 names' would need the builder to choose which to drop (for example the closing As-Samad, which is followed by the words of Surah al-Ikhlas), and the builder does not guess. It could instead be shown whole, as the hadith gives it, with the count stated. The Names screen (Phase 3.4) is therefore NOT built. Owner decision needed: show Ibn Majah 3861 as given, with its four gradings, or wait for the reviewers' list."
+    limitations: "No list of exactly ninety-nine could be taken from an opened source. Under the project's grading rule an entry whose every grading is Daif is left out (Tirmidhi 3507). Ibn Majah 3861 is not Daif in every grading but it holds 102 entries, so showing it as 'the 99 names' would need the builder to choose which to drop (for example the closing As-Samad, which is followed by the words of Surah al-Ikhlas), and the builder does not guess. It could instead be shown whole, as the hadith gives it, with the count stated. Owner decision 2026-12-22 (the owner said: finish 3): the screen shows Ibn Majah 3861 WHOLE, in its own order, stating 102 entries, the two repeats and all four gradings (tool/make_names.py; Arabic and English paired by position and checked). It does not claim to be 'the 99'. Tirmidhi 3507 stays out (Daif in every grading)."
     offline: true
     update_policy: "n/a"
-    fallback: "No Names screen; the Sahih count hadith (Bukhari 2736) may be shown alone"
+    fallback: "Hide the Names screen"
     redistribution_allowed: false
-    bundle_offline: false
-    review_status: "gap"
+    owner_override: "Owner decision 2026-12-15 (hadith dataset texts and gradings used regardless of unconfirmed rights; non-profit app) applies: this hadith comes from the same pinned dataset (fawazahmed0-hadith-api). Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
   - id: "tajweed-annotations"
     title: "Tajweed colouring and lesson content"
     kind: "other"

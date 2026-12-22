@@ -15,6 +15,7 @@ import 'package:muslim/features/prayer/prayer_guide.dart';
 import 'package:muslim/features/tafsir/tafsir_store.dart';
 import 'package:muslim/ui/study_sheet.dart';
 import 'package:muslim/ui/jumuah_screen.dart';
+import 'package:muslim/ui/names_screen.dart';
 import 'package:muslim/ui/wudu_steps_screen.dart';
 import 'package:muslim/data/app_database.dart';
 import 'package:muslim/features/location/place.dart';
@@ -1388,6 +1389,28 @@ void main() {
       locale: 'ar',
       mode: ThemeMode.dark,
       after: (t) => openJumuah(t),
+    );
+  });
+  testWidgets('91 names of Allah', (t) async {
+    await scene(
+      t,
+      '91-names-of-allah',
+      base,
+      tab: 0,
+      after: (t) async {
+        final nav = t.state<NavigatorState>(find.byType(Navigator).first);
+        nav.push(MaterialPageRoute(builder: (_) => const NamesScreen()));
+        for (var i = 0; i < 40; i++) {
+          await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
+          );
+          await t.pump(const Duration(milliseconds: 50));
+          if (find.byType(CircularProgressIndicator).evaluate().isEmpty) break;
+        }
+        for (var i = 0; i < 5; i++) {
+          await t.pump(const Duration(milliseconds: 100));
+        }
+      },
     );
   });
   testWidgets('52 hadith topics', (t) async {

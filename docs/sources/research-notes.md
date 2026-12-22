@@ -147,3 +147,7 @@ Built from the owner's mockups (see docs/design/assets.md) with content only fro
 - **GAP: Surat al-Kahf on Friday.** No hadith saying to recite it on Friday was found in the six pinned collections; the Kahf hadith found there concern the Dajjal (Abu Dawud 4321, 4323) and the sakina (Muslim 1856, 1857). It is not in the app, and the screen says so. It is probably in collections outside the dataset (not opened).
 - **GAP: the form of the Jumu'ah prayer (number of rak'ahs) and who must attend.** Not found / not given as ruling. The screen gives no ruling.
 - The private checklist (five ticks) is stored on the device per Friday; nothing is counted or marked missed.
+
+## Round 13 (2026-12-22): Names of Allah built (owner: "finish 3")
+
+`tool/make_names.py` builds `assets/data/names.json` from Ibn Majah 3861 only. It pairs the Arabic list with the hadith's own English list (both have 102 entries; the script fails otherwise and on a failed spot-check) and states the repeats (As-Samad and Ar-Rahim twice). The screen shows the list whole with the hadith and its four gradings (Sahih al-Albani and Abd al-Baqi, Hasan Sahih al-Arnaut, Daif Zubair Ali Zai). The builder chose nothing to leave out. English meanings are the hadith translation's own words. Status `unreviewed`: the reviewers may decide to hide or replace it.

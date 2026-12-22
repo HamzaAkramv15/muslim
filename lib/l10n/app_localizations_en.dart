@@ -1574,4 +1574,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get jumuahNote =>
       'Every item above is a Quran verse or a hadith with its source. The app gives no ruling on who must attend or on the prayer\'s form. Reciting Surat al-Kahf on Friday is not included: no hadith that says so was found in the collections the app uses. The summaries are not reviewed.';
+
+  @override
+  String get namesTitle => 'Names of Allah';
+
+  @override
+  String get namesHint => 'The list as one hadith gives it, with its gradings';
+
+  @override
+  String namesIntro(int count) {
+    return 'This is the list in one hadith (Ibn Majah 3861), shown whole and in its own order. It holds $count entries, not ninety-nine: As-Samad and Ar-Rahim each appear twice. The app does not choose which to leave out. The hadith\'s gradings are below, and they differ.';
+  }
+
+  @override
+  String get namesHadithTitle => 'The hadith';
+
+  @override
+  String get namesNote =>
+      'Another hadith with a list, Tirmidhi 3507, is graded Daif by every grader in the dataset and is not used. Sahih hadith in Bukhari say only that Allah has ninety-nine names. English: the hadith\'s own translation. Not reviewed.';
 }
