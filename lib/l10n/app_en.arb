@@ -1209,5 +1209,18 @@
   "storiesListen": "Listen",
   "storiesStopListening": "Stop",
   "storiesNoVoice": "This device has no voice installed for this language. Add one in the device's text-to-speech settings.",
-  "storiesListenNote": "Read aloud by your device's own voice."
+  "storiesListenNote": "Read aloud by your device's own voice.",
+  "caliphsTimelineTitle": "Years of rule",
+  "caliphsTimelineYears": "{from}–{to} AH",
+  "@caliphsTimelineYears": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "caliphsTimelineSource": "Years as given in the section headings of As-Suyuti's Tarikh al-Khulafa (Shamela book 11995). Hijri years only; the book does not give both calendars."
 }

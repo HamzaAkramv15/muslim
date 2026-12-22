@@ -205,3 +205,7 @@ Owner rule now: find, get and use sources whatever their licence; the owner carr
 - Zakat: Islam Q&A 64 and Islamweb 185563 and 135564 opened; gaps "nisab in grams" and "debts" resolved; the cash-nisab disagreement stays visible in the app.
 
 Audio narration (2026-12-22): no recordings of these books were found that could be matched to the chapters, so the reader has a Listen button that uses the device's own text-to-speech voice (flutter_tts; Arabic and English, depending on the voices installed; the app says so when none is). Nothing is recorded or downloaded by the app.
+
+Hadith pages for Asma bint Abi Bakr, Ruqayyah, Umm Kulthum and Zaynab (the Prophet's daughters) searched again 2026-12-22 in Bukhari 61-64, Muslim 32 and 44, Tirmidhi 49: the only hit by name is Bukhari 3828, which she narrates (about Zaid ibn Amr), not about her; no hadith names Ruqayyah or the daughters Umm Kulthum and Zaynab in these books (Bukhari 3729 only mentions "Zainab" inside a Fatimah text). So no page is made for them; this is a result, not a skipped step.
+
+Caliphs timeline (2026-12-22): years of rule shown on the caliphs list are copied from the section headings of As-Suyuti's Tarikh al-Khulafa (Shamela 11995): Abu Bakr 11-13, Umar 13-23, Uthman 23-35, Ali 35-40, Umar ibn Abd al-Aziz 99-101 AH.

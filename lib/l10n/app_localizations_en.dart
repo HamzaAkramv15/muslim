@@ -2001,4 +2001,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storiesListenNote => 'Read aloud by your device\'s own voice.';
+
+  @override
+  String get caliphsTimelineTitle => 'Years of rule';
+
+  @override
+  String caliphsTimelineYears(int from, int to) {
+    return '$from–$to AH';
+  }
+
+  @override
+  String get caliphsTimelineSource =>
+      'Years as given in the section headings of As-Suyuti\'s Tarikh al-Khulafa (Shamela book 11995). Hijri years only; the book does not give both calendars.';
 }

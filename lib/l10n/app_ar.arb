@@ -914,5 +914,8 @@
   "storiesListen": "استمع",
   "storiesStopListening": "إيقاف",
   "storiesNoVoice": "لا يوجد على هذا الجهاز صوت لهذه اللغة. أضف صوتًا من إعدادات تحويل النص إلى كلام.",
-  "storiesListenNote": "يُقرأ بصوت جهازك نفسه."
+  "storiesListenNote": "يُقرأ بصوت جهازك نفسه.",
+  "caliphsTimelineTitle": "سنوات الحكم",
+  "caliphsTimelineYears": "{from}–{to} هـ",
+  "caliphsTimelineSource": "السنوات كما وردت في عناوين الأقسام في «تاريخ الخلفاء» للسيوطي (المكتبة الشاملة، كتاب 11995). بالتقويم الهجري فقط."
 }

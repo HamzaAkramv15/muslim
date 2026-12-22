@@ -3349,6 +3349,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read aloud by your device\'s own voice.'**
   String get storiesListenNote;
+
+  /// No description provided for @caliphsTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of rule'**
+  String get caliphsTimelineTitle;
+
+  /// No description provided for @caliphsTimelineYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} AH'**
+  String caliphsTimelineYears(int from, int to);
+
+  /// No description provided for @caliphsTimelineSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Years as given in the section headings of As-Suyuti\'s Tarikh al-Khulafa (Shamela book 11995). Hijri years only; the book does not give both calendars.'**
+  String get caliphsTimelineSource;
 }
 
 class _AppLocalizationsDelegate

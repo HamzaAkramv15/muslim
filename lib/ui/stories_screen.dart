@@ -127,6 +127,7 @@ class _StoriesScreenState extends State<StoriesScreen> {
                   child: Center(child: CircularProgressIndicator()),
                 )
               else ...[
+                if (widget.kind == StoryKind.caliphs) _timeline(l, c, t, b),
                 _featured(context, b, l, c, t),
                 for (var i = 0; i < b.chapters.length; i++) ...[
                   if (b.chapters[i].group != null &&
@@ -175,6 +176,65 @@ class _StoriesScreenState extends State<StoriesScreen> {
   }
 
   /// The first chapter not yet marked read (or the first one), in a dark card.
+  /// Years of rule, copied from the section headings of As-Suyuti's Tarikh
+  /// al-Khulafa (Shamela 11995): Abu Bakr [11-13], Umar [13-23], Uthman
+  /// [23-35], Ali [35-40], Umar ibn Abd al-Aziz [99-101] (hijri).
+  static const _years = {
+    'abubakr': (11, 13),
+    'umar': (13, 23),
+    'uthman': (23, 35),
+    'ali': (35, 40),
+    'umar2': (99, 101),
+  };
+
+  Widget _timeline(
+    AppLocalizations l,
+    AppColors c,
+    TextTheme t,
+    StoriesBook b,
+  ) {
+    return Padding(
+      key: const Key('caliphs-timeline'),
+      padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, Space.s),
+      child: CreamCard(
+        padding: const EdgeInsets.all(Space.l),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.caliphsTimelineTitle, style: t.titleSmall),
+            const SizedBox(height: Space.s),
+            for (final ch in b.chapters)
+              if (_years[ch.id] case (final from, final to))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: c.accent,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: Space.m),
+                      Expanded(child: Text(ch.title, style: t.bodyMedium)),
+                      const SizedBox(width: Space.s),
+                      Text(
+                        l.caliphsTimelineYears(from, to),
+                        style: t.labelMedium!.copyWith(color: c.accentText),
+                      ),
+                    ],
+                  ),
+                ),
+            const SizedBox(height: Space.xs),
+            Text(l.caliphsTimelineSource, style: t.bodySmall),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _featured(
     BuildContext context,
     StoriesBook b,

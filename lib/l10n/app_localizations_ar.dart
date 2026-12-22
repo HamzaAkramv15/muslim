@@ -1988,4 +1988,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get storiesListenNote => 'يُقرأ بصوت جهازك نفسه.';
+
+  @override
+  String get caliphsTimelineTitle => 'سنوات الحكم';
+
+  @override
+  String caliphsTimelineYears(int from, int to) {
+    return '$from–$to هـ';
+  }
+
+  @override
+  String get caliphsTimelineSource =>
+      'السنوات كما وردت في عناوين الأقسام في «تاريخ الخلفاء» للسيوطي (المكتبة الشاملة، كتاب 11995). بالتقويم الهجري فقط.';
 }
