@@ -1248,3 +1248,111 @@ sources:
     owner_override: "Owner decision 2026-12-22: use the best source in the best way possible at the owner's own risk (the owner's words: use the best in the best way possible and on my own risk dont worry), repeated with the request to add women. Recorded so reviewers can see this was a decision, not an oversight."
     bundle_offline: true
     review_status: "unreviewed"
+
+  - id: "ibn-kathir-qisas-ar-wikisource"
+    title: "Qisas al-Anbiya, Ibn Kathir (Arabic)"
+    kind: "other"
+    author: "Ibn Kathir (d. 774 AH)"
+    edition: "Arabic Wikisource, parts 1 and 2 (typed text from a printed edition, no diacritics), read with action=raw"
+    url: "https://ar.wikisource.org/wiki/قصص_الأنبياء_لابن_كثير"
+    licence: "The author died in 774 AH. The typed transcription is a Wikisource page; its licence is not checked here."
+    retrieved: "2026-12-22"
+    provides: "The Arabic text of 28 of the 29 chapters of the English Stories of the Prophets (assets/data/stories_ar.json, built by tool/make_arabic_stories.py): chapter cuts follow the Wikisource headings; only wiki markup is removed ({{صل}} becomes the salutation sign, Quran braces become ornate brackets)."
+    limitations: "The English book is a translation of a different arrangement of Ibn Kathir's text, so chapters match by subject, not line by line (the Arabic Nuh chapter is short; Khidr and Ilyas are joined with Elisha). The Arabic work ends with Isa, so the Muhammad chapter has no Arabic. No diacritics. Quran verses stay inline; they are not placed as cards. All of it needs the reviewers."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Show the English chapters only"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-22: find, get and use sources regardless of their licence; the consequences are the owner's (the owner's words: look i want you to find get and use do not care about its license you find you use the consequences is on me). Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
+
+  - id: "khalid-rijal-hawl-al-rasul-ar-shamela"
+    title: "Rijal Hawl al-Rasul, Khalid Muhammad Khalid (Arabic, Shamela)"
+    kind: "other"
+    author: "Khalid Muhammad Khalid (d. 1416 AH)"
+    edition: "Shamela book 9835, Dar al-Fikr, Beirut, 1st ed. 2000; pages 1-412 fetched one by one"
+    url: "https://shamela.ws/book/9835"
+    licence: "Author died 1996; likely still in copyright. Not confirmed free."
+    retrieved: "2026-12-22"
+    provides: "The Arabic text of the 60 Companion chapters (assets/data/sahaba_stories_ar.json, built by tool/make_arabic_sahaba.py), cut by the book's own index to match chapters c1 to c60 of the English edition. Words are Shamela's own."
+    limitations: "The English introduction and Farewell chapters have no Arabic twin in the Shamela index. Footnote lines stay inside the text. Quran verses stay inline. All of it needs the reviewers."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Show the English chapters only"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-22: find, get and use sources regardless of their licence; the consequences are the owner's (the owner's words: look i want you to find get and use do not care about its license you find you use the consequences is on me). Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
+
+  - id: "suyuti-tarikh-al-khulafa-ar-shamela"
+    title: "Tarikh al-Khulafa, Al-Suyuti (Arabic, Shamela)"
+    kind: "other"
+    author: "Jalal al-Din al-Suyuti (d. 911 AH)"
+    edition: "Shamela book 11995, Dar al-Minhaj, Jeddah 2013; pages 77-289 and 351-375"
+    url: "https://shamela.ws/book/11995"
+    licence: "The author died in 911 AH; the typed edition is a modern publication of unknown licence."
+    retrieved: "2026-12-22"
+    provides: "The Arabic text for the same five people as the English caliphs book (assets/data/caliphs_stories_ar.json, built by tool/make_arabic_caliphs.py): Abu Bakr, Umar, Uthman, Ali and Umar ibn Abd al-Aziz."
+    limitations: "The English book (Dar Al-Manarah) is compiled from Ibn Kathir, At-Tabari and As-Suyuti, so this is one of its Arabic sources, not its original: the two are not translations of each other. The Arabic Abu Bakr section is mostly hadith lists. No diacritics. All of it needs the reviewers."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Show the English chapters only"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-22: find, get and use sources regardless of their licence; the consequences are the owner's (the owner's words: look i want you to find get and use do not care about its license you find you use the consequences is on me). Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
+
+  - id: "nisa-hawl-al-rasul-ar-archive"
+    title: "Nisa' Hawl al-Rasul (Tarajim wa Qasas), Arabic scan on the Internet Archive"
+    kind: "other"
+    author: "not printed in the scan text (the English edition credits Muhammad Ali Qutb)"
+    edition: "Internet Archive item 20200429_20200429_0107, 465 pages; read again with Tesseract 5 (ara, tessdata_best, 300 dpi; tool/ocr_women_page.sh)"
+    url: "https://archive.org/details/20200429_20200429_0107"
+    licence: "Not stated; modern book (2015 edition per the printed front matter)."
+    retrieved: "2026-12-22"
+    provides: "The Arabic text of the 34 chapters that the English Women Around the Messenger has (assets/data/women_stories_ar.json, built by tool/make_arabic_women.py). The opening of the Umm Ma'bad chapter matches the English chapter. The book has more women than the English edition; the extras are not used."
+    limitations: "OCR text: diacritics and some words are misread, and some footnote text may remain. Page headers, footnote blocks and lines that are mostly not Arabic letters were dropped by script. The salutation sign is restored where the OCR printed a stray 'kla'. The author line is not in the text, so the match to the English book rests on the chapter set and the Umm Ma'bad text. The app tells the reader this is OCR. All of it needs the reviewers."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Show the English chapters only"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-22: find, get and use sources regardless of their licence; the consequences are the owner's (the owner's words: look i want you to find get and use do not care about its license you find you use the consequences is on me). Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
+
+  - id: "story-vignettes-owner-designs"
+    title: "Story vignettes cropped from the owner's design sheets"
+    kind: "other"
+    author: "the owner's own design sheets (mockup folder)"
+    edition: "160 tiles from five 4x8 grids, cropped by tool/crop_vignettes.py and enlarged 4x with the EDSR super-resolution model (OpenCV dnn_superres; EDSR_x4 from github.com/Saafke/EDSR_Tensorflow)"
+    url: "https://github.com/Saafke/EDSR_Tensorflow"
+    licence: "Owner's design material; the upscaler model is a published research model, licence not checked."
+    retrieved: "2026-12-22"
+    provides: "assets/images/vignettes/p1_01 to p5_32 (webp), used as thumbnails, cards and chapter pictures; the chapter mapping is in lib/features/stories/story_art.dart. No picture shows a prophet or a Companion."
+    limitations: "Mood art, not a depiction of the story. Only chapters whose own subject is pictured use that tile; others get a neutral tile."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Remove the pictures"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-22: find, get and use sources regardless of their licence; the consequences are the owner's (the owner's words: look i want you to find get and use do not care about its license you find you use the consequences is on me). Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
+
+  - id: "zakat-nisab-islamqa-islamweb"
+    title: "Zakat: nisab in grams, debts and the full year (web pages)"
+    kind: "other"
+    author: "Islam Q&A (Sheikh Muhammed Salih Al-Munajjid); Islamweb Fatwa Center"
+    edition: "islamqa.info/en/answers/64 (2000); islamweb.net print pages 185563 (2017) and 135564 (2016)"
+    url: "https://islamqa.info/en/answers/64"
+    licence: "Web pages, no licence read."
+    retrieved: "2026-12-22"
+    provides: "The numbers behind the Zakat calculator: gold 85 g (20 mithqal), silver 595 g (200 dirham), rate 2.5 percent, a full lunar year, and debts: debts you owe and must pay within the year are subtracted; debts owed to you count if the debtor is solvent."
+    limitations: "Scholars differ on which nisab applies to cash: Islam Q&A recommends the silver nisab for the poor; Islamweb says it is debated. The app lets the user choose silver, gold or their own value and does not decide. Prices of a gram are typed by the user; there are no live prices."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Hide the nisab helper"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-22: find, get and use sources regardless of their licence; the consequences are the owner's (the owner's words: look i want you to find get and use do not care about its license you find you use the consequences is on me). Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"

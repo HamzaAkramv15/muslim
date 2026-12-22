@@ -1680,6 +1680,43 @@ void main() {
       },
     );
   });
+  for (final (name, kind, chapter, probe) in [
+    ('111-women-arabic-text', StoryKind.women, "Umm Ma'bad", 'Aaminah'),
+    (
+      '112-caliphs-arabic-text',
+      StoryKind.caliphs,
+      'Umar ibn al-Khattab',
+      'Abu Bakr',
+    ),
+  ]) {
+    testWidgets(name, (t) async {
+      await scene(
+        t,
+        name,
+        base,
+        tab: 0,
+        mode: ThemeMode.dark,
+        after: (t) async {
+          await openStories(t, kind: kind, chapter: chapter, probe: probe);
+          for (var i = 0; i < 40; i++) {
+            await t.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 100)),
+            );
+            await t.pump(const Duration(milliseconds: 50));
+            if (find.byKey(const Key('story-lang-ar')).evaluate().isNotEmpty) {
+              break;
+            }
+          }
+          await t.tap(find.byKey(const Key('story-lang-ar')));
+          for (var i = 0; i < 8; i++) {
+            await t.pump(const Duration(milliseconds: 100));
+          }
+          await t.drag(find.byType(ListView).first, const Offset(0, -420));
+          await t.pump(const Duration(milliseconds: 300));
+        },
+      );
+    });
+  }
   testWidgets('98 story reader dark arabic ui', (t) async {
     await scene(
       t,

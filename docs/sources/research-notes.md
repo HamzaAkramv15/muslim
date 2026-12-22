@@ -192,3 +192,14 @@ Built from the owner's mockups (see docs/design/assets.md) with content only fro
 - **Companions hadith for women.** Added Hafsa, Umm Salama, Zaynab bint Jahsh, Sawda, Juwayriya, Maymuna, Umm Habiba, Umm Sulaym (Asma bint Abi Bakr had no hadith where the name occurs in both texts and was dropped). Ruqayyah, Umm Kulthum and Zaynab bint Muhammad were not added: the Arabic form of Ruqayyah also means the incantation (ruqya) and Umm Kulthum and Zaynab are shared by several women, so a name match would be wrong.
 - **Mockup.** The sheets are cropped into `assets/images/art/` (decorative, background made transparent for the Zakat icons). The Yunus-on-the-whale picture was NOT used: it shows a prophet's face. The design's invented content was not copied either: the story titles (Traveler and the Olive Tree), 'Audio Available', category chips and read times of its own; the app shows only real chapters, computed read times and section counts. Thumbnails are mood art, with the Ark only on Nuh.
 - **Gaps still open:** audio narration (no source or licensed recording); maps, family trees and timelines (no source); an Arabic edition of the story books; Quran verses in the caliphs book; Asma bint Abi Bakr, Ruqayyah, Umm Kulthum and Zaynab bint Muhammad hadith pages; the mockup's higher-resolution art (the sheets are 864 px wide, so icons are about 130 px).
+
+## Round 19 (2026-12-22): Arabic editions, story art, Zakat sources
+
+Owner rule now: find, get and use sources whatever their licence; the owner carries the consequences (recorded as owner_override on each entry).
+
+- Ibn Kathir, Qisas al-Anbiya: typed Arabic on ar.wikisource.org (parts 1 and 2) opened and downloaded with action=raw. Cut into the English chapter ids by heading line (tool/make_arabic_stories.py). Shamela book 932 also has it, with diacritics, but no bulk export.
+- Khalid Muhammad Khalid, Rijal Hawl al-Rasul: Shamela 9835 pages 1-412 fetched with curl (typed text); the Archive OCR copies were worse and were not used.
+- Women Around the Messenger (Arabic): no typed copy found (Shamela, Islamweb, Waqfeya, Wikisource searched). The Internet Archive scan 20200429_20200429_0107 is the same book (the Umm Ma'bad opening matches the English); its own OCR was damaged, so the 465 pages were read again with Tesseract 5 (ara, tessdata_best, 300 dpi). Still OCR; the app says so.
+- Caliphs (Arabic): no Arabic twin of the Dar Al-Manarah compilation found. Al-Suyuti's Tarikh al-Khulafa (Shamela 11995, one of that book's named sources) is used for the same five people and labelled as a source text, not a translation.
+- Vignettes: 160 tiles cropped from the owner's grids and enlarged 4x with EDSR (a deterministic super-resolution model; plain resizing was blurry and blocky). Grid 6 skipped (number badges).
+- Zakat: Islam Q&A 64 and Islamweb 185563 and 135564 opened; gaps "nisab in grams" and "debts" resolved; the cash-nisab disagreement stays visible in the app.
