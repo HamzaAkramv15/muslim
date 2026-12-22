@@ -19,6 +19,7 @@ import 'package:muslim/ui/names_screen.dart';
 import 'package:muslim/ui/zakat_screen.dart';
 import 'package:muslim/ui/prophets_screen.dart';
 import 'package:muslim/ui/stories_screen.dart';
+import 'package:muslim/ui/sahaba_screen.dart';
 import 'package:muslim/ui/wudu_steps_screen.dart';
 import 'package:muslim/data/app_database.dart';
 import 'package:muslim/features/location/place.dart';
@@ -1545,6 +1546,112 @@ void main() {
       locale: 'ar',
       mode: ThemeMode.dark,
       after: (t) => openStories(t, chapter: 'Prophet Muhammad'),
+    );
+  });
+  Future<void> openSahaba(
+    WidgetTester t, {
+    String? person,
+    bool stories = false,
+    String? chapter,
+  }) async {
+    final nav = t.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(
+      MaterialPageRoute(
+        builder: (_) =>
+            stories ? const StoriesScreen(sahaba: true) : const SahabaScreen(),
+      ),
+    );
+    final probe = stories ? 'The Light They Followed' : 'Abu Bakr as-Siddiq';
+    for (var i = 0; i < 40; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 50));
+      if (find.text(probe).evaluate().isNotEmpty) break;
+    }
+    final target = person ?? chapter;
+    if (target != null) {
+      await t.tap(find.text(target).first);
+      for (var i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
+  }
+
+  testWidgets('99 companions', (t) async {
+    await scene(t, '99-companions', base, tab: 0, after: openSahaba);
+  });
+  testWidgets('100 companion page', (t) async {
+    await scene(
+      t,
+      '100-companion-abu-bakr',
+      base,
+      tab: 0,
+      after: (t) => openSahaba(t, person: 'Abu Bakr as-Siddiq'),
+    );
+  });
+  testWidgets('101 sahaba story reader', (t) async {
+    await scene(
+      t,
+      '101-companion-story',
+      base,
+      tab: 0,
+      after: (t) => openSahaba(t, stories: true, chapter: "Mus'ab Ibn `Umair"),
+    );
+  });
+  testWidgets('102 prophet story with verse card', (t) async {
+    await scene(
+      t,
+      '102-story-with-verse',
+      base,
+      tab: 0,
+      after: (t) async {
+        await openStories(t, chapter: 'Prophet Adam');
+        await t.scrollUntilVisible(
+          find.textContaining('Quran 2:30'),
+          200,
+          maxScrolls: 200,
+          scrollable: find
+              .descendant(
+                of: find.byType(StoryReaderScreen),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await t.drag(
+          find
+              .descendant(
+                of: find.byType(StoryReaderScreen),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+          const Offset(0, 120),
+        );
+        await t.pump(const Duration(milliseconds: 300));
+      },
+    );
+  });
+  testWidgets('103 prophet story with hadith card', (t) async {
+    await scene(
+      t,
+      '103-story-with-hadith',
+      base,
+      tab: 0,
+      after: (t) async {
+        await openStories(t, chapter: "Prophet Isma'il (Ishmael)");
+        await t.scrollUntilVisible(
+          find.textContaining('hadith the book quotes'),
+          300,
+          maxScrolls: 400,
+          scrollable: find
+              .descendant(
+                of: find.byType(StoryReaderScreen),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await t.pump(const Duration(milliseconds: 300));
+      },
     );
   });
   testWidgets('52 hadith topics', (t) async {

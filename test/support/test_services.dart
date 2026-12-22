@@ -98,6 +98,8 @@ Future<void> loadFonts() async {
     'zakat',
     'prophets',
     'stories',
+    'sahaba_stories',
+    'sahaba',
   ]) {
     await rootBundle.loadString('assets/data/$f.json');
     await rootBundle.loadString('assets/data/$f.sha256');

@@ -4,9 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../features/prophets/prophets_data.dart';
+import '../features/sahaba/sahaba_data.dart';
+import '../features/prayer/prayer_guide.dart' show GuideHadith;
 import '../features/stories/stories_data.dart';
 import '../l10n/app_localizations.dart';
+import 'prayer_guide_screen.dart' show GuideHadithCard;
 import 'prophets_screen.dart';
+import 'sahaba_screen.dart';
 
 const _scenes = [
   'assets/images/scenes/desert_ruins_oasis.webp',
@@ -17,14 +21,21 @@ const _scenes = [
 /// Ibn Kathir's Stories of the Prophets, one chapter per prophet, ending with
 /// the Prophet Muhammad's life. The text is the book's own.
 class StoriesScreen extends StatefulWidget {
-  const StoriesScreen({super.key});
+  const StoriesScreen({super.key, this.sahaba = false});
+
+  /// False: Ibn Kathir's Stories of the Prophets. True: Khalid Muhammad
+  /// Khalid's Men Around the Messenger (the Companions).
+  final bool sahaba;
 
   @override
   State<StoriesScreen> createState() => _StoriesScreenState();
 }
 
 class _StoriesScreenState extends State<StoriesScreen> {
-  final _book = loadStories(rootBundle);
+  late final _book = loadStories(
+    rootBundle,
+    widget.sahaba ? 'sahaba_stories' : 'stories',
+  );
   StoriesProgress? _progress;
 
   @override
@@ -50,7 +61,7 @@ class _StoriesScreenState extends State<StoriesScreen> {
             padding: const EdgeInsets.only(bottom: Space.huge),
             children: [
               PageHeader(
-                title: l.storiesTitle,
+                title: widget.sahaba ? l.sahabaStoriesTitle : l.storiesTitle,
                 back: true,
                 image: dark
                     ? 'assets/images/scenes/night_arch_crescent.webp'
@@ -63,7 +74,10 @@ class _StoriesScreenState extends State<StoriesScreen> {
                   Space.page,
                   Space.s,
                 ),
-                child: Text(l.storiesIntro, style: t.bodyMedium),
+                child: Text(
+                  widget.sahaba ? l.sahabaStoriesIntro : l.storiesIntro,
+                  style: t.bodyMedium,
+                ),
               ),
               if (snap.hasError)
                 Padding(
@@ -90,6 +104,7 @@ class _StoriesScreenState extends State<StoriesScreen> {
                             builder: (_) => StoryReaderScreen(
                               book: b,
                               chapter: b.chapters[i],
+                              sahaba: widget.sahaba,
                               image: _scenes[i % _scenes.length],
                             ),
                           ),
@@ -135,7 +150,7 @@ class _StoriesScreenState extends State<StoriesScreen> {
                     0,
                   ),
                   child: Text(
-                    l.storiesNote,
+                    widget.sahaba ? l.sahabaStoriesNote : l.storiesNote,
                     textAlign: TextAlign.center,
                     style: t.labelMedium!.copyWith(color: c.quiet),
                   ),
@@ -155,7 +170,9 @@ class StoryReaderScreen extends StatefulWidget {
     required this.book,
     required this.chapter,
     required this.image,
+    this.sahaba = false,
   });
+  final bool sahaba;
   final StoriesBook book;
   final StoryChapter chapter;
   final String image;
@@ -176,6 +193,16 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
   }
 
   Future<void> _openHadith() async {
+    if (widget.sahaba) {
+      final data = await loadSahaba(rootBundle);
+      final p = data.people
+          .where((p) => p.id == widget.chapter.prophetId)
+          .firstOrNull;
+      if (p == null || !mounted) return;
+      await Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => CompanionScreen(person: p)));
+      return;
+    }
     final data = await loadProphets(rootBundle);
     final p = data.prophets
         .where((p) => p.id == widget.chapter.prophetId)
@@ -191,7 +218,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
     final c = context.colors;
     final t = Theme.of(context).textTheme;
     final ch = widget.chapter;
-    final blocks = ch.blocks;
+    final blocks = _rows(ch);
     final isRead = _progress?.read.contains(ch.id) ?? false;
     // header + source card + optional hadith row + blocks + footer
     final head = ch.prophetId != null ? 3 : 2;
@@ -228,7 +255,10 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                       style: t.bodySmall,
                     ),
                     const SizedBox(height: Space.s),
-                    Text(l.storiesClassNote, style: t.bodySmall),
+                    Text(
+                      widget.sahaba ? l.sahabaClassNote : l.storiesClassNote,
+                      style: t.bodySmall,
+                    ),
                     const SizedBox(height: Space.s),
                     Text(l.storiesEnglishOnly, style: t.bodySmall),
                   ],
@@ -240,7 +270,9 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
             return HairlineRow(
               leading: Icon(Icons.format_quote, color: c.primary),
               title: l.storiesHadithRow(ch.title),
-              subtitle: l.storiesHadithRowNote,
+              subtitle: widget.sahaba
+                  ? l.sahabaHadithRowNote
+                  : l.storiesHadithRowNote,
               onTap: _openHadith,
             );
           }
@@ -259,7 +291,18 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
               ),
             );
           }
-          final b = blocks[i - head];
+          final row = blocks[i - head];
+          if (row.verse != null) return _verseCard(context, row.verse!, c, t);
+          if (row.hadith != null) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.l,
+                vertical: Space.xs,
+              ),
+              child: GuideHadithCard(row.hadith!),
+            );
+          }
+          final b = row.block!;
           return Padding(
             padding: EdgeInsets.fromLTRB(
               Space.page,
@@ -279,4 +322,59 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
       ),
     );
   }
+
+  List<_Row> _rows(StoryChapter ch) => [
+    for (final b in ch.blocks) ...[
+      _Row(block: b),
+      for (final v in b.verses) _Row(verse: v),
+      for (final h in b.hadith) _Row(hadith: h),
+    ],
+  ];
+
+  Widget _verseCard(
+    BuildContext context,
+    StoryVerse v,
+    AppColors c,
+    TextTheme t,
+  ) {
+    final l = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.l,
+        vertical: Space.xs,
+      ),
+      child: CreamCard(
+        padding: const EdgeInsets.all(Space.l),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l.storiesVerseCaption(v.ref),
+              style: t.labelMedium!.copyWith(color: c.accentText),
+            ),
+            const SizedBox(height: Space.s),
+            Text(
+              v.arabic.join(' '),
+              textDirection: TextDirection.rtl,
+              style: TextStyle(
+                fontFamily: AppType.quran,
+                fontSize: 22,
+                height: 1.9,
+                color: c.ink,
+              ),
+            ),
+            const SizedBox(height: Space.s),
+            Text(v.english.join(' '), style: t.bodyMedium),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Row {
+  const _Row({this.block, this.verse, this.hadith});
+  final StoryBlock? block;
+  final StoryVerse? verse;
+  final GuideHadith? hadith;
 }

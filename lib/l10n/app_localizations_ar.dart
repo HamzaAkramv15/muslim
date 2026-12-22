@@ -1725,4 +1725,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get storiesMarkedRead => 'تمت قراءته';
+
+  @override
+  String storiesVerseCaption(String ref) {
+    return 'القرآن $ref، كما أورده الكتاب. الترجمة: Saheeh International.';
+  }
+
+  @override
+  String get sahabaTitle => 'الصحابة';
+
+  @override
+  String get sahabaIntro =>
+      'قصص عن ستين صحابيًّا، ولكل صحابي الأحاديث التي تذكره: فضائله ومواقفه ووقائعه في الغزوات. وكل ذلك كاملًا مع مصدره.';
+
+  @override
+  String get sahabaStoriesTitle => 'قصص الصحابة';
+
+  @override
+  String get sahabaStoriesHint => 'ستون صحابيًّا في كتاب رجال حول الرسول';
+
+  @override
+  String get sahabaStoriesIntro =>
+      'ستون صحابيًّا ومقدمة وخاتمة من كتاب رجال حول الرسول لخالد محمد خالد، بكلام الكتاب نفسه. وتظهر الآيات والأحاديث التي يوردها الكتاب بعد الفقرة التي تذكرها.';
+
+  @override
+  String get sahabaStoriesNote =>
+      'حقوق التطبيق في هذا النص غير مؤكدة: يقول الملف إنه حرّ الحقوق بشرط عدم تغيير نصه، وهذا إعلان من جامعه لا من صاحب الحق؛ وقد قَبِل المالك المخاطرة وسيراجعه المراجعون. النص كما هو؛ لم يُغيَّر إلا تقسيم الأسطر إلى فقرات. وهو غير مُدرَّج الدرجات وغير مراجَع.';
+
+  @override
+  String get sahabaClassNote =>
+      'هذا سرد أدبي وليس مجموعة أحاديث. يروي الوقائع والحوارات بأسلوب كاتب، ولا يذكر مصدرًا لكل تفصيل. فلا تعدّ تفصيلًا ثابتًا لأنه مذكور هنا: وتحقق من الأحاديث تحت اسم الصحابي.';
+
+  @override
+  String get sahabaHadithTitle => 'أحاديث عن كل صحابي';
+
+  @override
+  String get sahabaHadithRowNote => 'من البخاري ومسلم والترمذي مع مصدرها';
+
+  @override
+  String sahabaCounts(int virtues, int incidents) {
+    return '$virtues فضائل، $incidents وقائع';
+  }
+
+  @override
+  String get sahabaVirtues => 'فضائله';
+
+  @override
+  String get sahabaIncidents => 'مواقفه ووقائعه';
+
+  @override
+  String get sahabaNote =>
+      'لا يُدرج حديث إلا إذا ورد اسم الصحابي في نصه العربي والإنجليزي معًا. الفضائل من كتب المناقب (البخاري 61-63، مسلم 44، الترمذي 49)، والوقائع من كتب المغازي (البخاري 64، مسلم 32). وتغيب الأحاديث التي يُذكر فيها بلقب أو كنية لا يبحث عنها التطبيق. غير مراجَع.';
 }

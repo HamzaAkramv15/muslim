@@ -10,7 +10,8 @@ Every story item belongs to one class, and the screen says which.
 |---|---|---|
 | Quran | A verse, Tanzil text and a named translation | Jumu'ah, Wudu, verse sheets |
 | Hadith | A whole hadith with book, number and the dataset's gradings (always shown with the grader's name) | Prophets screen |
-| Retelling | A scholar's narrative (now: Ibn Kathir, Stories of the Prophets) mixing the classes above with reports from earlier peoples, not graded | Stories screen |
+| Retelling | A scholar's or author's narrative (now: Ibn Kathir, Stories of the Prophets; Khalid Muhammad Khalid, Men Around the Messenger) mixing the classes above with reports from earlier peoples, not graded | Stories screens |
+| Placed Quran verse / hadith | A verse the book itself cites, or a hadith whose wording the book quotes (exact-wording match), shown after the paragraph | Stories screens |
 | Builder label | A title or one-line note written by the builder | Always `unreviewed` |
 
 ## Rules
@@ -25,3 +26,9 @@ Every story item belongs to one class, and the screen says which.
 ## Reviewer trail
 
 Everything here is `unreviewed`. The reviewers should check, in order: the Ibn Kathir text (translation, Quran quotations, dates, reports from earlier peoples), the Bukhari groupings, then the builder's labels.
+
+## Placement rules (added with the Companions)
+
+- A Quran verse is placed only where the book cites its number. Out-of-range or unmatched references are dropped, never corrected by the builder.
+- A hadith is placed only on an exact-wording match with one dominant hadith; the card says so. Ambiguous quotes get no card.
+- Companions' hadith are grouped by the book they sit in (virtues versus expeditions), never by the builder's judgement of their content.

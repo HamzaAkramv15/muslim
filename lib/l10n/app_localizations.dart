@@ -2899,6 +2899,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Marked as read'**
   String get storiesMarkedRead;
+
+  /// No description provided for @storiesVerseCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran {ref}, as the book cites it. Saheeh International.'**
+  String storiesVerseCaption(String ref);
+
+  /// No description provided for @sahabaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Companions'**
+  String get sahabaTitle;
+
+  /// No description provided for @sahabaIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories about sixty Companions, and for each Companion the hadith that name them: their virtues, and their stands and incidents (mawaqif) in the expeditions. Everything is shown whole with its source.'**
+  String get sahabaIntro;
+
+  /// No description provided for @sahabaStoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories of the Companions'**
+  String get sahabaStoriesTitle;
+
+  /// No description provided for @sahabaStoriesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sixty Companions in Men Around the Messenger'**
+  String get sahabaStoriesHint;
+
+  /// No description provided for @sahabaStoriesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sixty Companions, a preface and a farewell, from Khalid Muhammad Khalid\'s Men Around the Messenger, in the book\'s own words. Quran verses and hadith the book cites are shown after the paragraph that cites them.'**
+  String get sahabaStoriesIntro;
+
+  /// No description provided for @sahabaStoriesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The app\'s rights to this text are not confirmed: the file says it is copyright-free if the text is not altered, which is the compiler\'s notice and not the rights holder\'s; the owner has accepted the risk and the reviewers will check it. The text is shown unchanged; only the line breaks were re-flowed into paragraphs. It is not graded and not reviewed.'**
+  String get sahabaStoriesNote;
+
+  /// No description provided for @sahabaClassNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a literary retelling, not a hadith collection. It narrates events and dialogue with a writer\'s style, and does not give a source for each detail. Do not treat a detail as established because it is told here: check the hadith under the Companion\'s name.'**
+  String get sahabaClassNote;
+
+  /// No description provided for @sahabaHadithTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith about each Companion'**
+  String get sahabaHadithTitle;
+
+  /// No description provided for @sahabaHadithRowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From Bukhari, Muslim and Tirmidhi, with their source'**
+  String get sahabaHadithRowNote;
+
+  /// No description provided for @sahabaCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{virtues} virtues, {incidents} incidents'**
+  String sahabaCounts(int virtues, int incidents);
+
+  /// No description provided for @sahabaVirtues.
+  ///
+  /// In en, this message translates to:
+  /// **'Their virtues'**
+  String get sahabaVirtues;
+
+  /// No description provided for @sahabaIncidents.
+  ///
+  /// In en, this message translates to:
+  /// **'Their stands and incidents (mawaqif)'**
+  String get sahabaIncidents;
+
+  /// No description provided for @sahabaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A hadith is listed only if the Companion\'s name is in both its English and Arabic text. Virtues are from the books of virtues (Bukhari 61-63, Muslim 44, Tirmidhi 49); incidents are from the books of military expeditions (Bukhari 64, Muslim 32). Hadith that call someone by a title or a kunya the app does not search are missing. Not reviewed.'**
+  String get sahabaNote;
 }
 
 class _AppLocalizationsDelegate

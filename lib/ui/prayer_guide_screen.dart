@@ -139,17 +139,20 @@ class GuideHadithCardState extends State<GuideHadithCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // What the Prophet \ufdfa did, in one plain line.
-          Text(
-            claim,
-            style: t.titleMedium!.copyWith(
-              fontWeight: FontWeight.w600,
-              height: 1.4,
+          // What the Prophet \ufdfa did, in one plain line. Left out when the
+          // builder wrote no line (the card then starts with its source).
+          if (claim.isNotEmpty) ...[
+            Text(
+              claim,
+              style: t.titleMedium!.copyWith(
+                fontWeight: FontWeight.w600,
+                height: 1.4,
+              ),
             ),
-          ),
-          const SizedBox(height: Space.s),
-          Divider(height: 1, color: c.line),
-          const SizedBox(height: Space.s),
+            const SizedBox(height: Space.s),
+            Divider(height: 1, color: c.line),
+            const SizedBox(height: Space.s),
+          ],
           Text(
             l.prayerGuideConfirms,
             style: t.labelMedium!.copyWith(color: c.accentText),

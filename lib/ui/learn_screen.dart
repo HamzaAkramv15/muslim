@@ -8,6 +8,7 @@ import 'hadith_screens.dart';
 import 'search_screen.dart';
 import 'names_screen.dart';
 import 'prophets_screen.dart';
+import 'sahaba_screen.dart';
 import 'stories_screen.dart';
 import 'zakat_screen.dart';
 import 'story_screen.dart';
@@ -31,9 +32,7 @@ class LearnScreen extends StatelessWidget {
     final c = context.colors;
     final t = Theme.of(context).textTheme;
     final top = MediaQuery.paddingOf(context).top;
-    final pending = [
-      (l.learnSahaba, 'assets/images/scenes/watercolor_courtyard.webp'),
-    ];
+    final pending = [];
     final more = [l.learnSunnah, l.learnDuas];
     return ListView(
       padding: const EdgeInsets.only(bottom: Space.huge),
@@ -136,6 +135,14 @@ class LearnScreen extends StatelessWidget {
           l.storiesTitle,
           () => Navigator.of(context)
               .push(MaterialPageRoute(builder: (_) => const StoriesScreen())),
+        ),
+        _tile(
+          c,
+          t,
+          Icons.groups_outlined,
+          l.sahabaTitle,
+          () => Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const SahabaScreen())),
         ),
         _tile(
           c,

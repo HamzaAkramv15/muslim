@@ -1735,4 +1735,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storiesMarkedRead => 'Marked as read';
+
+  @override
+  String storiesVerseCaption(String ref) {
+    return 'Quran $ref, as the book cites it. Saheeh International.';
+  }
+
+  @override
+  String get sahabaTitle => 'The Companions';
+
+  @override
+  String get sahabaIntro =>
+      'Stories about sixty Companions, and for each Companion the hadith that name them: their virtues, and their stands and incidents (mawaqif) in the expeditions. Everything is shown whole with its source.';
+
+  @override
+  String get sahabaStoriesTitle => 'Stories of the Companions';
+
+  @override
+  String get sahabaStoriesHint =>
+      'Sixty Companions in Men Around the Messenger';
+
+  @override
+  String get sahabaStoriesIntro =>
+      'Sixty Companions, a preface and a farewell, from Khalid Muhammad Khalid\'s Men Around the Messenger, in the book\'s own words. Quran verses and hadith the book cites are shown after the paragraph that cites them.';
+
+  @override
+  String get sahabaStoriesNote =>
+      'The app\'s rights to this text are not confirmed: the file says it is copyright-free if the text is not altered, which is the compiler\'s notice and not the rights holder\'s; the owner has accepted the risk and the reviewers will check it. The text is shown unchanged; only the line breaks were re-flowed into paragraphs. It is not graded and not reviewed.';
+
+  @override
+  String get sahabaClassNote =>
+      'This is a literary retelling, not a hadith collection. It narrates events and dialogue with a writer\'s style, and does not give a source for each detail. Do not treat a detail as established because it is told here: check the hadith under the Companion\'s name.';
+
+  @override
+  String get sahabaHadithTitle => 'Hadith about each Companion';
+
+  @override
+  String get sahabaHadithRowNote =>
+      'From Bukhari, Muslim and Tirmidhi, with their source';
+
+  @override
+  String sahabaCounts(int virtues, int incidents) {
+    return '$virtues virtues, $incidents incidents';
+  }
+
+  @override
+  String get sahabaVirtues => 'Their virtues';
+
+  @override
+  String get sahabaIncidents => 'Their stands and incidents (mawaqif)';
+
+  @override
+  String get sahabaNote =>
+      'A hadith is listed only if the Companion\'s name is in both its English and Arabic text. Virtues are from the books of virtues (Bukhari 61-63, Muslim 44, Tirmidhi 49); incidents are from the books of military expeditions (Bukhari 64, Muslim 32). Hadith that call someone by a title or a kunya the app does not search are missing. Not reviewed.';
 }

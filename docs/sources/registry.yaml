@@ -1177,3 +1177,39 @@ sources:
     bundle_offline: true
     review_status: "unreviewed"
 
+  - id: "khalid-men-around-the-messenger"
+    title: "Men Around the Messenger, Khalid Muhammad Khalid (English translation)"
+    kind: "other"
+    author: "Khalid Muhammad Khalid; English translator not named in the file"
+    edition: "PDF of 255 pages compiled by gawaher.com, Internet Archive item men-around-the-messenger-saw (uploader ayubandrabi); its sha256 is stored in assets/data/sahaba_stories.json"
+    url: "https://archive.org/details/men-around-the-messenger-saw"
+    licence: "The PDF's first page says the book is copyright-free and may be distributed without permission provided its text is not altered. That is the compiler's notice (gawaher.com), not confirmed by the author's heirs or a publisher."
+    retrieved: "2026-12-22"
+    provides: "Sixty chapters on Companions plus a preface and a farewell (about 160,000 words), in the book's own words, built by tool/make_sahaba_stories.py from the PDF text layer. A check proves the words are identical; only the page furniture (Page N of 255, the gawaher.com line, the running title) and the line breaks were changed. The 55 Quran passages the book cites as (surah:verse) are placed after their paragraph from the bundled Tanzil and Saheeh International; 11 cited references were dropped by the safety checks and are listed in the script output."
+    limitations: "A literary retelling, not a hadith collection: it narrates events and dialogue and gives no source for each detail. The translator is unknown. Spelling of names is the translator's own (long vowels doubled). English only. All of it needs the reviewers."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Hide the Companions stories"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-22: use the best source in the best way possible at the owner's own risk (the owner's words: use the best in the best way possible and on my own risk dont worry). The file's own copyright-free notice is also recorded. Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
+
+  - id: "sahaba-hadith-six-collections"
+    title: "Hadith naming the Companions, from the books of virtues and expeditions of Bukhari, Muslim and Tirmidhi"
+    kind: "hadith"
+    author: "Sahih al-Bukhari books 61-64, Sahih Muslim books 32 and 44, Jami at-Tirmidhi book 49, in the pinned hadith dataset"
+    edition: "fawazahmed0/hadith-api commit df57907b (see fawazahmed0-hadith-api)"
+    url: "https://github.com/fawazahmed0/hadith-api"
+    licence: "See fawazahmed0-hadith-api (owner-accepted risk of 2026-12-15)"
+    retrieved: "2026-12-22"
+    provides: "For 36 Companions, the hadith that name them, in two groups decided only by the book they sit in: virtues (Bukhari 61-63, Muslim 44, Tirmidhi 49) and incidents/mawaqif (Bukhari 64 Military Expeditions, Muslim 32). 636 distinct hadith, shown whole with the dataset's gradings. A hadith is listed only if the name occurs in both its English body and its Arabic text. Built by tool/make_sahaba.py."
+    limitations: "The Arabic check uses the name as written (Ali is the word with a final yaa, Umar excludes ibn Umar), so hadith that refer to a person by a title or kunya the script does not search are missing, and a hadith can name two Companions and so appears under both. Companions not in the list of 36 (many) are absent. Abu Hurairah is mostly the narrator, who is not matched, so he has few entries. No narrator or biography fields exist in the dataset. Daif-in-every-grading hadith are dropped."
+    offline: true
+    update_policy: "n/a"
+    fallback: "Hide the Companions hadith"
+    redistribution_allowed: false
+    owner_override: "Owner decision 2026-12-15 (hadith dataset texts and gradings used regardless of unconfirmed rights; non-profit app) applies: same pinned dataset. Recorded so reviewers can see this was a decision, not an oversight."
+    bundle_offline: true
+    review_status: "unreviewed"
+

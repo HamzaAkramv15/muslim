@@ -37,6 +37,20 @@ void main() {
     }
   });
 
+  test('Quran verses the book cites are placed after their paragraph', () {
+    final adam = book.chapters.first.blocks.where((b) => b.verses.isNotEmpty);
+    expect(adam, isNotEmpty);
+    final first = adam.first.verses.first;
+    expect(first.surah, 2);
+    expect(first.from, 30);
+    expect(first.english.length, first.arabic.length);
+    final ismail = book.chapters.firstWhere((c) => c.id == 'ismail');
+    expect(
+      ismail.blocks.expand((b) => b.hadith).map((h) => h.number),
+      contains(3364),
+    );
+  });
+
   test('prophets with a Bukhari page link to it', () {
     final linked = book.chapters
         .where((c) => c.prophetId != null)
