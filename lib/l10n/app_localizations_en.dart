@@ -121,6 +121,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteAdd => 'Add a note';
 
   @override
+  String get linkedHadith => 'A hadith about reciting this verse';
+
+  @override
   String get noteHint => 'Your note (kept on this device only)';
 
   @override

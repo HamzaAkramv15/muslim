@@ -278,6 +278,12 @@ abstract class AppLocalizations {
   /// **'Add a note'**
   String get noteAdd;
 
+  /// No description provided for @linkedHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'A hadith about reciting this verse'**
+  String get linkedHadith;
+
   /// No description provided for @noteHint.
   ///
   /// In en, this message translates to:

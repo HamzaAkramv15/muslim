@@ -8,6 +8,7 @@ import '../app_services.dart';
 import '../core/design/components.dart';
 import '../core/design/theme.dart';
 import '../data/app_database.dart';
+import '../features/links/verse_links.dart';
 import '../features/notes/notes_repo.dart';
 import '../features/audio/reciters.dart';
 import '../features/quran/quran_importer.dart';
@@ -18,6 +19,7 @@ import '../l10n/app_localizations.dart';
 import 'ayah_player.dart';
 import 'labels.dart';
 import 'reciter_picker.dart';
+import 'prayer_guide_screen.dart' show GuideHadithCard;
 import 'study_sheet.dart';
 
 const _arabicIndic = '٠١٢٣٤٥٦٧٨٩';
@@ -53,6 +55,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
       .toList();
   final _translations = <Translation>[];
   Set<String> _bookmarked = {};
+  List<VerseLink> _links = const [];
   late final AyahPlayer _player = widget.player ?? createAyahPlayer();
   final _scroll = ItemScrollController();
   final _positions = ItemPositionsListener.create();
@@ -72,6 +75,9 @@ class _ReaderScreenState extends State<ReaderScreen> {
     super.initState();
     _useCachedTranslations();
     _load();
+    VerseLinks.load(rootBundle).then((v) {
+      if (mounted) setState(() => _links = v);
+    }, onError: (_) {});
     _player.addListener(_changed);
     // Get the player and the verse timings ready now, so tapping play is instant.
     _player.prepare(
@@ -209,9 +215,8 @@ class _ReaderScreenState extends State<ReaderScreen> {
     );
     controller.dispose();
     if (text == null) return;
-    await NotesRepo(
-      widget.services.db,
-    ).add(_id(a), text, widget.services.now());
+    await NotesRepo(widget.services.db)
+        .add(_id(a), text, widget.services.now());
   }
 
   /// The stop sign: one marker, moved here or removed if it is already here.
@@ -271,119 +276,143 @@ class _ReaderScreenState extends State<ReaderScreen> {
         final marked = _bookmarked.contains(_id(a));
         final c = ctx.colors;
         return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  Space.page,
-                  Space.s,
-                  Space.page,
-                  Space.m,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    Space.page,
+                    Space.s,
+                    Space.page,
+                    Space.m,
+                  ),
+                  child: Text(
+                    verseRef(ctx, info, a.ayah),
+                    style: Theme.of(ctx).textTheme.titleLarge,
+                  ),
                 ),
-                child: Text(
-                  verseRef(ctx, info, a.ayah),
-                  style: Theme.of(ctx).textTheme.titleLarge,
-                ),
-              ),
-              if (playing)
-                HairlineRow(
-                  title: l.stopAudio,
-                  leading: Icon(Icons.stop_circle_outlined, color: c.primary),
-                  onTap: () {
-                    Navigator.of(ctx).pop();
-                    _togglePlay(l, a);
-                  },
-                )
-              else ...[
-                // Ask what to play: just this verse, or from here to the end.
-                if (_player.canPlayOnlyThis(_reciter))
+                if (playing)
                   HairlineRow(
-                    title: l.audioOnlyThisVerse,
-                    leading: Icon(Icons.play_circle_outline, color: c.primary),
+                    title: l.stopAudio,
+                    leading: Icon(Icons.stop_circle_outlined, color: c.primary),
                     onTap: () {
                       Navigator.of(ctx).pop();
-                      _togglePlay(l, a, onlyThis: true);
+                      _togglePlay(l, a);
                     },
-                  ),
-                HairlineRow(
-                  title: _player.canPlayOnlyThis(_reciter)
-                      ? l.audioFromThisVerse
-                      : l.audioPlaySurah,
-                  leading: Icon(Icons.playlist_play, color: c.primary),
-                  onTap: () {
-                    Navigator.of(ctx).pop();
-                    _togglePlay(l, a);
-                  },
-                ),
-                // To the end of the juz (it can end in this surah or in a later one).
-                if (_player.canPlayOnlyThis(_reciter))
-                  HairlineRow(
-                    title: l.audioToEndOfJuz(
-                      juzOf(widget.services.juzs, a.surah, a.ayah),
+                  )
+                else ...[
+                  // Ask what to play: just this verse, or from here to the end.
+                  if (_player.canPlayOnlyThis(_reciter))
+                    HairlineRow(
+                      title: l.audioOnlyThisVerse,
+                      leading: Icon(
+                        Icons.play_circle_outline,
+                        color: c.primary,
+                      ),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        _togglePlay(l, a, onlyThis: true);
+                      },
                     ),
-                    leading: Icon(Icons.queue_music, color: c.primary),
+                  HairlineRow(
+                    title: _player.canPlayOnlyThis(_reciter)
+                        ? l.audioFromThisVerse
+                        : l.audioPlaySurah,
+                    leading: Icon(Icons.playlist_play, color: c.primary),
                     onTap: () {
                       Navigator.of(ctx).pop();
-                      _togglePlay(l, a, untilJuzEnd: true);
+                      _togglePlay(l, a);
                     },
                   ),
-              ],
-              HairlineRow(
-                title: marked ? l.bookmarkRemove : l.bookmarkAdd,
-                leading: Icon(
-                  marked ? Icons.bookmark : Icons.bookmark_border,
-                  color: c.primary,
+                  // To the end of the juz (it can end in this surah or in a later one).
+                  if (_player.canPlayOnlyThis(_reciter))
+                    HairlineRow(
+                      title: l.audioToEndOfJuz(
+                        juzOf(widget.services.juzs, a.surah, a.ayah),
+                      ),
+                      leading: Icon(Icons.queue_music, color: c.primary),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        _togglePlay(l, a, untilJuzEnd: true);
+                      },
+                    ),
+                ],
+                HairlineRow(
+                  title: marked ? l.bookmarkRemove : l.bookmarkAdd,
+                  leading: Icon(
+                    marked ? Icons.bookmark : Icons.bookmark_border,
+                    color: c.primary,
+                  ),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    _toggleBookmark(a);
+                  },
                 ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  _toggleBookmark(a);
-                },
-              ),
-              HairlineRow(
-                title: l.noteAdd,
-                leading: Icon(Icons.edit_note, color: c.primary),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  _addNote(l, a);
-                },
-              ),
-              HairlineRow(
-                title: widget.services.settings.value.stop == (a.surah, a.ayah)
-                    ? l.stopMarkRemove
-                    : l.stopMarkSet,
-                leading: Icon(Icons.front_hand_outlined, color: c.primary),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  _toggleStop(l, a);
-                },
-              ),
-              HairlineRow(
-                title: l.studyAction,
-                leading: Icon(Icons.auto_stories_outlined, color: c.primary),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  showStudy(context, widget.services, a);
-                },
-              ),
-              HairlineRow(
-                title: l.actionCopyRef,
-                leading: Icon(Icons.copy, color: c.primary),
-                last: true,
-                onTap: () async {
-                  final ref = '${a.surah}:${a.ayah}';
-                  Navigator.of(ctx).pop();
-                  await Clipboard.setData(ClipboardData(text: ref));
-                  if (mounted) {
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(SnackBar(content: Text(l.copiedRef(ref))));
-                  }
-                },
-              ),
-              const SizedBox(height: Space.l),
-            ],
+                for (final link in visibleLinksFor(_links, a.surah, a.ayah))
+                  HairlineRow(
+                    title: l.linkedHadith,
+                    subtitle:
+                        '${contentIsArabic(context) ? link.hadith.bookNameAr : link.hadith.bookName}, ${link.hadith.number}',
+                    leading: Icon(Icons.format_quote, color: c.primary),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      showAppSheet<void>(
+                        context,
+                        builder: (_) => SafeArea(
+                          child: SingleChildScrollView(
+                            child: GuideHadithCard(link.hadith),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                HairlineRow(
+                  title: l.noteAdd,
+                  leading: Icon(Icons.edit_note, color: c.primary),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    _addNote(l, a);
+                  },
+                ),
+                HairlineRow(
+                  title:
+                      widget.services.settings.value.stop == (a.surah, a.ayah)
+                      ? l.stopMarkRemove
+                      : l.stopMarkSet,
+                  leading: Icon(Icons.front_hand_outlined, color: c.primary),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    _toggleStop(l, a);
+                  },
+                ),
+                HairlineRow(
+                  title: l.studyAction,
+                  leading: Icon(Icons.auto_stories_outlined, color: c.primary),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    showStudy(context, widget.services, a);
+                  },
+                ),
+                HairlineRow(
+                  title: l.actionCopyRef,
+                  leading: Icon(Icons.copy, color: c.primary),
+                  last: true,
+                  onTap: () async {
+                    final ref = '${a.surah}:${a.ayah}';
+                    Navigator.of(ctx).pop();
+                    await Clipboard.setData(ClipboardData(text: ref));
+                    if (mounted) {
+                      ScaffoldMessenger.of(
+                        context,
+                      ).showSnackBar(SnackBar(content: Text(l.copiedRef(ref))));
+                    }
+                  },
+                ),
+                const SizedBox(height: Space.l),
+              ],
+            ),
           ),
         );
       },

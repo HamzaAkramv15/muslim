@@ -67,6 +67,7 @@
   },
   "bookmarkAdd": "Bookmark",
   "noteAdd": "Add a note",
+  "linkedHadith": "A hadith about reciting this verse",
   "noteHint": "Your note (kept on this device only)",
   "noteSave": "Save",
   "noteCancel": "Cancel",

@@ -57,6 +57,8 @@ Early decisions that must be settled in Phase 1 to avoid rewrites: content and s
 
 **Goal:** understanding, memorising and researching, with search across it all.
 
+**Status (2026-12-22): partly built, awaiting review.** Built: verse notes and the memorisation plan with revision (3.2), translation comparison (3.2, already in the study sheet), adhkar in search (3.5), sourced verse-to-hadith links with provenance (3.6), bookmarks and notes together in the Library (3.7). Tafsir (3.1) exists but its per-edition rights are unread (still a gap). Recorded gaps, not built: 99 Names, glossary, tajweed (3.4, 3.2), hadith narrators and cross-references (3.3), transliteration search, a unified audio queue. See research-notes Round 8.
+
 **Milestones**
 - 3.1 Tafsir (only works whose rights are cleared), verse-linked, kept separate from Quran text.
 - 3.2 Hifz planner, revision schedules, tajweed colouring and lessons, translation comparison, Quran journal and notes.

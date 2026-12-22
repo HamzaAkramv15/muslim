@@ -1074,3 +1074,51 @@ sources:
     redistribution_allowed: false
     bundle_offline: false
     review_status: "gap"
+  - id: "names-of-allah-list"
+    title: "The list of the ninety-nine names of Allah (a hadith that names them)"
+    kind: "hadith"
+    author: "Narrated by Abu Hurairah; as given by Tirmidhi 3507 and Ibn Majah 3861 in the pinned hadith dataset"
+    edition: "fawazahmed0/hadith-api commit df57907b (see fawazahmed0-hadith-api)"
+    url: "https://github.com/fawazahmed0/hadith-api"
+    licence: "See fawazahmed0-hadith-api (owner-accepted risk of 2026-12-15)"
+    retrieved: "2026-12-22"
+    provides: "Nothing yet. Bukhari 2736 and 7392 say Allah has ninety-nine names (no list, no gradings in the dataset). The two hadith that carry a list differ from each other: Tirmidhi 3507 is graded Daif by all three graders in the dataset (Shakir, al-Albani, Zubair Ali Zai); Ibn Majah 3861 is graded Sahih by al-Albani and Fouad Abd al-Baqi, Hasan Sahih by Shuaib al-Arnaut and Daif by Zubair Ali Zai, but its list has repeated names (for example Al-Majid, Al-Wali, Ar-Rahim, As-Samad, As-Sami') and more than ninety-nine entries."
+    limitations: "No clean list of ninety-nine could be taken from an opened source. Under the project's grading rule an entry whose every grading is Daif is left out (Tirmidhi 3507). Ibn Majah 3861 is not Daif in every grading but cannot be shown as 'the 99 names' without the builder choosing which entries to drop, and the builder does not guess. The Names screen (Phase 3.4) is therefore NOT built. Owner decision needed: show Ibn Majah 3861 as given, with its four gradings, or wait for the reviewers' list."
+    offline: true
+    update_policy: "n/a"
+    fallback: "No Names screen; the Sahih count hadith (Bukhari 2736) may be shown alone"
+    redistribution_allowed: false
+    bundle_offline: false
+    review_status: "gap"
+  - id: "tajweed-annotations"
+    title: "Tajweed colouring and lesson content"
+    kind: "other"
+    author: "unknown"
+    edition: "unknown"
+    url: "unknown"
+    licence: "unknown"
+    retrieved: "2026-12-22"
+    provides: "Nothing. Colouring needs per-letter tajweed annotations of the Quran text; the Tanzil text may not be changed and carries none. No annotated dataset with stated terms was opened."
+    limitations: "Not built. The builder does not derive tajweed rules from memory. Candidates to check later: QUL's tajweed resources (terms unread)."
+    offline: false
+    update_policy: "unknown"
+    fallback: "No tajweed colouring"
+    redistribution_allowed: false
+    bundle_offline: false
+    review_status: "gap"
+  - id: "glossary-islamic-terms"
+    title: "Glossary of Islamic terms"
+    kind: "other"
+    author: "unknown"
+    edition: "unknown"
+    url: "unknown"
+    licence: "unknown"
+    retrieved: "2026-12-22"
+    provides: "Nothing. No glossary source with stated terms was opened; definitions written by the builder would be unsourced religious content."
+    limitations: "Not built (Phase 3.4)."
+    offline: false
+    update_policy: "unknown"
+    fallback: "No glossary"
+    redistribution_allowed: false
+    bundle_offline: false
+    review_status: "gap"

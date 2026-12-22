@@ -121,6 +121,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noteAdd => 'إضافة ملاحظة';
 
   @override
+  String get linkedHadith => 'حديث في قراءة هذه الآية';
+
+  @override
   String get noteHint => 'ملاحظتك (تبقى على هذا الجهاز فقط)';
 
   @override
